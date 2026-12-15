@@ -13,6 +13,7 @@ guide/deck.html
 guide/deck.css
 guide/deck.js
 output/pdf/dans-ai-2026-wrapped.pdf
+output/pdf/project-report.pdf
 output/slides/dans-ai-2026-wrapped.pptx
 report/index.html
 report/report.css

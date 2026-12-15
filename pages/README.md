@@ -38,7 +38,16 @@ node quality/site.mjs
 
 The site test answers browser requests from the built files under a simulated HTTPS project prefix. It flags unexpected requests and checks the interactive examples, layouts and accessibility rules. It does not publish or start a web server. The `--development` option tests available source pages while editing. Only the default mode checks the complete packaged copy.
 
-Regenerate the PDF with `node quality/deck.mjs --print`. Use an isolated Python environment with `quality/requirements-print.txt` and run `python3 -B quality/check_pdf.py`. Review the rendered pages as well.
+Regenerate both team PDFs with the following commands. Use an isolated Python environment with `quality/requirements-print.txt`. Review the rendered pages as well.
+
+~~~sh
+node quality/deck.mjs --print
+python3 -B quality/check_pdf.py
+node quality/handout.mjs
+python3 -B quality/check_handout.py
+~~~
+
+The handout rearranges the existing article for paper. It exposes both interactive states and gives each chapter a local evidence path. Both print pipelines place drafts under `.local/tmp/pdfs/`. Add `--draft` to each command for a private layout rehearsal.
 
 ## GitHub Pages is a separate release decision
 

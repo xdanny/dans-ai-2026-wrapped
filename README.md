@@ -57,7 +57,7 @@ From the project root, run `(cd hyperplane && ./lab test && ./lab verify)` with 
 
 ## Read, verify or rebuild
 
-* [Project report](report/index.html) brings the cases together. [Source credits and terms](NOTICE.md) identify components, data and adaptations.
+* The [project report](report/index.html) brings the cases together. The [eight-page PDF](output/pdf/project-report.pdf) shows both states of each interactive example. [Source credits and terms](NOTICE.md) identify components, data and adaptations.
 * [Site packaging](pages/README.md) describes the static edition, portable ZIP, browser tests, publication checks and manual GitHub Pages step. Building locally never publishes.
 * [PowerPoint export](quality/powerpoint/README.md) explains how to regenerate and check the slides after an edit.
 * These checks use local files and Python’s standard library. Run them in the project root.

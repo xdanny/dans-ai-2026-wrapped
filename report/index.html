@@ -10,7 +10,7 @@
 <body><a class="skip" href="#start">Skip to the report</a>
 <main>
 <header class="bar"><a class="brand" href="../"><img src="../assets/mark.svg" alt="">Dan’s AI 2026 wrapped</a>
-<nav class="links" aria-label="Presentation"><a href="../guide/deck.html">Present</a><a href="../guide/">Presenter guide</a></nav></header>
+<nav class="links" aria-label="Presentation"><a href="../output/pdf/project-report.pdf">Report PDF</a><a href="../guide/deck.html">Present</a><a href="../guide/">Presenter guide</a></nav></header>
 <article id="start">
 <header class="intro">
 <p class="kicker">Dan Suman &nbsp; / &nbsp; December 2026</p>
@@ -38,7 +38,7 @@ for statement in statements:
 <figcaption>A short illustration of the method. <a href="../pipeline/studio/traces.html#teacher=20261215-194950-sol-02a982d6&amp;line=16&amp;lesson=8">Read the original failure and recovery →</a></figcaption>
 </figure>
 <p>I froze the guide before the first student build. Each new Qwen4 process received a clean workspace and a new conversation. It could read its own inputs and use dbt and DuckDB. Teacher projects, teacher answers and earlier student work stayed out of its workspace. Qwen’s weights stayed fixed.</p>
-<h3>One way the new data could break a working project</h3>
+<h3 id="clock">One way the new data could break a working project</h3>
 <p>A Green taxi picked up a fare in Hamilton Heights at 11:48:01 and dropped it off at 11:48:57. The meter ran for 56 seconds. DuckDB counts the minute boundaries crossed. On this trip the count is zero.</p>
 <p>Every one of our 24 samples included trips like that. A test requiring a positive minute count failed on all 24, even though the original transformations were right. I changed the two affected test bounds in a reference copy. All 24 passed. <a href="../pipeline/lesson/#predict">Try the four-trip test</a> before looking at the answers.</p>
 <p>The study used 4,096 sampled trips per month from each of two <a href="https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page">NYC taxi services</a> throughout 2025. I ran each file twice under each of three conditions. Standard had the original two skills. General added a 624-token engineering checklist. From traces added the guide from Sol. Each extra skill appeared in the prompt as well as in a file.</p>
@@ -155,7 +155,7 @@ does not exist!</code></pre>
 <details><summary>Who actually played, and who intervened?</summary>
 <p>Each critic chose launch and steering inputs in its own browser, with pauses to inspect frames. Across six candidates they flew 48 trials. We supervised the two implementations. The first motion ticket needed manual approval after seven tests, and the team adjusted briefs, requeued one interrupted job and fixed packaging. <a href="../hyperplane/docs/EVIDENCE.md">Read the intervention log.</a></p>
 </details>
-<h3>Why I held the release</h3>
+<h3 id="reach">Why I held the release</h3>
 <p>A separate automated pilot completed all 216 deliveries in each game. We counted only successful active flight. The first route took 34 minutes 49 seconds and the second took 34 minutes 11 seconds, rounded down. You can <a href="../hyperplane/studio/#duration">replay the recorded paths</a>. We still don’t know how long a person would want to keep playing.</p>
 <p>The audience target was 20 million different people launching Pippa in year one. <a href="https://developers.poki.com/">Poki reports 100 million monthly players</a> across its platform. Suppose 25% saw our game each month, 16% of those people clicked and 80% of those who clicked launched Pippa. If half of each later month’s players were new, that would give us 20.8 million distinct players. Drop exposure to 20% and the estimate falls to 16.64 million.</p>
 <p>We have no placement agreement or observations of those rates for this game. The check stayed closed in both runs. <a href="../hyperplane/studio/#reach">Try your own assumptions</a> or <a href="../hyperplane/studio/#decision">read the decision</a>.</p>
