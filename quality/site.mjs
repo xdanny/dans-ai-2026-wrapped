@@ -169,6 +169,26 @@ async function students(page){
   await pairedChecks(page,base);
   await page.goto(base);
   await page.waitForSelector("#uptake:not([hidden])");
+  const actual=await page.evaluate(async()=>{
+    const {records,detail}=await import("./records.mjs");
+    const all=await records();
+    const result={projects:all.students.length,sets:all.sets.length,attempts:0,commands:0,anchored:0};
+    for(let i=0;i<all.students.length;i+=6){
+      const batch=all.students.slice(i,i+6);
+      for(const row of await Promise.all(batch.map(r=>detail(all,r.run_id)))){
+        for(const a of row.attempts) {
+          result.attempts++;
+          result.commands+=a.events.length;
+        }
+        if(row.review?.command!=null)result.anchored++;
+      }
+    }
+    return result;
+  });
+  const saved=JSON.parse(readFileSync(join(site,"pipeline/study/results/summary.json"),"utf8"));
+  const commands=Object.values(saved.conditions).reduce((total,arm)=>total+arm.final.commands,0);
+  assert.deepEqual(actual,{projects:144,sets:48,attempts:saved.coverage.attempts,commands,anchored:144});
+  console.log("The viewer opened all 144 student projects,",commands,"commands and 144 Quail annotations.");
   for(const key of ["parse","ids","receipt"]){
     await page.locator('#examples button[data-rule='+key+']').click();
     const url=await page.locator('.pattern-line a').last().getAttribute('href');
