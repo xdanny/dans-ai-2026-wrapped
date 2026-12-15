@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inside the fourth pass · Qwen4</title>
+<style>
+:root{color-scheme:light;--paper:#f6f5f0;--ink:#142624;--muted:#50625c;--rule:#ccd3ca;--teal:#08665d;--bright:#42c19d;--coral:#b84631;--faint:#e4e9e1;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;padding:clamp(16px,4vw,48px);background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,-apple-system,sans-serif}
+main{max-width:1040px;margin:auto}
+header,footer,.head,.switch,.map,.item,.chain,.explain{display:flex;align-items:center}
+header,footer,.head{justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{padding-bottom:14px;border-bottom:1px solid var(--ink)}
+small,.eyebrow,.map,.key,footer,button{font:600 .75rem/1.4 var(--mono);letter-spacing:.03em}
+.eyebrow{text-transform:uppercase;letter-spacing:.09em}
+.stamp{color:var(--teal);display:flex;align-items:center;gap:8px}
+.stamp:before{content:"";width:8px;height:8px;border-radius:100%;background:var(--teal)}
+h1,h2,p{margin:0}h1{font:normal clamp(2.3rem,5vw,4.2rem)/1.07 Georgia,serif;letter-spacing:-.043em;margin:28px 0 12px}
+h2{font-size:1.04rem;line-height:1.3;letter-spacing:-.02em}
+p{max-width:78ch}.lede{color:var(--muted);font-size:1.06rem}
+.board{margin:1.6rem 0;background:var(--ink);color:#fff;padding:22px 24px;border-radius:14px}
+.board .head{margin-bottom:20px}.board .eyebrow{color:#bbd1c7}
+.board .tot{font-family:var(--mono);font-size:.85rem}
+.map{align-items:flex-start;gap:7px}.unit{flex:16;min-width:0}.unit:first-child,.unit:last-child{flex:12}
+.ticks{height:39px;display:grid;grid-template-columns:repeat(var(--n),1fr);gap:2px}
+.tick{border-radius:1px;background:#627b72;position:relative}
+.unit.active .tick{background:var(--bright)}
+.tick.hasPi:before{position:absolute;content:"";background:#ffa87a;height:9px;bottom:0;left:0;right:0;border-radius:1px}
+.map span{display:block;color:#cadbd3;margin-top:8px;text-align:center;font-size:.72rem}
+.unit.active span{color:#65dfb8}
+.map .short{display:none}.key{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:17px;color:#cadbd3;font-weight:400;font-size:.7rem}.key span{display:flex;align-items:center;gap:7px}
+.key span:before{content:"";display:inline-block;background:var(--bright);width:9px;height:9px;border-radius:1px}.key span:last-child:before{background:#ffa87a}
+.switch{gap:4px;padding:4px;background:var(--faint);border-radius:9px}
+button{color:inherit;border:0;padding:8px 14px;border-radius:6px;cursor:pointer;background:transparent;white-space:nowrap;letter-spacing:0}
+button[aria-pressed=true]{color:white;background:var(--teal)}
+button:hover:not([aria-pressed=true]){background:#d0dcd2}
+button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+.explain{gap:clamp(20px,4vw,54px);align-items:flex-start;margin:22px 0 26px}
+.readout{flex:.75}.readout p{font-size:.92rem;color:var(--muted)}
+.big{display:block;color:var(--teal);font:normal clamp(2.75rem,5vw,4.3rem)/1.08 Georgia,serif;letter-spacing:-.05em;margin:.2rem 0 .45rem}
+.chart{flex:1.25;min-width:0}.item{gap:12px;height:34px}
+.item span{flex:0 0 75px;font-size:.82rem}
+.track{height:10px;flex:1;background:var(--faint);border-radius:2px}
+.fill{height:100%;background:var(--teal);border-radius:2px}
+.item strong{flex:0 0 68px;text-align:right;font:500 .84rem var(--mono)}
+.axis{border-top:1px solid var(--rule);margin:7px 80px 0 87px;display:flex;justify-content:space-between;color:var(--muted);font:normal .7rem var(--mono);padding-top:5px}
+.chart p{color:var(--muted);font-size:.8rem;margin-top:.4rem}
+details{border-block:1px solid var(--rule);padding:12px 0;font-size:.92rem}
+summary{cursor:pointer;font-weight:600;line-height:1.5}
+details p{margin:10px 0;color:var(--muted)}
+code{font:normal .85em var(--mono);overflow-wrap:anywhere}footer{margin-top:16px;color:var(--muted);font-size:.71rem;font-weight:500;letter-spacing:0}
+a{color:var(--teal);text-underline-offset:.22em}
+@media(max-width:670px){.map{gap:4px}.ticks{gap:1px;height:30px}.board{padding:16px}.map .short{display:block}.map .long{display:none}.explain{display:block}.readout{margin-bottom:15px}.switch{width:100%}.switch button{flex:1;padding:9px 5px}h1{font-size:2.55rem}.item{gap:8px}.item span{flex:0 0 60px}.axis{margin:7px 76px 0 68px}.key{gap:8px}.key span{font-size:.65rem}}
+@media print{body{padding:0}.board,.fill,.track,.tick,button{print-color-adjust:exact}footer{break-inside:avoid}details p{display:block}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<span class="eyebrow"><a href="../index.html">← Training lab</a> &nbsp; / &nbsp; Looped + Pi</span>
+<a class="eyebrow" href="policy.html">Compare the replies →</a>
+<span class="stamp eyebrow">Recorded CPU test</span>
+</header>
+<h1>What reaches the fourth pass?</h1>
+<p class="lede">During RLVR, Qwen4 visited its middle layers three times. We tested the released adapter with synthetic inputs to see whether it still used the previous state on a fourth pass.</p>
+<section class="board" aria-label="Layer visits">
+  <div class="head"><span class="eyebrow">40 layers &nbsp; / &nbsp; 16 repeat</span><span class="tot">12 + 4 × 16 + 12 = 88 visits</span></div>
+  <div class="map" id="visits" role="img" aria-label="Twelve opening layers, four visits to the same sixteen middle layers, then twelve closing layers. Pi adjusts four layers on the final pass and one closing layer."></div>
+  <div class="key"><span>Selected pass</span><span>Pi updates on five layers</span></div>
+</section>
+<section>
+  <div class="head">
+    <h2>What changed when we reversed the previous state?</h2>
+    <div class="switch" role="group" aria-label="Inspect a pass">
+      <button type="button" aria-pressed="false" data-pass="2">Pass 2</button>
+      <button type="button" aria-pressed="false" data-pass="3">Pass 3</button>
+      <button type="button" aria-pressed="true" data-pass="4">Pass 4</button>
+    </div>
+  </div>
+  <div class="explain">
+    <div class="readout" aria-live="polite">
+      <span class="eyebrow" id="label">Pass 4 · entry shift</span>
+      <span class="big" id="result">3.54%</span>
+      <p>of the input RMS. We held the current input fixed. The entry and all four mixers responded to the sign change.</p>
+    </div>
+    <div class="chart">
+      <div id="rows"></div>
+      <div class="axis" aria-hidden="true"><span>0%</span><span>2%</span><span>4%</span></div>
+      <p>Each bar shows the root mean square (RMS) difference between the two outputs as a percentage of the input RMS.</p>
+    </div>
+  </div>
+</section>
+<details>
+  <summary>What the 35 checks establish</summary>
+  <p>Each repeat has one entry and four mixers. We tested the 15 sites independently, holding the current input fixed and replacing the previous state with its negative. Every site responded. The chart shows <code>RMS(output A − output B) / RMS(current input)</code>.</p>
+  <p>Pi adjusts four attention projections on each of five layers. All 20 rank-32 updates produced a nonzero change. The 32-bit and 64-bit calculations agreed within the tolerances in the result file.</p>
+  <p>The inputs were synthetic. We used the released adapter weights without loading Qwen4’s base model. The probe checks the adapter’s arithmetic. Only a separate task evaluation can tell us whether it helps solve problems.</p>
+</details>
+<footer>
+  <span>86 tensors &nbsp;·&nbsp; SHA-256 <code>4c5461fefa80…</code></span>
+  <span><a href="probe.json">Results</a> &nbsp; / &nbsp; <a href="probe_t4.py">CPU probe</a> &nbsp; / &nbsp; <a href="https://huggingface.co/xdannys9/Qwen4-35B-A3B-looped-pi-adapted/tree/ee59ca2638fe87bc66453389f6cec050f54ccdbc/mlx/default_t4">Release</a></span>
+</footer>
+</main>
+<script type="application/json" id="record">{"bridge":[{"pass":2,"site":"entry","update_over_input_rms":0.02413192,"flip_over_input_rms":0.0337544},{"pass":2,"site":"mixers.15","update_over_input_rms":0.00135156,"flip_over_input_rms":0.0020631},{"pass":2,"site":"mixers.19","update_over_input_rms":0.00132547,"flip_over_input_rms":0.0020123},{"pass":2,"site":"mixers.23","update_over_input_rms":0.00130962,"flip_over_input_rms":0.0020052},{"pass":2,"site":"mixers.27","update_over_input_rms":0.00121325,"flip_over_input_rms":0.00185982},{"pass":3,"site":"entry","update_over_input_rms":0.02423287,"flip_over_input_rms":0.03388632},{"pass":3,"site":"mixers.15","update_over_input_rms":0.00143087,"flip_over_input_rms":0.00218458},{"pass":3,"site":"mixers.19","update_over_input_rms":0.00137961,"flip_over_input_rms":0.00208354},{"pass":3,"site":"mixers.23","update_over_input_rms":0.00135147,"flip_over_input_rms":0.00207336},{"pass":3,"site":"mixers.27","update_over_input_rms":0.00124823,"flip_over_input_rms":0.00191363},{"pass":4,"site":"entry","update_over_input_rms":0.02532043,"flip_over_input_rms":0.03539259},{"pass":4,"site":"mixers.15","update_over_input_rms":0.00233602,"flip_over_input_rms":0.00348157},{"pass":4,"site":"mixers.19","update_over_input_rms":0.00189167,"flip_over_input_rms":0.00286724},{"pass":4,"site":"mixers.23","update_over_input_rms":0.00180425,"flip_over_input_rms":0.00278226},{"pass":4,"site":"mixers.27","update_over_input_rms":0.00170493,"flip_over_input_rms":0.00263548}],"pi":[{"visit":63,"site":"self_attn.k_proj","update_rms":0.000520119},{"visit":63,"site":"self_attn.o_proj","update_rms":0.0003273079},{"visit":63,"site":"self_attn.q_proj","update_rms":0.0003976722},{"visit":63,"site":"self_attn.v_proj","update_rms":0.0004125346},{"visit":67,"site":"self_attn.k_proj","update_rms":0.0004006083},{"visit":67,"site":"self_attn.o_proj","update_rms":0.0004214209},{"visit":67,"site":"self_attn.q_proj","update_rms":0.0004504225},{"visit":67,"site":"self_attn.v_proj","update_rms":0.0004218394},{"visit":71,"site":"self_attn.k_proj","update_rms":0.0003394356},{"visit":71,"site":"self_attn.o_proj","update_rms":0.0004134689},{"visit":71,"site":"self_attn.q_proj","update_rms":0.0003120641},{"visit":71,"site":"self_attn.v_proj","update_rms":0.0005480053},{"visit":75,"site":"self_attn.k_proj","update_rms":0.0004178044},{"visit":75,"site":"self_attn.o_proj","update_rms":0.000655025},{"visit":75,"site":"self_attn.q_proj","update_rms":0.0004966265},{"visit":75,"site":"self_attn.v_proj","update_rms":0.0003537109},{"visit":79,"site":"self_attn.k_proj","update_rms":0.0003949294},{"visit":79,"site":"self_attn.o_proj","update_rms":0.0003514941},{"visit":79,"site":"self_attn.q_proj","update_rms":0.0004382512},{"visit":79,"site":"self_attn.v_proj","update_rms":0.0004752487}]}</script>
+<script>
+const data=JSON.parse(document.querySelector('#record').textContent);
+const pi=new Set(data.pi.map(p=>p.visit));
+let visit=0;
+const map=document.querySelector('#visits');
+for(const [i,n] of [12,16,16,16,16,12].entries()){
+  const unit=document.createElement('div');
+  unit.className='unit';
+  const ticks=document.createElement('div');
+  ticks.className='ticks';
+  ticks.style.setProperty('--n',n);
+  for(let j=0;j<n;j++){
+    const tick=document.createElement('i');
+    tick.className='tick'+(pi.has(visit++)?' hasPi':'');
+    ticks.append(tick);
+  }
+  unit.append(ticks);
+  for(const style of ['long','short']){
+    const label=document.createElement('span');
+    label.className=style;
+    label.textContent=i===0?'In':i===5?'Out':(style==='long'?'Pass ':'P')+i;
+    unit.append(label);
+  }
+  map.append(unit);
+}
+const rows=document.querySelector('#rows');
+const controls=Array.from(document.querySelectorAll('button[data-pass]'));
+function show(depth){
+  controls.forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.pass)===depth)));
+  Array.from(map.children).forEach((el,i)=>el.classList.toggle('active',i===depth));
+  document.querySelector('#label').textContent='Pass '+depth+' · entry shift';
+  const items=data.bridge.filter(r=>r.pass===depth);
+  document.querySelector('#result').textContent=(100*items[0].flip_over_input_rms).toFixed(2)+'%';
+  rows.replaceChildren();
+  for(const item of items){
+    const percent=100*item.flip_over_input_rms;
+    const row=document.createElement('div');
+    row.className='item';
+    const name=document.createElement('span');
+    name.textContent=item.site==='entry'?'Entry':'Mix '+item.site.split('.')[1];
+    const track=document.createElement('div');
+    track.className='track';
+    const fill=document.createElement('div');
+    fill.className='fill';
+    fill.style.width=percent*25+'%';
+    track.append(fill);
+    const value=document.createElement('strong');
+    value.textContent=percent.toFixed(3)+'%';
+    row.append(name,track,value);
+    rows.append(row);
+  }
+}
+controls.forEach(b=>b.addEventListener('click',()=>show(Number(b.dataset.pass))));
+show(4);
+</script>
+</body>
+</html>

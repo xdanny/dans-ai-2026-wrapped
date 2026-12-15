@@ -1,0 +1,35 @@
+{
+  "sqlite_version": "3.45.1",
+  "databases": 20,
+  "panels": {
+    "reference": {
+      "turns": 680,
+      "executed": 678,
+      "empty": 13,
+      "failures": [
+        {
+          "row": "cosql_dev:0100:car_1",
+          "turn_index": 1,
+          "kind": "sqlite_syntax"
+        },
+        {
+          "row": "cosql_dev:0144:wta_1",
+          "turn_index": 1,
+          "kind": "utf8_decode"
+        }
+      ]
+    },
+    "proxy": {
+      "turns": 327,
+      "executed": 326,
+      "empty": 5,
+      "failures": [
+        {
+          "row": "cosql_dev:0037:wta_1",
+          "turn_index": 0,
+          "kind": "utf8_decode"
+        }
+      ]
+    }
+  }
+}

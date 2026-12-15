@@ -1,0 +1,75 @@
+/* This page is exported separately. Use system fonts and no scripts or network assets. */
+:root {color:#142e31;background:#f8f8f3;font:17px/1.5 system-ui,sans-serif}
+* {box-sizing:border-box}
+body {margin:0 auto;width:min(90%,1050px);padding-bottom:1rem}
+header,nav,.turn-belt {display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header {padding:1.55rem 0;border-bottom:1px solid #ccd7d3}
+header span,footer,.meta,.model {color:#4e6565;font-size:.92rem}
+main {max-width:870px;margin:2.6rem auto 3.2rem}
+p,h1,h2,pre {margin:0}
+a,summary,.ok {color:#006b57}
+a,summary {cursor:pointer;font-weight:600;text-underline-offset:.2em}
+.model,b,h1,p,pre,td,th,strong {overflow-wrap:anywhere}
+.model b {color:#142e31;font-family:ui-monospace,monospace}
+section {padding-top:2rem;scroll-margin-top:9rem}
+section:focus {outline:none}
+@supports selector(main:has(:target)) {
+  @media screen {
+    section:not(:first-of-type) {display:none}
+    main:has(section:target) section:first-of-type:not(:target) {display:none}
+    main section:target {display:block}
+  }
+}
+.kicker {text-transform:uppercase;letter-spacing:.11em;font-size:.8rem;color:#006b57;font-weight:700}
+h1 {margin:.8rem 0 1.2rem;font:normal clamp(2.2rem,4.4vw,3.8rem)/1.07 Georgia,serif;
+    letter-spacing:-.043em;text-wrap:balance}
+h2 {font-size:1rem;margin-bottom:.65rem;letter-spacing:-.01em}
+.compare {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2rem;
+          border-block:1px solid #ccd7d3;padding:1.6rem 0;margin:1.8rem 0 1rem}
+.compare strong {display:block;font:normal clamp(2.2rem,5.9vw,4.4rem)/1.1 Georgia,serif;letter-spacing:-.04em}
+.warn,.error {color:#a0401e}
+.verdict {font-weight:620;font-size:1.05rem}
+.turn-belt {margin-bottom:1.4rem}
+.turn-belt+p {margin-bottom:1.4rem}
+pre {white-space:pre-wrap;background:#e8f0ea;border-radius:8px;padding:1rem;font:1rem/1.6 ui-monospace,monospace}
+pre+.meta,.meta:last-child {margin:.75rem 0 1.4rem}
+.scroll {overflow:auto;max-height:14rem}
+table {border-collapse:collapse;font-variant-numeric:tabular-nums;width:100%}
+th,td,caption {text-align:left;padding:.45rem .35rem;font-size:.89rem}
+th,td {border-bottom:1px solid #ccd7d3;min-width:5rem}
+th {background:#e8f0ea}
+nav {gap:1.2rem}
+nav a {text-decoration:none;padding:.75rem 0}
+a.next {background:#142e31;color:white;border-radius:30px;padding:.8rem 1.45rem}
+a.next:hover {background:#006b57}
+details {border-top:1px solid #ccd7d3}
+summary {padding:.72rem 0}
+details[open] {padding-bottom:1rem}
+footer {padding:1.5rem 0;border-top:1px solid #ccd7d3;font-size:.85rem}
+:focus-visible {outline:3px solid #046aa9;outline-offset:3px}
+@media (min-width:800px) and (max-height:820px) {
+  header {padding:1rem 0}
+  main {margin:1.5rem auto 2rem}
+  section {padding-top:1.45rem}
+  h1 {font-size:clamp(2rem,4vw,3rem)}
+  .compare {padding:1rem 0;margin:1.3rem 0 .85rem}
+  .compare strong {font-size:3.4rem}
+  .turn-belt {margin-bottom:1rem}
+  .scroll {max-height:10rem}
+}
+@media (max-width:620px){
+  :root {font-size:16px}
+  header {padding:1rem 0;gap:2px}
+  .compare {gap:1rem}
+  main {margin:1.2rem auto 2rem}
+  section {padding-top:1.5rem}
+  h2 {font-size:.92rem}
+  .compare strong {font-size:2rem}
+  nav {gap:.6rem;width:100%}
+  a.next {padding:.67rem 1rem}
+}
+@media print{
+  nav {display:none}
+  section+section {break-before:page}
+  .scroll {overflow:visible;max-height:none}
+}

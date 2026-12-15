@@ -1,0 +1,61 @@
+{
+  "sql": {
+    "repo": "xdanny/multiturn-sql-finetuning",
+    "revision": "c66e9708b7cdce6f5804b76ab37a008487d95621",
+    "files": {
+      "docs/training_runs/direct_sql_full_lora_20260531.json": "1cfb56381877e370753aacf4037f320ae72f9cf68dc6b75c1e7fecec487b27a4",
+      "docs/training_runs/structured_brief_full_20260602.json": "1f497990c49dbded65058f45e2341970660e914ef4f8aed6ef5955d98d7d16ea",
+      "docs/training_runs/structured_brief_clean_holdout_comparison_20260602.json": "24b5148ff7706ba711932c13e597dc5b23ee1a4930eeaee60a6b8a3905884f0a",
+      "docs/training_runs/direct_sql_full_eval_20260531.json": "add3600f266497876795b590e957fa7b802d28b3235a1a2f074de1d560a45a50",
+      "docs/training_runs/generated_history_recovery_clean_holdout_comparison_20260603.json": "e3384b0b903d07636e6298b29c474a626998f00fb3f2dc0bcb1d4dc6e59368e0",
+      "docs/training_runs/hosted_transfer_openrouter_sonnet_4_6_20260603.json": "47207e299109a07478f6c2f6435ee357bc5b5df624e808995462eb8cd9b91d88",
+      "docs/training_runs/semantic_context_transfer_raw_qwen_local_20260604.json": "eeae396f409fddb01b099d5089430e1aac257299ef14d91ba8fea1710d40a919",
+      "docs/training_runs/semantic_context_transfer_structured_brief_local_20260604.json": "6d1d8d2b71aec0356f56a7caa539457ae48cf941d62106c80c7b08b96844bd2e",
+      "docs/training_runs/structured_brief_train_data_path_20260602.json": "8a5d305604b2256e3bbdbc1f51ad12fbba21d1dda63af126ad5f93ae9374a940",
+      "docs/training_runs/semantic_context_transfer_cp10_limit12_preflight_20260604.json": "601301402936060e5342023afe1124284f82cf9fd227ccf3058fce9cfc728c3f",
+      "docs/training_runs/gpu_finetuning_evidence.json": "38d162e89fd00b0a2ec72f3c795dc6cc78f7674efcaf013262c17c753d995bb1",
+      "docs/training_runs/semantic_value_pruned_full_20260602.json": "7958dab5c518d50855a255f7ca612cf9c3a132d77b01034fdd5431ec03aea307",
+      "docs/training_runs/metric_dsl_clean_holdout_comparison_20260602.json": "5aa93a890a4c6d51d92872862ab11f5439a5109b4ec1627c5ed221b8d8f3d9a6",
+      "docs/data_artifacts/behavior_recovery_training_rows.jsonl": "4f451254b8761568e88ee3f2dd5973d17ae8be48d056aa895ccb65ab15e66674",
+      "docs/data_artifacts/behavior_recovery_direct_sql_training_rows.jsonl": "4a4a87c6fda10081317f35505995d423b2e64ad99026bae6b80dd40e1edcfc94",
+      "eval/run_eval.py": "c65bc335a01d20e96bc4e4c089d0d87e0cbb8a59ca0f2c2fde1291a08e6fab4d",
+      "eval/result_compare.py": "9e9054af930fee9966505a26b62dbe2d87c53f5008e830fe04ed081c9f126061",
+      "eval/ragas_metrics.py": "7cfe96e631b32f22954c8db2bcc702a6a63bc730c2ad5d6b5320b03df0df3783",
+      "serve/serve_vllm.sh": "7f54b501a5f10535c4511aa3fd6dba070feae4561ecfeef2d16a25589913ddeb",
+      "configs/direct_sql_full_non_oracle.yaml": "971a7200f699c62e512603d98300d00615f407750674f670332e68b6b455cc35",
+      "docs/training_runs/behavior_recovery_5steps.json": "c0594d1092b4524567a43ccfef32fe989b08e32efe1ac26db1c6097b97346e0c",
+      "docs/data_artifacts/behavior_recovery_rollout_inputs.jsonl": "43629d5c9fae887421aa1d9a5f7b7bb9fa93bd09fdb785d7c333c634d63a1690",
+      "docs/training_runs/value_schema_repair_prompt.json": "ea3419b47a802015187222fec23bd85c19044a37ce89d35008e4c42f019ccc91",
+      "docs/data_artifacts/value_schema_repair_rollout_inputs.jsonl": "d750d8f7cef844794c0f3f2f781e8eb5823ddc4e770b9f3d1d18edddfd0e12e0",
+      "docs/training_runs/value_choice_consistency_prompt.json": "2a771f410c790b386ea4032f2043869ffa05aff4d0f728ca4008a765abe727c6",
+      "docs/data_artifacts/value_choice_consistency_rollout_inputs.jsonl": "39f53c5d0b2d80cb4af1043ed892281bd7657669e1cc2690ed664463a830db0f",
+      "docs/training_runs/alias_column_validity_prompt.json": "b8550a4aa8f9989280c64dc5d34a506b56a14f24fd51280515ddec061485a041",
+      "docs/data_artifacts/alias_column_validity_rollout_inputs.jsonl": "5280c2decdda6d50ed1743e8b16eec6b68e7a48e12e08998b0bc2ae2fe7d003d"
+    }
+  },
+  "loop": {
+    "repo": "xdanny/qwen4-looped-pi",
+    "revision": "320add0988d36d42b5d6d4289031f602258acd20",
+    "files": {
+      "configs/eval_protocol.json": "36c61e100f41cc46ab3c7ece17da421b3375e062f31fe22aea5d12d55a50846d",
+      "docs/results/frozen_winner_manifest.json": "190290f8f89df6ab2d3781555767d423855e9cc7b714de9b33af3fed27a219b7",
+      "docs/results/rlvr_v42_iterations_history.json": "24bf87791b4fe252acf93c2cea19befccb8e8eb48a584f45b6c47b59970e7114",
+      "src/qwen4_looped_pi/eval_runner.py": "270c3e28d973fd0db1f5195ca6406a18f452a353a77dd559378ab735fc10ffaa",
+      "src/qwen4_looped_pi/training_rlvr.py": "574d870bd711cd4ed2334403ab82a10a964f6d0eae5937a37f207f699701d71d",
+      "docs/LEARNING_LOG.md": "1204661c699b28b69daf0f819b8d052a6a4d0a42587b0b02d18022cbcd7ee091",
+      "logs/colab/stage1_v42_spec.log": "0c02557123a4d169159ea81ebc5444f2f72fb4086c196435cc3a69f4e4a42c5e",
+      "logs/colab/stage1_v42_1b.log": "04cf448e24786dd1a6b7b0ef161a5ff92b4ea0ed3d98d9cfdbe76c5918499d2c",
+      "docs/results/phase4b_ext24_lp0001_d1_t4.json": "745b3fd13f1f55de445b2bf63fd9991157c9328acbdbcee4167cdbc87c47cf8c",
+      "docs/results/phase4b_ext24_lp0001_t3.json": "6edea2a550195fa434472d93a70864f5132858a95712b49c9f72b8596771ac2d",
+      "docs/results/phase4b_ext24_lp0001_t5.json": "97ab99e52e09bb6f7382dcdb589d965b3d3cc1a3dae9b02c21bf41c0c3ae8e06",
+      "docs/results/phase4b_ext24_p0_t1.json": "87bb9714226af6b16ef73252edff10fdec68d77ea7b959aa166436aa140615be",
+      "docs/results/phase4b_ext24_s1a_t4.json": "0c3621d5135073fb6524b767a576bef6bf8241e579f2f2cf97640729f12f36e8",
+      "docs/results/phase1_baseline_ext24_off.json": "50e3e2e7a60c548622f4c5297a7a0a7684d9387068466c79e19371a2bfa788c9",
+      "docs/results/phase4b_ext24_lp0001_t4.json": "09e23404aa895893f3fb5effbc3f6b44cae3c9104f513a24104a3fcd24c361c8",
+      "docs/results/phase4c_gate16_B0_t1.json": "e86bca2d4a77232556e78e28b0c9d9f5f94217f1be05fbb36750f2f299e64fcc",
+      "docs/results/phase4c_gate16_lp0001_t4.json": "93718bfa4c3056dbd011a4c69c0fa883cc39a6a062ac8a93c3bb52b2d5e495fc",
+      "docs/results/phase5_deepswe113_B_off.json": "5bd2b5569175a46c388949dda0ab64ec71a659ebb77bac1171aa69fef8cf92ba",
+      "docs/results/phase5_deepswe113_LP_u01_t4.json": "393b00f5106d940615469e8bd8a0a839bdd6c10059be893e8e84000c72000aae"
+    }
+  }
+}

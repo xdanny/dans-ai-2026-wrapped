@@ -8,3 +8,7 @@
 *.pdf binary
 *.zip binary
 pipeline/study/heldout/*/*.csv text eol=lf
+*.wasm binary
+*.webp binary
+*.glb binary
+*.pptx binary

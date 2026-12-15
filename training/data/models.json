@@ -1,0 +1,99 @@
+{
+  "sql": {
+    "repo": "unsloth/Qwen3.5-9B",
+    "revision": "005429cee5cb648998cf2b70eebdd83175989c9a",
+    "license": "apache-2.0",
+    "files": {
+      "model.safetensors-00001-of-00004.safetensors": {
+        "bytes": 5276436216,
+        "sha256": "db6f444b43d318c92f360a13a25561a6a65b10c0631b8ed305a426dbaa6c380e"
+      },
+      "model.safetensors-00002-of-00004.safetensors": {
+        "bytes": 5335161512,
+        "sha256": "31c7d7e2dd5d207840b31cc59083c8f4c4718959149e0358c0364052bb9a0330"
+      },
+      "model.safetensors-00003-of-00004.safetensors": {
+        "bytes": 5368717440,
+        "sha256": "7ec36ba3a4176a44c3c0876ad80c56a2f70c84bf008d82e9501df642f17dadec"
+      },
+      "model.safetensors-00004-of-00004.safetensors": {
+        "bytes": 3325995712,
+        "sha256": "b62b0c4cd7e44edee103ee8f4fe225f246d5e768e07bfd5f25b63a8aa1fdd0c6"
+      }
+    }
+  },
+  "q4": {
+    "repo": "Qwen/Qwen4-35B-A3B",
+    "revision": "849378c8db0d4537b7c6731738147378729d8920",
+    "license": "apache-2.0"
+  },
+  "fp8": {
+    "repo": "Qwen/Qwen4-35B-A3B-FP8",
+    "revision": "4d35041fcd017a5608bd83bb65388757919d029c",
+    "license": "apache-2.0"
+  },
+  "mlx": {
+    "repo": "unsloth/Qwen4-35B-A3B-MLX-4bit",
+    "revision": "a24adf00bacd9ff46c46471bc98c6985fca48b9d",
+    "license": "apache-2.0"
+  },
+  "release": {
+    "repo": "xdannys9/Qwen4-35B-A3B-looped-pi-adapted",
+    "revision": "ee59ca2638fe87bc66453389f6cec050f54ccdbc",
+    "license": "mit",
+    "parameters": {
+      "loop": 12812288,
+      "pi": 3440640,
+      "joint": 16252928
+    },
+    "files": {
+      "adapter.safetensors": {
+        "sha256": "16d9fc32950506140d212ff1fcea2313d1f6d26f9acb7480d53096119572c3a1",
+        "bytes": 65020192,
+        "tensors": 86,
+        "parameters": 16252928
+      },
+      "profile_t4.json": {
+        "sha256": "ce028ba9472b8acebdcbd39e5d5eb57e02c3777930b2449d70eb7d9b2032cf09",
+        "bytes": 2443,
+        "tensors": 0,
+        "parameters": 0
+      },
+      "mlx/default_t4/loop_adapter_mlx.safetensors": {
+        "sha256": "4c5461fefa801e26668e6ebd0f1542f5014ed3c765637e1543b4e471551805be",
+        "bytes": 31140344,
+        "tensors": 86,
+        "parameters": 15269888
+      },
+      "mlx/default_t4/loop_adapter_mlx.json": {
+        "sha256": "0b85b7d8e89d335f8e48fd38d8a99bca5ca6be254b70b30513c8fb2423c393de",
+        "bytes": 3721,
+        "tensors": 0,
+        "parameters": 0
+      }
+    },
+    "manifest_sha256": "8d73bbaf1c31cd813b57cd2e32e1631a5a388340a51ca01960e1c63aa2e325d8"
+  },
+  "mlx_settings": {
+    "T": 4,
+    "max_trained_passes": 3,
+    "anchor_only": false,
+    "carry_suppressed": false,
+    "pi_enabled": true,
+    "pi_lora_rank": 32,
+    "pi_lora_alpha": 64.0,
+    "pi_pass_mode": "final_pass_only",
+    "pi_qsa_layers": [
+      15,
+      19,
+      23,
+      27,
+      31
+    ]
+  },
+  "proxy": {
+    "repo": "Qwen/Qwen3.5-9B",
+    "revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+    "license": "apache-2.0"
+  }
+}
