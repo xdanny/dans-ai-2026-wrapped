@@ -12,3 +12,8 @@ pipeline/study/heldout/*/*.csv text eol=lf
 *.webp binary
 *.glb binary
 *.pptx binary
+
+# Preserve original receipt bytes and the verified upstream WASM distribution.
+pipeline/study/pilot/product/input/taxi_zones.csv -text whitespace=cr-at-eol
+pipeline/timing/engine/*.js -text -whitespace linguist-generated=true
+pipeline/timing/engine/notices.txt -text -whitespace linguist-generated=true

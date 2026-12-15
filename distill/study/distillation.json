@@ -1,0 +1,29 @@
+{
+  "model": "Qwen4-35B-A3B-UD-Q6_K_XL",
+  "started": "2026-12-15T19:31:28.732+00:00",
+  "seconds": 5.005,
+  "requestSha256": "131a0d9ef22f9c4228524a60ad245cc876ef5c0adbcc9b56dd7512b3cd26a783",
+  "finish": "stop",
+  "temperature": 0,
+  "maxTokens": 1200,
+  "tokens": {
+    "input": 1130,
+    "output": 442,
+    "cached": 0
+  },
+  "sources": [
+    "sol-01",
+    "sol-02",
+    "sol-03",
+    "sol-05",
+    "sol-06",
+    "sol-07",
+    "sol-08",
+    "sol-09",
+    "sol-10"
+  ],
+  "system": "You edit a short reusable skill for a SQLite analyst working on versioned taxi data. Work only from the accepted procedures below. Produce concise Markdown containing practical reasoning steps and broadly reusable SQLite idioms. Start with a heading. Highlight ordering pitfalls, aggregation grain, money, sequence windows, empty groups, and service-day fences that the teachers mention. Under 360 words. No case names, sample numbers, literal thresholds, row values, completed queries, grading instructions or task-specific answers. No preamble or code fences.",
+  "proceduresSha256": "9fbc3710bdc0d8a2f06eec388318131423e43358017119c100b19f1ab4e91811",
+  "skillSha256": "c6ed5ad730aed307e3eabd1beb47b937c4d75b7d56a41b4197c40499c30062a2",
+  "peakJobs": 10
+}

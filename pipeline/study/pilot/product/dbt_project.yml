@@ -1,0 +1,14 @@
+name: taxi_analytics
+version: "1.0"
+profile: taxi_analytics
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+test-paths: ["tests"]
+target-path: "target"
+clean-targets:
+  - "target"
+
+models:
+  taxi_analytics:
+    +materialized: table

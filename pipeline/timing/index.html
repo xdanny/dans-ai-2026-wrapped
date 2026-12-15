@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; object-src 'none'; base-uri 'none'">
+<title>The 73-second taxi build · Dan's AI 2026 wrapped</title>
+<link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/lab.css"><link rel="stylesheet" href="../../assets/essay.css"><link rel="stylesheet" href="timing.css">
+<script type="module" src="timing.mjs"></script>
+</head><body><main class="essay">
+<header class="bar"><a class="brand" href="../../"><img src="../../assets/mark.svg" alt="">Project notebook</a><nav class="links" aria-label="Taxi"><a href="../studio/">The transfer study</a><a href="../lesson/">A 56-second trip</a></nav></header>
+<header class="mast">
+<p class="kicker">01 &nbsp; / &nbsp; Taxi &nbsp; / &nbsp; December 15, 2026</p>
+<h1>The <em>73-second</em> taxi build</h1>
+<p class="lede">An August run took almost 18 minutes. In December, Qwen4 wrote a dbt project, fixed two broken tests and delivered five tables in just over a minute.</p>
+<div class="action-list"><a class="action" href="#queries">Try the finished pipeline <span aria-hidden="true">↓</span></a><a class="text" href="#trace">See the seven failed commands</a></div>
+</header>
+<section class="clocks" id="clocks" aria-labelledby="timers-title">
+<div><p class="kicker">Two accepted builds</p><h2 id="timers-title">What the clock measured</h2><p class="copy">Each timer starts when the agent gets the work and includes the time it spends using tools. Neither includes loading the model or the independent checks.</p></div>
+<figure aria-label="Elapsed agent time on a common scale. August 1,059.58 seconds. December 73.03 seconds.">
+<div class="timer"><p>August 26 <b>Qwen3.8 27B</b></p><span>17m 40s</span></div>
+<div class="track" aria-hidden="true"><i></i></div>
+<div class="timer"><p>December 15 <b>Qwen4 35B-A3B</b></p><span>73s</span></div>
+<div class="track new" aria-hidden="true"><i></i></div>
+<figcaption>The December pilot took <strong>76.6 seconds</strong> from project setup through the outside checks, with the model already loaded.</figcaption>
+</figure></section>
+<section class="spread">
+<div><p class="kicker">01 &nbsp; / &nbsp; Context</p><h2>Why I kept both receipts</h2></div>
+<div>
+<p class="copy">Both agents had to turn taxi records into an analyst’s working database. But we changed several things at once. The December model even wrote about a quarter as many output tokens. These two observations can’t tell us which change mattered most.</p>
+<div class="scroll"><table><thead><tr><th>One attempt each</th><th>August</th><th>December</th></tr></thead>
+<tbody><tr><th>Local runtime</th><td>LM Studio</td><td>Native Splash 1.8.0</td></tr>
+<tr><th>Synthetic trips</th><td>300</td><td>1,000</td></tr>
+<tr><th>Project guidance</th><td>dbt, DuckDB and an earlier taxi skill</td><td>dbt and DuckDB only</td></tr>
+<tr><th>Output tokens</th><td>34,054</td><td>8,111</td></tr>
+<tr><th>Agent time</th><td>1,059.58 s</td><td>73.03 s</td></tr>
+</tbody></table></div>
+<p class="copy"><strong>The new skill was absent from the 73-second pilot.</strong> To test it fairly, we gave the same Qwen4 model fresh projects with and without extra instructions. The <a href="../studio/#results">repeated study</a> reports those times separately.</p>
+<div class="history" id="terra">
+<h3>Wasn’t the wait about ten minutes?</h3>
+<p class="copy">Yes. In the first team presentation, I showed two August builds by <strong>hosted Terra</strong>. The standard run needed a repair and took 11 minutes 56 seconds. A separate run with the earlier taxi skill took 8 minutes 20 seconds.</p>
+<figure aria-label="Two earlier Terra builds. The standard build took 716 seconds including a repair. With the earlier taxi skill it took 500 seconds.">
+<div><span>Standard skills</span><i></i><b>11m 56s</b></div>
+<div><span>Earlier taxi skill</span><i></i><b>8m 20s</b></div>
+<figcaption>Each Terra build passed. These <a href="august.json">original slide figures</a> come from a different experiment than the local Qwen builds at the top.</figcaption>
+</figure>
+</div>
+<details><summary>Check the clocks and the original files</summary>
+<p class="fine">The August value comes from the original generation record. Its 300-row input differs from the later 1,000-row rebuild distributed with the older project. December’s external check ran after the agent returned. Setup, submission and verification together took 76.64266 seconds. An earlier December <a href="../study/pilot/preflight.json">setup run</a> through a different backend took 227.07 seconds. The 73-second run tested the new native Splash setup. All three are outside the transfer study.</p>
+<p class="fine source"><a href="../study/pilot/builds.json">Paired receipts</a> · <a href="../study/pilot/run.json">December run</a> · <a href="../study/pilot/actions.json">Commands and checks</a></p>
+</details>
+</div></section>
+<section class="spread" id="queries">
+<div><p class="kicker">02 &nbsp; / &nbsp; Try it</p><h2>What happened to the five trips?</h2>
+<p class="copy">Of the 1,000 synthetic rides, 995 went into the facts table. Qwen put the other five in a separate table with a reason for each.</p>
+<p class="fine note">The first click loads a local copy of DuckDB and the actual database, about 38 MB. Everything runs in this tab.</p></div>
+<div>
+<div class="choices" id="questions" aria-label="Analyst questions">
+<button class="choice" type="button" aria-pressed="true" data-id="quarantine_reasons">Rejected trips</button>
+<button class="choice" type="button" aria-pressed="false" data-id="busiest_pickup_hours">Peak hours</button>
+<button class="choice" type="button" aria-pressed="false" data-id="slowest_daily_routes">Slow routes</button></div>
+<p id="prompt" class="copy">Why did each ride miss the cut?</p>
+<div class="scroll" id="table"></div>
+<div class="action-list"><button type="button" class="action" id="run" disabled>Run in DuckDB <span aria-hidden="true">→</span></button><span class="fine" id="status" role="status">Reading the saved result…</span></div>
+<details id="query"><summary>Read the SQL</summary><pre></pre></details>
+<p class="fine" id="product"></p>
+</div></section>
+<section class="spread" id="trace">
+<div><p class="kicker">03 &nbsp; / &nbsp; The trace</p><h2>Seven errors inside a passing build</h2><p class="copy">The outside checker saw one submission. Inside it, Qwen ran 27 commands. Follow the three dbt attempts to see where it stumbled.</p>
+<p class="fine note">The marks show completed commands in order. A taller rust mark with a cross means the command failed. Width does not indicate time.</p></div>
+<div>
+<div class="event-rail" role="group" aria-label="Choose a command" id="rail"></div>
+<div class="choices" id="steps"><button class="choice" data-line="41">First build</button><button class="choice" data-line="43">Two tests fail</button><button class="choice" data-line="47">Fix both tests</button></div>
+<div id="event" aria-live="polite"></div>
+<details id="raw"><summary>Command and recorded output</summary><pre class="shell"></pre><span class="cap">Console excerpt</span><pre></pre></details>
+<details id="code"><summary>Explore the finished dbt project</summary><label class="cap" for="file">File</label><select id="file"></select><pre></pre></details>
+<p class="fine">An independent rebuild passed seven models, one seed and 27 tests. Both checks agreed on every answer row and all five Parquet exports.</p>
+</div></section>
+<section class="next"><div><p class="kicker">Next &nbsp; / &nbsp; Controlled comparison</p><h2>Could a stronger model teach Qwen to do better?</h2></div><a class="action" href="../studio/">See the transfer study <span aria-hidden="true">→</span></a></section>
+<footer class="btm"><a href="../../">Dan’s AI 2026 wrapped</a><a href="engine/notices.txt">Browser engine notices</a></footer>
+</main></body></html>

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Taxi trace viewer · Dan's AI 2026 wrapped</title>
+<link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/lab.css"><link rel="stylesheet" href="../../assets/essay.css"><link rel="stylesheet" href="traces.css">
+<script src="../../distill/viewer/notes.js" defer></script><script type="module" src="traces.mjs"></script>
+</head><body><main class="essay">
+<header class="bar"><a class="brand" href="./"><img src="../../assets/mark.svg" alt="">Taxi study</a><nav class="links"><a href="./#teaching">Skill evidence</a><a href="./#results">Results</a><button type="button" class="text" id="notes-open">My notes</button></nav></header>
+<header class="viewer-title"><div><p class="kicker">01 &nbsp; / &nbsp; Skill distillation</p><h1>Trace viewer</h1></div>
+<div class="choices" id="scope" aria-label="Model"><button class="choice" type="button" id="student" disabled>Qwen4 builds</button><button class="choice" type="button" id="teacher" disabled>Sol teachers</button></div>
+</header>
+<p id="loading" role="status">Opening the recorded commands…</p>
+<div id="workspace" hidden>
+<section class="pickers">
+<div id="run-picker"><label class="cap" for="run">Build</label><select id="run"></select></div>
+<button type="button" class="text" id="toggle-filters" aria-expanded="false" aria-controls="filters" hidden>Compare and filter</button>
+<div id="filters"><div id="baseline-wrap" hidden><label class="cap" for="against">Compare the learned guide with</label><select id="against"><option value="standard">Standard skills</option><option value="general">General checklist</option></select></div>
+<div id="filter-wrap" hidden><label class="cap" for="filter">First submission</label><select id="filter"><option value="all">All pairs</option><option value="gain">Only the guide passed</option><option value="loss">Only the other passed</option><option value="both">Both passed</option><option value="neither">Neither passed</option><option value="timed">Any timeout</option></select></div>
+</div>
+<p class="fine" id="description"></p>
+</section>
+<div id="summary"></div>
+<p class="fine" id="match-link" hidden></p>
+<div class="subbar">
+<div id="view" aria-label="View" class="choices"><button class="choice" data-panel="commands" aria-pressed="true">Commands</button>
+<button class="choice" data-panel="checks" aria-pressed="false">Checks</button><button class="choice" data-panel="files" aria-pressed="false" id="show-files">Project files</button></div>
+<div class="review-jump"><select id="attempt" aria-label="Attempt" hidden></select><button class="text" type="button" id="open-review">Find Quail’s note ↘</button></div>
+</div>
+<section id="commands" aria-label="Completed commands">
+<div class="context" id="source" hidden></div>
+<div id="inspector">
+<div class="rail-pane"><label class="cap" for="search">Find a command</label><input id="search" type="search" autocomplete="off" placeholder="Search SQL or output">
+<div class="list-intro"><span class="fine" id="count"></span><button type="button" class="text" id="failures" aria-pressed="false">Errors only</button></div>
+<div id="rail" role="group" aria-label="Commands in order"></div></div>
+<section class="event" id="event" aria-label="Selected command">
+<div class="command-tools"><span id="event-marker" class="cap"></span><button class="text" type="button" id="annotate">+ Add note</button></div>
+<div id="comment" hidden></div>
+<div id="personal"></div>
+<form id="writer" hidden><label class="cap" for="note-text">Your observation</label><textarea autocomplete="off" id="note-text" rows="3" maxlength="4000" required></textarea>
+<div class="action-list"><button class="action" type="submit">Save note</button><button type="button" class="text" id="cancel">Cancel</button><span class="fine" id="storage-hint">Only in this browser</span></div></form>
+<pre id="command-body" class="shell" tabindex="0"></pre>
+<div class="output-tools"><span class="cap" id="output-label">Output</span><button id="whole" type="button" class="text" hidden>Full command</button></div>
+<pre id="console"></pre>
+<div id="source-links"></div>
+</section>
+</div>
+<p class="fine" id="no-matches" hidden>No matches in this run. <button class="text" type="button" id="reset-search">Clear filters</button></p>
+</section>
+<section id="checks" hidden></section>
+<section id="files" hidden><label for="file" class="cap">Source file</label><select id="file"></select><pre class="shell" id="contents"></pre></section>
+<p class="fine" id="context"></p>
+</div>
+<footer class="btm"><a href="../../">Dan’s AI 2026 wrapped</a><a href="../timing/">Try the 73-second pipeline →</a></footer>
+</main>
+<dialog id="notebook" aria-labelledby="notebook-title">
+<form method="dialog" class="inline"><h2 id="notebook-title">My notes</h2><button class="text">Close ×</button></form>
+<p class="fine">Notes stay in this browser. Export them to take them to another computer. Import merges notes from this study and keeps your existing notes.</p>
+<div id="notes-list"></div>
+<div class="action-list"><button type="button" class="action" id="save">Export JSON</button><button class="text" type="button" id="load">Import notes</button><input id="import" type="file" accept=".json,application/json" hidden></div>
+<p id="note-message" role="status"></p>
+</dialog>
+</body></html>

@@ -1,0 +1,20 @@
+{
+  "provider": "omlx",
+  "model": "Qwen4-35B-A3B-UD-Q6_K_XL",
+  "run_id": "20261215-195247-qwen-bare-b7405eb2",
+  "started_at": "2026-12-15T19:52:47.029863+00:00",
+  "finished_at": "2026-12-15T19:56:35.423570+00:00",
+  "accepted": true,
+  "usage": {
+    "cached_input_tokens": 1628960,
+    "input_tokens": 1726506,
+    "output_tokens": 29986
+  },
+  "selected_skills": [
+    "dbt-data-product",
+    "duckdb-analysis"
+  ],
+  "elapsedSeconds": 227.07024266710505,
+  "input_receipt_sha256": "992b8ae6b5ffb2a3950d66108160b2bedfe800f85c192786f9e6e199d5a16eb6",
+  "prompt_sha256": "9e9f718a3dd50575a3a8451415a4ab7111ca0f180ddd891fec02b1c931209476"
+}
