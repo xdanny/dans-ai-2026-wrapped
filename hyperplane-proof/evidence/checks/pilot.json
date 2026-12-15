@@ -1,0 +1,16 @@
+{
+  "section": "pilot",
+  "workspaceSha256": "cdbc2a945477e2cb677af448c849daa15ff7bfac489f1215f0ddacf8765cf33b",
+  "checks": [
+    "physics.test.mjs · 6 passed",
+    "pilot WebGL2 render"
+  ],
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "render": {
+    "calls": 17,
+    "triangles": 80770
+  },
+  "runId": "20261215-214449.517-ticket-3b34916a1f0e948f",
+  "decision": "advance",
+  "actor": "lab supervisor · deterministic checks"
+}

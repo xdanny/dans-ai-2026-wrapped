@@ -5,10 +5,27 @@ import { existsSync, mkdirSync, renameSync, writeFileSync } from 'node:fs'
 import { loadVersion } from './versions.mjs'
 import { checkDuration, campaignOrder } from './gate.mjs'
 import { play } from './controller.mjs'
+import { dialLock } from './dial.mjs'
+import { captureRoute } from './routes.mjs'
 import { sha, state, write } from './common.mjs'
 
 const rounded = (x, d = 3) => Math.round(x * 10 ** d) / 10 ** d
 const now = () => new Date().toISOString()
+
+// A game may recompute power on keyup. Never store an almost-full reading
+// as the initial condition for a different launch, or round it up for replay.
+export function timedLaunch(held, released) {
+  if (
+    held.phase !== 'aim' ||
+    released.phase !== 'flying' ||
+    held.charge !== 1 ||
+    released.charge !== held.charge ||
+    !Number.isFinite(held.angle) ||
+    released.angle !== held.angle
+  )
+    throw Error('Timed launch changed across release or did not reach full power')
+  return { angle: released.angle, power: released.charge }
+}
 
 export async function timeCampaign(name, limit = campaignOrder.length) {
   const { ev, dir, build } = loadVersion(name)
@@ -35,7 +52,7 @@ export async function timeCampaign(name, limit = campaignOrder.length) {
     await c.enter()
     for (let i = 0; i < limit; i++) {
       const { course, hop, branch } = campaignOrder[i]
-      const t = await c.lock()
+      const t = await dialLock(c)
       if (t.course !== course || t.hop !== hop || (t.branch ?? 0) !== branch)
         throw Error('Unexpected game progression · ' + JSON.stringify([t.course, t.hop]))
       const charged = await c.hold()
@@ -44,6 +61,7 @@ export async function timeCampaign(name, limit = campaignOrder.length) {
       const samples = []
       let s = await c.telemetry(),
         captured = false
+      const launch = timedLaunch(charged, s)
       while (s.phase === 'flying') {
         if (s.t > 0 && (!samples.length || s.t * 1000 >= samples.at(-1)[0] + 400)) {
           samples.push([
@@ -78,8 +96,8 @@ export async function timeCampaign(name, limit = campaignOrder.length) {
         garden: t.garden,
         title: t.title,
         branch: t.branch ?? 0,
-        angle: charged.angle,
-        power: charged.charge,
+        ...captureRoute(t, charged, s),
+        ...launch,
         releaseMs,
         finishMs,
         flightMs: Math.round(s.t * 1000),
@@ -90,6 +108,9 @@ export async function timeCampaign(name, limit = campaignOrder.length) {
         events: s.events.map((e) => [e.type, Math.round(e.t * 1000)]),
         samples
       }
+      // Check the completed flight before advancing to another delivery.
+      if (flight.flightMs > 13_010)
+        throw Error('Timed flight ' + (i + 1) + ' exceeds 13010 ms: ' + flight.flightMs)
       record.flights.push(flight)
       if (!flight.trustedLaunch || flight.pauses || c.errors.length)
         throw Error('Untrusted launch, pause, or browser error')

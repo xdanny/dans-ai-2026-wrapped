@@ -53,6 +53,8 @@ Two installations took one approved Astra concept through four implementation ti
 
 [Setup and controls](hyperplane/README.md) · [Run the workflow](hyperplane/docs/WORKFLOW.md) · [Tickets and intervention log](hyperplane/docs/EVIDENCE.md) · [Flight physics](hyperplane/docs/PHYSICS.md)
 
+**What changed on a fresh pitch?** In a [separate supervised campaign](hyperplane-proof/README.md), the gamer wanted to know how to recover from a miss. [See the frame the reviewer missed](workshop/index.html). Version three kept the correction on screen until the next attempt. Both reviewers approved it. The timed pilot completed 216 deliveries and earned 33m 53s of flight time. The run needed a ticket requeue, two supervisor reloads and two timing restarts. It ended with the same hold on audience evidence.
+
 From the project root, run `(cd hyperplane && ./lab test && ./lab verify)` with Node 22.23 or later to verify the recorded builds. A new live Board needs an isolated single-user machine and Codex access. It can execute jobs and expose a terminal on that machine.
 
 ## Read, verify or rebuild

@@ -6,10 +6,13 @@ import { serveGame } from './serve.mjs'
 // time source, random seed or requestAnimationFrame is overridden.
 export async function play(
   dir,
-  { viewport = { width: 1152, height: 648 }, recordVideo, shared } = {}
+  { viewport = { width: 1152, height: 648 }, recordVideo, shared, channel } = {}
 ) {
   const server = await serveGame(dir, shared)
-  const b = await browser()
+  const b = await browser(channel).catch((error) => {
+    server.stop()
+    throw error
+  })
   const page = await b.newPage({ viewport, recordVideo })
   const errors = []
   page.on('pageerror', (e) => errors.push(e.message))
@@ -88,7 +91,7 @@ export async function play(
   async function hold(power = 'full') {
     await page.keyboard.down('Space')
     if (power === 'full')
-      await page.waitForFunction(() => flightTelemetry().charge >= 0.999, null, { timeout: 5000 })
+      await page.waitForFunction(() => flightTelemetry().charge === 1, null, { timeout: 5000 })
     else await page.waitForTimeout(Number(power))
     return telemetry()
   }

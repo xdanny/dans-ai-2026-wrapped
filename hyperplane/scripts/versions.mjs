@@ -16,6 +16,15 @@ export function loadVersion(name) {
     throw Error('Build changed after capture')
   return { ...v, build }
 }
+export function copyGameFiles(source, dir) {
+  for (const name of readdirSync(source)) {
+    if (name.includes('.test.')) continue
+    if (name !== 'pippa.svg' && !['.mjs', '.html', '.css'].includes(extname(name))) continue
+    if (!lstatSync(join(source, name)).isFile()) throw Error('Unexpected game file')
+    copyFileSync(join(source, name), join(dir, name))
+  }
+}
+
 export async function freeze(name) {
   const { dir, ev } = version(name)
   if (existsSync(dir)) throw Error('This build is frozen. Use a new version.')
@@ -38,11 +47,7 @@ export async function freeze(name) {
   ])
     if (!existsSync(join(target, name))) throw Error('Missing ' + name)
   mkdirSync(dir, { recursive: true })
-  for (const name of readdirSync(target)) {
-    if (!['.mjs', '.html', '.css'].includes(extname(name)) || name.includes('.test.')) continue
-    if (!lstatSync(join(target, name)).isFile()) throw Error('Unexpected game file')
-    copyFileSync(join(target, name), join(dir, name))
-  }
+  copyGameFiles(target, dir)
   cpSync(join(root, 'game/assets'), join(dir, 'assets'), { recursive: true })
   supplyThree(dir)
   const build = {

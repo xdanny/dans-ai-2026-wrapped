@@ -1,0 +1,1214 @@
+{
+  "version": "v2",
+  "sha256": "14ecda980500cec72aff175e73a98e237ea75ded9b6e9d3eb4434d217fc5fe48",
+  "model": "gpt-6.3-astra",
+  "role": "gamer",
+  "session": "d85c7dbac6bdc749170ff50a1b6ef6461b823027e3bffad28da23f80c09531c4",
+  "startedAt": "2026-12-15T22:03:54.032Z",
+  "endedAt": "2026-12-15T22:05:57.992Z",
+  "browser": {
+    "browser": "Chromium 160.0.8195.19",
+    "viewport": {
+      "width": 1024,
+      "height": 640
+    },
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+  },
+  "conversation": "dc6df5b570f62d0ca6fd7543f84cb4af51da4dab5d76afb207725e718a2da206",
+  "title": {
+    "path": "frames/gamer-title.jpg",
+    "sha256": "a1a28b48054a548ba74ab8ddf88e8d560f4f024e7c7bb2e460ab4ca4de888222",
+    "phase": "title",
+    "garden": "Seedbeds",
+    "title": "First Light",
+    "course": 0,
+    "hop": 0,
+    "angle": 0,
+    "charge": 0,
+    "launchHint": "hold",
+    "lock": true,
+    "speed": 0,
+    "fuel": 2,
+    "t": 0,
+    "position": {
+      "x": 0,
+      "y": 0
+    },
+    "assists": 0,
+    "score": 0,
+    "branch": 0
+  },
+  "trials": [
+    {
+      "conversation": "34ee8de4141468c54ace1b01255be75cc1c8163068058fbcdb7212e850cb6578",
+      "steerConversation": "a08855e8a107d849e7303c42e560039459335af733cb17d69ae7e5eaaaa721d7",
+      "observation": "The bright astronaut and sweeping dotted path promise speed. The 0° dial already says “Flower locked,” and the Space prompt makes launching clear. The flower is offscreen, but the path curves toward its 100 km marker, well clear of the speed display.",
+      "intent": "Launch at full charge on the existing lock. Check how fast flight feels and whether steering controls and remaining jet charges are clear immediately after release.",
+      "inFlight": "The bright jet trail and 11.4 km/s readout sell the speed, and “Tap to steer · 2 jets” between the arrows makes the controls immediately clear.",
+      "focus": "Let the locked line coast and check whether the gold pollen tap delivers a noticeable reward without obscuring the flight path.",
+      "controls": {
+        "aiming": "leave dial",
+        "angle": 0,
+        "charge": 1,
+        "steer": "coast",
+        "pollen": "tap at flash",
+        "tapped": true,
+        "ms": 0
+      },
+      "inputs": [
+        {
+          "type": "keydown",
+          "ms": 8223,
+          "trusted": true,
+          "key": "Space"
+        },
+        {
+          "type": "keyup",
+          "ms": 8925,
+          "trusted": true,
+          "key": "Space"
+        },
+        {
+          "type": "keydown",
+          "ms": 11572,
+          "trusted": true,
+          "key": "KeyP"
+        },
+        {
+          "type": "keyup",
+          "ms": 11573,
+          "trusted": true,
+          "key": "KeyP"
+        },
+        {
+          "type": "keydown",
+          "ms": 18023,
+          "trusted": true,
+          "key": "KeyP"
+        },
+        {
+          "type": "keyup",
+          "ms": 18025,
+          "trusted": true,
+          "key": "KeyP"
+        },
+        {
+          "type": "keydown",
+          "ms": 18029,
+          "trusted": true,
+          "key": "Space"
+        },
+        {
+          "type": "keyup",
+          "ms": 18030,
+          "trusted": true,
+          "key": "Space"
+        }
+      ],
+      "course": 0,
+      "hop": 0,
+      "frames": [
+        {
+          "path": "frames/gamer-1-aim.jpg",
+          "sha256": "9fff54dc935a047e488a3996bf1b903ccfbbcaab81ef154dd198d8802853e216",
+          "phase": "aim",
+          "garden": "Seedbeds",
+          "title": "First Light",
+          "course": 0,
+          "hop": 0,
+          "angle": 0,
+          "charge": 0,
+          "launchHint": "hold",
+          "lock": true,
+          "speed": 0,
+          "fuel": 2,
+          "t": 0,
+          "position": {
+            "x": 0,
+            "y": 0
+          },
+          "assists": 0,
+          "score": 0,
+          "branch": 0
+        },
+        {
+          "path": "frames/gamer-1-flight.jpg",
+          "sha256": "fe491d131d677c39944785a26e7f713c9c748f6c9f825d0274213ef67f319c40",
+          "phase": "flying",
+          "garden": "Seedbeds",
+          "title": "First Light",
+          "course": 0,
+          "hop": 0,
+          "angle": 0,
+          "charge": 1,
+          "launchHint": "hold",
+          "lock": true,
+          "speed": 11.154575118478826,
+          "fuel": 2,
+          "t": 2.2,
+          "position": {
+            "x": 23.024726235169513,
+            "y": -0.10504973232487629
+          },
+          "assists": 0,
+          "score": 0,
+          "branch": 0
+        },
+        {
+          "path": "frames/gamer-1-ring.jpg",
+          "sha256": "6a186df769057f34621aa91bc0572a61c1c9ffc76d1e1e26c2b2b1fdf5f89d4a",
+          "phase": "flying",
+          "garden": "Seedbeds",
+          "title": "First Light",
+          "course": 0,
+          "hop": 0,
+          "angle": 0,
+          "charge": 1,
+          "launchHint": "hold",
+          "lock": true,
+          "speed": 11.502702841972578,
+          "fuel": 2,
+          "t": 2.6,
+          "position": {
+            "x": 27.555477639208128,
+            "y": 0.03296877647783339
+          },
+          "assists": 0,
+          "score": 0,
+          "branch": 0
+        },
+        {
+          "path": "frames/gamer-1-pass.jpg",
+          "sha256": "50f48dc9dd5bcf0f09e11d3d32b5ca6cbeaa10d9946658f56bf08d17738707e6",
+          "phase": "flying",
+          "garden": "Seedbeds",
+          "title": "First Light",
+          "course": 0,
+          "hop": 0,
+          "angle": 0,
+          "charge": 1,
+          "launchHint": "hold",
+          "lock": true,
+          "speed": 11.311126327390216,
+          "fuel": 2,
+          "t": 4.625,
+          "position": {
+            "x": 50.83112930016253,
+            "y": 4.11773033306824
+          },
+          "assists": 0,
+          "score": 0,
+          "branch": 0
+        },
+        {
+          "path": "frames/gamer-1-result.jpg",
+          "sha256": "2827e4fa56bd9235a92a1deb8a85e21249e050b09ebfbbc995306fd64fbcf98b",
+          "phase": "bloom",
+          "garden": "Seedbeds",
+          "title": "First Light",
+          "course": 0,
+          "hop": 0,
+          "angle": 0,
+          "charge": 1,
+          "launchHint": "hold",
+          "lock": true,
+          "speed": 9.924489133260161,
+          "fuel": 2,
+          "t": 8.675,
+          "position": {
+            "x": 91.37302620708265,
+            "y": 16.565123730527255
+          },
+          "assists": 1,
+          "score": 175,
+          "branch": 0
+        }
+      ],
+      "events": [
+        {
+          "type": "enter",
+          "t": 1.6083333333333334,
+          "moon": 0
+        },
+        {
+          "type": "harvest",
+          "t": 2.6,
+          "moon": 0,
+          "points": 50
+        },
+        {
+          "type": "assist",
+          "t": 4.925,
+          "moon": 0
+        },
+        {
+          "type": "bloom",
+          "t": 8.675,
+          "reason": "capture"
+        }
+      ],
+      "outcome": "bloom",
+      "flightSeconds": 8.675,
+      "peak": 11.9
+    },
+    {
+      "conversation": "da9f5880fa19b8fd0d1da398e4a008fd61167287b58dd24060612a470d9d4b38",
+      "steerConversation": "3be24070400cdd1adb3b79091f97f650964cbb3615cbb781c788490544c2dc9e",
+      "observation": "The 17° preview skims the planet and turns red. The 104 km flower marker is clear of the speed display, but I can't see where the path ends.",
+      "intent": "Launch unlocked at full charge and try a risky jet correction around the planet. Check steering feedback and any directional advice after a miss.",
+      "inFlight": "The glowing trail makes 10.7 km/s feel fast, and the two-jet steering prompt is clear as I approach the planet’s upper edge.",
+      "focus": "Dive closer to the planet and watch for an immediate turn, visible fuel loss, and useful directional advice if I miss.",
+      "controls": {
+        "aiming": "leave dial",
+        "angle": 17,
+        "charge": 1,
+        "steer": "ArrowRight",
+        "pollen": "ignore",
+        "tapped": false,
+        "ms": 280
+      },
+      "inputs": [
+        {
+          "type": "keydown",
+          "ms": 31315,
+          "trusted": true,
+          "key": "Space"
+        },
+        {
+          "type": "keyup",
+          "ms": 32092,
+          "trusted": true,
+          "key": "Space"
+        },
+        {
+          "type": "keydown",
+          "ms": 33603,
+          "trusted": true,
+          "key": "KeyP"
+        },
+        {
+          "type": "keyup",
+          "ms": 33604,
+          "trusted": true,
+          "key": "KeyP"
+        },
+        {
+          "type": "keydown",
+          "ms": 39334,
+          "trusted": true,
+          "key": "KeyP"
+        },
+        {
+          "type": "keyup",
+          "ms": 39337,
+          "trusted": true,
+          "key": "KeyP"
+        },
+        {
+          "type": "keydown",
+          "ms": 39527,
+          "trusted": true,
+          "key": "ArrowRight"
+        },
+        {
+          "type": "keyup",
+          "ms": 39818,
+          "trusted": true,
+          "key": "ArrowRight"
+        }
+      ],
+      "course": 0,
+      "hop": 1,
+      "frames": [
+        {
+          "path": "frames/gamer-2-aim.jpg",
+          "sha256": "6ae0f2d4fadc075beab075a20d4485b1b2ba5c424743737dd58a6220242f55d6",
+          "phase": "aim",
+          "garden": "Seedbeds",
+          "title": "First Light",
+          "course": 0,
+          "hop": 1,
+          "angle": 17,
+          "charge": 0,
+          "launchHint": "right",
+          "lock": false,
+          "speed": 0,
+          "fuel": 2,
+          "t": 0,
+          "position": {
+            "x": 0,
+            "y": 0
+          },
+          "assists": 0,
+          "score": 0,
+          "branch": 0
+        },
+        {
+          "path": "frames/gamer-2-flight.jpg",
+          "sha256": "2542e325ec1e8b780e188efb85a9a37362a31987973a3c4aa8a5178193117d12",
+          "phase": "flying",
+          "garden": "Seedbeds",
+          "title": "First Light",
+          "course": 0,
+          "hop": 1,
+          "angle": 17,
+          "charge": 1,
+          "launchHint": "right",
+          "lock": false,
+          "speed": 10.574338801320692,
+          "fuel": 2,
+          "t": 1.1583333333333332,
+          "position": {
+            "x": 11.453945821001344,
+            "y": 3.166464968464026
+          },
+          "assists": 0,
+          "score": 0,
+          "branch": 0
+        },
+        {
+          "path": "frames/gamer-2-pass.jpg",
+          "sha256": "83722aa1bac90bd25a24b679b41653b2b91886ce713371c6fa0dffd26ff1d1ac",
+          "phase": "flying",
+          "garden": "Seedbeds",
+          "title": "First Light",
+          "course": 0,
+          "hop": 1,
+          "angle": 17,
+          "charge": 1,
+          "launchHint": "right",
+          "lock": false,
+          "speed": 11.387930400791141,
+          "fuel": 1,
+          "t": 4.616666666666666,
+          "position": {
+            "x": 50.220386858955386,
+            "y": -0.4754602586793954
+          },
+          "assists": 1,
+          "score": 0,
+          "branch": 0
+        },
+        {
+          "path": "frames/gamer-2-result.jpg",
+          "sha256": "e1032833c53155142cd6eee7cf081855243332cac5f3aeef4e10d0ab74d7a3bd",
+          "phase": "miss",
+          "garden": "Seedbeds",
+          "title": "First Light",
+          "course": 0,
+          "hop": 1,
+          "angle": 17,
+          "charge": 1,
+          "launchHint": "right",
+          "lock": false,
+          "speed": 11.247050360884762,
+          "fuel": 1,
+          "t": 14,
+          "position": {
+            "x": 141.46485140436658,
+            "y": -49.009805632933094
+          },
+          "assists": 1,
+          "score": 0,
+          "branch": 0
+        }
+      ],
+      "events": [
+        {
+          "type": "enter",
+          "t": 1.3333333333333333,
+          "moon": 0
+        },
+        {
+          "type": "jet",
+          "t": 1.6
+        },
+        {
+          "type": "assist",
+          "t": 3.7083333333333335,
+          "moon": 0
+        },
+        {
+          "type": "miss",
+          "t": 14,
+          "reason": "bounds"
+        }
+      ],
+      "outcome": "miss",
+      "flightSeconds": 14,
+      "peak": 11.66
+    },
+    {
+      "conversation": "be20f609d94302aa7e33461ab072cc5a3e1ba4e7ae6f14745f62fadd002b2497",
+      "steerConversation": "a59e03fa16b64e9e676b4d9fc8b7798cb4d7485e92fd58c558ef9cfc4eb964ba",
+      "observation": "The miss showed “Out of reach” and a 45 km direction arrow clear of the speed display, but no suggested correction. Here the red X and “Aim left” make retrying inviting, though the flower remains offscreen.",
+      "intent": "Follow the left hint until capture is predicted, then launch at full charge. Check whether the curved approach feels fast and the steering prompt and jet count appear immediately.",
+      "inFlight": "The bright curved trail makes 12.3 km/s feel fast, and both steering arrows and the “2 jets” counter are already visible.",
+      "focus": "Let the locked approach coast and see whether the planet’s curve delivers a clean capture without spending a jet.",
+      "controls": {
+        "aiming": "follow visible hint",
+        "angle": 11,
+        "charge": 1,
+        "steer": "coast",
+        "pollen": "ignore",
+        "tapped": false,
+        "ms": 0
+      },
+      "inputs": [
+        {
+          "type": "keydown",
+          "ms": 60432,
+          "trusted": true,
+          "key": "ArrowLeft"
+        },
+        {
+          "type": "keyup",
+          "ms": 60504,
+          "trusted": true,
+          "key": "ArrowLeft"
+        },
+        {
+          "type": "keydown",
+          "ms": 60632,
+          "trusted": true,
+          "key": "ArrowLeft"
+        },
+        {
+          "type": "keyup",
+          "ms": 60701,
+          "trusted": true,
+          "key": "ArrowLeft"
+        },
+        {
+          "type": "keydown",
+          "ms": 60838,
+          "trusted": true,
+          "key": "ArrowLeft"
+        },
+        {
+          "type": "keyup",
+          "ms": 60898,
+          "trusted": true,
+          "key": "ArrowLeft"
+        },
+        {
+          "type": "keydown",
+          "ms": 61033,
+          "trusted": true,
+          "key": "ArrowLeft"
+        },
+        {
+          "type": "keyup",
+          "ms": 61104,
+          "trusted": true,
+          "key": "ArrowLeft"
+        },
+        {
+          "type": "keydown",
+          "ms": 61246,
+          "trusted": true,
+          "key": "ArrowLeft"
+        },
+        {
+          "type": "keyup",
+          "ms": 61309,
+          "trusted": true,
+          "key": "ArrowLeft"
+        },
+        {
+          "type": "keydown",
+          "ms": 61445,
+          "trusted": true,
+          "key": "ArrowLeft"
+        },
+        {
+          "type": "keyup",
+          "ms": 61511,
+          "trusted": true,
+          "key": "ArrowLeft"
+        },
+        {
+          "type": "keydown",
+          "ms": 61586,
+          "trusted": true,
+          "key": "ArrowLeft"
+        },
+        {
+          "type": "keyup",
+          "ms": 61650,
+          "trusted": true,
+          "key": "ArrowLeft"
+        },
+        {
+          "type": "keydown",
+          "ms": 61787,
+          "trusted": true,
+          "key": "ArrowLeft"
+        },
+        {
+          "type": "keyup",
+          "ms": 61791,
+          "trusted": true,
+          "key": "ArrowLeft"
+        },
+        {
+          "type": "keydown",
+          "ms": 61931,
+          "trusted": true,
+          "key": "ArrowLeft"
+        },
+        {
+          "type": "keyup",
+          "ms": 61996,
+          "trusted": true,
+          "key": "ArrowLeft"
+        },
+        {
+          "type": "keydown",
+          "ms": 62123,
+          "trusted": true,
+          "key": "ArrowLeft"
+        },
+        {
+          "type": "keyup",
+          "ms": 62201,
+          "trusted": true,
+          "key": "ArrowLeft"
+        },
+        {
+          "type": "keydown",
+          "ms": 62329,
+          "trusted": true,
+          "key": "ArrowLeft"
+        },
+        {
+          "type": "keyup",
+          "ms": 62392,
+          "trusted": true,
+          "key": "ArrowLeft"
+        },
+        {
+          "type": "keydown",
+          "ms": 62527,
+          "trusted": true,
+          "key": "ArrowLeft"
+        },
+        {
+          "type": "keyup",
+          "ms": 62591,
+          "trusted": true,
+          "key": "ArrowLeft"
+        },
+        {
+          "type": "keydown",
+          "ms": 62715,
+          "trusted": true,
+          "key": "ArrowLeft"
+        },
+        {
+          "type": "keyup",
+          "ms": 62786,
+          "trusted": true,
+          "key": "ArrowLeft"
+        },
+        {
+          "type": "keydown",
+          "ms": 62929,
+          "trusted": true,
+          "key": "Space"
+        },
+        {
+          "type": "keyup",
+          "ms": 63700,
+          "trusted": true,
+          "key": "Space"
+        },
+        {
+          "type": "keydown",
+          "ms": 66237,
+          "trusted": true,
+          "key": "KeyP"
+        },
+        {
+          "type": "keyup",
+          "ms": 66240,
+          "trusted": true,
+          "key": "KeyP"
+        },
+        {
+          "type": "keydown",
+          "ms": 71366,
+          "trusted": true,
+          "key": "KeyP"
+        },
+        {
+          "type": "keyup",
+          "ms": 71368,
+          "trusted": true,
+          "key": "KeyP"
+        }
+      ],
+      "course": 12,
+      "hop": 0,
+      "frames": [
+        {
+          "path": "frames/gamer-3-aim.jpg",
+          "sha256": "edc2b3cecd67249419d9596c4c76fb61278b8c3d05d34dd65e36599e9dcbed3b",
+          "phase": "aim",
+          "garden": "Nectar Seas",
+          "title": "Amber Tide",
+          "course": 12,
+          "hop": 0,
+          "angle": -2,
+          "charge": 0,
+          "launchHint": "left",
+          "lock": false,
+          "speed": 0,
+          "fuel": 2,
+          "t": 0,
+          "position": {
+            "x": 0,
+            "y": 0
+          },
+          "assists": 0,
+          "score": 0,
+          "branch": 0
+        },
+        {
+          "path": "frames/gamer-3-flight.jpg",
+          "sha256": "e74be6fc73f0dd7c51bfdbf27343a1dd09cb3c860ce19b9f92dc23a37b7ed4d3",
+          "phase": "flying",
+          "garden": "Nectar Seas",
+          "title": "Amber Tide",
+          "course": 12,
+          "hop": 0,
+          "angle": 11,
+          "charge": 1,
+          "launchHint": "hold",
+          "lock": true,
+          "speed": 11.79214631130467,
+          "fuel": 2,
+          "t": 2.175,
+          "position": {
+            "x": 22.825777814598812,
+            "y": 3.6109159009867087
+          },
+          "assists": 0,
+          "score": 0,
+          "branch": 0
+        },
+        {
+          "path": "frames/gamer-3-pass.jpg",
+          "sha256": "c80f8012939a7de0d24c3f05a8eb2d3c2f7e5676bd1d5604ce2626968e52d488",
+          "phase": "flying",
+          "garden": "Nectar Seas",
+          "title": "Amber Tide",
+          "course": 12,
+          "hop": 0,
+          "angle": 11,
+          "charge": 1,
+          "launchHint": "hold",
+          "lock": true,
+          "speed": 12.660234725152737,
+          "fuel": 2,
+          "t": 4.675,
+          "position": {
+            "x": 54.80579418585487,
+            "y": -2.4410784895598425
+          },
+          "assists": 0,
+          "score": 0,
+          "branch": 0
+        },
+        {
+          "path": "frames/gamer-3-result.jpg",
+          "sha256": "cf962f30f2d6f1b0a8774857646e93f17eb1999e497325ec84567cdab4073874",
+          "phase": "bloom",
+          "garden": "Nectar Seas",
+          "title": "Amber Tide",
+          "course": 12,
+          "hop": 0,
+          "angle": 11,
+          "charge": 1,
+          "launchHint": "hold",
+          "lock": true,
+          "speed": 8.690593713586567,
+          "fuel": 2,
+          "t": 8.916666666666666,
+          "position": {
+            "x": 93.99799381982253,
+            "y": -21.768721983009918
+          },
+          "assists": 1,
+          "score": 275,
+          "branch": 0
+        }
+      ],
+      "events": [
+        {
+          "type": "enter",
+          "t": 1.25,
+          "moon": 0
+        },
+        {
+          "type": "pollen",
+          "t": 2.9916666666666667
+        },
+        {
+          "type": "enter",
+          "t": 4.583333333333333,
+          "moon": 1
+        },
+        {
+          "type": "assist",
+          "t": 4.816666666666666,
+          "moon": 0
+        },
+        {
+          "type": "brake",
+          "t": 7.183333333333334,
+          "moon": 1
+        },
+        {
+          "type": "bloom",
+          "t": 8.916666666666666,
+          "reason": "capture"
+        }
+      ],
+      "outcome": "bloom",
+      "flightSeconds": 8.916666666666666,
+      "peak": 13.84
+    },
+    {
+      "conversation": "3dfc8518233a8424ab7c299784252a619be53da6974aad283571ad87544070f2",
+      "steerConversation": "7969032a36af0cac60ac46833615f970f21152747726bb22d82c955936da4a38",
+      "observation": "Gold on Amber Tide makes another run tempting. Petal Paths shows a red X and clear rightward hint, but the 95 km flower marker still lacks an approach preview.",
+      "intent": "Follow the hint to capture lock and launch at full charge. Test speed, steering feedback and whether the split route makes risk inviting.",
+      "inFlight": "The bright jet trail sells the speed, but the tiny gold flower below the planet is easy to miss.",
+      "focus": "Check whether a short steering burst feels responsive and the gold close pass makes the split route worth risking.",
+      "controls": {
+        "aiming": "follow visible hint",
+        "angle": -37,
+        "charge": 1,
+        "steer": "ArrowRight",
+        "pollen": "tap at flash",
+        "tapped": true,
+        "ms": 140
+      },
+      "inputs": [
+        {
+          "type": "keydown",
+          "ms": 85723,
+          "trusted": true,
+          "key": "ArrowRight"
+        },
+        {
+          "type": "keyup",
+          "ms": 85788,
+          "trusted": true,
+          "key": "ArrowRight"
+        },
+        {
+          "type": "keydown",
+          "ms": 85920,
+          "trusted": true,
+          "key": "ArrowRight"
+        },
+        {
+          "type": "keyup",
+          "ms": 85984,
+          "trusted": true,
+          "key": "ArrowRight"
+        },
+        {
+          "type": "keydown",
+          "ms": 86113,
+          "trusted": true,
+          "key": "ArrowRight"
+        },
+        {
+          "type": "keyup",
+          "ms": 86183,
+          "trusted": true,
+          "key": "ArrowRight"
+        },
+        {
+          "type": "keydown",
+          "ms": 86315,
+          "trusted": true,
+          "key": "ArrowRight"
+        },
+        {
+          "type": "keyup",
+          "ms": 86385,
+          "trusted": true,
+          "key": "ArrowRight"
+        },
+        {
+          "type": "keydown",
+          "ms": 86513,
+          "trusted": true,
+          "key": "ArrowRight"
+        },
+        {
+          "type": "keyup",
+          "ms": 86578,
+          "trusted": true,
+          "key": "ArrowRight"
+        },
+        {
+          "type": "keydown",
+          "ms": 86711,
+          "trusted": true,
+          "key": "ArrowRight"
+        },
+        {
+          "type": "keyup",
+          "ms": 86777,
+          "trusted": true,
+          "key": "ArrowRight"
+        },
+        {
+          "type": "keydown",
+          "ms": 86911,
+          "trusted": true,
+          "key": "ArrowRight"
+        },
+        {
+          "type": "keyup",
+          "ms": 86978,
+          "trusted": true,
+          "key": "ArrowRight"
+        },
+        {
+          "type": "keydown",
+          "ms": 87111,
+          "trusted": true,
+          "key": "ArrowRight"
+        },
+        {
+          "type": "keyup",
+          "ms": 87179,
+          "trusted": true,
+          "key": "ArrowRight"
+        },
+        {
+          "type": "keydown",
+          "ms": 87329,
+          "trusted": true,
+          "key": "ArrowRight"
+        },
+        {
+          "type": "keyup",
+          "ms": 87401,
+          "trusted": true,
+          "key": "ArrowRight"
+        },
+        {
+          "type": "keydown",
+          "ms": 87549,
+          "trusted": true,
+          "key": "ArrowRight"
+        },
+        {
+          "type": "keyup",
+          "ms": 87615,
+          "trusted": true,
+          "key": "ArrowRight"
+        },
+        {
+          "type": "keydown",
+          "ms": 87746,
+          "trusted": true,
+          "key": "ArrowRight"
+        },
+        {
+          "type": "keyup",
+          "ms": 87815,
+          "trusted": true,
+          "key": "ArrowRight"
+        },
+        {
+          "type": "keydown",
+          "ms": 87963,
+          "trusted": true,
+          "key": "ArrowRight"
+        },
+        {
+          "type": "keyup",
+          "ms": 88023,
+          "trusted": true,
+          "key": "ArrowRight"
+        },
+        {
+          "type": "keydown",
+          "ms": 88147,
+          "trusted": true,
+          "key": "ArrowRight"
+        },
+        {
+          "type": "keyup",
+          "ms": 88209,
+          "trusted": true,
+          "key": "ArrowRight"
+        },
+        {
+          "type": "keydown",
+          "ms": 88342,
+          "trusted": true,
+          "key": "ArrowRight"
+        },
+        {
+          "type": "keyup",
+          "ms": 88405,
+          "trusted": true,
+          "key": "ArrowRight"
+        },
+        {
+          "type": "keydown",
+          "ms": 88516,
+          "trusted": true,
+          "key": "ArrowRight"
+        },
+        {
+          "type": "keyup",
+          "ms": 88588,
+          "trusted": true,
+          "key": "ArrowRight"
+        },
+        {
+          "type": "keydown",
+          "ms": 88723,
+          "trusted": true,
+          "key": "ArrowRight"
+        },
+        {
+          "type": "keyup",
+          "ms": 88789,
+          "trusted": true,
+          "key": "ArrowRight"
+        },
+        {
+          "type": "keydown",
+          "ms": 88924,
+          "trusted": true,
+          "key": "Space"
+        },
+        {
+          "type": "keyup",
+          "ms": 89667,
+          "trusted": true,
+          "key": "Space"
+        },
+        {
+          "type": "keydown",
+          "ms": 91435,
+          "trusted": true,
+          "key": "KeyP"
+        },
+        {
+          "type": "keyup",
+          "ms": 91438,
+          "trusted": true,
+          "key": "KeyP"
+        },
+        {
+          "type": "keydown",
+          "ms": 97141,
+          "trusted": true,
+          "key": "KeyP"
+        },
+        {
+          "type": "keyup",
+          "ms": 97142,
+          "trusted": true,
+          "key": "KeyP"
+        },
+        {
+          "type": "keydown",
+          "ms": 97143,
+          "trusted": true,
+          "key": "ArrowRight"
+        },
+        {
+          "type": "keyup",
+          "ms": 97304,
+          "trusted": true,
+          "key": "ArrowRight"
+        },
+        {
+          "type": "keydown",
+          "ms": 98571,
+          "trusted": true,
+          "key": "Space"
+        },
+        {
+          "type": "keyup",
+          "ms": 98634,
+          "trusted": true,
+          "key": "Space"
+        }
+      ],
+      "course": 19,
+      "hop": 0,
+      "frames": [
+        {
+          "path": "frames/gamer-4-aim.jpg",
+          "sha256": "be026a6458c1789617a0b0e59381af42bbfa13fef3cae02bbee6d7ed9728874a",
+          "phase": "aim",
+          "garden": "Split Blooms",
+          "title": "Petal Paths",
+          "course": 19,
+          "hop": 0,
+          "angle": -21,
+          "charge": 0,
+          "launchHint": "right",
+          "lock": false,
+          "speed": 0,
+          "fuel": 2,
+          "t": 0,
+          "position": {
+            "x": 0,
+            "y": 0
+          },
+          "assists": 0,
+          "score": 0,
+          "branch": 0
+        },
+        {
+          "path": "frames/gamer-4-flight.jpg",
+          "sha256": "47bbfcac0c97b5e12e9513b38077000460abbe2a72fb01c574caa00823180342",
+          "phase": "flying",
+          "garden": "Split Blooms",
+          "title": "Petal Paths",
+          "course": 19,
+          "hop": 0,
+          "angle": -37,
+          "charge": 1,
+          "launchHint": "hold",
+          "lock": true,
+          "speed": 10.570876698324348,
+          "fuel": 2,
+          "t": 1.2083333333333333,
+          "position": {
+            "x": 9.91962669556837,
+            "y": -7.45135912425869
+          },
+          "assists": 0,
+          "score": 0,
+          "branch": 0
+        },
+        {
+          "path": "frames/gamer-4-ring.jpg",
+          "sha256": "15bfa5b6514184e09d6611411b8a1e2868dc6803f9f467bdf90b1ba9afd35845",
+          "phase": "flying",
+          "garden": "Split Blooms",
+          "title": "Petal Paths",
+          "course": 19,
+          "hop": 0,
+          "angle": -37,
+          "charge": 1,
+          "launchHint": "hold",
+          "lock": true,
+          "speed": 12.186014909974736,
+          "fuel": 1,
+          "t": 3.183333333333333,
+          "position": {
+            "x": 27.112769363957604,
+            "y": -21.901197518288264
+          },
+          "assists": 0,
+          "score": 0,
+          "branch": 0
+        },
+        {
+          "path": "frames/gamer-4-pass.jpg",
+          "sha256": "385304391db6a5b6002cd2b8655d7e3f9c860205ca3943a03ee031892b8e08ed",
+          "phase": "flying",
+          "garden": "Split Blooms",
+          "title": "Petal Paths",
+          "course": 19,
+          "hop": 0,
+          "angle": -37,
+          "charge": 1,
+          "launchHint": "hold",
+          "lock": true,
+          "speed": 11.056227593123772,
+          "fuel": 1,
+          "t": 4.6,
+          "position": {
+            "x": 41.93032737550891,
+            "y": -29.71406584440263
+          },
+          "assists": 0,
+          "score": 0,
+          "branch": 0
+        },
+        {
+          "path": "frames/gamer-4-result.jpg",
+          "sha256": "6c5542d99e140df1743c1553d2caf42a26b4193d0051e0a66ae5b17a70c9b913",
+          "phase": "miss",
+          "garden": "Split Blooms",
+          "title": "Petal Paths",
+          "course": 19,
+          "hop": 0,
+          "angle": -37,
+          "charge": 1,
+          "launchHint": "hold",
+          "lock": true,
+          "speed": 9.758266155905611,
+          "fuel": 1,
+          "t": 14,
+          "position": {
+            "x": 125.23922628652419,
+            "y": -67.41443469020135
+          },
+          "assists": 0,
+          "score": 0,
+          "branch": 0
+        }
+      ],
+      "events": [
+        {
+          "type": "jet",
+          "t": 1.6916666666666667
+        },
+        {
+          "type": "enter",
+          "t": 1.9416666666666667,
+          "moon": 0
+        },
+        {
+          "type": "harvest",
+          "t": 3.058333333333333,
+          "moon": 0,
+          "points": 50
+        },
+        {
+          "type": "brake",
+          "t": 5.2,
+          "moon": 0
+        },
+        {
+          "type": "miss",
+          "t": 14,
+          "reason": "bounds"
+        }
+      ],
+      "outcome": "miss",
+      "flightSeconds": 14,
+      "peak": 12.19
+    }
+  ],
+  "verdict": "revise",
+  "summary": "Fast, gorgeous and immediately fun. The pollen gambles and Gold blossom made me want another run. Steering feedback is much improved. I deliberately risked both misses, but the lack of useful recovery advice still frustrates me.",
+  "visualEvidence": "The glowing trails sell the speed. “Tap to steer · 2 jets” replaces launch instructions, and the counter drops to one after steering. Both miss screens keep the flower marker clear of speed, but “Out of reach” and a distance arrow give no advice for the next launch.",
+  "telemetryEvidence": "I landed two of four flights. Amber Tide peaked at 13.84 km/s and bloomed at 8.92 seconds. Both risky right-jet attempts missed at 14 seconds. Petal Paths still rewarded my gamble with 50 pollen points at 3.06 seconds.",
+  "changes": [
+    "Give actionable feedback after a miss based on the actual trajectory, such as aiming lower or delaying the steering jet. Keep it visible when retrying."
+  ],
+  "suggestions": [
+    "Add a miniature predicted approach beside the offscreen flower marker so I can judge whether chasing pollen is worth the risk."
+  ],
+  "limits": "Four full-charge flights across three courses, with keyboard pauses while choosing steering. I could assess the controls and feedback, but uninterrupted reaction difficulty and longer-term replay appeal remain untested."
+}

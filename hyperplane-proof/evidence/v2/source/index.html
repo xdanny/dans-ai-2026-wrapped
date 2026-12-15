@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Gravity Orchard</title>
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"./lib/three.module.js"}}</script>
+<script type="module" src="game.mjs"></script>
+</head>
+<body data-phase="title">
+<canvas id="world"></canvas>
+<main id="intro">
+<canvas id="stars"></canvas>
+<div class="system">
+<div class="orbit"><i></i></div>
+<div class="planet"></div>
+<img src="assets/pilot.png" alt="Pippa Thrum flying through space">
+</div>
+<section class="logo">
+<h1><small>The</small>Gravity<span>Orchard</span></h1>
+<button class="primary" id="start"><span id="begin">Start flight</span> <svg viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+<div class="key">or press <kbd>Enter</kbd></div>
+</section>
+</main>
+<nav>
+<button id="courses" aria-label="Courses" title="Courses"><svg viewBox="0 0 24 24"><path d="m3 5 6-2 6 2 6-2v16l-6 2-6-2-6 2zM9 3v16m6-14v16"/></svg></button>
+<button id="menu" aria-label="Menu" title="Menu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+<button id="pause" aria-label="Pause" title="Pause (P)"><svg viewBox="0 0 24 24"><path stroke-width="4" d="M8 5v14m8-14v14"/></svg></button>
+</nav>
+<div id="hud">
+<header><img src="assets/pilot.png" alt=""><div><small id="garden"></small><strong id="course"></strong></div></header>
+<div id="gauge"><b id="speed"></b> km/s <i></i><i></i></div>
+<div id="target"><span>✿</span> <b id="range"></b> <em>➜</em></div>
+<div id="notice"></div>
+<div id="controls">
+<div id="fork"><button id="branch"></button><button id="route"></button></div>
+<div id="dial">
+<svg viewBox="0 0 180 56"><path d="M8 49Q90 -32 172 49" stroke-dasharray="1 6"/><path id="needle" d="M90 6v11" stroke-width="4"/></svg>
+<b id="degrees"></b><span id="hint"></span>
+</div>
+<div id="row">
+<button id="left" aria-label="Left">←</button>
+<button id="power" class="primary"></button>
+<div id="jets">Tap to steer</div>
+<button id="right" aria-label="Right">→</button>
+</div>
+<div class="key" id="tip"></div>
+</div>
+<section id="result">
+<h2 id="bloom"></h2><div id="reward"></div>
+<button id="next" class="primary">Next hop →</button>
+<div class="key">or press <kbd>Enter</kbd></div>
+</section>
+</div>
+<dialog id="sheet">
+<button id="close" aria-label="Close">×</button>
+<section id="options">
+<h2 id="heading">Menu</h2>
+<button id="resume" class="primary">Resume</button>
+<button id="retry">Retry hop · R</button>
+<button id="browse">Courses</button>
+<button id="audio"></button><button id="motion"></button>
+<details><summary>How to play</summary>
+<p>Carry starlight to the flower. Tap ← or → for one degree, hold to turn or drag up and down. Follow the hint until the dial turns mint. A check predicts a bloom without steering.</p>
+<p>Hold Space or the charge button until full, then release. Dotted lines show your path. Dashed circles mark future fruit positions. Avoid direct hits. Nectar currents push sideways.</p>
+<p>Tap Space or tap the sky when the gold ring appears. Earn 50 bonus points on delivery, or 100 at closest approach. Swipe to steer.</p>
+<p>Each arrow tap in flight spends one of two jets. P pauses and R retries. Pick either flower in Split Blooms, then fly to the other with an optional shortcut.</p>
+<p>Earn bronze for delivery (100), silver for an assist (+25), gold for pollen (+150 each) or a Needle Weave. Pollen weakens jets. Two assists with both jets intact double your score.</p>
+</details>
+<button id="home">Title screen</button>
+</section>
+<section id="picker" hidden><h2>Courses</h2><p id="records"></p><div id="list"></div></section>
+</dialog>
+</body></html>

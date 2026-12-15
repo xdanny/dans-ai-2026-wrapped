@@ -17,4 +17,6 @@ The [training notices](training/NOTICE.md) and [adapter notices](training/adapte
 
 Pippa Thrum and the game concept are original to this workshop. The blue hedgehog illustration was created for the project with OpenAI ImageGen. The AI reviewers represent design and play perspectives. Their statements are simulated reviews.
 
+The [separate fresh-pitch game](hyperplane-proof/README.md) shares the portrait, fonts and Three.js distribution with the original builds. The [four-frame example](workshop/index.html) uses real captures from that run and its follow-up tests.
+
 See the [workshop sources](hyperplane/docs/SOURCES.md) for the public [Hyperplane workflows revision](https://github.com/xdanny/hyperplane-workflows/tree/2eb7bd2ef5d8c20262e569e897ef3d2c4227db57), [MIT notice](hyperplane/vendor/hyperplane/LICENSE), [Three.js](hyperplane/game/lib/LICENSE), [Bricolage Grotesque](hyperplane/game/assets/fonts/bricolage-grotesque-OFL.txt), [Space Grotesk](hyperplane/game/assets/fonts/space-grotesk-OFL.txt) and [film production](hyperplane/film/README.md).

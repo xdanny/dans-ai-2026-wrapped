@@ -2,7 +2,7 @@ import { join, sep } from 'node:path'
 import { existsSync, readFileSync, realpathSync } from 'node:fs'
 import { read, root, sha } from './common.mjs'
 import { evaluate } from './gate.mjs'
-import { readControls, validateTrial } from './inputs.mjs'
+import { readControls, validateTrial, reviewFrames } from './inputs.mjs'
 import { project } from '../studio/reach.mjs'
 
 export function packetAt(base, name) {
@@ -20,7 +20,7 @@ export function packetAt(base, name) {
   const reviews = ['designer', 'gamer'].map((role) => read(join(dir, role + '.json')))
   for (const r of reviews) {
     for (const t of r.trials) validateTrial(t)
-    for (const f of [r.title, ...r.trials.flatMap((t) => t.frames)]) {
+    for (const f of reviewFrames(r)) {
       if (
         !/^frames\/(designer|gamer)-[a-zA-Z0-9-]+\.jpg$/.test(f.path) ||
         !f.path.startsWith('frames/' + r.role + '-')

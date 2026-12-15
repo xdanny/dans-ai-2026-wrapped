@@ -18,6 +18,8 @@ No package install, account, model calls, database or external assets are needed
 
 **First flight.** Press Enter. Hold Space until the charge fills, then release. Tap Space as the gold ring sweeps past Pippa to harvest bonus pollen. Use the arrows to aim or to steer in flight. Press R to retry and P to pause. On a touchscreen use the on-screen launch and arrow controls. Open the course selector to practice a later garden without changing the campaign.
 
+**Another pitch.** A [separate supervised run](../hyperplane-proof/README.md) tested the workflow with a new idea under the same title and campaign constraints. It includes a playable build, a log of interventions and a replay of the failed timing checks. This case is separate from the two installations in the film.
+
 ## Verify the result
 
 Two installations each built three versions from the same approved idea. The AI reviewers flew 48 trials between them. A separate Chromium pilot completed all 216 deliveries in each final build. It logged **34 min 49.912 sec** and **34 min 11.864 sec** of successful flight. Neither figure includes charging or menus. See [the two runs](docs/EVIDENCE.md) for all 12 tickets and both campaigns.
@@ -32,6 +34,8 @@ The tests cover flight physics, workflow rules, evidence handling, server bounda
 To play an earlier build, run `./lab replay v1` or `./lab replay v2` and open the printed URL. To try the independent implementation, run `./lab replay second` or choose its earlier version with `./lab replay second v1`. Each build has its own port so the two games keep separate browser saves. To repeat the opening flight on the main replay, [manage its browser save](http://127.0.0.1:46250/studio/#reset).
 
 For an optional browser check on a machine that already has Chrome, run `npm ci --ignore-scripts --omit=optional` here followed by `BROWSER_CHANNEL=chrome ./lab smoke`. This opens a temporary headless profile, plays the first flight on all six builds and checks the workshop links and film. It uses no Codex calls. Use the full setup below before a new live build.
+
+To exercise the integrated pilot, run `BROWSER_CHANNEL=chrome node ../quality/flight.mjs` after that install. A new browser profile flies the first two deliveries of each final build, including the fresh pitch. It uses the visible aim, charge and bonus cues. These checks do not contribute any votes or playtime.
 
 ## Start a real supervised build
 

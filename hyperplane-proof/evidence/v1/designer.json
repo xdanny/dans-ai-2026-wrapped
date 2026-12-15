@@ -1,0 +1,1089 @@
+{
+  "version": "v1",
+  "sha256": "437939fc63e09069372a83600d38333ea98ebced1939faa9d020d34c825c612c",
+  "model": "gpt-6.3-astra",
+  "role": "designer",
+  "session": "02a52dec5ebb61d4c5742b5aff102bf832147a83edbd1697ba8538ca8049c293",
+  "startedAt": "2026-12-15T21:56:47.481Z",
+  "endedAt": "2026-12-15T21:58:51.378Z",
+  "browser": {
+    "browser": "Chromium 160.0.8195.19",
+    "viewport": {
+      "width": 1152,
+      "height": 648
+    },
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+  },
+  "conversation": "6f1f64b386ee0b154d763805c5de5dea22cb4e181532e7c302874f972b9b16d8",
+  "title": {
+    "path": "frames/designer-title.jpg",
+    "sha256": "ce828dc3c5fc3508163f6d01a954f9a033ee26f3f477fa33bc44b063561ae8ce",
+    "phase": "title",
+    "garden": "Seedbeds",
+    "title": "First Light",
+    "course": 0,
+    "hop": 0,
+    "angle": 0,
+    "charge": 0,
+    "launchHint": "hold",
+    "lock": true,
+    "speed": 0,
+    "fuel": 2,
+    "t": 0,
+    "position": {
+      "x": 0,
+      "y": 0
+    },
+    "assists": 0,
+    "score": 0,
+    "branch": 0
+  },
+  "trials": [
+    {
+      "conversation": "f8f7ade4ac9f0ebe6373503c8fb5a3b58e49f2499df793eb7def8fa5f5c6f883",
+      "steerConversation": "fb2ffc37843d16c9e5a9e2a2b42f497198c491b8959efac9b685225a7cb8fc47",
+      "observation": "At 0°, the dashed path runs nearly level, then bends upward past a glowing marker beneath the green planet. The display says “Flower locked” and points right to a flower 100 km away.",
+      "intent": "Launch at full charge without changing the dial. Check whether the flight follows the predicted curve and whether the destination stays clear as the pilot moves.",
+      "inFlight": "The nearly level turquoise trail matches the opening dashed prediction, and the flower indicator points right as its distance falls from 100 to 74 km.",
+      "focus": "Watch for the predicted upward bend beneath the planet and whether the flower remains easy to locate as the camera follows the pilot.",
+      "controls": {
+        "aiming": "leave dial",
+        "angle": 0,
+        "charge": 1,
+        "steer": "coast",
+        "pollen": "ignore",
+        "tapped": false,
+        "ms": 0
+      },
+      "inputs": [
+        {
+          "type": "keydown",
+          "ms": 7563,
+          "trusted": true,
+          "key": "Space"
+        },
+        {
+          "type": "keyup",
+          "ms": 8285,
+          "trusted": true,
+          "key": "Space"
+        },
+        {
+          "type": "keydown",
+          "ms": 10966,
+          "trusted": true,
+          "key": "KeyP"
+        },
+        {
+          "type": "keyup",
+          "ms": 10969,
+          "trusted": true,
+          "key": "KeyP"
+        },
+        {
+          "type": "keydown",
+          "ms": 16526,
+          "trusted": true,
+          "key": "KeyP"
+        },
+        {
+          "type": "keyup",
+          "ms": 16527,
+          "trusted": true,
+          "key": "KeyP"
+        }
+      ],
+      "course": 0,
+      "hop": 0,
+      "frames": [
+        {
+          "path": "frames/designer-1-aim.jpg",
+          "sha256": "f239f2d24bc910fac0b8122cece6ce6d670734ae96d9221e525998635bea9c2f",
+          "phase": "aim",
+          "garden": "Seedbeds",
+          "title": "First Light",
+          "course": 0,
+          "hop": 0,
+          "angle": 0,
+          "charge": 0,
+          "launchHint": "hold",
+          "lock": true,
+          "speed": 0,
+          "fuel": 2,
+          "t": 0,
+          "position": {
+            "x": 0,
+            "y": 0
+          },
+          "assists": 0,
+          "score": 0,
+          "branch": 0
+        },
+        {
+          "path": "frames/designer-1-flight.jpg",
+          "sha256": "c5db53d6524e8d644972d6fab1c8783e4c39aa7600f15e92af054ec9651de12e",
+          "phase": "flying",
+          "garden": "Seedbeds",
+          "title": "First Light",
+          "course": 0,
+          "hop": 0,
+          "angle": 0,
+          "charge": 1,
+          "launchHint": "hold",
+          "lock": true,
+          "speed": 11.11899537378905,
+          "fuel": 2,
+          "t": 2.158333333333333,
+          "position": {
+            "x": 22.56059620745193,
+            "y": -0.11183156661089229
+          },
+          "assists": 0,
+          "score": 0,
+          "branch": 0
+        },
+        {
+          "path": "frames/designer-1-pass.jpg",
+          "sha256": "0eec38cbe360617b715a66dca5e65a4c55dc422e732fd778a1b56d62040a4f72",
+          "phase": "flying",
+          "garden": "Seedbeds",
+          "title": "First Light",
+          "course": 0,
+          "hop": 0,
+          "angle": 0,
+          "charge": 1,
+          "launchHint": "hold",
+          "lock": true,
+          "speed": 11.28582452053498,
+          "fuel": 2,
+          "t": 4.666666666666667,
+          "position": {
+            "x": 51.28404941680281,
+            "y": 4.245744311592964
+          },
+          "assists": 0,
+          "score": 0,
+          "branch": 0
+        },
+        {
+          "path": "frames/designer-1-result.jpg",
+          "sha256": "bd6c6a055edb76a038b639b95adf45ddc22ccd7e111671637f9150fb0cb9067b",
+          "phase": "bloom",
+          "garden": "Seedbeds",
+          "title": "First Light",
+          "course": 0,
+          "hop": 0,
+          "angle": 0,
+          "charge": 1,
+          "launchHint": "hold",
+          "lock": true,
+          "speed": 9.924489133260161,
+          "fuel": 2,
+          "t": 8.675,
+          "position": {
+            "x": 91.37302620708265,
+            "y": 16.565123730527255
+          },
+          "assists": 1,
+          "score": 125,
+          "branch": 0
+        }
+      ],
+      "events": [
+        {
+          "type": "enter",
+          "t": 1.6083333333333334,
+          "moon": 0
+        },
+        {
+          "type": "assist",
+          "t": 4.925,
+          "moon": 0
+        },
+        {
+          "type": "bloom",
+          "t": 8.675,
+          "reason": "capture"
+        }
+      ],
+      "outcome": "bloom",
+      "flightSeconds": 8.675,
+      "peak": 11.89
+    },
+    {
+      "conversation": "c44eb7202e9841f846da5b564d0cf2f4be94ec67fa8d9ce2765566d75f3146b4",
+      "steerConversation": "b1a52c75eae8b2e2d394ecee50af41ec53da09ead0add89ecc6369d3a87bd9fd",
+      "observation": "At 17°, the dashed path crosses just above the green planet and turns red. The hint says “Aim right” and the flower is 104 km away.",
+      "intent": "Aim farther left at full charge to test a wider flyby, compare its speed gain with the first hop, and see whether an unlocked trajectory allows recovery.",
+      "inFlight": "The hedgehog is climbing above the planet’s upper-left edge at 10.6 km/s with both fuel bars intact.",
+      "focus": "Test whether a short clockwise correction tightens the wide flyby, increases speed relative to the first hop and recovers the unlocked approach.",
+      "controls": {
+        "aiming": "manual keys",
+        "angle": 25,
+        "charge": 1,
+        "steer": "ArrowRight",
+        "pollen": "ignore",
+        "tapped": false,
+        "ms": 280
+      },
+      "inputs": [
+        {
+          "type": "keydown",
+          "ms": 30926,
+          "trusted": true,
+          "key": "ArrowLeft"
+        },
+        {
+          "type": "keyup",
+          "ms": 31003,
+          "trusted": true,
+          "key": "ArrowLeft"
+        },
+        {
+          "type": "keydown",
+          "ms": 31073,
+          "trusted": true,
+          "key": "ArrowLeft"
+        },
+        {
+          "type": "keyup",
+          "ms": 31146,
+          "trusted": true,
+          "key": "ArrowLeft"
+        },
+        {
+          "type": "keydown",
+          "ms": 31212,
+          "trusted": true,
+          "key": "ArrowLeft"
+        },
+        {
+          "type": "keyup",
+          "ms": 31286,
+          "trusted": true,
+          "key": "ArrowLeft"
+        },
+        {
+          "type": "keydown",
+          "ms": 31347,
+          "trusted": true,
+          "key": "ArrowLeft"
+        },
+        {
+          "type": "keyup",
+          "ms": 31418,
+          "trusted": true,
+          "key": "ArrowLeft"
+        },
+        {
+          "type": "keydown",
+          "ms": 31486,
+          "trusted": true,
+          "key": "ArrowLeft"
+        },
+        {
+          "type": "keyup",
+          "ms": 31571,
+          "trusted": true,
+          "key": "ArrowLeft"
+        },
+        {
+          "type": "keydown",
+          "ms": 31643,
+          "trusted": true,
+          "key": "ArrowLeft"
+        },
+        {
+          "type": "keyup",
+          "ms": 31721,
+          "trusted": true,
+          "key": "ArrowLeft"
+        },
+        {
+          "type": "keydown",
+          "ms": 31798,
+          "trusted": true,
+          "key": "ArrowLeft"
+        },
+        {
+          "type": "keyup",
+          "ms": 31874,
+          "trusted": true,
+          "key": "ArrowLeft"
+        },
+        {
+          "type": "keydown",
+          "ms": 31945,
+          "trusted": true,
+          "key": "ArrowLeft"
+        },
+        {
+          "type": "keyup",
+          "ms": 32021,
+          "trusted": true,
+          "key": "ArrowLeft"
+        },
+        {
+          "type": "keydown",
+          "ms": 32095,
+          "trusted": true,
+          "key": "Space"
+        },
+        {
+          "type": "keyup",
+          "ms": 32889,
+          "trusted": true,
+          "key": "Space"
+        },
+        {
+          "type": "keydown",
+          "ms": 34555,
+          "trusted": true,
+          "key": "KeyP"
+        },
+        {
+          "type": "keyup",
+          "ms": 34557,
+          "trusted": true,
+          "key": "KeyP"
+        },
+        {
+          "type": "keydown",
+          "ms": 40316,
+          "trusted": true,
+          "key": "KeyP"
+        },
+        {
+          "type": "keyup",
+          "ms": 40317,
+          "trusted": true,
+          "key": "KeyP"
+        },
+        {
+          "type": "keydown",
+          "ms": 40457,
+          "trusted": true,
+          "key": "ArrowRight"
+        },
+        {
+          "type": "keyup",
+          "ms": 40769,
+          "trusted": true,
+          "key": "ArrowRight"
+        }
+      ],
+      "course": 0,
+      "hop": 1,
+      "frames": [
+        {
+          "path": "frames/designer-2-aim.jpg",
+          "sha256": "420f9ed5a62910fc1445843c0c0b8fab93ce71d574c4fc9e0e27162c948f9ed0",
+          "phase": "aim",
+          "garden": "Seedbeds",
+          "title": "First Light",
+          "course": 0,
+          "hop": 1,
+          "angle": 17,
+          "charge": 0,
+          "launchHint": "right",
+          "lock": false,
+          "speed": 0,
+          "fuel": 2,
+          "t": 0,
+          "position": {
+            "x": 0,
+            "y": 0
+          },
+          "assists": 0,
+          "score": 0,
+          "branch": 0
+        },
+        {
+          "path": "frames/designer-2-flight.jpg",
+          "sha256": "c426e070ec09d866631964030ac03850d334d88236147616ae6e8b5398a687de",
+          "phase": "flying",
+          "garden": "Seedbeds",
+          "title": "First Light",
+          "course": 0,
+          "hop": 1,
+          "angle": 25,
+          "charge": 1,
+          "launchHint": "right",
+          "lock": false,
+          "speed": 10.456984260215524,
+          "fuel": 2,
+          "t": 1.2,
+          "position": {
+            "x": 11.268091449871527,
+            "y": 4.827178066256237
+          },
+          "assists": 0,
+          "score": 0,
+          "branch": 0
+        },
+        {
+          "path": "frames/designer-2-pass.jpg",
+          "sha256": "e8d0cf50d79d495325783214e0cee4e630bac5599dbedd3fb2f2dbbc17338021",
+          "phase": "flying",
+          "garden": "Seedbeds",
+          "title": "First Light",
+          "course": 0,
+          "hop": 1,
+          "angle": 25,
+          "charge": 1,
+          "launchHint": "right",
+          "lock": false,
+          "speed": 10.788011185686068,
+          "fuel": 1,
+          "t": 4.575,
+          "position": {
+            "x": 47.53002386779911,
+            "y": 7.550182504263947
+          },
+          "assists": 0,
+          "score": 0,
+          "branch": 0
+        },
+        {
+          "path": "frames/designer-2-result.jpg",
+          "sha256": "0733e0677df2bc5a59411c70a015350acebf7dc53bde5a56e4013546f63d4e2b",
+          "phase": "miss",
+          "garden": "Seedbeds",
+          "title": "First Light",
+          "course": 0,
+          "hop": 1,
+          "angle": 25,
+          "charge": 1,
+          "launchHint": "right",
+          "lock": false,
+          "speed": 10.676591976753366,
+          "fuel": 1,
+          "t": 14,
+          "position": {
+            "x": 143.3336118142742,
+            "y": -18.00578497481579
+          },
+          "assists": 0,
+          "score": 0,
+          "branch": 0
+        }
+      ],
+      "events": [
+        {
+          "type": "jet",
+          "t": 1.675
+        },
+        {
+          "type": "miss",
+          "t": 14,
+          "reason": "bounds"
+        }
+      ],
+      "outcome": "miss",
+      "flightSeconds": 14,
+      "peak": 11
+    },
+    {
+      "conversation": "20e7c8c8feb762462e132fe6fbb0bce3b9c47cf2c0cd9b551f3b123e98a3cfe3",
+      "steerConversation": "31593b9b74ac0ad3ca307026c1df3d754e7dd0a802558010cf391b883df054b7",
+      "observation": "At 10°, the dashed path bends above the orange planet. The hint says “Aim left,” and the flower is 117 km away with no lock.",
+      "intent": "Follow the visible hint to a capture lock and launch at full charge. Check whether the predicted curve gives a beginner a readable approach for steering, braking and collecting pollen.",
+      "inFlight": "The astronaut is skimming the first cherry’s upper-left rim, but the predicted curve has disappeared and the flight HUD still says “Release to fly.”",
+      "focus": "Check whether the locked line captures cleanly and whether the approach gives a beginner enough warning to steer, brake or reach the glowing pollen.",
+      "controls": {
+        "aiming": "follow visible hint",
+        "angle": 11,
+        "charge": 1,
+        "steer": "coast",
+        "pollen": "ignore",
+        "tapped": false,
+        "ms": 0
+      },
+      "inputs": [
+        {
+          "type": "keydown",
+          "ms": 61560,
+          "trusted": true,
+          "key": "ArrowLeft"
+        },
+        {
+          "type": "keyup",
+          "ms": 61629,
+          "trusted": true,
+          "key": "ArrowLeft"
+        },
+        {
+          "type": "keydown",
+          "ms": 61773,
+          "trusted": true,
+          "key": "Space"
+        },
+        {
+          "type": "keyup",
+          "ms": 62484,
+          "trusted": true,
+          "key": "Space"
+        },
+        {
+          "type": "keydown",
+          "ms": 65297,
+          "trusted": true,
+          "key": "KeyP"
+        },
+        {
+          "type": "keyup",
+          "ms": 65300,
+          "trusted": true,
+          "key": "KeyP"
+        },
+        {
+          "type": "keydown",
+          "ms": 70720,
+          "trusted": true,
+          "key": "KeyP"
+        },
+        {
+          "type": "keyup",
+          "ms": 70721,
+          "trusted": true,
+          "key": "KeyP"
+        }
+      ],
+      "course": 6,
+      "hop": 0,
+      "frames": [
+        {
+          "path": "frames/designer-3-aim.jpg",
+          "sha256": "ed5af30e1178fadeed14c818474c357cf2985de144b39ce74b212cf7fc1f5c06",
+          "phase": "aim",
+          "garden": "Twinfruit",
+          "title": "Cherry Bells",
+          "course": 6,
+          "hop": 0,
+          "angle": 10,
+          "charge": 0,
+          "launchHint": "left",
+          "lock": false,
+          "speed": 0,
+          "fuel": 2,
+          "t": 0,
+          "position": {
+            "x": 0,
+            "y": 0
+          },
+          "assists": 0,
+          "score": 0,
+          "branch": 0
+        },
+        {
+          "path": "frames/designer-3-flight.jpg",
+          "sha256": "7169fea5ebc3e7e168d04d2441f5317bf32e9cd10eeece4a7c17099a835c6cb7",
+          "phase": "flying",
+          "garden": "Twinfruit",
+          "title": "Cherry Bells",
+          "course": 6,
+          "hop": 0,
+          "angle": 11,
+          "charge": 1,
+          "launchHint": "hold",
+          "lock": true,
+          "speed": 12.073507739574689,
+          "fuel": 2,
+          "t": 2.1916666666666664,
+          "position": {
+            "x": 23.16462673727109,
+            "y": 3.5741754554690583
+          },
+          "assists": 0,
+          "score": 0,
+          "branch": 0
+        },
+        {
+          "path": "frames/designer-3-pass.jpg",
+          "sha256": "3e242c718d413b74f74c188198d3ec6c69ba1e1aec2ba8d6968d854d17ef0309",
+          "phase": "flying",
+          "garden": "Twinfruit",
+          "title": "Cherry Bells",
+          "course": 6,
+          "hop": 0,
+          "angle": 11,
+          "charge": 1,
+          "launchHint": "hold",
+          "lock": true,
+          "speed": 12.741340231915883,
+          "fuel": 2,
+          "t": 4.558333333333334,
+          "position": {
+            "x": 52.673000394086024,
+            "y": 5.448330288626909
+          },
+          "assists": 0,
+          "score": 0,
+          "branch": 0
+        },
+        {
+          "path": "frames/designer-3-result.jpg",
+          "sha256": "fd78b08d8ba71fd6940e83180ce66b3e7f71f28924f223071782fbf7719201ca",
+          "phase": "bloom",
+          "garden": "Twinfruit",
+          "title": "Cherry Bells",
+          "course": 6,
+          "hop": 0,
+          "angle": 11,
+          "charge": 1,
+          "launchHint": "hold",
+          "lock": true,
+          "speed": 11.367027592038768,
+          "fuel": 2,
+          "t": 10.15,
+          "position": {
+            "x": 111.86836645658602,
+            "y": -26.665999215938893
+          },
+          "assists": 1,
+          "score": 125,
+          "branch": 0
+        }
+      ],
+      "events": [
+        {
+          "type": "enter",
+          "t": 1.3666666666666667,
+          "moon": 0
+        },
+        {
+          "type": "bounce",
+          "t": 2.783333333333333,
+          "moon": 0
+        },
+        {
+          "type": "enter",
+          "t": 3.625,
+          "moon": 1
+        },
+        {
+          "type": "exit",
+          "t": 4.383333333333333,
+          "moon": 0
+        },
+        {
+          "type": "assist",
+          "t": 6.625,
+          "moon": 1
+        },
+        {
+          "type": "bloom",
+          "t": 10.15,
+          "reason": "capture"
+        }
+      ],
+      "outcome": "bloom",
+      "flightSeconds": 10.15,
+      "peak": 13.7
+    },
+    {
+      "conversation": "5019d123003742cf4f73ac353193e2a3c6a9df57d067953d0d522d03921ac7ab",
+      "steerConversation": "5771314723620272ea291a4de69ce9723dc87aa3922c040847e9f51ba6f4eeec",
+      "observation": "At −26°, the dashed path turns red below the blue planet. The flower is 130 km down-right, and the hint says aim left.",
+      "intent": "Launch at full charge with a visible capture lock. Test whether the moving geometry preserves the predicted flyby and leaves readable opportunities for midflight correction.",
+      "inFlight": "The planet has shifted downward across the projected route, and the flight trail is already bending toward its upper-left surface.",
+      "focus": "Check whether a short upward correction preserves the locked flyby and whether the moving planet leaves enough warning to recover before impact.",
+      "controls": {
+        "aiming": "follow visible hint",
+        "angle": -9,
+        "charge": 1,
+        "steer": "ArrowLeft",
+        "pollen": "ignore",
+        "tapped": false,
+        "ms": 140
+      },
+      "inputs": [
+        {
+          "type": "keydown",
+          "ms": 86373,
+          "trusted": true,
+          "key": "ArrowLeft"
+        },
+        {
+          "type": "keyup",
+          "ms": 86449,
+          "trusted": true,
+          "key": "ArrowLeft"
+        },
+        {
+          "type": "keydown",
+          "ms": 86587,
+          "trusted": true,
+          "key": "ArrowLeft"
+        },
+        {
+          "type": "keyup",
+          "ms": 86589,
+          "trusted": true,
+          "key": "ArrowLeft"
+        },
+        {
+          "type": "keydown",
+          "ms": 86730,
+          "trusted": true,
+          "key": "ArrowLeft"
+        },
+        {
+          "type": "keyup",
+          "ms": 86795,
+          "trusted": true,
+          "key": "ArrowLeft"
+        },
+        {
+          "type": "keydown",
+          "ms": 86927,
+          "trusted": true,
+          "key": "ArrowLeft"
+        },
+        {
+          "type": "keyup",
+          "ms": 86996,
+          "trusted": true,
+          "key": "ArrowLeft"
+        },
+        {
+          "type": "keydown",
+          "ms": 87127,
+          "trusted": true,
+          "key": "ArrowLeft"
+        },
+        {
+          "type": "keyup",
+          "ms": 87190,
+          "trusted": true,
+          "key": "ArrowLeft"
+        },
+        {
+          "type": "keydown",
+          "ms": 87325,
+          "trusted": true,
+          "key": "ArrowLeft"
+        },
+        {
+          "type": "keyup",
+          "ms": 87391,
+          "trusted": true,
+          "key": "ArrowLeft"
+        },
+        {
+          "type": "keydown",
+          "ms": 87519,
+          "trusted": true,
+          "key": "ArrowLeft"
+        },
+        {
+          "type": "keyup",
+          "ms": 87585,
+          "trusted": true,
+          "key": "ArrowLeft"
+        },
+        {
+          "type": "keydown",
+          "ms": 87710,
+          "trusted": true,
+          "key": "ArrowLeft"
+        },
+        {
+          "type": "keyup",
+          "ms": 87776,
+          "trusted": true,
+          "key": "ArrowLeft"
+        },
+        {
+          "type": "keydown",
+          "ms": 87910,
+          "trusted": true,
+          "key": "ArrowLeft"
+        },
+        {
+          "type": "keyup",
+          "ms": 87976,
+          "trusted": true,
+          "key": "ArrowLeft"
+        },
+        {
+          "type": "keydown",
+          "ms": 88116,
+          "trusted": true,
+          "key": "ArrowLeft"
+        },
+        {
+          "type": "keyup",
+          "ms": 88185,
+          "trusted": true,
+          "key": "ArrowLeft"
+        },
+        {
+          "type": "keydown",
+          "ms": 88325,
+          "trusted": true,
+          "key": "ArrowLeft"
+        },
+        {
+          "type": "keyup",
+          "ms": 88400,
+          "trusted": true,
+          "key": "ArrowLeft"
+        },
+        {
+          "type": "keydown",
+          "ms": 88542,
+          "trusted": true,
+          "key": "ArrowLeft"
+        },
+        {
+          "type": "keyup",
+          "ms": 88612,
+          "trusted": true,
+          "key": "ArrowLeft"
+        },
+        {
+          "type": "keydown",
+          "ms": 88742,
+          "trusted": true,
+          "key": "ArrowLeft"
+        },
+        {
+          "type": "keyup",
+          "ms": 88808,
+          "trusted": true,
+          "key": "ArrowLeft"
+        },
+        {
+          "type": "keydown",
+          "ms": 88958,
+          "trusted": true,
+          "key": "ArrowLeft"
+        },
+        {
+          "type": "keyup",
+          "ms": 89029,
+          "trusted": true,
+          "key": "ArrowLeft"
+        },
+        {
+          "type": "keydown",
+          "ms": 89169,
+          "trusted": true,
+          "key": "ArrowLeft"
+        },
+        {
+          "type": "keyup",
+          "ms": 89242,
+          "trusted": true,
+          "key": "ArrowLeft"
+        },
+        {
+          "type": "keydown",
+          "ms": 89396,
+          "trusted": true,
+          "key": "ArrowLeft"
+        },
+        {
+          "type": "keyup",
+          "ms": 89466,
+          "trusted": true,
+          "key": "ArrowLeft"
+        },
+        {
+          "type": "keydown",
+          "ms": 89588,
+          "trusted": true,
+          "key": "ArrowLeft"
+        },
+        {
+          "type": "keyup",
+          "ms": 89656,
+          "trusted": true,
+          "key": "ArrowLeft"
+        },
+        {
+          "type": "keydown",
+          "ms": 89791,
+          "trusted": true,
+          "key": "Space"
+        },
+        {
+          "type": "keyup",
+          "ms": 90553,
+          "trusted": true,
+          "key": "Space"
+        },
+        {
+          "type": "keydown",
+          "ms": 92321,
+          "trusted": true,
+          "key": "KeyP"
+        },
+        {
+          "type": "keyup",
+          "ms": 92326,
+          "trusted": true,
+          "key": "KeyP"
+        },
+        {
+          "type": "keydown",
+          "ms": 97346,
+          "trusted": true,
+          "key": "KeyP"
+        },
+        {
+          "type": "keyup",
+          "ms": 97347,
+          "trusted": true,
+          "key": "KeyP"
+        },
+        {
+          "type": "keydown",
+          "ms": 97349,
+          "trusted": true,
+          "key": "ArrowLeft"
+        },
+        {
+          "type": "keyup",
+          "ms": 97525,
+          "trusted": true,
+          "key": "ArrowLeft"
+        }
+      ],
+      "course": 24,
+      "hop": 0,
+      "frames": [
+        {
+          "path": "frames/designer-4-aim.jpg",
+          "sha256": "c93eae028ae10e3a043aeeb03c5f65a79de1bd8c79a48b8f1f0044a218adbbf7",
+          "phase": "aim",
+          "garden": "Starfall",
+          "title": "Windfalls",
+          "course": 24,
+          "hop": 0,
+          "angle": -26,
+          "charge": 0,
+          "launchHint": "left",
+          "lock": false,
+          "speed": 0,
+          "fuel": 2,
+          "t": 0,
+          "position": {
+            "x": 0,
+            "y": 0
+          },
+          "assists": 0,
+          "score": 0,
+          "branch": 0
+        },
+        {
+          "path": "frames/designer-4-flight.jpg",
+          "sha256": "fa18445f7e04c89a0ddda3850aad7e39eeba88f02925d67a867f9f7fc111bc77",
+          "phase": "flying",
+          "garden": "Starfall",
+          "title": "Windfalls",
+          "course": 24,
+          "hop": 0,
+          "angle": -9,
+          "charge": 1,
+          "launchHint": "hold",
+          "lock": true,
+          "speed": 11.09587135662673,
+          "fuel": 2,
+          "t": 1.175,
+          "position": {
+            "x": 12.139115822673897,
+            "y": -1.9952551036713415
+          },
+          "assists": 0,
+          "score": 0,
+          "branch": 0
+        },
+        {
+          "path": "frames/designer-4-pass.jpg",
+          "sha256": "b71f72665ae0916382e6ceddb88333d255ad9c9cedaa8920fb2e4a82865cd101",
+          "phase": "flying",
+          "garden": "Starfall",
+          "title": "Windfalls",
+          "course": 24,
+          "hop": 0,
+          "angle": -9,
+          "charge": 1,
+          "launchHint": "hold",
+          "lock": true,
+          "speed": 14.1618484570125,
+          "fuel": 1,
+          "t": 4.558333333333334,
+          "position": {
+            "x": 55.265011968030535,
+            "y": -15.587961792605126
+          },
+          "assists": 1,
+          "score": 0,
+          "branch": 0
+        },
+        {
+          "path": "frames/designer-4-result.jpg",
+          "sha256": "6db881fb8d498657785d321d870cd1c5d63ac2c07f8f39ebb9bc8c5d4d968de2",
+          "phase": "miss",
+          "garden": "Starfall",
+          "title": "Windfalls",
+          "course": 24,
+          "hop": 0,
+          "angle": -9,
+          "charge": 1,
+          "launchHint": "hold",
+          "lock": true,
+          "speed": 14.991292194179128,
+          "fuel": 1,
+          "t": 14,
+          "position": {
+            "x": 162.70147631015183,
+            "y": -102.24192190385588
+          },
+          "assists": 1,
+          "score": 0,
+          "branch": 0
+        }
+      ],
+      "events": [
+        {
+          "type": "enter",
+          "t": 0.5416666666666666,
+          "moon": 0
+        },
+        {
+          "type": "jet",
+          "t": 1.6916666666666667
+        },
+        {
+          "type": "assist",
+          "t": 3.8833333333333333,
+          "moon": 0
+        },
+        {
+          "type": "miss",
+          "t": 14,
+          "reason": "bounds"
+        }
+      ],
+      "outcome": "miss",
+      "flightSeconds": 14,
+      "peak": 14.99
+    }
+  ],
+  "verdict": "revise",
+  "summary": "Two satisfying blooms, with readable gravity bends and distinct flybys. The deliberately wide second launch was a fair miss. I would revise the flight HUD before demonstrating this build because it gives contradictory instructions during steering.",
+  "visualEvidence": "The turquoise trail makes the first gravity assist easy to follow. All four flight frames still show “Release to fly” alongside “Tap to steer.” In the Windfalls miss, the flower distance overlaps the speed readout. The bright bloom artwork also washes out the score text.",
+  "telemetryEvidence": "The 0° coast earned an assist at 4.93 s and bloomed at 8.68 s. Cherry Bells bounced at 2.78 s and bloomed at 10.15 s. Both steered attempts missed at 14 s. Windfalls earned an assist and peaked at 14.99 km/s, so speed gain alone did not secure capture.",
+  "changes": [
+    "Replace launch prompts immediately after takeoff with steering instructions and a clear indication of remaining jet uses.",
+    "Keep the offscreen flower indicator clear of the speed and fuel HUD at every screen edge.",
+    "Add a darker backing behind the bloom score and medal text."
+  ],
+  "suggestions": [
+    "Show a brief directional pulse when a jet fires so players can connect their input to the resulting change in trajectory."
+  ],
+  "limits": "Four full-charge flights across three courses, with operator pauses for steering decisions. I did not test uninterrupted reaction time, partial charges or pollen collection. The Windfalls frame shows the initial −26° preview, not confirmation of a lock at the actual −9° launch. Its miss cannot establish a prediction error."
+}

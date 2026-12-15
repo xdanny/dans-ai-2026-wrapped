@@ -38,7 +38,7 @@ Each course rotates six encounter designs. The layout table selects deterministi
 
 ## Local replay results
 
-From the lab directory run `node --test tests/physics.test.mjs`. Tests step the dial, release at full charge and coast at 60 updates/s. Times end at first capture and exclude charging, retries and transitions. These numerical lines use the design angle. The [browser pilot](EVIDENCE.md) instead stops at the first viable visible hint, which can produce a different route and time.
+From the lab directory run `node --test tests/physics.test.mjs`. Tests step the dial, release at full charge and coast at 60 updates/s. Times end at first capture and exclude charging, retries and transitions. These numerical checks use the design angle. The [two recorded browser campaigns](EVIDENCE.md) stopped at the first viable visible hint, which can produce a different route and time. The [current browser pilot](../scripts/dial.mjs) uses the middle of a green range when the dial needs adjusting. The separate fresh-pitch campaign used this rule for its final timing run.
 
 | Route set | Flights | Min s | Median s | Max s | Total s | Assists | Brakes | Weaves |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|

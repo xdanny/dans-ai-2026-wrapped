@@ -50,6 +50,25 @@ const publicInfo = (t) => ({
   controls: t.controls
 })
 
+// An absent control is different from a supported but currently closed window.
+// Read only the same cue the player sees, without deriving a time from the orbit.
+export function harvestCue(t) {
+  if (Object.hasOwn(t, 'harvest')) return Boolean(t.harvest)
+  if (Object.hasOwn(t, 'harvestWindow')) return Boolean(t.harvestWindow)
+  if (Object.hasOwn(t, 'ringOpen')) return Boolean(t.ringOpen)
+  return undefined
+}
+
+export function verdictFrames(trial) {
+  const frames = trial.frames
+  return [
+    frames[0],
+    frames.find((f) => f.path.endsWith('-ring.jpg')) || frames.at(-2),
+    frames.at(-1),
+    ...(trial.recovery ? [trial.recovery] : [])
+  ]
+}
+
 export async function playtest(name, role) {
   if (!Object.hasOwn(roles, role)) throw Error('Use designer or gamer')
   const { ev, dir, build } = loadVersion(name)
@@ -133,7 +152,7 @@ You operate a real browser through a keyboard driver. Your choice is executed no
       await c.press('p')
       const held = await c.telemetry()
       if (held.phase !== 'paused') throw Error('Pause did not stop the flight')
-      const challenge = Object.hasOwn(held, 'harvest')
+      const challenge = harvestCue(held) !== undefined
         ? 'An optional close pass can flash gold. You may send a real Space tap on the visible flash, or 400 ms later. Also test a flight without this action to compare. Try the bonus personally in at least one experiment.'
         : 'No in-flight Space action is available. Choose ignore for pollen.'
       const choice = await consult(
@@ -159,7 +178,7 @@ You operate a real browser through a keyboard driver. Your choice is executed no
       const events = new Map()
       while (current.phase === 'flying') {
         last = current
-        if (!tapped && control.pollen !== 'ignore' && current.harvest) {
+        if (!tapped && control.pollen !== 'ignore' && harvestCue(current)) {
           tapped = true
           // The same one-second flash that shows up on screen. The reviewer
           // chooses the timing policy. There is no write to the simulation.
@@ -210,17 +229,17 @@ You operate a real browser through a keyboard driver. Your choice is executed no
       }
       trials.push(trial)
       console.log(name, role, 'trial', number, trial.controls, trial.outcome, trial.peak, 'km/s')
-      if (current.phase === 'miss') await c.phase('aim', 8000)
+      if (current.phase === 'miss') {
+        await c.phase('aim', 8000)
+        // Capture every reset before the next practice selection changes the course.
+        trial.recovery = await frame(number + '-recovery')
+      }
       if (c.errors.length) throw Error('Browser errors: ' + c.errors[0])
     }
-    const visual = trials.flatMap((t) => [
-      t.frames[0],
-      t.frames.find((f) => f.path.endsWith('-ring.jpg')) || t.frames.at(-2),
-      t.frames.at(-1)
-    ])
+    const visual = trials.flatMap(verdictFrames)
     const decision = await consult(
       role,
-      `Give an honest independent verdict on this exact playable build (${name}) for a supervised developer demonstration. Critique only what you personally played. No other reviewer's verdict is available. You chose each flight through real browser controls. An operator paused via keyboard while you chose steering. Attached triples show the launch view, a flight frame and result of each attempt in order. Compare them with your own telemetry. Distinguish your own deliberately risky failures from actual game problems. Summarize the strongest visible evidence, at least one measured event or number, the most important limitation of this sample, and concrete changes if needed.
+      `Give an honest independent verdict on this exact playable build (${name}) for a supervised developer demonstration. Critique only what you personally played. No other reviewer's verdict is available. You chose each flight through real browser controls. An operator paused via keyboard while you chose steering. Attached images show the launch view, a flight frame and result of each attempt in order. Each miss is followed by its next aim screen. Compare them with your own telemetry. Distinguish your own deliberately risky failures from actual game problems. Summarize the strongest visible evidence, at least one measured event or number, the most important limitation of this sample, and concrete changes if needed.
 ${requests}
 Your trials: ${JSON.stringify(trials.map(publicInfo))}
 Are you genuinely satisfied with what you played? Use 'revise' and a non-empty list of actionable changes if a material issue remains, including visual quality, speed, controls, onboarding, recovery or readability. Use 'approve' only if genuinely satisfied and you reached at least one blossom, with no outstanding required changes. Optional refinements belong to suggestions. Recommend at least one useful refinement even if the build earns approval. Do not decide the time or audience gates. No blanket claims about the full campaign. Keep each field under 400 characters.`,

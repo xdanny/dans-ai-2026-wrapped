@@ -1,0 +1,10 @@
+{
+  "section": "motion",
+  "workspaceSha256": "ed54527d17256d28fcb3cd6b8c6930789b83f4ce2a85a6b64c9b29006a1bff29",
+  "checks": [
+    "physics.test.mjs · 6 passed"
+  ],
+  "runId": "20261215-213508.609-ticket-ef5c9da1b4f871ae",
+  "decision": "advance",
+  "actor": "lab supervisor · deterministic checks"
+}

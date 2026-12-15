@@ -1,6 +1,7 @@
 import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import assert from 'node:assert/strict'
+import { replayRoute } from './routes.mjs'
 
 // Offline cross-check only. Run after validating the shipped source manifest.
 // The acceptance program in guard.mjs never imports candidate code.
@@ -9,7 +10,7 @@ export async function replayPhysics(dir, flights) {
   const { makeLeg } = await import(pathToFileURL(join(dir, 'courses.mjs')))
   let readings = 0
   for (const [index, f] of flights.entries()) {
-    const leg = makeLeg(f.course, f.hop, f.branch)
+    const leg = replayRoute(makeLeg(f.course, f.hop, f.branch), f, flights[index - 1])
     assert.equal(f.title, leg.title)
     assert.equal(f.garden, leg.garden)
     const s = launch(leg, f.angle, f.power)

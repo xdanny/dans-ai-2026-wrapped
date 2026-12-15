@@ -96,5 +96,26 @@ export function validateTrial(trial) {
     frames.at(-1).phase !== trial.outcome
   )
     throw Error('Playtest images do not describe the reported flight')
+  if (Object.hasOwn(trial, 'recovery')) {
+    const view = trial.recovery
+    if (
+      trial.outcome !== 'miss' ||
+      view?.phase !== 'aim' ||
+      view.course !== trial.course ||
+      view.hop !== trial.hop ||
+      view.branch !== frames[0].branch ||
+      !/-recovery[.]jpg$/.test(view.path)
+    )
+      throw Error('Retry view does not match the missed flight')
+  }
   return inputs.length
+}
+
+// Historical trials end at the outcome. New miss records also keep a separate,
+// hash-checked view after the automatic reset, without replacing the miss.
+export function reviewFrames(review) {
+  return [
+    review.title,
+    ...review.trials.flatMap((t) => (t.recovery ? [...t.frames, t.recovery] : t.frames))
+  ]
 }

@@ -1,0 +1,3598 @@
+{
+  "scope": "These separate browser checks never contribute to a reviewer vote or campaign time.",
+  "splitBefore": {
+    "type": "Separate uncredited browser diagnostic",
+    "sha256": "437939fc63e09069372a83600d38333ea98ebced1939faa9d020d34c825c612c",
+    "observations": [
+      {
+        "visible": "Flower A ⇄ Switch",
+        "shortcut": false,
+        "second": false
+      },
+      {
+        "visible": "Flower B · Shortcut ⇄",
+        "shortcut": true,
+        "second": true
+      }
+    ],
+    "flights": [
+      {
+        "course": 18,
+        "hop": 0,
+        "branch": 0,
+        "title": "Wishbone",
+        "garden": "Split Blooms",
+        "angle": -15,
+        "power": 1,
+        "flightMs": 9983,
+        "samples": [
+          [
+            58,
+            0.564,
+            -0.151,
+            10.012
+          ],
+          [
+            533,
+            5.179,
+            -1.395,
+            10.114
+          ],
+          [
+            992,
+            9.677,
+            -2.614,
+            10.225
+          ],
+          [
+            1467,
+            14.396,
+            -3.889,
+            10.36
+          ],
+          [
+            1925,
+            19.019,
+            -5.122,
+            10.519
+          ],
+          [
+            2425,
+            24.165,
+            -6.448,
+            10.745
+          ],
+          [
+            2942,
+            29.644,
+            -7.75,
+            11.073
+          ],
+          [
+            3400,
+            34.713,
+            -8.743,
+            11.48
+          ],
+          [
+            3883,
+            40.329,
+            -9.348,
+            11.832
+          ],
+          [
+            4458,
+            46.934,
+            -8.917,
+            10.985
+          ],
+          [
+            5000,
+            52.432,
+            -7.776,
+            9.845
+          ],
+          [
+            5500,
+            57.028,
+            -6.609,
+            9.187
+          ],
+          [
+            6058,
+            61.849,
+            -5.332,
+            8.715
+          ],
+          [
+            6600,
+            66.324,
+            -4.153,
+            8.394
+          ],
+          [
+            7108,
+            70.396,
+            -3.107,
+            8.158
+          ],
+          [
+            7683,
+            74.886,
+            -1.999,
+            7.938
+          ],
+          [
+            8100,
+            78.076,
+            -1.245,
+            7.798
+          ],
+          [
+            8625,
+            82.027,
+            -0.354,
+            7.637
+          ],
+          [
+            9150,
+            85.91,
+            0.469,
+            7.489
+          ],
+          [
+            9667,
+            89.67,
+            1.213,
+            7.352
+          ]
+        ],
+        "events": [
+          [
+            "enter",
+            2583
+          ],
+          [
+            "pollen",
+            4058
+          ],
+          [
+            "brake",
+            5692
+          ],
+          [
+            "bloom",
+            9983
+          ]
+        ]
+      },
+      {
+        "course": 18,
+        "hop": 0,
+        "branch": 1,
+        "title": "Wishbone",
+        "garden": "Split Blooms",
+        "angle": 16,
+        "power": 1,
+        "flightMs": 9683,
+        "samples": [
+          [
+            167,
+            1.605,
+            0.458,
+            10.025
+          ],
+          [
+            700,
+            6.779,
+            1.904,
+            10.127
+          ],
+          [
+            1217,
+            11.863,
+            3.283,
+            10.271
+          ],
+          [
+            1758,
+            17.302,
+            4.708,
+            10.505
+          ],
+          [
+            2300,
+            22.918,
+            6.116,
+            10.902
+          ],
+          [
+            2817,
+            28.564,
+            7.419,
+            11.591
+          ],
+          [
+            3383,
+            35.38,
+            8.599,
+            12.883
+          ],
+          [
+            3917,
+            42.463,
+            8.786,
+            13.438
+          ],
+          [
+            4400,
+            48.809,
+            8.016,
+            12.997
+          ],
+          [
+            4908,
+            55.172,
+            6.747,
+            12.567
+          ],
+          [
+            5442,
+            61.604,
+            5.189,
+            12.277
+          ],
+          [
+            5950,
+            67.584,
+            3.582,
+            12.099
+          ],
+          [
+            6483,
+            73.748,
+            1.802,
+            11.972
+          ],
+          [
+            6992,
+            79.547,
+            0.033,
+            11.888
+          ],
+          [
+            7533,
+            85.664,
+            -1.921,
+            11.825
+          ],
+          [
+            8067,
+            91.634,
+            -3.912,
+            11.78
+          ],
+          [
+            8617,
+            97.747,
+            -6.03,
+            11.748
+          ],
+          [
+            9242,
+            104.647,
+            -8.517,
+            11.723
+          ]
+        ],
+        "events": [
+          [
+            "enter",
+            2158
+          ],
+          [
+            "pollen",
+            3575
+          ],
+          [
+            "assist",
+            5050
+          ],
+          [
+            "bloom",
+            9683
+          ]
+        ]
+      }
+    ],
+    "events": [
+      {
+        "type": "keydown",
+        "ms": 721,
+        "trusted": true,
+        "key": "Enter"
+      },
+      {
+        "type": "keyup",
+        "ms": 1563,
+        "trusted": true,
+        "key": "Enter"
+      },
+      {
+        "type": "pointerdown",
+        "ms": 2852,
+        "trusted": true,
+        "x": 849,
+        "y": 46
+      },
+      {
+        "type": "pointerup",
+        "ms": 2853,
+        "trusted": true,
+        "x": 849,
+        "y": 46
+      },
+      {
+        "type": "pointerdown",
+        "ms": 3180,
+        "trusted": true,
+        "x": 480,
+        "y": 270
+      },
+      {
+        "type": "pointerup",
+        "ms": 3180,
+        "trusted": true,
+        "x": 480,
+        "y": 270
+      },
+      {
+        "type": "keydown",
+        "ms": 3505,
+        "trusted": true,
+        "key": "ArrowRight"
+      },
+      {
+        "type": "keyup",
+        "ms": 3557,
+        "trusted": true,
+        "key": "ArrowRight"
+      },
+      {
+        "type": "keydown",
+        "ms": 3668,
+        "trusted": true,
+        "key": "ArrowRight"
+      },
+      {
+        "type": "keyup",
+        "ms": 3703,
+        "trusted": true,
+        "key": "ArrowRight"
+      },
+      {
+        "type": "keydown",
+        "ms": 3780,
+        "trusted": true,
+        "key": "ArrowRight"
+      },
+      {
+        "type": "keyup",
+        "ms": 3817,
+        "trusted": true,
+        "key": "ArrowRight"
+      },
+      {
+        "type": "keydown",
+        "ms": 3885,
+        "trusted": true,
+        "key": "ArrowRight"
+      },
+      {
+        "type": "keyup",
+        "ms": 3920,
+        "trusted": true,
+        "key": "ArrowRight"
+      },
+      {
+        "type": "keydown",
+        "ms": 3984,
+        "trusted": true,
+        "key": "ArrowRight"
+      },
+      {
+        "type": "keyup",
+        "ms": 4017,
+        "trusted": true,
+        "key": "ArrowRight"
+      },
+      {
+        "type": "keydown",
+        "ms": 4083,
+        "trusted": true,
+        "key": "ArrowRight"
+      },
+      {
+        "type": "keyup",
+        "ms": 4121,
+        "trusted": true,
+        "key": "ArrowRight"
+      },
+      {
+        "type": "keydown",
+        "ms": 4188,
+        "trusted": true,
+        "key": "ArrowRight"
+      },
+      {
+        "type": "keyup",
+        "ms": 4221,
+        "trusted": true,
+        "key": "ArrowRight"
+      },
+      {
+        "type": "keydown",
+        "ms": 4287,
+        "trusted": true,
+        "key": "ArrowRight"
+      },
+      {
+        "type": "keyup",
+        "ms": 4320,
+        "trusted": true,
+        "key": "ArrowRight"
+      },
+      {
+        "type": "keydown",
+        "ms": 4386,
+        "trusted": true,
+        "key": "ArrowRight"
+      },
+      {
+        "type": "keyup",
+        "ms": 4419,
+        "trusted": true,
+        "key": "ArrowRight"
+      },
+      {
+        "type": "keydown",
+        "ms": 4485,
+        "trusted": true,
+        "key": "ArrowRight"
+      },
+      {
+        "type": "keyup",
+        "ms": 4521,
+        "trusted": true,
+        "key": "ArrowRight"
+      },
+      {
+        "type": "keydown",
+        "ms": 4588,
+        "trusted": true,
+        "key": "ArrowRight"
+      },
+      {
+        "type": "keyup",
+        "ms": 4621,
+        "trusted": true,
+        "key": "ArrowRight"
+      },
+      {
+        "type": "keydown",
+        "ms": 4687,
+        "trusted": true,
+        "key": "ArrowRight"
+      },
+      {
+        "type": "keyup",
+        "ms": 4720,
+        "trusted": true,
+        "key": "ArrowRight"
+      },
+      {
+        "type": "keydown",
+        "ms": 4783,
+        "trusted": true,
+        "key": "ArrowRight"
+      },
+      {
+        "type": "keyup",
+        "ms": 4818,
+        "trusted": true,
+        "key": "ArrowRight"
+      },
+      {
+        "type": "keydown",
+        "ms": 4881,
+        "trusted": true,
+        "key": "ArrowRight"
+      },
+      {
+        "type": "keyup",
+        "ms": 4917,
+        "trusted": true,
+        "key": "ArrowRight"
+      },
+      {
+        "type": "keydown",
+        "ms": 4984,
+        "trusted": true,
+        "key": "ArrowRight"
+      },
+      {
+        "type": "keyup",
+        "ms": 5021,
+        "trusted": true,
+        "key": "ArrowRight"
+      },
+      {
+        "type": "keydown",
+        "ms": 5086,
+        "trusted": true,
+        "key": "ArrowRight"
+      },
+      {
+        "type": "keyup",
+        "ms": 5119,
+        "trusted": true,
+        "key": "ArrowRight"
+      },
+      {
+        "type": "keydown",
+        "ms": 5425,
+        "trusted": true,
+        "key": "Space"
+      },
+      {
+        "type": "keyup",
+        "ms": 6068,
+        "trusted": true,
+        "key": "Space"
+      },
+      {
+        "type": "keydown",
+        "ms": 16337,
+        "trusted": true,
+        "key": "Enter"
+      },
+      {
+        "type": "keyup",
+        "ms": 16425,
+        "trusted": true,
+        "key": "Enter"
+      },
+      {
+        "type": "keydown",
+        "ms": 16803,
+        "trusted": true,
+        "key": "ArrowLeft"
+      },
+      {
+        "type": "keyup",
+        "ms": 16896,
+        "trusted": true,
+        "key": "ArrowLeft"
+      },
+      {
+        "type": "keydown",
+        "ms": 17087,
+        "trusted": true,
+        "key": "ArrowLeft"
+      },
+      {
+        "type": "keyup",
+        "ms": 17174,
+        "trusted": true,
+        "key": "ArrowLeft"
+      },
+      {
+        "type": "keydown",
+        "ms": 17350,
+        "trusted": true,
+        "key": "ArrowLeft"
+      },
+      {
+        "type": "keyup",
+        "ms": 17435,
+        "trusted": true,
+        "key": "ArrowLeft"
+      },
+      {
+        "type": "keydown",
+        "ms": 17540,
+        "trusted": true,
+        "key": "ArrowLeft"
+      },
+      {
+        "type": "keyup",
+        "ms": 17541,
+        "trusted": true,
+        "key": "ArrowLeft"
+      },
+      {
+        "type": "keydown",
+        "ms": 17702,
+        "trusted": true,
+        "key": "ArrowLeft"
+      },
+      {
+        "type": "keyup",
+        "ms": 17795,
+        "trusted": true,
+        "key": "ArrowLeft"
+      },
+      {
+        "type": "keydown",
+        "ms": 17957,
+        "trusted": true,
+        "key": "ArrowLeft"
+      },
+      {
+        "type": "keyup",
+        "ms": 18033,
+        "trusted": true,
+        "key": "ArrowLeft"
+      },
+      {
+        "type": "keydown",
+        "ms": 18215,
+        "trusted": true,
+        "key": "ArrowLeft"
+      },
+      {
+        "type": "keyup",
+        "ms": 18317,
+        "trusted": true,
+        "key": "ArrowLeft"
+      },
+      {
+        "type": "keydown",
+        "ms": 18428,
+        "trusted": true,
+        "key": "ArrowLeft"
+      },
+      {
+        "type": "keyup",
+        "ms": 18429,
+        "trusted": true,
+        "key": "ArrowLeft"
+      },
+      {
+        "type": "keydown",
+        "ms": 18432,
+        "trusted": true,
+        "key": "ArrowLeft"
+      },
+      {
+        "type": "keyup",
+        "ms": 18438,
+        "trusted": true,
+        "key": "ArrowLeft"
+      },
+      {
+        "type": "keydown",
+        "ms": 18442,
+        "trusted": true,
+        "key": "ArrowLeft"
+      },
+      {
+        "type": "keyup",
+        "ms": 18539,
+        "trusted": true,
+        "key": "ArrowLeft"
+      },
+      {
+        "type": "keydown",
+        "ms": 18648,
+        "trusted": true,
+        "key": "ArrowLeft"
+      },
+      {
+        "type": "keyup",
+        "ms": 18649,
+        "trusted": true,
+        "key": "ArrowLeft"
+      },
+      {
+        "type": "keydown",
+        "ms": 18651,
+        "trusted": true,
+        "key": "ArrowLeft"
+      },
+      {
+        "type": "keyup",
+        "ms": 18652,
+        "trusted": true,
+        "key": "ArrowLeft"
+      },
+      {
+        "type": "keydown",
+        "ms": 18657,
+        "trusted": true,
+        "key": "ArrowLeft"
+      },
+      {
+        "type": "keyup",
+        "ms": 18750,
+        "trusted": true,
+        "key": "ArrowLeft"
+      },
+      {
+        "type": "keydown",
+        "ms": 18936,
+        "trusted": true,
+        "key": "ArrowLeft"
+      },
+      {
+        "type": "keyup",
+        "ms": 19015,
+        "trusted": true,
+        "key": "ArrowLeft"
+      },
+      {
+        "type": "keydown",
+        "ms": 19198,
+        "trusted": true,
+        "key": "ArrowLeft"
+      },
+      {
+        "type": "keyup",
+        "ms": 19292,
+        "trusted": true,
+        "key": "ArrowLeft"
+      },
+      {
+        "type": "keydown",
+        "ms": 19676,
+        "trusted": true,
+        "key": "Space"
+      },
+      {
+        "type": "keyup",
+        "ms": 20477,
+        "trusted": true,
+        "key": "Space"
+      }
+    ]
+  },
+  "splitAfter": {
+    "type": "Separate uncredited browser diagnostic",
+    "sha256": "437939fc63e09069372a83600d38333ea98ebced1939faa9d020d34c825c612c",
+    "observations": [
+      {
+        "visible": "Flower A ⇄ Switch",
+        "shortcut": false,
+        "second": false
+      },
+      {
+        "visible": "Flower B · Shortcut ⇄",
+        "shortcut": true,
+        "second": true
+      }
+    ],
+    "flights": [
+      {
+        "shortcut": false,
+        "course": 18,
+        "hop": 0,
+        "branch": 0,
+        "title": "Wishbone",
+        "garden": "Split Blooms",
+        "angle": -15,
+        "power": 1,
+        "flightMs": 9983,
+        "samples": [
+          [
+            58,
+            0.564,
+            -0.151,
+            10.012
+          ],
+          [
+            517,
+            5.016,
+            -1.351,
+            10.11
+          ],
+          [
+            975,
+            9.513,
+            -2.569,
+            10.22
+          ],
+          [
+            1450,
+            14.23,
+            -3.844,
+            10.354
+          ],
+          [
+            1925,
+            19.019,
+            -5.122,
+            10.519
+          ],
+          [
+            2400,
+            23.904,
+            -6.383,
+            10.732
+          ],
+          [
+            2883,
+            29.015,
+            -7.609,
+            11.029
+          ],
+          [
+            3375,
+            34.43,
+            -8.696,
+            11.455
+          ],
+          [
+            3867,
+            40.132,
+            -9.34,
+            11.831
+          ],
+          [
+            4375,
+            46.021,
+            -9.053,
+            11.184
+          ],
+          [
+            4883,
+            51.303,
+            -8.042,
+            10.05
+          ],
+          [
+            5375,
+            55.91,
+            -6.901,
+            9.324
+          ],
+          [
+            5858,
+            60.151,
+            -5.783,
+            8.863
+          ],
+          [
+            6342,
+            64.21,
+            -4.707,
+            8.536
+          ],
+          [
+            6842,
+            68.273,
+            -3.648,
+            8.276
+          ],
+          [
+            7317,
+            72.036,
+            -2.697,
+            8.074
+          ],
+          [
+            7808,
+            75.848,
+            -1.768,
+            7.894
+          ],
+          [
+            8275,
+            79.401,
+            -0.94,
+            7.742
+          ],
+          [
+            8767,
+            83.081,
+            -0.125,
+            7.596
+          ],
+          [
+            9217,
+            86.398,
+            0.569,
+            7.471
+          ],
+          [
+            9683,
+            89.79,
+            1.236,
+            7.348
+          ]
+        ],
+        "events": [
+          [
+            "enter",
+            2583
+          ],
+          [
+            "pollen",
+            4058
+          ],
+          [
+            "brake",
+            5692
+          ],
+          [
+            "bloom",
+            9983
+          ]
+        ]
+      },
+      {
+        "shortcut": true,
+        "course": 18,
+        "hop": 0,
+        "branch": 1,
+        "title": "Wishbone",
+        "garden": "Split Blooms",
+        "angle": 16,
+        "power": 1,
+        "flightMs": 9683,
+        "samples": [
+          [
+            58,
+            0.561,
+            0.161,
+            10.008
+          ],
+          [
+            542,
+            5.236,
+            1.478,
+            10.092
+          ],
+          [
+            1017,
+            9.885,
+            2.752,
+            10.208
+          ],
+          [
+            1517,
+            14.858,
+            4.074,
+            10.387
+          ],
+          [
+            1975,
+            19.522,
+            5.274,
+            10.638
+          ],
+          [
+            2442,
+            24.43,
+            6.48,
+            11.051
+          ],
+          [
+            2900,
+            29.517,
+            7.619,
+            11.747
+          ],
+          [
+            3350,
+            34.955,
+            8.548,
+            12.802
+          ],
+          [
+            3858,
+            41.68,
+            8.827,
+            13.458
+          ],
+          [
+            4358,
+            48.274,
+            8.104,
+            13.04
+          ],
+          [
+            4858,
+            54.558,
+            6.883,
+            12.602
+          ],
+          [
+            5325,
+            60.213,
+            5.543,
+            12.33
+          ],
+          [
+            5775,
+            65.538,
+            4.146,
+            12.152
+          ],
+          [
+            6242,
+            70.966,
+            2.619,
+            12.024
+          ],
+          [
+            6683,
+            76.038,
+            1.114,
+            11.936
+          ],
+          [
+            7142,
+            81.247,
+            -0.501,
+            11.869
+          ],
+          [
+            7592,
+            86.319,
+            -2.136,
+            11.819
+          ],
+          [
+            8050,
+            91.449,
+            -3.849,
+            11.781
+          ],
+          [
+            8508,
+            96.546,
+            -5.608,
+            11.753
+          ],
+          [
+            8958,
+            101.525,
+            -7.379,
+            11.733
+          ],
+          [
+            9417,
+            106.57,
+            -9.228,
+            11.718
+          ]
+        ],
+        "events": [
+          [
+            "enter",
+            2158
+          ],
+          [
+            "pollen",
+            3575
+          ],
+          [
+            "assist",
+            5050
+          ],
+          [
+            "bloom",
+            9683
+          ]
+        ]
+      }
+    ],
+    "events": [
+      {
+        "type": "keydown",
+        "ms": 584,
+        "trusted": true,
+        "key": "Enter"
+      },
+      {
+        "type": "keyup",
+        "ms": 1043,
+        "trusted": true,
+        "key": "Enter"
+      },
+      {
+        "type": "pointerdown",
+        "ms": 1496,
+        "trusted": true,
+        "x": 849,
+        "y": 46
+      },
+      {
+        "type": "pointerup",
+        "ms": 1496,
+        "trusted": true,
+        "x": 849,
+        "y": 46
+      },
+      {
+        "type": "pointerdown",
+        "ms": 1675,
+        "trusted": true,
+        "x": 480,
+        "y": 270
+      },
+      {
+        "type": "pointerup",
+        "ms": 1676,
+        "trusted": true,
+        "x": 480,
+        "y": 270
+      },
+      {
+        "type": "keydown",
+        "ms": 1682,
+        "trusted": true,
+        "key": "ArrowRight"
+      },
+      {
+        "type": "keyup",
+        "ms": 1683,
+        "trusted": true,
+        "key": "ArrowRight"
+      },
+      {
+        "type": "keydown",
+        "ms": 1684,
+        "trusted": true,
+        "key": "ArrowRight"
+      },
+      {
+        "type": "keyup",
+        "ms": 1685,
+        "trusted": true,
+        "key": "ArrowRight"
+      },
+      {
+        "type": "keydown",
+        "ms": 1686,
+        "trusted": true,
+        "key": "ArrowRight"
+      },
+      {
+        "type": "keyup",
+        "ms": 1687,
+        "trusted": true,
+        "key": "ArrowRight"
+      },
+      {
+        "type": "keydown",
+        "ms": 1688,
+        "trusted": true,
+        "key": "ArrowRight"
+      },
+      {
+        "type": "keyup",
+        "ms": 1876,
+        "trusted": true,
+        "key": "ArrowRight"
+      },
+      {
+        "type": "keydown",
+        "ms": 1942,
+        "trusted": true,
+        "key": "ArrowRight"
+      },
+      {
+        "type": "keyup",
+        "ms": 1975,
+        "trusted": true,
+        "key": "ArrowRight"
+      },
+      {
+        "type": "keydown",
+        "ms": 2038,
+        "trusted": true,
+        "key": "ArrowRight"
+      },
+      {
+        "type": "keyup",
+        "ms": 2071,
+        "trusted": true,
+        "key": "ArrowRight"
+      },
+      {
+        "type": "keydown",
+        "ms": 2139,
+        "trusted": true,
+        "key": "ArrowRight"
+      },
+      {
+        "type": "keyup",
+        "ms": 2173,
+        "trusted": true,
+        "key": "ArrowRight"
+      },
+      {
+        "type": "keydown",
+        "ms": 2238,
+        "trusted": true,
+        "key": "ArrowRight"
+      },
+      {
+        "type": "keyup",
+        "ms": 2270,
+        "trusted": true,
+        "key": "ArrowRight"
+      },
+      {
+        "type": "keydown",
+        "ms": 2333,
+        "trusted": true,
+        "key": "ArrowRight"
+      },
+      {
+        "type": "keyup",
+        "ms": 2366,
+        "trusted": true,
+        "key": "ArrowRight"
+      },
+      {
+        "type": "keydown",
+        "ms": 2429,
+        "trusted": true,
+        "key": "ArrowRight"
+      },
+      {
+        "type": "keyup",
+        "ms": 2462,
+        "trusted": true,
+        "key": "ArrowRight"
+      },
+      {
+        "type": "keydown",
+        "ms": 2536,
+        "trusted": true,
+        "key": "ArrowRight"
+      },
+      {
+        "type": "keyup",
+        "ms": 2570,
+        "trusted": true,
+        "key": "ArrowRight"
+      },
+      {
+        "type": "keydown",
+        "ms": 2634,
+        "trusted": true,
+        "key": "ArrowRight"
+      },
+      {
+        "type": "keyup",
+        "ms": 2666,
+        "trusted": true,
+        "key": "ArrowRight"
+      },
+      {
+        "type": "keydown",
+        "ms": 2728,
+        "trusted": true,
+        "key": "ArrowRight"
+      },
+      {
+        "type": "keyup",
+        "ms": 2761,
+        "trusted": true,
+        "key": "ArrowRight"
+      },
+      {
+        "type": "keydown",
+        "ms": 2826,
+        "trusted": true,
+        "key": "ArrowRight"
+      },
+      {
+        "type": "keyup",
+        "ms": 2859,
+        "trusted": true,
+        "key": "ArrowRight"
+      },
+      {
+        "type": "keydown",
+        "ms": 2924,
+        "trusted": true,
+        "key": "ArrowRight"
+      },
+      {
+        "type": "keyup",
+        "ms": 2956,
+        "trusted": true,
+        "key": "ArrowRight"
+      },
+      {
+        "type": "keydown",
+        "ms": 3020,
+        "trusted": true,
+        "key": "ArrowRight"
+      },
+      {
+        "type": "keyup",
+        "ms": 3052,
+        "trusted": true,
+        "key": "ArrowRight"
+      },
+      {
+        "type": "keydown",
+        "ms": 3338,
+        "trusted": true,
+        "key": "Space"
+      },
+      {
+        "type": "keyup",
+        "ms": 3981,
+        "trusted": true,
+        "key": "Space"
+      },
+      {
+        "type": "keydown",
+        "ms": 14067,
+        "trusted": true,
+        "key": "Enter"
+      },
+      {
+        "type": "keyup",
+        "ms": 14102,
+        "trusted": true,
+        "key": "Enter"
+      },
+      {
+        "type": "keydown",
+        "ms": 14230,
+        "trusted": true,
+        "key": "ArrowLeft"
+      },
+      {
+        "type": "keyup",
+        "ms": 14262,
+        "trusted": true,
+        "key": "ArrowLeft"
+      },
+      {
+        "type": "keydown",
+        "ms": 14327,
+        "trusted": true,
+        "key": "ArrowLeft"
+      },
+      {
+        "type": "keyup",
+        "ms": 14360,
+        "trusted": true,
+        "key": "ArrowLeft"
+      },
+      {
+        "type": "keydown",
+        "ms": 14424,
+        "trusted": true,
+        "key": "ArrowLeft"
+      },
+      {
+        "type": "keyup",
+        "ms": 14456,
+        "trusted": true,
+        "key": "ArrowLeft"
+      },
+      {
+        "type": "keydown",
+        "ms": 14521,
+        "trusted": true,
+        "key": "ArrowLeft"
+      },
+      {
+        "type": "keyup",
+        "ms": 14554,
+        "trusted": true,
+        "key": "ArrowLeft"
+      },
+      {
+        "type": "keydown",
+        "ms": 14619,
+        "trusted": true,
+        "key": "ArrowLeft"
+      },
+      {
+        "type": "keyup",
+        "ms": 14651,
+        "trusted": true,
+        "key": "ArrowLeft"
+      },
+      {
+        "type": "keydown",
+        "ms": 14716,
+        "trusted": true,
+        "key": "ArrowLeft"
+      },
+      {
+        "type": "keyup",
+        "ms": 14748,
+        "trusted": true,
+        "key": "ArrowLeft"
+      },
+      {
+        "type": "keydown",
+        "ms": 14812,
+        "trusted": true,
+        "key": "ArrowLeft"
+      },
+      {
+        "type": "keyup",
+        "ms": 14844,
+        "trusted": true,
+        "key": "ArrowLeft"
+      },
+      {
+        "type": "keydown",
+        "ms": 14907,
+        "trusted": true,
+        "key": "ArrowLeft"
+      },
+      {
+        "type": "keyup",
+        "ms": 14940,
+        "trusted": true,
+        "key": "ArrowLeft"
+      },
+      {
+        "type": "keydown",
+        "ms": 15005,
+        "trusted": true,
+        "key": "ArrowLeft"
+      },
+      {
+        "type": "keyup",
+        "ms": 15037,
+        "trusted": true,
+        "key": "ArrowLeft"
+      },
+      {
+        "type": "keydown",
+        "ms": 15102,
+        "trusted": true,
+        "key": "ArrowLeft"
+      },
+      {
+        "type": "keyup",
+        "ms": 15134,
+        "trusted": true,
+        "key": "ArrowLeft"
+      },
+      {
+        "type": "keydown",
+        "ms": 15198,
+        "trusted": true,
+        "key": "ArrowLeft"
+      },
+      {
+        "type": "keyup",
+        "ms": 15230,
+        "trusted": true,
+        "key": "ArrowLeft"
+      },
+      {
+        "type": "keydown",
+        "ms": 15294,
+        "trusted": true,
+        "key": "ArrowLeft"
+      },
+      {
+        "type": "keyup",
+        "ms": 15328,
+        "trusted": true,
+        "key": "ArrowLeft"
+      },
+      {
+        "type": "keydown",
+        "ms": 15395,
+        "trusted": true,
+        "key": "ArrowLeft"
+      },
+      {
+        "type": "keyup",
+        "ms": 15430,
+        "trusted": true,
+        "key": "ArrowLeft"
+      },
+      {
+        "type": "keydown",
+        "ms": 15501,
+        "trusted": true,
+        "key": "ArrowLeft"
+      },
+      {
+        "type": "keyup",
+        "ms": 15536,
+        "trusted": true,
+        "key": "ArrowLeft"
+      },
+      {
+        "type": "keydown",
+        "ms": 15602,
+        "trusted": true,
+        "key": "ArrowLeft"
+      },
+      {
+        "type": "keyup",
+        "ms": 15636,
+        "trusted": true,
+        "key": "ArrowLeft"
+      },
+      {
+        "type": "keydown",
+        "ms": 15954,
+        "trusted": true,
+        "key": "Space"
+      },
+      {
+        "type": "keyup",
+        "ms": 16582,
+        "trusted": true,
+        "key": "Space"
+      }
+    ]
+  },
+  "bonusBefore": {
+    "scope": "Separate uncredited browser diagnostic",
+    "workspaceSha256": "d8d10df4f49b6489c9e9475dba4b4265d6b3f21a6801c2ee3f10f7a0ba1be06b",
+    "phase": "bloom",
+    "course": 0,
+    "hop": 0,
+    "cue": {
+      "time": 2.5083333333333333,
+      "shown": "Space for pollen",
+      "key": "harvestWindow"
+    },
+    "sourceRecognized": false,
+    "clicked": false,
+    "bonus": 0,
+    "events": [
+      {
+        "type": "keydown",
+        "ms": 580,
+        "trusted": true,
+        "key": "Enter"
+      },
+      {
+        "type": "keyup",
+        "ms": 1031,
+        "trusted": true,
+        "key": "Enter"
+      },
+      {
+        "type": "keydown",
+        "ms": 1168,
+        "trusted": true,
+        "key": "Space"
+      },
+      {
+        "type": "keyup",
+        "ms": 1812,
+        "trusted": true,
+        "key": "Space"
+      },
+      {
+        "type": "keydown",
+        "ms": 3995,
+        "trusted": true,
+        "key": "KeyP"
+      },
+      {
+        "type": "keyup",
+        "ms": 3997,
+        "trusted": true,
+        "key": "KeyP"
+      },
+      {
+        "type": "keydown",
+        "ms": 3999,
+        "trusted": true,
+        "key": "KeyP"
+      },
+      {
+        "type": "keyup",
+        "ms": 4000,
+        "trusted": true,
+        "key": "KeyP"
+      }
+    ]
+  },
+  "bonusAfter": {
+    "scope": "Separate uncredited browser diagnostic",
+    "workspaceSha256": "d8d10df4f49b6489c9e9475dba4b4265d6b3f21a6801c2ee3f10f7a0ba1be06b",
+    "phase": "bloom",
+    "course": 0,
+    "hop": 0,
+    "cue": {
+      "time": 2.5,
+      "shown": "Space for pollen",
+      "key": "harvestWindow"
+    },
+    "sourceRecognized": true,
+    "clicked": true,
+    "bonus": 50,
+    "events": [
+      {
+        "type": "keydown",
+        "ms": 584,
+        "trusted": true,
+        "key": "Enter"
+      },
+      {
+        "type": "keyup",
+        "ms": 1060,
+        "trusted": true,
+        "key": "Enter"
+      },
+      {
+        "type": "keydown",
+        "ms": 1198,
+        "trusted": true,
+        "key": "Space"
+      },
+      {
+        "type": "keyup",
+        "ms": 1845,
+        "trusted": true,
+        "key": "Space"
+      },
+      {
+        "type": "keydown",
+        "ms": 4039,
+        "trusted": true,
+        "key": "KeyP"
+      },
+      {
+        "type": "keyup",
+        "ms": 4041,
+        "trusted": true,
+        "key": "KeyP"
+      },
+      {
+        "type": "keydown",
+        "ms": 4045,
+        "trusted": true,
+        "key": "KeyP"
+      },
+      {
+        "type": "keyup",
+        "ms": 4046,
+        "trusted": true,
+        "key": "KeyP"
+      },
+      {
+        "type": "keydown",
+        "ms": 4556,
+        "trusted": true,
+        "key": "Space"
+      },
+      {
+        "type": "keyup",
+        "ms": 4589,
+        "trusted": true,
+        "key": "Space"
+      }
+    ]
+  },
+  "art": {
+    "sha256": "14ecda980500cec72aff175e73a98e237ea75ded9b6e9d3eb4434d217fc5fe48",
+    "mode": "Separate title page load check",
+    "loads": [
+      {
+        "blockedPng": false,
+        "resource": "assets/pilot.png",
+        "sha256": "1675fbb018f5d6dd1201ea2b47a052e56564a559d1ffe73e4f1f369e28aff56b",
+        "decodedImages": 2,
+        "errors": []
+      },
+      {
+        "blockedPng": true,
+        "resource": "pippa.svg",
+        "sha256": "12a0e674b72f1c1526159584b11b53e0d1118de5460a8826c5b9c6f7adc977c1",
+        "decodedImages": 2,
+        "errors": []
+      }
+    ]
+  },
+  "reset": {
+    "scope": "Separate uncredited browser diagnostic",
+    "sha256": "14ecda980500cec72aff175e73a98e237ea75ded9b6e9d3eb4434d217fc5fe48",
+    "frames": [
+      {
+        "tag": "miss",
+        "phase": "miss",
+        "course": 0,
+        "hop": 1,
+        "angle": 17,
+        "notice": "Out of reach",
+        "sha256": "08b2a0e4cea6ba0aeff8226979e54bba0d402d9c3be32a281f443b0adac4fc15"
+      },
+      {
+        "tag": "retry",
+        "phase": "aim",
+        "course": 0,
+        "hop": 1,
+        "angle": 17,
+        "notice": "Aim right → to 7° · Full charge",
+        "sha256": "630b04cd85fac3627306a8bcc902ced462f3b196a65782f4f4ea1033ac68e053"
+      }
+    ],
+    "events": [
+      {
+        "type": "keydown",
+        "ms": 580,
+        "trusted": true,
+        "key": "Enter"
+      },
+      {
+        "type": "keyup",
+        "ms": 1051,
+        "trusted": true,
+        "key": "Enter"
+      },
+      {
+        "type": "keydown",
+        "ms": 1173,
+        "trusted": true,
+        "key": "Space"
+      },
+      {
+        "type": "keyup",
+        "ms": 1842,
+        "trusted": true,
+        "key": "Space"
+      },
+      {
+        "type": "keydown",
+        "ms": 10608,
+        "trusted": true,
+        "key": "Enter"
+      },
+      {
+        "type": "keyup",
+        "ms": 10652,
+        "trusted": true,
+        "key": "Enter"
+      },
+      {
+        "type": "keydown",
+        "ms": 10806,
+        "trusted": true,
+        "key": "Space"
+      },
+      {
+        "type": "keyup",
+        "ms": 11471,
+        "trusted": true,
+        "key": "Space"
+      },
+      {
+        "type": "keydown",
+        "ms": 12672,
+        "trusted": true,
+        "key": "KeyP"
+      },
+      {
+        "type": "keyup",
+        "ms": 12674,
+        "trusted": true,
+        "key": "KeyP"
+      },
+      {
+        "type": "keydown",
+        "ms": 12676,
+        "trusted": true,
+        "key": "KeyP"
+      },
+      {
+        "type": "keyup",
+        "ms": 12677,
+        "trusted": true,
+        "key": "KeyP"
+      },
+      {
+        "type": "keydown",
+        "ms": 12679,
+        "trusted": true,
+        "key": "ArrowRight"
+      },
+      {
+        "type": "keyup",
+        "ms": 12961,
+        "trusted": true,
+        "key": "ArrowRight"
+      }
+    ]
+  },
+  "discarded": {
+    "scope": "Discarded first v3 timing attempt. Zero credit. Comparisons explain a race between the last held reading and keyup. Neither comparison is a replacement timing record.",
+    "sha256": "dc1e41659bdb5ba7fb2aaf132da6f3ccbb050043f526785a944538243ba96d82",
+    "startedAt": "2026-12-15T22:10:36.695Z",
+    "checkpointSha256": "5b20b03a3db41de242b1ff4f9fa3c07bc450ba3775a5f102f29be75edb954a63",
+    "flightsAtCheckpoint": 54,
+    "matchedSamplesBeforeFailure": 1089,
+    "failure": "Flight 54 moved off the recorded trajectory at 67 ms",
+    "original": {
+      "course": 8,
+      "hop": 5,
+      "garden": "Twinfruit",
+      "title": "Ribbon Knot",
+      "branch": 0,
+      "shortcut": false,
+      "angle": -21,
+      "power": 0.9998214287417275,
+      "releaseMs": 649517,
+      "finishMs": 660089,
+      "flightMs": 10442,
+      "outcome": "bloom",
+      "trustedLaunch": true,
+      "pauses": 0,
+      "peak": 14.027,
+      "events": [
+        [
+          "enter",
+          1600
+        ],
+        [
+          "pollen",
+          3500
+        ],
+        [
+          "assist",
+          5467
+        ],
+        [
+          "enter",
+          5700
+        ],
+        [
+          "assist",
+          7633
+        ],
+        [
+          "weave",
+          10442
+        ],
+        [
+          "bloom",
+          10442
+        ]
+      ],
+      "samples": [
+        [
+          67,
+          0.623,
+          -0.24,
+          10.026
+        ],
+        [
+          550,
+          5.179,
+          -2.035,
+          10.236
+        ],
+        [
+          1033,
+          9.811,
+          -3.937,
+          10.489
+        ],
+        [
+          1533,
+          14.701,
+          -6.041,
+          10.814
+        ],
+        [
+          2042,
+          19.799,
+          -8.364,
+          11.241
+        ],
+        [
+          2525,
+          24.786,
+          -10.815,
+          11.768
+        ],
+        [
+          3050,
+          30.354,
+          -13.884,
+          12.452
+        ],
+        [
+          3508,
+          35.25,
+          -17.054,
+          12.957
+        ],
+        [
+          3950,
+          39.831,
+          -20.571,
+          13.147
+        ],
+        [
+          4400,
+          44.258,
+          -24.494,
+          13.128
+        ],
+        [
+          4833,
+          48.326,
+          -28.458,
+          13.102
+        ],
+        [
+          5292,
+          52.522,
+          -32.772,
+          13.177
+        ],
+        [
+          5817,
+          57.344,
+          -37.819,
+          13.449
+        ],
+        [
+          6317,
+          62.15,
+          -42.668,
+          13.86
+        ],
+        [
+          6792,
+          67.08,
+          -47.12,
+          14.027
+        ],
+        [
+          7275,
+          72.368,
+          -51.253,
+          13.701
+        ],
+        [
+          7742,
+          77.499,
+          -54.902,
+          13.305
+        ],
+        [
+          8200,
+          82.475,
+          -58.306,
+          13.024
+        ],
+        [
+          8658,
+          87.381,
+          -61.623,
+          12.836
+        ],
+        [
+          9117,
+          92.23,
+          -64.9,
+          12.713
+        ],
+        [
+          9575,
+          97.031,
+          -68.166,
+          12.632
+        ],
+        [
+          10033,
+          101.794,
+          -71.435,
+          12.58
+        ]
+      ]
+    },
+    "tests": {
+      "asRecorded": {
+        "input": 0.9998214287417275,
+        "firstReading": [
+          0.6229491744760949,
+          -0.23986239684078328,
+          10.024562523875689
+        ],
+        "firstError": 0.001437476124310777,
+        "maxError": 0.02107542247004801,
+        "flightMs": 10442,
+        "outcome": "bloom",
+        "eventsMatch": true
+      },
+      "saturation": {
+        "input": 1,
+        "firstReading": [
+          0.6230603159145722,
+          -0.23990506052383154,
+          10.026348284255057
+        ],
+        "firstError": 0.00034828425505750715,
+        "maxError": 0.0004969208768321742,
+        "flightMs": 10442,
+        "outcome": "bloom",
+        "eventsMatch": true
+      }
+    }
+  },
+  "overLimit": {
+    "scope": "Discarded second timing attempt. Zero credit. All 72 flights replayed, but the first visible lock on course 12, hop 2 took longer than the 13,010 ms limit.",
+    "sha256": "dc1e41659bdb5ba7fb2aaf132da6f3ccbb050043f526785a944538243ba96d82",
+    "startedAt": "2026-12-15T22:23:47.554Z",
+    "checkpointSha256": "39d581ba23e79c61a2b26c0a51619e46e31d376932ee242efc14c475d8674836",
+    "flightsAtCheckpoint": 72,
+    "replaySamples": 1475,
+    "observed": {
+      "course": 11,
+      "hop": 1,
+      "garden": "Twinfruit",
+      "title": "Treble Clef",
+      "branch": 0,
+      "shortcut": false,
+      "angle": 26,
+      "power": 1,
+      "releaseMs": 821763,
+      "finishMs": 835609,
+      "flightMs": 13725,
+      "outcome": "bloom",
+      "trustedLaunch": true,
+      "pauses": 0,
+      "peak": 11.298,
+      "events": [
+        [
+          "enter",
+          6750
+        ],
+        [
+          "brake",
+          11625
+        ],
+        [
+          "bloom",
+          13725
+        ]
+      ],
+      "samples": [
+        [
+          58,
+          0.525,
+          0.255,
+          10.011
+        ],
+        [
+          542,
+          4.925,
+          2.327,
+          10.115
+        ],
+        [
+          1017,
+          9.345,
+          4.282,
+          10.236
+        ],
+        [
+          1508,
+          14.035,
+          6.202,
+          10.377
+        ],
+        [
+          1992,
+          18.769,
+          7.959,
+          10.519
+        ],
+        [
+          2467,
+          23.545,
+          9.529,
+          10.64
+        ],
+        [
+          2925,
+          28.255,
+          10.865,
+          10.72
+        ],
+        [
+          3367,
+          32.868,
+          11.971,
+          10.753
+        ],
+        [
+          3808,
+          37.527,
+          12.896,
+          10.753
+        ],
+        [
+          4258,
+          42.301,
+          13.665,
+          10.74
+        ],
+        [
+          4700,
+          47.004,
+          14.262,
+          10.73
+        ],
+        [
+          5150,
+          51.812,
+          14.724,
+          10.739
+        ],
+        [
+          5608,
+          56.73,
+          15.047,
+          10.775
+        ],
+        [
+          6083,
+          61.861,
+          15.22,
+          10.845
+        ],
+        [
+          6550,
+          66.944,
+          15.217,
+          10.942
+        ],
+        [
+          7042,
+          72.348,
+          14.996,
+          11.064
+        ],
+        [
+          7508,
+          77.519,
+          14.542,
+          11.179
+        ],
+        [
+          7983,
+          82.798,
+          13.79,
+          11.269
+        ],
+        [
+          8483,
+          88.323,
+          12.633,
+          11.298
+        ],
+        [
+          8983,
+          93.727,
+          11.053,
+          11.205
+        ],
+        [
+          9500,
+          99.04,
+          8.95,
+          10.876
+        ],
+        [
+          10025,
+          103.955,
+          6.393,
+          10.193
+        ],
+        [
+          10517,
+          108.006,
+          3.812,
+          9.361
+        ],
+        [
+          11033,
+          111.784,
+          1.127,
+          8.642
+        ],
+        [
+          11542,
+          115.213,
+          -1.419,
+          8.21
+        ],
+        [
+          12000,
+          118.169,
+          -3.656,
+          7.991
+        ],
+        [
+          12492,
+          121.254,
+          -6.031,
+          7.859
+        ],
+        [
+          12975,
+          124.225,
+          -8.367,
+          7.79
+        ],
+        [
+          13450,
+          127.099,
+          -10.682,
+          7.755
+        ]
+      ]
+    },
+    "limitMs": 13010
+  },
+  "dial": {
+    "type": "Separate uncredited browser diagnostic",
+    "sha256": "dc1e41659bdb5ba7fb2aaf132da6f3ccbb050043f526785a944538243ba96d82",
+    "observations": [
+      {
+        "visible": "✓ Hold · Flower locked",
+        "dial": [
+          {
+            "angle": -52,
+            "hint": "← Aim left",
+            "lock": false
+          },
+          {
+            "angle": -51,
+            "hint": "← Aim left",
+            "lock": false
+          },
+          {
+            "angle": -50,
+            "hint": "← Aim left",
+            "lock": false
+          },
+          {
+            "angle": -49,
+            "hint": "← Aim left",
+            "lock": false
+          },
+          {
+            "angle": -48,
+            "hint": "← Aim left",
+            "lock": false
+          },
+          {
+            "angle": -47,
+            "hint": "← Aim left",
+            "lock": false
+          },
+          {
+            "angle": -46,
+            "hint": "← Aim left",
+            "lock": false
+          },
+          {
+            "angle": -45,
+            "hint": "← Aim left",
+            "lock": false
+          },
+          {
+            "angle": -44,
+            "hint": "← Aim left",
+            "lock": false
+          },
+          {
+            "angle": -43,
+            "hint": "← Aim left",
+            "lock": false
+          },
+          {
+            "angle": -42,
+            "hint": "← Aim left",
+            "lock": false
+          },
+          {
+            "angle": -41,
+            "hint": "← Aim left",
+            "lock": false
+          },
+          {
+            "angle": -40,
+            "hint": "← Aim left",
+            "lock": false
+          },
+          {
+            "angle": -39,
+            "hint": "← Aim left",
+            "lock": false
+          },
+          {
+            "angle": -38,
+            "hint": "← Aim left",
+            "lock": false
+          },
+          {
+            "angle": -37,
+            "hint": "← Aim left",
+            "lock": false
+          },
+          {
+            "angle": -36,
+            "hint": "← Aim left",
+            "lock": false
+          },
+          {
+            "angle": -35,
+            "hint": "← Aim left",
+            "lock": false
+          },
+          {
+            "angle": -34,
+            "hint": "← Aim left",
+            "lock": false
+          },
+          {
+            "angle": -33,
+            "hint": "← Aim left",
+            "lock": false
+          },
+          {
+            "angle": -32,
+            "hint": "← Aim left",
+            "lock": false
+          },
+          {
+            "angle": -31,
+            "hint": "← Aim left",
+            "lock": false
+          },
+          {
+            "angle": -30,
+            "hint": "← Aim left",
+            "lock": false
+          },
+          {
+            "angle": -29,
+            "hint": "← Aim left",
+            "lock": false
+          },
+          {
+            "angle": -28,
+            "hint": "✓ Hold · Flower locked",
+            "lock": true
+          },
+          {
+            "angle": -27,
+            "hint": "Aim right →",
+            "lock": false
+          },
+          {
+            "angle": -28,
+            "hint": "✓ Hold · Flower locked",
+            "lock": true
+          }
+        ]
+      },
+      {
+        "visible": "✓ Hold · Flower locked",
+        "dial": [
+          {
+            "angle": 34,
+            "hint": "Aim right →",
+            "lock": false
+          },
+          {
+            "angle": 33,
+            "hint": "Aim right →",
+            "lock": false
+          },
+          {
+            "angle": 32,
+            "hint": "Aim right →",
+            "lock": false
+          },
+          {
+            "angle": 31,
+            "hint": "Aim right →",
+            "lock": false
+          },
+          {
+            "angle": 30,
+            "hint": "Aim right →",
+            "lock": false
+          },
+          {
+            "angle": 29,
+            "hint": "Aim right →",
+            "lock": false
+          },
+          {
+            "angle": 28,
+            "hint": "Aim right →",
+            "lock": false
+          },
+          {
+            "angle": 27,
+            "hint": "Aim right →",
+            "lock": false
+          },
+          {
+            "angle": 26,
+            "hint": "✓ Hold · Flower locked",
+            "lock": true
+          },
+          {
+            "angle": 25,
+            "hint": "✓ Hold · Flower locked",
+            "lock": true
+          },
+          {
+            "angle": 24,
+            "hint": "✓ Hold · Flower locked",
+            "lock": true
+          },
+          {
+            "angle": 23,
+            "hint": "Aim right →",
+            "lock": false
+          },
+          {
+            "angle": 22,
+            "hint": "Aim right →",
+            "lock": false
+          },
+          {
+            "angle": 21,
+            "hint": "Aim right →",
+            "lock": false
+          },
+          {
+            "angle": 20,
+            "hint": "Aim right →",
+            "lock": false
+          },
+          {
+            "angle": 19,
+            "hint": "Aim right →",
+            "lock": false
+          },
+          {
+            "angle": 18,
+            "hint": "Aim right →",
+            "lock": false
+          },
+          {
+            "angle": 17,
+            "hint": "Aim right →",
+            "lock": false
+          },
+          {
+            "angle": 16,
+            "hint": "Aim right →",
+            "lock": false
+          },
+          {
+            "angle": 15,
+            "hint": "Aim right →",
+            "lock": false
+          },
+          {
+            "angle": 14,
+            "hint": "Aim right →",
+            "lock": false
+          },
+          {
+            "angle": 13,
+            "hint": "Aim right →",
+            "lock": false
+          },
+          {
+            "angle": 12,
+            "hint": "Aim right →",
+            "lock": false
+          },
+          {
+            "angle": 11,
+            "hint": "Aim right →",
+            "lock": false
+          },
+          {
+            "angle": 10,
+            "hint": "Aim right →",
+            "lock": false
+          },
+          {
+            "angle": 9,
+            "hint": "✓ Hold · Flower locked",
+            "lock": true
+          },
+          {
+            "angle": 8,
+            "hint": "← Aim left",
+            "lock": false
+          },
+          {
+            "angle": 9,
+            "hint": "✓ Hold · Flower locked",
+            "lock": true
+          }
+        ]
+      }
+    ],
+    "flights": [
+      {
+        "shortcut": false,
+        "course": 11,
+        "hop": 0,
+        "branch": 0,
+        "title": "Treble Clef",
+        "garden": "Twinfruit",
+        "angle": -28,
+        "power": 1,
+        "flightMs": 10167,
+        "samples": [
+          [
+            67,
+            0.59,
+            -0.314,
+            10.039
+          ],
+          [
+            567,
+            5.088,
+            -2.718,
+            10.366
+          ],
+          [
+            1058,
+            9.665,
+            -5.168,
+            10.759
+          ],
+          [
+            1592,
+            14.864,
+            -7.914,
+            11.306
+          ],
+          [
+            2108,
+            20.237,
+            -10.624,
+            12.011
+          ],
+          [
+            2633,
+            26.201,
+            -13.292,
+            12.878
+          ],
+          [
+            3125,
+            32.336,
+            -15.392,
+            13.389
+          ],
+          [
+            3625,
+            38.839,
+            -16.847,
+            13.193
+          ],
+          [
+            4067,
+            44.526,
+            -17.698,
+            12.868
+          ],
+          [
+            4533,
+            50.437,
+            -18.383,
+            12.672
+          ],
+          [
+            5008,
+            56.418,
+            -18.97,
+            12.664
+          ],
+          [
+            5517,
+            62.878,
+            -19.505,
+            12.871
+          ],
+          [
+            5983,
+            68.956,
+            -19.848,
+            13.234
+          ],
+          [
+            6517,
+            76.114,
+            -19.84,
+            13.538
+          ],
+          [
+            7017,
+            82.811,
+            -19.269,
+            13.278
+          ],
+          [
+            7525,
+            89.365,
+            -18.304,
+            12.796
+          ],
+          [
+            8025,
+            95.563,
+            -17.209,
+            12.405
+          ],
+          [
+            8483,
+            101.087,
+            -16.175,
+            12.137
+          ],
+          [
+            8925,
+            106.308,
+            -15.186,
+            11.937
+          ],
+          [
+            9408,
+            111.936,
+            -14.132,
+            11.766
+          ],
+          [
+            9875,
+            117.305,
+            -13.15,
+            11.632
+          ]
+        ],
+        "events": [
+          [
+            "enter",
+            1100
+          ],
+          [
+            "pollen",
+            2992
+          ],
+          [
+            "assist",
+            4592
+          ],
+          [
+            "enter",
+            5133
+          ],
+          [
+            "assist",
+            7892
+          ],
+          [
+            "weave",
+            10167
+          ],
+          [
+            "bloom",
+            10167
+          ]
+        ]
+      },
+      {
+        "shortcut": false,
+        "course": 11,
+        "hop": 1,
+        "branch": 0,
+        "title": "Treble Clef",
+        "garden": "Twinfruit",
+        "angle": 9,
+        "power": 1,
+        "flightMs": 10258,
+        "samples": [
+          [
+            75,
+            0.742,
+            0.116,
+            10.023
+          ],
+          [
+            517,
+            5.155,
+            0.766,
+            10.18
+          ],
+          [
+            958,
+            9.657,
+            1.348,
+            10.377
+          ],
+          [
+            1450,
+            14.797,
+            1.902,
+            10.663
+          ],
+          [
+            1917,
+            19.838,
+            2.307,
+            11.023
+          ],
+          [
+            2408,
+            25.372,
+            2.543,
+            11.52
+          ],
+          [
+            2908,
+            31.279,
+            2.453,
+            12.11
+          ],
+          [
+            3408,
+            37.427,
+            1.83,
+            12.558
+          ],
+          [
+            3883,
+            43.307,
+            0.645,
+            12.658
+          ],
+          [
+            4317,
+            48.569,
+            -0.855,
+            12.593
+          ],
+          [
+            4792,
+            54.209,
+            -2.807,
+            12.556
+          ],
+          [
+            5242,
+            59.497,
+            -4.852,
+            12.674
+          ],
+          [
+            5675,
+            64.652,
+            -6.932,
+            13.021
+          ],
+          [
+            6117,
+            70.144,
+            -9.039,
+            13.633
+          ],
+          [
+            6625,
+            76.902,
+            -11.032,
+            13.918
+          ],
+          [
+            7133,
+            83.728,
+            -12.253,
+            13.32
+          ],
+          [
+            7617,
+            89.97,
+            -12.98,
+            12.723
+          ],
+          [
+            8117,
+            96.183,
+            -13.543,
+            12.264
+          ],
+          [
+            8608,
+            102.107,
+            -14.017,
+            11.931
+          ],
+          [
+            9117,
+            108.084,
+            -14.478,
+            11.668
+          ],
+          [
+            9617,
+            113.847,
+            -14.926,
+            11.466
+          ],
+          [
+            10092,
+            119.237,
+            -15.362,
+            11.311
+          ]
+        ],
+        "events": [
+          [
+            "enter",
+            1942
+          ],
+          [
+            "assist",
+            4783
+          ],
+          [
+            "enter",
+            4992
+          ],
+          [
+            "pollen",
+            6417
+          ],
+          [
+            "assist",
+            8383
+          ],
+          [
+            "weave",
+            10258
+          ],
+          [
+            "bloom",
+            10258
+          ]
+        ]
+      }
+    ],
+    "events": [
+      {
+        "type": "keydown",
+        "ms": 570,
+        "trusted": true,
+        "key": "Enter"
+      },
+      {
+        "type": "keyup",
+        "ms": 1021,
+        "trusted": true,
+        "key": "Enter"
+      },
+      {
+        "type": "pointerdown",
+        "ms": 1469,
+        "trusted": true,
+        "x": 849,
+        "y": 46
+      },
+      {
+        "type": "pointerup",
+        "ms": 1470,
+        "trusted": true,
+        "x": 849,
+        "y": 46
+      },
+      {
+        "type": "pointerdown",
+        "ms": 1641,
+        "trusted": true,
+        "x": 480,
+        "y": 270
+      },
+      {
+        "type": "pointerup",
+        "ms": 1641,
+        "trusted": true,
+        "x": 480,
+        "y": 270
+      },
+      {
+        "type": "keydown",
+        "ms": 1650,
+        "trusted": true,
+        "key": "ArrowLeft"
+      },
+      {
+        "type": "keyup",
+        "ms": 1651,
+        "trusted": true,
+        "key": "ArrowLeft"
+      },
+      {
+        "type": "keydown",
+        "ms": 1654,
+        "trusted": true,
+        "key": "ArrowLeft"
+      },
+      {
+        "type": "keyup",
+        "ms": 1863,
+        "trusted": true,
+        "key": "ArrowLeft"
+      },
+      {
+        "type": "keydown",
+        "ms": 1968,
+        "trusted": true,
+        "key": "ArrowLeft"
+      },
+      {
+        "type": "keyup",
+        "ms": 2003,
+        "trusted": true,
+        "key": "ArrowLeft"
+      },
+      {
+        "type": "keydown",
+        "ms": 2107,
+        "trusted": true,
+        "key": "ArrowLeft"
+      },
+      {
+        "type": "keyup",
+        "ms": 2142,
+        "trusted": true,
+        "key": "ArrowLeft"
+      },
+      {
+        "type": "keydown",
+        "ms": 2245,
+        "trusted": true,
+        "key": "ArrowLeft"
+      },
+      {
+        "type": "keyup",
+        "ms": 2281,
+        "trusted": true,
+        "key": "ArrowLeft"
+      },
+      {
+        "type": "keydown",
+        "ms": 2382,
+        "trusted": true,
+        "key": "ArrowLeft"
+      },
+      {
+        "type": "keyup",
+        "ms": 2417,
+        "trusted": true,
+        "key": "ArrowLeft"
+      },
+      {
+        "type": "keydown",
+        "ms": 2522,
+        "trusted": true,
+        "key": "ArrowLeft"
+      },
+      {
+        "type": "keyup",
+        "ms": 2557,
+        "trusted": true,
+        "key": "ArrowLeft"
+      },
+      {
+        "type": "keydown",
+        "ms": 2660,
+        "trusted": true,
+        "key": "ArrowLeft"
+      },
+      {
+        "type": "keyup",
+        "ms": 2695,
+        "trusted": true,
+        "key": "ArrowLeft"
+      },
+      {
+        "type": "keydown",
+        "ms": 2800,
+        "trusted": true,
+        "key": "ArrowLeft"
+      },
+      {
+        "type": "keyup",
+        "ms": 2836,
+        "trusted": true,
+        "key": "ArrowLeft"
+      },
+      {
+        "type": "keydown",
+        "ms": 2938,
+        "trusted": true,
+        "key": "ArrowLeft"
+      },
+      {
+        "type": "keyup",
+        "ms": 2974,
+        "trusted": true,
+        "key": "ArrowLeft"
+      },
+      {
+        "type": "keydown",
+        "ms": 3077,
+        "trusted": true,
+        "key": "ArrowLeft"
+      },
+      {
+        "type": "keyup",
+        "ms": 3113,
+        "trusted": true,
+        "key": "ArrowLeft"
+      },
+      {
+        "type": "keydown",
+        "ms": 3216,
+        "trusted": true,
+        "key": "ArrowLeft"
+      },
+      {
+        "type": "keyup",
+        "ms": 3252,
+        "trusted": true,
+        "key": "ArrowLeft"
+      },
+      {
+        "type": "keydown",
+        "ms": 3357,
+        "trusted": true,
+        "key": "ArrowLeft"
+      },
+      {
+        "type": "keyup",
+        "ms": 3391,
+        "trusted": true,
+        "key": "ArrowLeft"
+      },
+      {
+        "type": "keydown",
+        "ms": 3492,
+        "trusted": true,
+        "key": "ArrowLeft"
+      },
+      {
+        "type": "keyup",
+        "ms": 3527,
+        "trusted": true,
+        "key": "ArrowLeft"
+      },
+      {
+        "type": "keydown",
+        "ms": 3630,
+        "trusted": true,
+        "key": "ArrowLeft"
+      },
+      {
+        "type": "keyup",
+        "ms": 3665,
+        "trusted": true,
+        "key": "ArrowLeft"
+      },
+      {
+        "type": "keydown",
+        "ms": 3765,
+        "trusted": true,
+        "key": "ArrowLeft"
+      },
+      {
+        "type": "keyup",
+        "ms": 3800,
+        "trusted": true,
+        "key": "ArrowLeft"
+      },
+      {
+        "type": "keydown",
+        "ms": 3903,
+        "trusted": true,
+        "key": "ArrowLeft"
+      },
+      {
+        "type": "keyup",
+        "ms": 3938,
+        "trusted": true,
+        "key": "ArrowLeft"
+      },
+      {
+        "type": "keydown",
+        "ms": 4040,
+        "trusted": true,
+        "key": "ArrowLeft"
+      },
+      {
+        "type": "keyup",
+        "ms": 4075,
+        "trusted": true,
+        "key": "ArrowLeft"
+      },
+      {
+        "type": "keydown",
+        "ms": 4178,
+        "trusted": true,
+        "key": "ArrowLeft"
+      },
+      {
+        "type": "keyup",
+        "ms": 4213,
+        "trusted": true,
+        "key": "ArrowLeft"
+      },
+      {
+        "type": "keydown",
+        "ms": 4316,
+        "trusted": true,
+        "key": "ArrowLeft"
+      },
+      {
+        "type": "keyup",
+        "ms": 4350,
+        "trusted": true,
+        "key": "ArrowLeft"
+      },
+      {
+        "type": "keydown",
+        "ms": 4452,
+        "trusted": true,
+        "key": "ArrowLeft"
+      },
+      {
+        "type": "keyup",
+        "ms": 4487,
+        "trusted": true,
+        "key": "ArrowLeft"
+      },
+      {
+        "type": "keydown",
+        "ms": 4590,
+        "trusted": true,
+        "key": "ArrowLeft"
+      },
+      {
+        "type": "keyup",
+        "ms": 4625,
+        "trusted": true,
+        "key": "ArrowLeft"
+      },
+      {
+        "type": "keydown",
+        "ms": 4729,
+        "trusted": true,
+        "key": "ArrowLeft"
+      },
+      {
+        "type": "keyup",
+        "ms": 4765,
+        "trusted": true,
+        "key": "ArrowLeft"
+      },
+      {
+        "type": "keydown",
+        "ms": 4865,
+        "trusted": true,
+        "key": "ArrowLeft"
+      },
+      {
+        "type": "keyup",
+        "ms": 4900,
+        "trusted": true,
+        "key": "ArrowLeft"
+      },
+      {
+        "type": "keydown",
+        "ms": 5002,
+        "trusted": true,
+        "key": "ArrowLeft"
+      },
+      {
+        "type": "keyup",
+        "ms": 5036,
+        "trusted": true,
+        "key": "ArrowLeft"
+      },
+      {
+        "type": "keydown",
+        "ms": 5144,
+        "trusted": true,
+        "key": "ArrowRight"
+      },
+      {
+        "type": "keyup",
+        "ms": 5182,
+        "trusted": true,
+        "key": "ArrowRight"
+      },
+      {
+        "type": "keydown",
+        "ms": 5526,
+        "trusted": true,
+        "key": "Space"
+      },
+      {
+        "type": "keyup",
+        "ms": 6169,
+        "trusted": true,
+        "key": "Space"
+      },
+      {
+        "type": "keydown",
+        "ms": 16482,
+        "trusted": true,
+        "key": "Enter"
+      },
+      {
+        "type": "keyup",
+        "ms": 16527,
+        "trusted": true,
+        "key": "Enter"
+      },
+      {
+        "type": "keydown",
+        "ms": 16711,
+        "trusted": true,
+        "key": "ArrowRight"
+      },
+      {
+        "type": "keyup",
+        "ms": 16751,
+        "trusted": true,
+        "key": "ArrowRight"
+      },
+      {
+        "type": "keydown",
+        "ms": 16866,
+        "trusted": true,
+        "key": "ArrowRight"
+      },
+      {
+        "type": "keyup",
+        "ms": 16904,
+        "trusted": true,
+        "key": "ArrowRight"
+      },
+      {
+        "type": "keydown",
+        "ms": 17016,
+        "trusted": true,
+        "key": "ArrowRight"
+      },
+      {
+        "type": "keyup",
+        "ms": 17053,
+        "trusted": true,
+        "key": "ArrowRight"
+      },
+      {
+        "type": "keydown",
+        "ms": 17166,
+        "trusted": true,
+        "key": "ArrowRight"
+      },
+      {
+        "type": "keyup",
+        "ms": 17206,
+        "trusted": true,
+        "key": "ArrowRight"
+      },
+      {
+        "type": "keydown",
+        "ms": 17318,
+        "trusted": true,
+        "key": "ArrowRight"
+      },
+      {
+        "type": "keyup",
+        "ms": 17356,
+        "trusted": true,
+        "key": "ArrowRight"
+      },
+      {
+        "type": "keydown",
+        "ms": 17465,
+        "trusted": true,
+        "key": "ArrowRight"
+      },
+      {
+        "type": "keyup",
+        "ms": 17503,
+        "trusted": true,
+        "key": "ArrowRight"
+      },
+      {
+        "type": "keydown",
+        "ms": 17616,
+        "trusted": true,
+        "key": "ArrowRight"
+      },
+      {
+        "type": "keyup",
+        "ms": 17654,
+        "trusted": true,
+        "key": "ArrowRight"
+      },
+      {
+        "type": "keydown",
+        "ms": 17769,
+        "trusted": true,
+        "key": "ArrowRight"
+      },
+      {
+        "type": "keyup",
+        "ms": 17809,
+        "trusted": true,
+        "key": "ArrowRight"
+      },
+      {
+        "type": "keydown",
+        "ms": 17922,
+        "trusted": true,
+        "key": "ArrowRight"
+      },
+      {
+        "type": "keyup",
+        "ms": 17960,
+        "trusted": true,
+        "key": "ArrowRight"
+      },
+      {
+        "type": "keydown",
+        "ms": 18070,
+        "trusted": true,
+        "key": "ArrowRight"
+      },
+      {
+        "type": "keyup",
+        "ms": 18108,
+        "trusted": true,
+        "key": "ArrowRight"
+      },
+      {
+        "type": "keydown",
+        "ms": 18269,
+        "trusted": true,
+        "key": "ArrowRight"
+      },
+      {
+        "type": "keyup",
+        "ms": 18318,
+        "trusted": true,
+        "key": "ArrowRight"
+      },
+      {
+        "type": "keydown",
+        "ms": 18441,
+        "trusted": true,
+        "key": "ArrowRight"
+      },
+      {
+        "type": "keyup",
+        "ms": 18483,
+        "trusted": true,
+        "key": "ArrowRight"
+      },
+      {
+        "type": "keydown",
+        "ms": 18600,
+        "trusted": true,
+        "key": "ArrowRight"
+      },
+      {
+        "type": "keyup",
+        "ms": 18642,
+        "trusted": true,
+        "key": "ArrowRight"
+      },
+      {
+        "type": "keydown",
+        "ms": 18759,
+        "trusted": true,
+        "key": "ArrowRight"
+      },
+      {
+        "type": "keyup",
+        "ms": 18799,
+        "trusted": true,
+        "key": "ArrowRight"
+      },
+      {
+        "type": "keydown",
+        "ms": 18917,
+        "trusted": true,
+        "key": "ArrowRight"
+      },
+      {
+        "type": "keyup",
+        "ms": 18956,
+        "trusted": true,
+        "key": "ArrowRight"
+      },
+      {
+        "type": "keydown",
+        "ms": 19074,
+        "trusted": true,
+        "key": "ArrowRight"
+      },
+      {
+        "type": "keyup",
+        "ms": 19113,
+        "trusted": true,
+        "key": "ArrowRight"
+      },
+      {
+        "type": "keydown",
+        "ms": 19229,
+        "trusted": true,
+        "key": "ArrowRight"
+      },
+      {
+        "type": "keyup",
+        "ms": 19269,
+        "trusted": true,
+        "key": "ArrowRight"
+      },
+      {
+        "type": "keydown",
+        "ms": 19385,
+        "trusted": true,
+        "key": "ArrowRight"
+      },
+      {
+        "type": "keyup",
+        "ms": 19425,
+        "trusted": true,
+        "key": "ArrowRight"
+      },
+      {
+        "type": "keydown",
+        "ms": 19545,
+        "trusted": true,
+        "key": "ArrowRight"
+      },
+      {
+        "type": "keyup",
+        "ms": 19584,
+        "trusted": true,
+        "key": "ArrowRight"
+      },
+      {
+        "type": "keydown",
+        "ms": 19703,
+        "trusted": true,
+        "key": "ArrowRight"
+      },
+      {
+        "type": "keyup",
+        "ms": 19742,
+        "trusted": true,
+        "key": "ArrowRight"
+      },
+      {
+        "type": "keydown",
+        "ms": 19869,
+        "trusted": true,
+        "key": "ArrowRight"
+      },
+      {
+        "type": "keyup",
+        "ms": 19908,
+        "trusted": true,
+        "key": "ArrowRight"
+      },
+      {
+        "type": "keydown",
+        "ms": 20024,
+        "trusted": true,
+        "key": "ArrowRight"
+      },
+      {
+        "type": "keyup",
+        "ms": 20067,
+        "trusted": true,
+        "key": "ArrowRight"
+      },
+      {
+        "type": "keydown",
+        "ms": 20180,
+        "trusted": true,
+        "key": "ArrowRight"
+      },
+      {
+        "type": "keyup",
+        "ms": 20218,
+        "trusted": true,
+        "key": "ArrowRight"
+      },
+      {
+        "type": "keydown",
+        "ms": 20330,
+        "trusted": true,
+        "key": "ArrowRight"
+      },
+      {
+        "type": "keyup",
+        "ms": 20368,
+        "trusted": true,
+        "key": "ArrowRight"
+      },
+      {
+        "type": "keydown",
+        "ms": 20481,
+        "trusted": true,
+        "key": "ArrowRight"
+      },
+      {
+        "type": "keyup",
+        "ms": 20519,
+        "trusted": true,
+        "key": "ArrowRight"
+      },
+      {
+        "type": "keydown",
+        "ms": 20634,
+        "trusted": true,
+        "key": "ArrowRight"
+      },
+      {
+        "type": "keyup",
+        "ms": 20673,
+        "trusted": true,
+        "key": "ArrowRight"
+      },
+      {
+        "type": "keydown",
+        "ms": 20785,
+        "trusted": true,
+        "key": "ArrowLeft"
+      },
+      {
+        "type": "keyup",
+        "ms": 20824,
+        "trusted": true,
+        "key": "ArrowLeft"
+      },
+      {
+        "type": "keydown",
+        "ms": 21196,
+        "trusted": true,
+        "key": "Space"
+      },
+      {
+        "type": "keyup",
+        "ms": 21861,
+        "trusted": true,
+        "key": "Space"
+      }
+    ]
+  }
+}

@@ -114,6 +114,47 @@ async function checkPages(){
     }finally{await page.close()}
   }
 }
+async function retryEvidence(page){
+  const record=path=>JSON.parse(readFileSync(join(site,"hyperplane-proof",path),"utf8"));
+  const second=record("evidence/v2/gamer.json"),third=record("evidence/v3/gamer.json");
+  const trial=second.trials[1],retry=third.trials[1];
+  assert.equal(trial.outcome,"miss");
+  assert.equal(trial.controls.angle,17);
+  assert.equal(trial.recovery,undefined);
+  assert.equal(second.verdict,"revise");
+  assert.equal(third.verdict,"approve");
+  const diag=record("diagnostics.json").reset;
+  assert.equal(diag.sha256,second.sha256);
+  assert.equal(diag.frames[1].notice,"Aim right → to 7° · Full charge");
+  const extra=record("supplemental.json").retry;
+  assert.equal(extra.sha256,third.sha256);
+  assert.deepEqual(extra.frames.map(f=>[f.phase,f.angle]),[["miss",17],["aim",17],["aim",7],["bloom",7]]);
+  const frames=[
+    ["miss","evidence/v2/"+trial.frames.at(-1).path],
+    ["reset","reset-retry.jpg"],
+    ["advice","evidence/v3/"+retry.recovery.path],
+    ["bloom","supplemental/retry-result.jpg"]
+  ];
+  await page.goto(prefix+"workshop/");
+  for(const [width,height] of [[1366,850],[390,844],[320,640]]){
+    await page.setViewportSize({width,height});
+    for(const [id,path] of frames){
+      assert.equal(await page.locator("figure:visible").getAttribute("id"),id);
+      assert.equal(await page.locator("figure:visible img").getAttribute("src"),"../hyperplane-proof/"+path);
+      await scan(page,"retry demo "+id+" · "+width);
+      await page.locator("button.forward").click();
+    }
+  }
+  await page.setViewportSize({width:1366,height:850});
+  await page.locator("button.forward").press("ArrowLeft");
+  assert.equal(await page.locator("figure:visible").getAttribute("id"),"bloom");
+  await page.locator("button.back").click();
+  await page.reload();
+  assert.equal(await page.locator("figure:visible").getAttribute("id"),"advice");
+  await page.locator(".steps a").first().click();
+  assert(await page.locator("button.back").isDisabled());
+  console.log("Matched four frames to the separate fresh-pitch game and retry records.");
+}
 async function pilot(page){
   await page.goto(prefix+"pipeline/timing/");
   await page.waitForSelector("#run:enabled");
@@ -270,6 +311,7 @@ try{
   if(!skipInteractions){
     const checks=process.argv.includes("--game")?[]:[pilot,report,teachers,students];
     if(files.has("hyperplane/studio/index.html"))checks.push(orchard,launchGame);
+    if(files.has("workshop/index.html"))checks.push(retryEvidence);
     for(const check of checks){
       const page=await ctx.newPage();
       try{await check(page,prefix,files,scan,accessibility)}catch(err){error(check.name+" · "+err.message.slice(0,450))}

@@ -17,3 +17,7 @@ pipeline/study/heldout/*/*.csv text eol=lf
 pipeline/study/pilot/product/input/taxi_zones.csv -text whitespace=cr-at-eol
 pipeline/timing/engine/*.js -text -whitespace linguist-generated=true
 pipeline/timing/engine/notices.txt -text -whitespace linguist-generated=true
+
+# These frames of the game retain the exact bytes hashed by both reviewers.
+hyperplane-proof/evidence/v2/source/stage.mjs -text whitespace=-blank-at-eol
+hyperplane-proof/game/stage.mjs -text whitespace=-blank-at-eol
