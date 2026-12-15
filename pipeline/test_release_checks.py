@@ -149,6 +149,31 @@ def test_parquet_only_allows_named_contract_data_and_plain_metadata(tmp_path):
                 assert rc.screen_parquet(con, file, "data_quality_summary", set()) == 2
 
 
+def test_wrong_zone_representation_still_requires_a_known_public_location(tmp_path):
+    with duckdb.connect(config={"threads": 1}) as con:
+        for i, (zone, reason) in enumerate(
+            (
+                ("1::BIGINT", None),
+                ("266::BIGINT", "nonpublic"),
+                ("2::INTEGER", "nonpublic"),
+                ("1::DOUBLE", "unexpected text format"),
+                ("'1'::VARCHAR", "nonpublic"),
+            )
+        ):
+            path = tmp_path / f"route{i}.parquet"
+            con.execute(
+                f"COPY (SELECT {zone} pickup_zone, 3 pickup_hour, 10 trip_count, "
+                "50 total_revenue) TO ? (FORMAT PARQUET)",
+                [str(path)],
+            )
+            args = con, path, "hourly_zone_metrics", {"Newark Airport"}, {1}
+            if reason:
+                with pytest.raises(ValueError, match=reason):
+                    rc.screen_parquet(*args)
+            else:
+                assert rc.screen_parquet(*args) == 4
+
+
 def test_query_answers_limited_to_public_strings():
     query = {"columns": ["pickup_zone"], "rows": [["West Village"]], "rowCount": 1, "pass": True}
     snap = {"raw": 4096, "pass": True, "tables": {}, "queries": {"busiest_pickup_hours": query}}

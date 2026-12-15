@@ -23,6 +23,9 @@ pipeline/lesson/index.html
 pipeline/lesson/lesson.css
 pipeline/lesson/lesson.js
 pipeline/studio/index.html
+pipeline/studio/pairs.html
+pipeline/studio/pairs.css
+pipeline/studio/pairs.mjs
 pipeline/studio/common.mjs
 pipeline/studio/records.mjs
 pipeline/studio/study.css

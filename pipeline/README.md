@@ -10,6 +10,7 @@ From the repository root, run `python3 lab.py --open`. Start with **A skill from
 2. [Run the analyst queries](timing/index.html) in the original database from the 73.03-second December pilot. That pilot used the two standard skills on synthetic data. The [August record](examples/qwen-skill/evidence/provenance.json) used a different model, runtime, skill and fixture. Comparing the times cannot identify a cause.
 3. [Inspect the paired results](studio/index.html#results). Compare the guide with standard skills and the similarly sized general checklist. Open the underlying commands, dbt files and checks. Choose an event to annotate. Notes stay in your browser and can be exported as JSON.
 4. [See how the guide was written](studio/index.html#teaching). Follow any of its 27 citations. For the command-line error, look at lines 16 and 18 of Sol 01.
+5. [Try the handover check](studio/pairs.html). Switch between the original result and the independent rebuild for all 48 pairs. Select a month to inspect both projects, then compare the same file on a fresh repetition.
 
 ## What changes in the experiment
 

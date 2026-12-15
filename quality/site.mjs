@@ -166,6 +166,7 @@ async function teachers(page){
 async function students(page){
   const base=prefix+"pipeline/studio/";
   if(!files.has("pipeline/study/execution.json") && development)return;
+  await pairedChecks(page,base);
   await page.goto(base);
   await page.waitForSelector("#uptake:not([hidden])");
   for(const key of ["parse","ids","receipt"]){
@@ -207,6 +208,42 @@ async function students(page){
   await page.waitForSelector("#note-message:text('1 new notes imported.')");
   await page.locator("#notes-list button").click();await page.waitForSelector('.mine');
   console.log("Matched student work, rebuilt three queries from Parquets and round-tripped a note.");
+}
+async function pairedChecks(page,base) {
+  const {runs}=JSON.parse(readFileSync(join(site,"pipeline/study/results/runs.json"),"utf8"));
+  const source=new Map(runs.map(r=>[r.run_id,r.attempts[0]]));
+  await page.goto(base+"pairs.html");
+  await page.waitForSelector("#compare:visible");
+  const cells=page.locator("#cells button");
+  assert.equal(await cells.count(),48);
+  assert.match(await page.locator("#selection").innerText(),/Yellow .* Aug 2025 .* Run 1/);
+  assert.match(await page.locator("#result").innerText(),/only the guide passed/);
+  assert.match(await page.locator("#details a").last().getAttribute("href"),/condition=standard.*view=checks/);
+  for (const against of ["standard","general"]) {
+    await page.locator("#baseline").selectOption(against);
+    for (const rule of ["accepted","independent"]) {
+      await page.locator('[data-rule="'+rule+'"]').click();
+      const expected=[];
+      for (const service of ["green","yellow"])for(const rep of [1,2])for(let n=1;n<=12;n++){
+        const key=rep+"-"+service+"-2025-"+String(n).padStart(2,"0")+"-";
+        const a=source.get(key+"trace")[rule],b=source.get(key+against)[rule];
+        expected.push(a&&b?"both":a?"gain":b?"loss":"neither");
+      }
+      assert.deepEqual(await cells.evaluateAll(nodes=>nodes.map(n=>n.className)),expected);
+    }
+  }
+  await page.locator("#repeat").click();
+  await page.reload();await page.waitForSelector("#compare:visible");
+  assert.match(await page.locator("#selection").innerText(),/Run 2/);
+  assert.equal(await page.locator("#baseline").inputValue(),"general");
+  assert.equal(await page.locator('[data-rule="independent"]').getAttribute("aria-pressed"),"true");
+  await page.locator("#sample").click();
+  await page.keyboard.press("ArrowRight");
+  assert.match(await page.locator("#selection").innerText(),/Sep 2025/);
+  await page.setViewportSize({width:390,height:844});await page.keyboard.press("ArrowDown");
+  assert.match(await page.locator("#selection").innerText(),/Oct 2025/);
+  await page.setViewportSize({width:1366,height:850});
+  console.log("Matched each of 192 comparison squares to its two first-attempt receipts.");
 }
 try{
   if(!process.argv.includes("--interactions"))await checkPages();

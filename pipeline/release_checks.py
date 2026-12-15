@@ -57,12 +57,12 @@ def checked_file(base, name, expected):
     return path
 
 
-def zone_names(dataset):
+def zone_lookup(dataset):
     with (dataset / "taxi_zones.csv").open(newline="", encoding="utf-8") as file:
-        return {r["zone"] for r in csv.DictReader(file)}
+        return {int(r["location_id"]): r["zone"] for r in csv.DictReader(file)}
 
 
-def screen_parquet(con, path, table, zones):
+def screen_parquet(con, path, table, zones, zone_ids=frozenset()):
     """Allow only public zone strings, contract reasons, numbers and dates."""
     need(table in DEFS, "Unexpected table")
     key = table + " " + path.name[:12]
@@ -94,10 +94,20 @@ def screen_parquet(con, path, table, zones):
     )
     for col, dtype, *_ in schema:
         if col in TEXT:
-            need(dtype == "VARCHAR", key + " unexpected text format")
+            # A rejected submission exported the public location IDs in place of
+            # names. Preserve that mistake verbatim. Check every ID against the
+            # frozen lookup, without broadening the grade or accepting free text.
+            is_id = col != "reason" and dtype in ("INTEGER", "BIGINT", "SMALLINT")
+            need(dtype == "VARCHAR" or is_id, key + " unexpected text format")
             # col came from TEXT, never from untrusted SQL.
             rows = con.execute(f'SELECT DISTINCT "{col}" FROM read_parquet(?)', [quoted]).fetchall()
-            allowed = set(CONTRACT["quarantineReasonPrecedence"]) if col == "reason" else zones
+            allowed = (
+                set(CONTRACT["quarantineReasonPrecedence"])
+                if col == "reason"
+                else zone_ids
+                if is_id
+                else zones
+            )
             need(all(v is None or v in allowed for (v,) in rows), key + " nonpublic text")
         elif col in ("pickup_at", "dropoff_at", "service_date"):
             need(
@@ -314,7 +324,8 @@ def check_objects(con, base, inventory, runs, complete):
     expected = {"runs.json", "index.json"}
     if complete:
         expected.update(["summary.json", "markers.json"])
-    zones = zone_names(STUDY / "heldout/green-2025-01")
+    lookup = zone_lookup(STUDY / "heldout/green-2025-01")
+    zones = set(lookup.values())
     counts = dict(commands=0, attempts=0, exports=0, uniqueObjects=0)
     bundle = rebuild.Bundle(base)
     for record in runs:
@@ -335,7 +346,7 @@ def check_objects(con, base, inventory, runs, complete):
                 need(inventory.get(path) == sha, "Object digest mismatch")
                 table = Path(rel).stem
                 if sha not in seen:
-                    screen_parquet(con, base / path, table, zones)
+                    screen_parquet(con, base / path, table, zones, lookup.keys())
                     seen[sha] = table
                 need(seen[sha] == table, "One object used for unlike schemas")
                 counts["exports"] += 1
