@@ -1,0 +1,72 @@
+{
+  "runId": "20261215-204044.288-node-workflow-2ce6dd84361b658c",
+  "state": "passed",
+  "startedAt": "2026-12-15T20:40:44.410065Z",
+  "endedAt": "2026-12-15T20:41:33.915853Z",
+  "durationMs": 49505,
+  "workflowName": "A fresh pitch · The Gravity Orchard",
+  "runNumber": 1,
+  "runtime": "codex-sdk",
+  "workflow": "node-workflow",
+  "model": "gpt-6.3-astra",
+  "runtimeFingerprint": "4bb30dfa7d21bb4c6dd843488029b1e194384101d7d9a6436a78de3e5a876c4d",
+  "phase": "passed",
+  "passed": true,
+  "attempts": 3,
+  "definitionFingerprint": "a21ae41eb256772013ca195bafc75556da3584c97bd3e7f0efeb829fb5194495",
+  "nodes": [
+    {
+      "id": "pitch",
+      "title": "Invent an original slingshot game",
+      "phase": "passed",
+      "document": {
+        "path": "pitch.md",
+        "bytes": 3351,
+        "sha256": "00a58ab0e6c017a7e4bc8771b80be037bbd7852573915681678807b88007f709"
+      },
+      "attempts": 1,
+      "conversation": "44a04691958dd970c6b33d7b20f425663ae9c2ef8f2140eaf5c946301dd5ce51"
+    },
+    {
+      "id": "designer",
+      "title": "Designer · test the mechanics",
+      "phase": "passed",
+      "document": {
+        "path": "designer.md",
+        "bytes": 2765,
+        "sha256": "3dc31b4ab1d63d870b068dd44e9775b57d594ed3828467990389ae24e6c98ebd"
+      },
+      "findings": [
+        "CONFIRMED — I would prototype this. The gravity loop is coherent. “Every fruit moon moves along a visible orbit and continuously pulls on the pod.” Launch angle, charge and release timing give players meaningful control over a changing trajectory.",
+        "CONFIRMED — Feedback supports deliberate correction. “Ghost outlines mark future moon positions” and “the destination’s petals spread as your approach improves.” Two limited jet bursts give players a meaningful choice between correcting early and preserving control for landing.",
+        "CONFIRMED — Recovery supports experimentation. “An instant rewind returns you to launch with your previous path visible.” Players can compare attempts, and a missed blossom can sometimes be approached again without restarting.",
+        "CONFIRMED — Mastery extends beyond successful delivery. Violet pollen rewards dangerous close passes, while Needle Weave requires “two distinct gravity assists on opposite bends without firing either jet.” These rewards encourage increasingly precise routes.",
+        "CONFIRMED — Progression introduces distinct problems. Paired cherries demand alternating assists, syrup currents change speed, and Split Blooms makes delivery order consequential because “The first bloom changes the second launch position.” Starfall combines earlier challenges.",
+        "CONFIRMED — The concept has a recognizable identity. Moving fruit moons, pollination through high-speed flight and the turquoise thread marking successful Needle Weaves connect the orchard theme to player actions. The combination is distinctive enough to justify a prototype.",
+        "CAVEAT — The biggest design risk is whether players can distinguish a timing error from an angle or charge error. “Hold to squeeze the seedpod’s spring” couples charging to the moving moons’ orbital phase. The pitch leaves unclear whether players can hold a chosen charge while waiting for alignment. In a playable build, give five first-time players a moving catch, ask each to explain their first miss and predict a correction, then observe three retries without coaching. Look for at least four to correctly predict and deliberately reduce their miss distance. Record charge, release phase, angle and jet use to identify what actually improved each attempt.",
+        "CAVEAT — This is a concept review only. The pitch calls its 6–10-second flight duration an “unverified flight-duration target.” No gameplay, campaign duration, independent playtest results or audience reach were established."
+      ],
+      "conversation": "b17874219195b364806d9d6ebaab4073b907090bcc68f60ae3c1661a8a219191"
+    },
+    {
+      "id": "gamer",
+      "title": "Gamer · test the hook",
+      "phase": "passed",
+      "document": {
+        "path": "gamer.md",
+        "bytes": 1680,
+        "sha256": "a1fcd0b368de6178f65e48b025cea22c092aed4dc3d474292f11e75cff4ffc3d"
+      },
+      "findings": [
+        "CONFIRMED — I want a prototype. The opening promises an immediate payoff as gravity “whips her beneath the peach, through a ribbon of golden pollen and into a waiting blossom.” That sounds fast, distinctive and satisfying.",
+        "CONFIRMED — The launch controls are easy to grasp. “Tap the arrows or drag to aim. Hold to squeeze the seedpod’s spring.” The dotted trajectory gives me something useful to read before releasing.",
+        "CONFIRMED — There’s a genuine skill decision. Rare violet pollen “doubles delivery points” near a collision hazard, while Needle Weave rewards opposite bends “without firing either jet.” I want to try threading the paired cherries, collecting violet pollen and landing without spending a burst.",
+        "CONFIRMED — Mistakes should be tolerable. “An instant rewind returns you to launch with your previous path visible.” I can immediately adjust my aim instead of waiting through a restart.",
+        "CONFIRMED — “Personal-best ghost trails” and the 750-point Needle Weave bonus give me a reason to replay a successful flight and chase a cleaner curve.",
+        "CAVEAT — My biggest worry is whether I can read a miss at speed. “Every fruit moon moves along a visible orbit and continuously pulls on the pod.” With several moving moons and a banking camera, I might struggle to tell which adjustment would help. The pitch proposes useful visual cues, but their effectiveness remains untested."
+      ],
+      "conversation": "26e5cb6c619e637836b4973c0e1a31bb6e1d735c8b83c14df7d31e33eab19b94"
+    }
+  ],
+  "conversation": "26e5cb6c619e637836b4973c0e1a31bb6e1d735c8b83c14df7d31e33eab19b94"
+}

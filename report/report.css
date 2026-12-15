@@ -42,6 +42,8 @@ figcaption,.aside figcaption a{font:400 14px/1.55 -apple-system,BlinkMacSystemFo
 .choices button:hover{border-color:var(--teal);text-decoration:underline;text-underline-offset:3px}
 .state{border-top:1px solid #b1c9bf}
 .state+.state:not([hidden]){margin-top:18px}
+.state.cue{border:0}
+.cue img{width:100%;height:auto;display:block;border-radius:6px;margin-top:12px}
 .rebuild{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:center;min-height:84px;font:550 16px/1.5 var(--mono);color:#0a5b4f}
 .rebuild span{font-size:25px}
 .rebuild div:last-child{text-align:right}

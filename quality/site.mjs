@@ -6,6 +6,7 @@ import { existsSync, readFileSync, statSync } from "node:fs";
 import { createRequire } from "node:module";
 import { join, extname } from "node:path";
 import { launch, root } from "./browser.mjs";
+import { orchard, launchGame } from "./orchard.mjs";
 
 const development=process.argv.includes("--development");
 const skipInteractions=process.argv.includes("--layouts");
@@ -127,7 +128,7 @@ async function pilot(page){
 }
 async function report(page){
   await page.goto(prefix+"report/");
-  for(const [id,fragment] of [["empty","taxi_zones"],["existing","3,898"],["own","176"],["expert","392"]]){
+  for(const [id,fragment] of [["empty","taxi_zones"],["existing","3,898"],["own","176"],["expert","392"],["aligned","left arrow agree"],["conflict","right arrow is lit"]]){
     await page.locator('[aria-controls="'+id+'"]').click();
     const shown=page.locator("#"+id);
     assert.ok(await shown.isVisible());
@@ -210,9 +211,11 @@ async function students(page){
 try{
   if(!process.argv.includes("--interactions"))await checkPages();
   if(!skipInteractions){
-    for(const check of [pilot,report,teachers,students]){
+    const checks=process.argv.includes("--game")?[]:[pilot,report,teachers,students];
+    if(files.has("hyperplane/studio/index.html"))checks.push(orchard,launchGame);
+    for(const check of checks){
       const page=await ctx.newPage();
-      try{await check(page)}catch(err){error(check.name+" · "+err.message.slice(0,450))}
+      try{await check(page,prefix,files,scan,accessibility)}catch(err){error(check.name+" · "+err.message.slice(0,450))}
       finally{await page.close()}
     }
   }

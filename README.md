@@ -45,7 +45,15 @@ The original 9B checkpoint and complete prediction files were unavailable. The S
 
 ### 3 · Watch a reviewer change a game
 
-[Try The Gravity Orchard](hyperplane/game/index.html). Launch Pippa Thrum toward an orbit and ask what you would change after a miss. [Open the workshop](hyperplane/studio/index.html) to follow the pitch, reviewer decisions, tickets, playtests and film. The designer and gamer are Codex personas. A forecast of 20 million players needs audience evidence independent of the two reviews.
+[Try The Gravity Orchard](hyperplane/game/index.html). Press Enter, hold Space until fully charged and release to launch Pippa Thrum. Use the arrows to aim or steer, R to retry and P to pause. [Open the workshop](hyperplane/studio/index.html) to follow the pitch, reviewer decisions, tickets and playtests. If the projection machine lacks WebGL, use the [96-second film](hyperplane/film/hyperplane.mp4) with [captions](hyperplane/film/hyperplane.vtt).
+
+Two installations took one approved Astra concept through four implementation tickets and two revisions apiece. An AI game designer and an avid gamer flew 48 trials. Both approved the final versions. A separate automated pilot cleared all 216 deliveries in each build, recording 34m 49s and 34m 11s of successful flight, rounded down.
+
+**Release is on hold.** The [audience model](hyperplane/docs/REACH.md) shows assumptions that could yield 20 million distinct players. No acquisition study or distribution agreement supports that result. The campaign tests also leave human playtime open.
+
+[Setup and controls](hyperplane/README.md) · [Run the workflow](hyperplane/docs/WORKFLOW.md) · [Tickets and intervention log](hyperplane/docs/EVIDENCE.md) · [Flight physics](hyperplane/docs/PHYSICS.md)
+
+From the project root, run `(cd hyperplane && ./lab test && ./lab verify)` with Node 22.23 or later to verify the recorded builds. A new live Board needs an isolated single-user machine and Codex access. It can execute jobs and expose a terminal on that machine.
 
 ## Read, verify or rebuild
 

@@ -1,0 +1,64 @@
+{
+  "at": "2026-12-15T20:03:57.036Z",
+  "lane": "20261215-193335.310-lane",
+  "tickets": [
+    {
+      "id": "20261215-195903.418-ticket",
+      "laneId": "20261215-193335.310-lane",
+      "title": "Refine flight after v1 playtests",
+      "status": "review",
+      "deps": [
+        "20261215-193335.328-ticket"
+      ],
+      "sdkRunId": "20261215-195903.483-ticket-a1e49297302a3b12",
+      "createdAt": "2026-12-15T19:59:03.418851Z",
+      "updatedAt": "2026-12-15T20:03:56.271311Z"
+    },
+    {
+      "id": "20261215-193335.315-ticket",
+      "laneId": "20261215-193335.310-lane",
+      "title": "Shape 30 courses with moving gravity wells",
+      "status": "done",
+      "deps": [],
+      "sdkRunId": "20261215-193335.412-ticket-45c7fcd9f314d976",
+      "createdAt": "2026-12-15T19:33:35.315593Z",
+      "updatedAt": "2026-12-15T19:38:27.251233Z"
+    },
+    {
+      "id": "20261215-193335.320-ticket",
+      "laneId": "20261215-193335.310-lane",
+      "title": "Rig Pippa and her bubble helmet",
+      "status": "done",
+      "deps": [
+        "20261215-193335.315-ticket"
+      ],
+      "sdkRunId": "20261215-193958.066-ticket-ec720474bc617c91",
+      "createdAt": "2026-12-15T19:33:35.320557Z",
+      "updatedAt": "2026-12-15T19:43:57.785258Z"
+    },
+    {
+      "id": "20261215-193335.324-ticket",
+      "laneId": "20261215-193335.310-lane",
+      "title": "Light the orchard and trace the flight path",
+      "status": "done",
+      "deps": [
+        "20261215-193335.320-ticket"
+      ],
+      "sdkRunId": "20261215-194357.851-ticket-673dc8a0a3c3e1b2",
+      "createdAt": "2026-12-15T19:33:35.324651Z",
+      "updatedAt": "2026-12-15T19:48:51.245415Z"
+    },
+    {
+      "id": "20261215-193335.328-ticket",
+      "laneId": "20261215-193335.310-lane",
+      "title": "Wire up touch, keyboard and campaign progress",
+      "status": "done",
+      "deps": [
+        "20261215-193335.324-ticket"
+      ],
+      "sdkRunId": "20261215-194851.314-ticket-b9b466618df454fd",
+      "createdAt": "2026-12-15T19:33:35.328671Z",
+      "updatedAt": "2026-12-15T19:53:31.017821Z"
+    }
+  ]
+}

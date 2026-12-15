@@ -133,9 +133,34 @@ does not exist!</code></pre>
 <h2>Why did that shot miss?</h2>
 <p>I wanted to try a game where a tiny astronaut could borrow speed from a planet. I wanted both reviewers to try the game before signing off. So I gave two AI reviewers different jobs. A game designer would look for a skill the player could learn. An avid gamer would decide whether another attempt felt worthwhile.</p>
 <!--game-start-->
-<p>The workflow asks them to agree on the concept, play the build and turn objections into tickets. Each round tests the changed game.</p>
+<p>I gave a low-effort GPT-6.3 Astra run the job of inventing a game. It came back with <a href="../hyperplane/evidence/concept/pitch.md">a garden in free fall</a>. A blue hedgehog named Pippa Thrum would use moving moons to gain speed and pollinate a blossom. Both reviewers had to agree before Hyperplane could put the first four jobs on <a href="../hyperplane/studio/#board">the Board</a>.</p>
+<h3>One pair of votes could change the build</h3>
+<p>The gamer liked the first version. The designer saw a route that appeared to fly through a moon. A new ticket asked for the moon’s predicted position at the closest pass. The second version fixed that. Then the designer tried course 25.</p>
+<figure class="aside interactive" data-toggle>
+<span class="flag">Falling Apples &nbsp; / &nbsp; Which arrow would you press?</span>
+<div class="choices" role="group" aria-label="Compare the steering cue across two playtests" hidden>
+<button type="button" aria-pressed="true" aria-controls="conflict">Before the ticket</button>
+<button type="button" aria-pressed="false" aria-controls="aligned">After the fix</button>
+</div>
+<div class="answers" aria-live="polite">
+<div id="conflict" class="state cue">
+<img src="../hyperplane/evidence/v2/frames/designer-4-aim.jpg" width="1152" height="648" alt="The game asks the player to aim left while the right arrow glows orange.">
+<p>The prompt says left. The right arrow is lit. Which part of the interface should I trust?</p></div>
+<div id="aligned" class="state cue">
+<img src="../hyperplane/evidence/v3/frames/designer-4-aim.jpg" width="1152" height="648" alt="The left arrow is highlighted to match the instruction to aim left.">
+<p>The prompt and the left arrow agree. The two reviewers tried the revised game and both approved it for the demo.</p></div></div>
+<figcaption>Frames from the designer’s two playtests. Across a separate sequence of course selections and retries, the cue disagreed with the highlight <a href="../hyperplane/evidence/original/cue-v2.json">five times before</a> and <a href="../hyperplane/evidence/original/cue-v3.json">zero times after</a>.</figcaption>
+</figure>
+<p>I wanted to know whether a fresh implementation would produce the same objections. We took the approved pitch and portrait to a clean installation. This time the designer approved the first version and the gamer asked for a clearer aim dial. We ended up with six Board tickets per installation and three versions of each game.</p>
+<details><summary>Who actually played, and who intervened?</summary>
+<p>Each critic chose launch and steering inputs in its own browser, with pauses to inspect frames. Across six candidates they flew 48 trials. We supervised the two implementations. The first motion ticket needed manual approval after seven tests, and the team adjusted briefs, requeued one interrupted job and fixed packaging. <a href="../hyperplane/docs/EVIDENCE.md">Read the intervention log.</a></p>
+</details>
+<h3>Why I held the release</h3>
+<p>A separate automated pilot completed all 216 deliveries in each game. We counted only successful active flight. The first route took 34 minutes 49 seconds and the second took 34 minutes 11 seconds, rounded down. You can <a href="../hyperplane/studio/#duration">replay the recorded paths</a>. We still don’t know how long a person would want to keep playing.</p>
+<p>The audience target was 20 million different people launching Pippa in year one. <a href="https://developers.poki.com/">Poki reports 100 million monthly players</a> across its platform. Suppose 25% saw our game each month, 16% of those people clicked and 80% of those who clicked launched Pippa. If half of each later month’s players were new, that would give us 20.8 million distinct players. Drop exposure to 20% and the estimate falls to 16.64 million.</p>
+<p>We have no placement agreement or observations of those rates for this game. The check stayed closed in both runs. <a href="../hyperplane/studio/#reach">Try your own assumptions</a> or <a href="../hyperplane/studio/#decision">read the decision</a>.</p>
 <!--game-end-->
-<div class="chapter-link"><a href="../hyperplane/studio/">Follow the tickets <span aria-hidden="true">→</span></a><a href="../hyperplane/game/">Play The Gravity Orchard</a></div>
+<div class="chapter-link"><a href="../hyperplane/studio/">Watch the walkthrough <span aria-hidden="true">→</span></a><a href="../hyperplane/studio/#board">Follow the tickets</a><a href="../hyperplane/game/">Play The Gravity Orchard</a></div>
 </section>
 <section class="afterword" id="next">
 <p class="kicker">What I’ll take back to the team</p>

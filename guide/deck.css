@@ -74,6 +74,10 @@ p.big{font:400 6.25cqw/1.05 var(--serif);letter-spacing:-.046em}
 #comparison h2,#workflow h2{margin-bottom:1.68cqw}
 #workflow .columns{margin-top:1.15cqw}
 #workflow .lead{margin-top:3.5cqw}
+#workflow .split{gap:3.6cqw}
+#workflow .ledger>div{padding-block:1.04cqw}
+#workflow .ledger p{font-size:1.59cqw}
+#play .wins p.big{font-variant-numeric:tabular-nums}
 article table{border-collapse:collapse;width:100%;text-align:left;font-variant-numeric:tabular-nums}
 article td,article th{padding:1.26cqw .65cqw;border-bottom:1px solid var(--line)}
 article td{color:var(--ink);font-size:1.85cqw}

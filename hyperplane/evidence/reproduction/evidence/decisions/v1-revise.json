@@ -1,0 +1,6 @@
+{
+  "at": "2026-12-15T20:23:17.324Z",
+  "name": "v1",
+  "action": "revise",
+  "reason": "designer · Show a brief steering direction cue when the projected flight starts missing the flower, so players can learn how to recover. Make the dial’s target marker align visually with the direction named by the aiming hint. The left/right instructions and marker positions initially felt reversed.\ngamer · Make the aiming dial match the direction prompted by the arrow controls. Show which marker moves and where it needs to go so the first adjustment feels instinctive."
+}

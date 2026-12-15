@@ -1,0 +1,20 @@
+[
+  {
+    "phase": "packaging",
+    "state": "stopped",
+    "attempt": {
+      "name": "v2",
+      "sha256": "f7c96c9e38ae5577b1475d46d67418b10faefbda7aa19e5f1ea43140b4d9e474",
+      "capturedAt": "2026-12-15T20:26:45.423Z",
+      "laneId": "20261215-200330.107-lane",
+      "ticketRunIds": [
+        "20261215-200330.219-ticket-d7c92c5962036634",
+        "20261215-200729.147-ticket-e855bbd0afedda1b",
+        "20261215-201049.769-ticket-64dc25549a61304f",
+        "20261215-201539.428-ticket-c709872d6dc057c2",
+        "20261215-202317.420-ticket-aad18b2932e4dd33"
+      ]
+    },
+    "cause": "Failed to load resource: the server responded with a status of 404 (Not Found). This supervisor had loaded the old packaging module before the Three.js filename correction. Restarting it repackaged the same Board source under its actual import map name. No playtest had run on this artifact."
+  }
+]

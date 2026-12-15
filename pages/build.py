@@ -36,6 +36,18 @@ VIRTUAL = {
         "paired",
     },
     "distill/viewer/index.html": {"compare", "evidence", "skill", "notes"},
+    "hyperplane/studio/index.html": {
+        "home",
+        "brief",
+        "board",
+        "preview",
+        "controls",
+        "retest",
+        "duration",
+        "reach",
+        "decision",
+        "reset",
+    },
 }
 
 

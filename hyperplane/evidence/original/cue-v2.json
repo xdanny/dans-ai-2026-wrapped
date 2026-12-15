@@ -1,0 +1,323 @@
+{
+  "sha256": "800a1ba1322caefbcfef10e0015058ca8e7869034eee9b1144881166e23470cd",
+  "sequence": "Select practice courses 20 and 25 three times, press R after each.",
+  "browser": {
+    "browser": "Chromium 160.0.8195.19",
+    "viewport": {
+      "width": 1152,
+      "height": 648
+    },
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+  },
+  "samples": [
+    {
+      "ms": 2245,
+      "course": 1,
+      "angle": 0,
+      "hint": "hold",
+      "label": "✓ Flower in reach · Hold",
+      "colors": [
+        {
+          "text": "rgb(255, 245, 218)",
+          "background": "rgba(23, 19, 52, 0.65)"
+        },
+        {
+          "text": "rgb(255, 245, 218)",
+          "background": "rgba(23, 19, 52, 0.65)"
+        }
+      ]
+    },
+    {
+      "ms": 3922,
+      "course": 20,
+      "angle": 0,
+      "hint": "right",
+      "label": "Aim right →",
+      "colors": [
+        {
+          "text": "rgb(255, 245, 218)",
+          "background": "rgba(23, 19, 52, 0.65)"
+        },
+        {
+          "text": "rgb(255, 245, 218)",
+          "background": "rgba(23, 19, 52, 0.65)"
+        }
+      ]
+    },
+    {
+      "ms": 4064,
+      "course": 20,
+      "angle": 0,
+      "hint": "right",
+      "label": "Aim right →",
+      "colors": [
+        {
+          "text": "rgb(255, 245, 218)",
+          "background": "rgba(23, 19, 52, 0.65)"
+        },
+        {
+          "text": "rgb(255, 152, 61)",
+          "background": "rgba(23, 19, 52, 0.65)"
+        }
+      ]
+    },
+    {
+      "ms": 6520,
+      "course": 25,
+      "angle": 0,
+      "hint": "left",
+      "label": "Aim ← left",
+      "colors": [
+        {
+          "text": "rgb(255, 245, 218)",
+          "background": "rgba(23, 19, 52, 0.65)"
+        },
+        {
+          "text": "rgb(255, 152, 61)",
+          "background": "rgba(23, 19, 52, 0.65)"
+        }
+      ]
+    },
+    {
+      "ms": 6661,
+      "course": 25,
+      "angle": 0,
+      "hint": "left",
+      "label": "Aim ← left",
+      "colors": [
+        {
+          "text": "rgb(255, 152, 61)",
+          "background": "rgba(23, 19, 52, 0.65)"
+        },
+        {
+          "text": "rgb(255, 245, 218)",
+          "background": "rgba(23, 19, 52, 0.65)"
+        }
+      ]
+    },
+    {
+      "ms": 9040,
+      "course": 20,
+      "angle": 0,
+      "hint": "right",
+      "label": "Aim right →",
+      "colors": [
+        {
+          "text": "rgb(255, 152, 61)",
+          "background": "rgba(23, 19, 52, 0.65)"
+        },
+        {
+          "text": "rgb(255, 245, 218)",
+          "background": "rgba(23, 19, 52, 0.65)"
+        }
+      ]
+    },
+    {
+      "ms": 9193,
+      "course": 20,
+      "angle": 0,
+      "hint": "right",
+      "label": "Aim right →",
+      "colors": [
+        {
+          "text": "rgb(255, 245, 218)",
+          "background": "rgba(23, 19, 52, 0.65)"
+        },
+        {
+          "text": "rgb(255, 152, 61)",
+          "background": "rgba(23, 19, 52, 0.65)"
+        }
+      ]
+    },
+    {
+      "ms": 11419,
+      "course": 25,
+      "angle": 0,
+      "hint": "left",
+      "label": "Aim ← left",
+      "colors": [
+        {
+          "text": "rgb(255, 245, 218)",
+          "background": "rgba(23, 19, 52, 0.65)"
+        },
+        {
+          "text": "rgb(255, 152, 61)",
+          "background": "rgba(23, 19, 52, 0.65)"
+        }
+      ]
+    },
+    {
+      "ms": 11545,
+      "course": 25,
+      "angle": 0,
+      "hint": "left",
+      "label": "Aim ← left",
+      "colors": [
+        {
+          "text": "rgb(255, 152, 61)",
+          "background": "rgba(23, 19, 52, 0.65)"
+        },
+        {
+          "text": "rgb(255, 245, 218)",
+          "background": "rgba(23, 19, 52, 0.65)"
+        }
+      ]
+    },
+    {
+      "ms": 13397,
+      "course": 20,
+      "angle": 0,
+      "hint": "right",
+      "label": "Aim right →",
+      "colors": [
+        {
+          "text": "rgb(255, 152, 61)",
+          "background": "rgba(23, 19, 52, 0.65)"
+        },
+        {
+          "text": "rgb(255, 245, 218)",
+          "background": "rgba(23, 19, 52, 0.65)"
+        }
+      ]
+    },
+    {
+      "ms": 13498,
+      "course": 20,
+      "angle": 0,
+      "hint": "right",
+      "label": "Aim right →",
+      "colors": [
+        {
+          "text": "rgb(255, 245, 218)",
+          "background": "rgba(23, 19, 52, 0.65)"
+        },
+        {
+          "text": "rgb(255, 152, 61)",
+          "background": "rgba(23, 19, 52, 0.65)"
+        }
+      ]
+    },
+    {
+      "ms": 15437,
+      "course": 25,
+      "angle": 0,
+      "hint": "left",
+      "label": "Aim ← left",
+      "colors": [
+        {
+          "text": "rgb(255, 245, 218)",
+          "background": "rgba(23, 19, 52, 0.65)"
+        },
+        {
+          "text": "rgb(255, 152, 61)",
+          "background": "rgba(23, 19, 52, 0.65)"
+        }
+      ]
+    },
+    {
+      "ms": 15536,
+      "course": 25,
+      "angle": 0,
+      "hint": "left",
+      "label": "Aim ← left",
+      "colors": [
+        {
+          "text": "rgb(255, 152, 61)",
+          "background": "rgba(23, 19, 52, 0.65)"
+        },
+        {
+          "text": "rgb(255, 245, 218)",
+          "background": "rgba(23, 19, 52, 0.65)"
+        }
+      ]
+    }
+  ],
+  "mismatches": [
+    {
+      "ms": 6520,
+      "course": 25,
+      "angle": 0,
+      "hint": "left",
+      "label": "Aim ← left",
+      "colors": [
+        {
+          "text": "rgb(255, 245, 218)",
+          "background": "rgba(23, 19, 52, 0.65)"
+        },
+        {
+          "text": "rgb(255, 152, 61)",
+          "background": "rgba(23, 19, 52, 0.65)"
+        }
+      ]
+    },
+    {
+      "ms": 9040,
+      "course": 20,
+      "angle": 0,
+      "hint": "right",
+      "label": "Aim right →",
+      "colors": [
+        {
+          "text": "rgb(255, 152, 61)",
+          "background": "rgba(23, 19, 52, 0.65)"
+        },
+        {
+          "text": "rgb(255, 245, 218)",
+          "background": "rgba(23, 19, 52, 0.65)"
+        }
+      ]
+    },
+    {
+      "ms": 11419,
+      "course": 25,
+      "angle": 0,
+      "hint": "left",
+      "label": "Aim ← left",
+      "colors": [
+        {
+          "text": "rgb(255, 245, 218)",
+          "background": "rgba(23, 19, 52, 0.65)"
+        },
+        {
+          "text": "rgb(255, 152, 61)",
+          "background": "rgba(23, 19, 52, 0.65)"
+        }
+      ]
+    },
+    {
+      "ms": 13397,
+      "course": 20,
+      "angle": 0,
+      "hint": "right",
+      "label": "Aim right →",
+      "colors": [
+        {
+          "text": "rgb(255, 152, 61)",
+          "background": "rgba(23, 19, 52, 0.65)"
+        },
+        {
+          "text": "rgb(255, 245, 218)",
+          "background": "rgba(23, 19, 52, 0.65)"
+        }
+      ]
+    },
+    {
+      "ms": 15437,
+      "course": 25,
+      "angle": 0,
+      "hint": "left",
+      "label": "Aim ← left",
+      "colors": [
+        {
+          "text": "rgb(255, 245, 218)",
+          "background": "rgba(23, 19, 52, 0.65)"
+        },
+        {
+          "text": "rgb(255, 152, 61)",
+          "background": "rgba(23, 19, 52, 0.65)"
+        }
+      ]
+    }
+  ],
+  "errors": []
+}

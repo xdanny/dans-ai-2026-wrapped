@@ -1,0 +1,34 @@
+{
+  "runId": "20261215-193958.066-ticket-ec720474bc617c91",
+  "state": "passed",
+  "startedAt": "2026-12-15T19:39:58.110474Z",
+  "endedAt": "2026-12-15T19:43:55.246605Z",
+  "durationMs": 237136,
+  "workflowName": "Rig Pippa and her bubble helmet",
+  "runNumber": 2,
+  "runtime": "codex-sdk",
+  "ticketId": "20261215-193335.320-ticket",
+  "laneId": "20261215-193335.310-lane",
+  "workflow": "checked-task",
+  "model": "gpt-6.3-astra",
+  "runtimeFingerprint": "4bb30dfa7d21bb4c6dd843488029b1e194384101d7d9a6436a78de3e5a876c4d",
+  "phase": "passed",
+  "passed": true,
+  "attempts": 1,
+  "verification": "not_requested",
+  "conversation": "ea84b04b4f5c93747f7a56e65549e6a5f4f6f96feabbbc0f97d7848d22e51c7c",
+  "key": "pilot",
+  "ticket": {
+    "id": "20261215-193335.320-ticket",
+    "laneId": "20261215-193335.310-lane",
+    "title": "Rig Pippa and her bubble helmet",
+    "status": "review",
+    "deps": [
+      "20261215-193335.315-ticket"
+    ],
+    "sdkRunId": "20261215-193958.066-ticket-ec720474bc617c91",
+    "createdAt": "2026-12-15T19:33:35.320557Z",
+    "updatedAt": "2026-12-15T19:43:55.246605Z"
+  },
+  "workspaceSha256": "b595368b90372fea5f49eacb2455beb2c88eb698235498bb3da1368c5c650203"
+}

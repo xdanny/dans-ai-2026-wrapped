@@ -1,0 +1,34 @@
+{
+  "runId": "20261215-201539.428-ticket-c709872d6dc057c2",
+  "state": "passed",
+  "startedAt": "2026-12-15T20:15:39.509107Z",
+  "endedAt": "2026-12-15T20:20:20.277949Z",
+  "durationMs": 280768,
+  "workflowName": "Wire up touch, keyboard and campaign progress",
+  "runNumber": 1,
+  "runtime": "codex-sdk",
+  "ticketId": "20261215-200330.131-ticket",
+  "laneId": "20261215-200330.107-lane",
+  "workflow": "checked-task",
+  "model": "gpt-6.3-astra",
+  "runtimeFingerprint": "4bb30dfa7d21bb4c6dd843488029b1e194384101d7d9a6436a78de3e5a876c4d",
+  "phase": "passed",
+  "passed": true,
+  "attempts": 1,
+  "verification": "not_requested",
+  "conversation": "575f47fef4fcb39206b3d3fa160984e52b5c3e8346b43d98da272413032174b6",
+  "key": "game",
+  "ticket": {
+    "id": "20261215-200330.131-ticket",
+    "laneId": "20261215-200330.107-lane",
+    "title": "Wire up touch, keyboard and campaign progress",
+    "status": "review",
+    "deps": [
+      "20261215-200330.127-ticket"
+    ],
+    "sdkRunId": "20261215-201539.428-ticket-c709872d6dc057c2",
+    "createdAt": "2026-12-15T20:03:30.131405Z",
+    "updatedAt": "2026-12-15T20:20:20.277949Z"
+  },
+  "workspaceSha256": "12aa6a980b3475337ce8d18ed72cd39f3e3e89ce7f041e1b23051cbd9aef95e8"
+}

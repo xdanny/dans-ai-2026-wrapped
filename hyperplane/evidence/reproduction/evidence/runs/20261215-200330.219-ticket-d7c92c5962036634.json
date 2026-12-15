@@ -1,0 +1,32 @@
+{
+  "runId": "20261215-200330.219-ticket-d7c92c5962036634",
+  "state": "passed",
+  "startedAt": "2026-12-15T20:03:30.264338Z",
+  "endedAt": "2026-12-15T20:07:27.323346Z",
+  "durationMs": 237059,
+  "workflowName": "Shape 30 courses with moving gravity wells",
+  "runNumber": 1,
+  "runtime": "codex-sdk",
+  "ticketId": "20261215-200330.117-ticket",
+  "laneId": "20261215-200330.107-lane",
+  "workflow": "checked-task",
+  "model": "gpt-6.3-astra",
+  "runtimeFingerprint": "4bb30dfa7d21bb4c6dd843488029b1e194384101d7d9a6436a78de3e5a876c4d",
+  "phase": "passed",
+  "passed": true,
+  "attempts": 1,
+  "verification": "not_requested",
+  "conversation": "ddc8eccf1b9f1d28ed09ffedfbccb9fe2489c1160f3a0d0b33862aeadfbba7b5",
+  "key": "motion",
+  "ticket": {
+    "id": "20261215-200330.117-ticket",
+    "laneId": "20261215-200330.107-lane",
+    "title": "Shape 30 courses with moving gravity wells",
+    "status": "review",
+    "deps": [],
+    "sdkRunId": "20261215-200330.219-ticket-d7c92c5962036634",
+    "createdAt": "2026-12-15T20:03:30.117911Z",
+    "updatedAt": "2026-12-15T20:07:27.323346Z"
+  },
+  "workspaceSha256": "f010215b75503227a465a2463a9beb19181c7f4981badd9aab2492719ea65bab"
+}
