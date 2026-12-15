@@ -62,6 +62,24 @@ def seal(root):
     )
 
 
+def test_dbt_local_module_imports_are_not_hostnames():
+    commands = [
+        "from dbt.adapters.duckdb.environments.local import LocalEnvironment",
+        "import dbt.adapters.duckdb.environments.local as local",
+        "import dbt.adapters.duckdb.local as local",
+        "ModuleNotFoundError: No module named 'dbt.adapters.duckdb.local'",
+    ]
+    rc.check_identities(json.dumps(commands), "fixture")
+    for bad in [
+        "https://dbt.adapters.duckdb.environments.local/",
+        "ping dbt.adapters.duckdb.local",
+        "import other.duckdb.local as local",
+        "import dbt.adapters.duckdb.local as local # ping host.local",
+    ]:
+        with pytest.raises(ValueError, match="identity-like"):
+            rc.check_identities(json.dumps(commands + [bad]), "fixture")
+
+
 def test_whole_inventory_and_completion_guard(tmp_path):
     synthetic_package(tmp_path)
     assert rc.verify(tmp_path, allow_partial=True) == dict(

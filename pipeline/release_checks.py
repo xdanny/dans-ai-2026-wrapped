@@ -355,6 +355,21 @@ def check_objects(con, base, inventory, runs, complete):
     return counts
 
 
+def check_identities(text, name):
+    """Keep Python imports intact while screening their surrounding text for hosts."""
+    # The agent tried both the real adapter module and an incorrect shorter import.
+    # Only skip those import expressions while scanning. The archived bytes stay intact.
+    for expression in (
+        "from dbt.adapters.duckdb.environments.local import ",
+        "import dbt.adapters.duckdb.environments.local as ",
+        "import dbt.adapters.duckdb.local as ",
+        "ModuleNotFoundError: No module named 'dbt.adapters.duckdb.local'",
+    ):
+        text = text.replace(expression, " ")
+    if MARKS.search(text):
+        raise ValueError(name + ": review identity-like text")
+
+
 def verify(base, *, allow_partial=False):
     need(base.is_dir() and not base.is_symlink(), "Missing evidence directory")
     entries = list(base.rglob("*"))
@@ -367,8 +382,7 @@ def verify(base, *, allow_partial=False):
         if path.suffix == ".json":
             text = path.read_text()
             evidence.ensure_public(text, name)
-            if MARKS.search(text):
-                raise ValueError(name + ": review identity-like text")
+            check_identities(text, name)
     index = evidence.load(base / "index.json")
     fields(index, "schema complete planned scheduleSha256")
     need(type(index["complete"]) is bool, "Invalid completion flag")
