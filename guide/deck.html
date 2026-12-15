@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dan's AI 2026 wrapped · Team presentation</title>
+<meta name="description" content="A team presentation with speaker notes, live demos and a PDF version. Three ways of improving the work an AI agent hands back.">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="deck.css"><script defer src="deck.js"></script>
+</head><body>
+<main id="deck" aria-label="Dan's AI 2026 wrapped">
+<article id="start" data-chapter="Team session" class="opening" data-demo="../" data-label="Project notebook">
+<header><img alt="" src="../assets/mark.svg">Dan Suman<span>December 2026</span></header>
+<div class="body">
+<h1>Dan’s AI 2026 <em>wrapped</em></h1>
+<p class="lead">What helps an AI agent do better work?</p>
+<div class="triptych"><figure><img src="../assets/dispatch.svg" alt="Taxi on a street grid"><figcaption>01 &nbsp; Teach a skill</figcaption></figure>
+<figure><img src="../assets/passes.svg" alt="Repeated passes through a neural network"><figcaption>02 &nbsp; Train a model</figcaption></figure>
+<figure><div class="space"><img src="../hyperplane/game/assets/pilot.png" alt="Pippa flying in a gold pressure suit"></div><figcaption>03 &nbsp; Design a workflow</figcaption></figure></div>
+</div>
+<footer>Three projects I built and the tests that changed my mind.</footer>
+<aside>Each project starts with a task I wanted a model to do better. Ask the room how they would tell if it worked. Then start with a wait they may remember.</aside>
+</article>
+
+<article id="wait" data-chapter="Taxi / Build time" data-demo="../pipeline/timing/#queries" data-label="Run the analyst SQL">
+<header><img alt="" src="../assets/mark.svg">01 &nbsp; / &nbsp; The taxi demo<span>Two recorded builds</span></header>
+<div class="body">
+<h2>Remember waiting for the pipeline?</h2>
+<div class="clock-row"><div><b>August 26</b>Qwen3.8 27B · LM Studio</div><div class="clock-lane"><strong>17m 40s</strong><i></i><small>300 synthetic trips · 34,054 output tokens</small></div></div>
+<div class="clock-row now"><div><b>December 15</b>Qwen4 35B · Splash</div><div class="clock-lane"><strong>73 seconds</strong><i></i><small>1,000 synthetic trips · 8,111 output tokens</small></div></div>
+<p class="lead">The December pilot used the two standard skills. It never saw the new guide.</p>
+</div>
+<footer>One accepted build each. Agent time includes tools and excludes loading and outside checks.</footer>
+<aside>Remember a ten-minute wait? The earlier slide showed hosted Terra taking 11m 56s including repair, and 8m 20s with its earlier skill. These are separate local Qwen runs. Both agents wrote a dbt project and published five tables. The model, tools, guidance, data and output length all changed. Open the saved December database and run the rejection query. Five trips were set aside. The 73 seconds cannot tell us whether a new skill helped.</aside>
+</article>
+
+<article id="ride" class="mint" data-chapter="Taxi / One ride" data-demo="../pipeline/lesson/#predict" data-label="Try four trips">
+<header><img alt="" src="../assets/mark.svg">01 &nbsp; / &nbsp; The taxi demo<span>Green taxis · January 2025</span></header>
+<div class="body">
+<h2>Would you keep this trip?</h2>
+<div class="split wide-left">
+<div><p class="eyebrow">Hamilton Heights &nbsp; / &nbsp; $12.00 &nbsp; / &nbsp; 0.36 mi</p>
+<svg viewBox="0 0 760 278" role="img" aria-label="From 11:48:01 to 11:48:57 the trip takes 56 seconds. It never crosses the 11:49 minute boundary.">
+<rect x="15" y="115" width="647" height="51" rx="8" fill="#c6dfd0"/><path d="M37 140H631" stroke="#097467" stroke-width="8"/><g stroke="#097467" stroke-width="6" fill="#f6f5f0"><circle cx="37" cy="140" r="13"/><circle cx="631" cy="140" r="13"/></g>
+<path d="M662 32V229" stroke="#ac4e30" stroke-width="3" stroke-dasharray="6 6"/><path d="M37 113V72M631 113V72" stroke="#23443f" stroke-width="2"/>
+<g fill="#183c36" font-family="monospace" font-size="26"><text x="15" y="57">11:48:01</text><text x="631" y="57" text-anchor="end">11:48:57</text><text x="662" y="263" text-anchor="middle" fill="#903d25">11:49</text></g>
+<text fill="#0b6054" font-family="Georgia" font-size="44" x="333" y="108" text-anchor="middle">56 seconds</text>
+<text fill="#244c45" font-family="Georgia" font-size="31" x="333" y="217" text-anchor="middle">Zero minute boundaries</text>
+</svg></div>
+<div class="answer"><p>Use timestamps to decide whether the trip is valid.</p><p>Use the clock boundaries to calculate the published minutes.</p></div>
+</div>
+<p class="lead">A positive-minute rule would discard <strong>1,670 valid trips</strong> in our new samples.</p>
+</div>
+<footer>NYC Taxi &amp; Limousine Commission · Trip 101000037039 · 24 monthly samples</footer>
+<aside>Ask for a show of hands before explaining the two rules. DuckDB counts the minute boundaries crossed. Another trip lasted only seven seconds and crossed one. The synthetic training file had no accepted trips with zero clock minutes.</aside>
+</article>
+
+<article id="teacher" data-chapter="Taxi / Read a trace" data-demo="../pipeline/studio/traces.html#teacher=20261215-194950-sol-02a982d6&amp;line=16&amp;lesson=8" data-label="Inspect the command">
+<header><img alt="" src="../assets/mark.svg">01 &nbsp; / &nbsp; Skill distillation<span>Teacher 01 · Attempt 1</span></header>
+<div class="body"><h2>One failed command became a lesson.</h2>
+<div class="split">
+<div><p class="big">10 <em>agents</em></p><p>Ten headless Sol agents built the original 1,000-trip project in parallel. Every project passed on its first submission.</p><p>A separate Sol run read their commands, outputs and files and wrote a five-step guide.</p></div>
+<div class="ledger"><div><span class="bad">Line 16 &nbsp; / &nbsp; Exit 2</span><p>The local DuckDB wrapper rejected redirected SQL.</p></div>
+<div><span>Line 18 &nbsp; / &nbsp; Exit 0</span><p>The agent used Python to read and run each statement.</p></div>
+<div><span>Guide &nbsp; / &nbsp; Step 5</span><p>Keep the analyst’s SQL intact. Parse it with <code>extract_statements</code>.</p></div></div>
+</div></div>
+<footer>Nine procedures link to 27 recorded command citations. The student received only the written guide.</footer>
+<aside>Open line 16. The job still passed. Look at line 18 to see the recovery. A final success flag alone would have hidden the useful part. The skill is a short set of written steps distilled from real work. The student weights remain frozen.</aside>
+</article>
+
+<article id="comparison" data-chapter="Taxi / Study design" class="ink" data-demo="../pipeline/studio/#design" data-label="Study design">
+<header><img alt="" src="../assets/mark.svg">01 &nbsp; / &nbsp; Skill distillation<span>Same Qwen4 weights · One Mac</span></header>
+<div class="body"><h2>Give Qwen4 <em>three ways to start.</em></h2>
+<p class="lead">For each new file, run the same assignment in three fresh projects. Repeat the whole comparison a second time.</p>
+<div class="columns"><div><span>A &nbsp; / &nbsp; Standard</span><h3>Two skills</h3><p>Use the original dbt and DuckDB instructions.</p></div>
+<div><span>B &nbsp; / &nbsp; General</span><h3>+624 tokens</h3><p>Add a general checklist to test the effect of more guidance.</p></div>
+<div><span>C &nbsp; / &nbsp; From traces</span><h3>+635 tokens</h3><p>Add the guide that Sol wrote from the ten builds.</p></div></div>
+</div>
+<footer>2 services × 12 months × 2 repetitions × 3 conditions = 144 fresh projects</footer>
+<aside>Every project starts a new process and conversation. Both extra skills are printed in the prompt as well as staged as files. The model gets five minutes before the outside verifier reruns dbt. We test the same contract on new data. No one gets teacher code or sample answers.</aside>
+</article>
+
+<article id="outcome" data-chapter="Taxi / First submissions" data-demo="../pipeline/studio/#results" data-label="Compare paired results">
+<header><img alt="" src="../assets/mark.svg">01 &nbsp; / &nbsp; Skill distillation<span>First attempt · 300 seconds</span></header>
+<div class="body"><!--outcome-start-->
+<h2>What would count as a win?</h2>
+<div class="split"><div><p class="big">48 <em>pairs</em></p><p>Match the same trip file and repetition. Compare the trace guide with standard skills first, then with the general checklist.</p></div><div class="answer"><p>The registered study is running. The picture will include every first attempt and any product left at the time limit.</p></div></div>
+<!--outcome-end--></div>
+<footer>The original verifier reran dbt before grading. Repairs count separately.</footer>
+<aside>Compare both baselines and ask how often the guide lost, too. The monthly uncertainty interval groups both services and repetitions by calendar month. Neighboring months can still be correlated.</aside>
+</article>
+
+<article id="uptake" data-chapter="Taxi / Inside a submission" data-demo="../pipeline/studio/#uptake" data-label="Trace a student example">
+<header><img alt="" src="../assets/mark.svg">01 &nbsp; / &nbsp; Skill distillation<span>Exploratory text searches</span></header>
+<div class="body"><!--uptake-start-->
+<h2>Did the advice reach the work?</h2><p class="lead">Look for three techniques in each first submission.</p>
+<div class="columns"><div><span>01</span><h3>Parse SQL</h3><p>Read the analyst’s original statements with DuckDB.</p></div><div><span>02</span><h3>Check IDs</h3><p>Compare trips in both directions, including duplicates.</p></div><div><span>03</span><h3>Hash inputs</h3><p>Compare file digests against the input receipt.</p></div></div>
+<!--uptake-end--></div>
+<footer>I chose these searches after seeing early runs. Text can match comments and miss equivalent code.</footer>
+<aside>Open a match. Does the command actually use the technique? A text match can reveal where to look. It cannot establish why the model wrote it or whether it implemented the idea correctly.</aside>
+</article>
+
+<article id="there" class="sand" data-chapter="SFT / A follow-up question" data-demo="../training/story/#sql-exercise" data-label="Change the history">
+<header><img alt="" src="../assets/mark.svg">02 &nbsp; / &nbsp; Supervised fine-tuning<span>Three orders · Worked example</span></header>
+<div class="body"><p class="eyebrow">“Show me revenue by country.” &nbsp; Then &nbsp; “Only France.”</p>
+<h2>“Which customer <em>there</em> spent the most?”</h2>
+<div class="split"><div><table><thead><tr><th>Customer</th><th>Country</th><th>Order</th></tr></thead><tbody><tr><td>Alice</td><td>FR</td><td>100</td></tr><tr><td>Cara</td><td>US</td><td>200</td></tr><tr><td>Unknown</td><td>FR</td><td>25</td></tr></tbody></table></div>
+<div class="ledger"><div><span>With country = 'FR'</span><p>Alice leads with 100.</p></div><div><span class="bad">With country = 'France'</span><p>There are no matching rows.</p></div><div><span class="bad">Drop the filter</span><p>Cara wins for the wrong country.</p></div></div></div>
+</div>
+<footer>Two wrong answers can both come from perfectly valid SQL.</footer>
+<aside>Ask the team to predict the result if the repair drops the filter. The exercise reconstructs a failure using three orders. It is separate from the benchmark. In supervised training I pair a question and its history with a target response.</aside>
+</article>
+
+<article id="sft" data-chapter="SFT / Conversation history" data-demo="../training/story/#sql-limits" data-label="Read the evaluation">
+<header><img alt="" src="../assets/mark.svg">02 &nbsp; / &nbsp; Qwen3.5-9B<span>CoSQL · 193 conversations</span></header>
+<div class="body"><h2>Who wrote the previous query?</h2>
+<div class="split wide-left">
+<div class="bar-list"><div><b>Expert history</b><div class="meter"><i style="width:21.765%"></i>148</div><div class="meter learned"><i style="width:34.853%"></i>237</div></div>
+<div><b>Model’s own history</b><div class="meter"><i style="width:4.853%"></i>33</div><div class="meter learned"><i style="width:8.971%"></i>61</div></div>
+<p class="key"><span>Base model</span><span>Direct SQL adapter</span> &nbsp; / &nbsp; out of 680</p></div>
+<div class="answer"><p class="big">176</p><p>fewer matches when the adapter had to live with its own earlier SQL.</p></div></div>
+<p class="after">The plan-first model got 392 with expert history. Its training also restored the schema. Its full self-history score is unknown.</p></div>
+<footer>May and June 2026 · The scorer could fall back to SQL text. A new SQLite-only run is planned.</footer>
+<aside>I reproduced the three original direct input hashes. None of the 2,159 training dialogues contained the schema. The later pipeline restored it in all of them. We can’t isolate the effect of writing a plan. The 392 drops to 368 when column names matter. The 5090 plan starts by checking for the missing June weights.</aside>
+</article>
+
+<article id="loop" data-chapter="RLVR / Train from tests" data-demo="../training/story/#loop-rlvr" data-label="Explore the loop">
+<header><img alt="" src="../assets/mark.svg">02 &nbsp; / &nbsp; Verifiable rewards<span>Qwen4 · Pi coding agent</span></header>
+<div class="body"><h2>What if tests taught the agent?</h2>
+<div class="split"><div><img class="illustration" src="../assets/passes.svg" alt="A signal revisits a stack of middle layers"><p class="after">Qwen4 revisits layers 12 to 27. A small adapter helps it use Pi’s tools on the final pass.</p></div>
+<div class="ledger"><div><span>Try</span><p>Give four agents the same training task in separate containers.</p></div><div><span>Grade</span><p>Run the tests on each patch, even when the agent hits a limit.</p></div><div><span>Update</span><p>Compare the four rewards and make better attempts more likely.</p></div></div></div></div>
+<footer>RLVR means reinforcement learning with verifiable rewards. The selected checkpoint took two optimizer steps.</footer>
+<aside>The selected model got 12 of 24 development tasks versus 10 for stock. Both solved six of 16 fresh tasks. Keep the 107-task DeepSWE evaluation separate. Four sample rollouts are compared as a group. Small tool-use adjustments kept a passing patch ahead of every failure.</aside>
+</article>
+
+<article id="draw" data-chapter="RLVR / The holdout" class="ink" data-demo="../training/story/#deepswe-exercise" data-label="Change the grading rule">
+<header><img alt="" src="../assets/mark.svg">02 &nbsp; / &nbsp; DeepSWE<span>107 comparable tasks</span></header>
+<div class="body"><h2>A tie with <em>six different winners.</em></h2>
+<div class="wins"><div><span>Stock Qwen4</span><p class="big">3 <i>/ 107</i></p><p>ofetch · psd-tools · claude-code-by-agents</p></div><div><span>Four-pass Qwen4</span><p class="big">3 <i>/ 107</i></p><p>httpx · returns · ts-pattern</p></div></div>
+<p class="lead">All six working patches hit a token or call limit. A clean-exit rule would have scored both models zero.</p></div>
+<footer>113 tasks minus three commit mismatches and three verifier connection failures. 84 pairs were fully fresh.</footer>
+<aside>Toggle the clean-exit rule. The independent test result matters more than a polite ending. The four-pass run took longer on median across the fresh pairs. The scores give me no reason to switch the default. To test complementarity, compare two models with two stock runs at equal cost.</aside>
+</article>
+
+<article id="reward" data-chapter="RLVR / On this Mac" data-demo="../training/adapter/policy.html" data-label="Grade the saved replies">
+<header><img alt="" src="../assets/mark.svg">02 &nbsp; / &nbsp; A new local check<span>Four tasks · Two policies</span></header>
+<div class="body"><h2>One pair of backticks cost a point.</h2>
+<div class="snippet"><span>Model reply &nbsp; / &nbsp; Two bookings</span><pre><mark>`</mark>a &lt; d and c &lt; b and a &lt; b and c &lt; d<mark>`</mark></pre></div>
+<div class="split"><div><p class="eyebrow">Original rule</p><h3>0/4 and 0/4</h3><p>Python rejected all eight replies before the tests ran.</p></div><div><p class="eyebrow">Diagnostic only</p><h3>3/4 and 2/4</h3><p>Remove one pair of backticks. Now three stock and two adapted replies pass.</p></div></div></div>
+<footer>Recorded with MLX on this Mac. The four tasks test the grading setup, separate from DeepSWE.</footer>
+<aside>Try the same expression under both rules. Keep the original result. Changing a parser after seeing replies is useful for diagnosis, but it does not change the score we committed to. A separate CPU probe checks the released adapter tensors.</aside>
+</article>
+
+<article id="orchard" class="cosmos" data-chapter="Hyperplane / The pitch" data-demo="../hyperplane/game/" data-label="Play the game">
+<header><img alt="" src="../assets/mark.svg">03 &nbsp; / &nbsp; Hyperplane<span>Original game · Three.js</span></header>
+<div class="body"><div class="orbit"><i></i><img alt="Pippa Thrum floats between two planets" src="../hyperplane/game/assets/pilot.png"></div>
+<h2>The Gravity<br><em>Orchard</em></h2><p class="lead">Give a very fast hedgehog one launch. Can a player learn to steer with gravity?</p></div>
+<footer>Pippa Thrum · A game-design experiment</footer>
+<aside>The idea was to turn a single launch into a small decision about speed, angle and gravity. Before showing the game, ask the room what an experienced designer and an avid player might disagree about.</aside>
+</article>
+
+<article id="workflow" data-chapter="Hyperplane / Two critics" data-demo="../hyperplane/studio/" data-label="Follow the tickets">
+<header><img alt="" src="../assets/mark.svg">03 &nbsp; / &nbsp; Hyperplane<span>Design review</span></header>
+<div class="body">
+<h2>Who gets to say the idea works?</h2>
+<div class="columns"><div><span>01 &nbsp; / &nbsp; Pitch</span><h3>Designer</h3><p>Can a new player read the trajectory, understand a miss and choose a better shot?</p></div>
+<div><span>02 &nbsp; / &nbsp; Play</span><h3>Gamer</h3><p>After the first successful orbit, is there a reason to take another turn?</p></div>
+<div><span>03 &nbsp; / &nbsp; Iterate</span><h3>Both</h3><p>Turn objections into tickets. Replay the changed build before either critic signs off.</p></div></div>
+<p class="lead">The workflow asks both critics at the design stage and again after implementation.</p></div>
+<footer>Codex-only workflow · The two critics are model personas.</footer>
+<aside>Open the workflow and trace one objection to its implementation. Check the build the reviewer played. Model approval can help the team decide what to test with people.</aside>
+</article>
+
+<article id="play" data-chapter="Hyperplane / Playtest" data-demo="../hyperplane/studio/" data-label="Open the workshop">
+<header><img alt="" src="../assets/mark.svg">03 &nbsp; / &nbsp; Hyperplane<span>Playtest evidence</span></header>
+<div class="body"><!--game-start-->
+<h2>What would it take to ship?</h2><div class="split"><div><p class="big">20 <em>min</em></p><p>Measure real play through distinct content. Keep waiting, setup and menus out of the total.</p></div><div><p class="big">20 <em>million</em></p><p>An audience target needs evidence about reach, conversion and retention. Two simulated reviewers cannot supply it.</p></div></div>
+<!--game-end--></div>
+<footer>Critic approval, playable content and an audience forecast are separate decisions.</footer>
+<aside>Keep the launch decision honest. A working game and positive AI feedback do not establish demand. Show the run receipts before inviting someone to try a shot.</aside>
+</article>
+
+<article id="finish" class="mint" data-chapter="Takeaways" data-demo="../report/" data-label="Open the report">
+<header><img alt="" src="../assets/mark.svg">Dan’s AI 2026 wrapped<span>Team discussion</span></header>
+<div class="body"><h2>What should we test <em>next?</em></h2>
+<div class="ledger closing"><div><span>Skills</span><p>Give the guide to a new project with different failure modes.</p></div>
+<div><span>Training</span><p>Let the model live with its own history. Grade the work it leaves behind.</p></div>
+<div><span>Workflows</span><p>Watch a person play. Compare what they do with what the two critics predicted.</p></div></div></div>
+<footer>Dan Suman &nbsp; / &nbsp; December 2026</footer>
+<aside>Ask the team for a task with observable evidence and a second dataset. What could we learn from someone doing it well, and what outcome would persuade us to keep the change?</aside>
+</article>
+</main>
+<nav id="controls" aria-label="Presentation controls" hidden>
+<a class="back" href="./">Run sheet</a>
+<div class="steps"><button id="prev" title="Previous slide (Left arrow)" aria-label="Previous slide">←</button><button id="counter" aria-haspopup="dialog" title="All slides (G)">01 / 16</button><button id="next" title="Next slide (Right arrow)" aria-label="Next slide">→</button></div>
+<a id="demo" target="_blank" rel="noopener">Open demo ↗</a>
+<div class="options"><button id="notes" aria-expanded="false" aria-controls="prompt" title="Speaker notes (N)">Notes</button><button id="full" title="Full screen (F)" aria-label="Toggle full screen">⛶</button></div>
+</nav>
+<div id="prompt" hidden><div><span>Speaker notes</span><button aria-label="Hide speaker notes">×</button></div><p></p></div>
+<dialog id="contents"><div><strong>Jump to a slide</strong><button aria-label="Close slide list">×</button></div><ol></ol><p>← → &nbsp; Move &nbsp; · &nbsp; N &nbsp; Notes &nbsp; · &nbsp; F &nbsp; Full screen &nbsp; · &nbsp; G &nbsp; Slide list</p></dialog>
+<p id="announcer" class="sr" role="status"></p>
+</body></html>

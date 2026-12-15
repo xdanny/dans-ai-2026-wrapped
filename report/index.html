@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What held up on the next run? · Dan’s AI 2026 wrapped</title>
+<meta name="description" content="How I tested a skill learned from ten coding agents, checked a fine-tuned SQL assistant and put two game critics in the playtest.">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/lab.css"><link rel="stylesheet" href="report.css">
+<script src="report.js" defer></script></head>
+<body><a class="skip" href="#start">Skip to the report</a>
+<main>
+<header class="bar"><a class="brand" href="../"><img src="../assets/mark.svg" alt="">Dan’s AI 2026 wrapped</a>
+<nav class="links" aria-label="Presentation"><a href="../guide/deck.html">Present</a><a href="../guide/">Presenter guide</a></nav></header>
+<article id="start">
+<header class="intro">
+<p class="kicker">Dan Suman &nbsp; / &nbsp; December 2026</p>
+<h1>What held up on<br><em>the next run?</em></h1>
+<p>Our team once waited about ten minutes for an AI agent to build a taxi pipeline. I watched a new model finish in 73 seconds. Before showing it again, I wanted to know what we could count on when the input changed.</p>
+</header>
+<nav class="directory" aria-label="Report contents">
+<a href="#taxi"><img src="../assets/dispatch.svg" alt=""><span><small>01 &nbsp; / &nbsp; Skill distillation</small>Another month of trips</span><i aria-hidden="true">↓</i></a>
+<a href="#training"><img src="../assets/passes.svg" alt=""><span><small>02 &nbsp; / &nbsp; SFT and RLVR</small>A question about France</span><i aria-hidden="true">↓</i></a>
+<a href="#game"><span class="space"><img src="../hyperplane/game/assets/pilot.png" alt=""></span><span><small>03 &nbsp; / &nbsp; Hyperplane</small>Another shot at orbit</span><i aria-hidden="true">↓</i></a>
+</nav>
+<section id="taxi">
+<p class="kicker">01 &nbsp; / &nbsp; Skill distillation</p>
+<h2>Could I hand the job to a smaller model?</h2>
+<p>I started with the <a href="https://github.com/xdanny/codex-taxi-distillation-demo/tree/0af5c11670349f7697a338d148dc0d00247abcb7">same dbt assignment</a> we used in the team demo. Turn two files into five tables in DuckDB, export them to Parquet, and answer three fixed analyst questions. Every trip has to end up somewhere, even when it fails a business rule.</p>
+<p>The <a href="../pipeline/timing/#terra">two earlier Terra builds</a> took 11m 56s and 8m 20s. In a separate local run, Qwen3.8 took 17m 40s. December’s <a href="../pipeline/timing/#queries">73-second Qwen4 build</a> ran through Splash. It used the two standard skills. It had never seen the new guide. A change of model, runtime, instructions and data makes that an interesting demo and a poor test of the guide.</p>
+<h3>How I made the guide</h3>
+<p>Ten headless Sol agents worked in parallel on 1,000 made-up trips. They all passed. I gave a separate Sol agent their commands, outputs and checks. It turned the common steps into a <a href="../pipeline/study/interventions/trace/SKILL.md">635-token skill</a>. Each of its five steps leads back to the work that suggested it.</p>
+<figure class="aside teaching">
+<span class="flag">One command worth keeping</span>
+<p>One teacher tried to run the analyst’s file through the command line. The tool rejected it. The teacher switched to DuckDB’s Python parser, split the file into statements and ran them in order.</p>
+<pre tabindex="0"><code>statements = connection.extract_statements(sql)
+for statement in statements:
+    rows = connection.execute(statement.query).fetchall()</code></pre>
+<figcaption>A short illustration of the method. <a href="../pipeline/studio/traces.html#teacher=20261215-194950-sol-02a982d6&amp;line=16&amp;lesson=8">Read the original failure and recovery →</a></figcaption>
+</figure>
+<p>I froze the guide before the first student build. Each new Qwen4 process received a clean workspace and a new conversation. It could read its own inputs and use dbt and DuckDB. Teacher projects, teacher answers and earlier student work stayed out of its workspace. Qwen’s weights stayed fixed.</p>
+<h3>One way the new data could break a working project</h3>
+<p>A Green taxi picked up a fare in Hamilton Heights at 11:48:01 and dropped it off at 11:48:57. The meter ran for 56 seconds. DuckDB counts the minute boundaries crossed. On this trip the count is zero.</p>
+<p>Every one of our 24 samples included trips like that. A test requiring a positive minute count failed on all 24, even though the original transformations were right. I changed the two affected test bounds in a reference copy. All 24 passed. <a href="../pipeline/lesson/#predict">Try the four-trip test</a> before looking at the answers.</p>
+<p>The study used 4,096 sampled trips per month from each of two <a href="https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page">NYC taxi services</a> throughout 2025. I ran each file twice under each of three conditions. Standard had the original two skills. General added a 624-token engineering checklist. From traces added the guide from Sol. Each extra skill appeared in the prompt as well as in a file.</p>
+<div id="evidence">
+<!--results-start-->
+<p class="aside">The study is running. The <a href="../pipeline/study/PROTOCOL.md">protocol</a> and <a href="../pipeline/study/schedule.json">144-slot schedule</a> were fixed before scoring began.</p>
+<!--results-end-->
+</div>
+<h3 id="handover">A project that passed until I moved it</h3>
+<p>One first submission illustrates why I checked the work twice. Qwen4 used the standard skills on the August Yellow taxi sample. It created two source tables in DuckDB before running dbt. What would happen if a teammate ran dbt with the same input files and an empty database?</p>
+<figure class="aside interactive" data-toggle>
+<span class="flag">Yellow taxi &nbsp; / &nbsp; August 2025 &nbsp; / &nbsp; First run</span>
+<div class="choices" role="group" aria-label="Choose a starting database" hidden>
+<button type="button" aria-pressed="true" aria-controls="existing">Keep the database</button>
+<button type="button" aria-pressed="false" aria-controls="empty">Start with an empty one</button>
+</div>
+<div class="answers" aria-live="polite">
+<div id="existing" class="state">
+<h4>All nine checks passed.</h4>
+<div class="rebuild"><div>4,096 trips</div><span>→</span><div>3,898 accepted<br>198 set aside</div></div>
+<p>The outside checker reran dbt with the existing tables. The counts balanced, and all three analyst queries returned the expected answers.</p>
+<a href="../pipeline/studio/traces.html#dataset=yellow-2025-08&amp;rep=1&amp;condition=standard&amp;line=64">See how Qwen created the tables →</a>
+</div>
+<div id="empty" class="state">
+<h4>The zone table was missing.</h4>
+<pre class="error"><code>Catalog Error: Table with name taxi_zones
+does not exist!</code></pre>
+<p>The input CSV was present. The project expected a table named <code>taxi_zones</code> to exist already. The command that loaded it lived outside the dbt project.</p>
+<a href="../pipeline/studio/traces.html#dataset=yellow-2025-08&amp;rep=1&amp;condition=standard&amp;view=checks">Inspect the two checks →</a>
+</div></div>
+<figcaption>Same submission, two starting states. The registered result stays a pass. I’d ask for a repeatable import step before handing this project to a teammate.</figcaption>
+</figure>
+<p>Quail reviews command sequences after scoring. It sees the kinds of operations each agent attempted, their exit status and the order in which they occurred. Its notes point to places worth reading. They never determine a grade. You can <a href="../pipeline/studio/traces.html">attach your own notes</a> to individual commands. They stay in your browser until you export them.</p>
+<details id="sqlite"><summary>Where did the smaller SQL exercise go?</summary>
+<p>The earlier <a href="../distill/bench/">SQLite lab</a> compares answers to forty questions. It is useful for practicing <a href="../distill/viewer/">trace annotation</a>. It asks for a query. This experiment asks the agent to build, test and deliver the whole project. I keep the scores separate.</p>
+</details>
+<div class="chapter-link"><a href="../pipeline/studio/#results">Inspect the study <span aria-hidden="true">→</span></a><a href="../pipeline/study/PROTOCOL.md">Read the protocol</a></div>
+</section>
+<section id="training">
+<p class="kicker">02 &nbsp; / &nbsp; Supervised fine-tuning</p>
+<h2>What did “there” mean?</h2>
+<p>“Show me revenue by country.” Then, “Only France.” Then, “Which customer there spent the most?” A SQL assistant has to remember both the question and how the database represents the answer.</p>
+<p>In my <a href="../training/story/#sql-exercise">three-order example</a>, France is stored as <code>FR</code>. Using <code>France</code> returns nothing. Removing the filter brings back a convincing winner. It’s Cara, with 200 in the US. Alice spent 100 and wins in France. A working query can be a bad repair.</p>
+<h3>Let the model live with its answers</h3>
+<p>For supervised fine-tuning, I gave Qwen3.5-9B examples of what to write. A small adapter learned from 2,159 conversations while the base model stayed frozen. To test it, I used 680 turns from 193 held-out <a href="https://yale-lily.github.io/cosql">CoSQL conversations</a>.</p>
+<figure class="aside interactive" data-toggle>
+<span class="flag">Recorded value matches &nbsp; / &nbsp; 680 turns</span>
+<div class="choices" role="group" aria-label="Which SQL should the assistant see?" hidden>
+<button type="button" aria-pressed="true" aria-controls="expert">Earlier reference SQL</button>
+<button type="button" aria-pressed="false" aria-controls="own">Its own earlier SQL</button>
+</div>
+<div class="answers" aria-live="polite">
+<div id="expert" class="state">
+<h4>The direct adapter matched 237.</h4>
+<div class="score"><span>Base model</span><i style="--width:21.765%"></i><b>148</b></div>
+<div class="score"><span>Direct SQL</span><i style="--width:34.853%"></i><b>237</b></div>
+<div class="score"><span>Plan first</span><i style="--width:57.647%"></i><b>392</b></div>
+<p>The benchmark supplied previous reference queries on every turn. It withheld the current answer and future turns.</p>
+</div>
+<div id="own" class="state">
+<h4>The same adapter matched 61.</h4>
+<div class="score"><span>Base model</span><i style="--width:4.853%"></i><b>33</b></div>
+<div class="score"><span>Direct SQL</span><i style="--width:8.971%"></i><b>61</b></div>
+<div class="score"><span>Plan first</span><span class="missing">Full run unavailable</span></div>
+<p>When each model carried its own SQL forward, the direct adapter lost 176 matches. It still answered 28 more turns correctly than the base model.</p>
+</div></div>
+<figcaption>The plan-first model matched 368 with column names included. Only 545 responses passed the syntax check, down from 679 for direct SQL.</figcaption>
+</figure>
+<p>I had credited some of the improvement to asking for a plan. Rebuilding the inputs uncovered another change. Leaving out the schema reproduced <a href="../training/reproduction/verified.json">all three original direct input hashes</a>. The later pipeline restored table information in all 2,159 training conversations. That also changed what the model could learn.</p>
+<p>I can reproduce all 7,343 assistant targets. I don’t have the June adapter weights or individual prediction files. The historical scorer could fall back to SQL text comparison. The <a href="../training/rebuild/">RTX 5090 plan</a> starts with file hashes and uses a separate SQLite-only evaluator. Two of the 680 reference queries failed when I checked them on the original databases. The new evaluator reports those errors separately.</p>
+<h3 id="rlvr">Would more passes through the model fix more code?</h3>
+<p>With reinforcement learning from verifiable rewards (RLVR), the model tried a coding task several times. Tests checked the changes. I compared four attempts within each training group and used their relative rewards to update the adapter. A small bonus encouraged economical edits, but passing the tests mattered most.</p>
+<p>My Qwen4 adapter revisited the same 16 middle layers four times. It carried information from one pass to the next. On the same GPU, decode speed fell from 120.9 to 59.6 tokens per second. I wanted to know what those extra passes bought me.</p>
+<figure class="stages">
+<table><caption>How many tasks passed the tests?</caption>
+<thead><tr><th scope="col">Which tasks</th><th scope="col">Stock</th><th scope="col">Four passes</th></tr></thead>
+<tbody><tr><th scope="row">Choosing the checkpoint</th><td>10 / 24</td><td>12 / 24</td></tr>
+<tr><th scope="row">Fresh check</th><td>6 / 16</td><td>6 / 16</td></tr>
+<tr><th scope="row">DeepSWE complete pairs</th><td>3 / 107</td><td>3 / 107</td></tr></tbody>
+</table>
+<figcaption>The first panel helped choose the adapter. Six of 113 DeepSWE pairs lacked two valid grades. We traced three to wrong starting commits and three to verifier timeouts.</figcaption>
+</figure>
+<p>The six successes on DeepSWE came from six different tasks. All six solutions were still on disk when the agent hit a limit. If I had required a clean exit as well as passing tests, both scores would have fallen to zero. <a href="../training/story/#deepswe-exercise">Change the rule yourself.</a></p>
+<p>A tie leaves open a practical question. If the time budget buys two stock attempts or one four-pass attempt, which produces more verified fixes? Answering that would require new tasks and a fixed time budget.</p>
+<details><summary>What ran on this Mac?</summary>
+<p>The <a href="../training/adapter/">adapter probe</a> checked that information crossed passes. I then generated <a href="../training/adapter/policy.html">eight new answers</a>, four per model. The strict grader rejected all eight before running any examples. Removing one pair of enclosing backticks, where present, gave stock 3/4 and the adapter 2/4. That second check diagnoses formatting. It leaves the original scores intact.</p>
+</details>
+<div class="chapter-link"><a href="../training/">Try the training lab <span aria-hidden="true">→</span></a><a href="../training/report.html">Full experiment report</a><a href="../training/report.pdf">13-page PDF</a></div>
+</section>
+<section id="game">
+<p class="kicker">03 &nbsp; / &nbsp; Hyperplane</p>
+<h2>Why did that shot miss?</h2>
+<p>I wanted to try a game where a tiny astronaut could borrow speed from a planet. I wanted both reviewers to try the game before signing off. So I gave two AI reviewers different jobs. A game designer would look for a skill the player could learn. An avid gamer would decide whether another attempt felt worthwhile.</p>
+<!--game-start-->
+<p>The workflow asks them to agree on the concept, play the build and turn objections into tickets. Each round tests the changed game.</p>
+<!--game-end-->
+<div class="chapter-link"><a href="../hyperplane/studio/">Follow the tickets <span aria-hidden="true">→</span></a><a href="../hyperplane/game/">Play The Gravity Orchard</a></div>
+</section>
+<section class="afterword" id="next">
+<p class="kicker">What I’ll take back to the team</p>
+<h2>Change one thing on the next run.</h2>
+<p>Give the new agent the same files a teammate would get. Make the SQL assistant continue from its own mistake. Watch a first-time player miss a shot. Those checks tell me where to put the next hour of work.</p>
+<a class="action" href="../guide/deck.html">Present the three demos <span aria-hidden="true">→</span></a></section>
+</article>
+<footer class="btm"><a href="../">← All three demos</a><a href="#start">Back to the top ↑</a></footer>
+</main></body></html>

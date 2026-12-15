@@ -1,0 +1,10 @@
+{
+  "name": "wrapped-presentation-checks",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "devDependencies": {
+    "playwright": "1.58.2",
+    "axe-core": "4.11.0"
+  }
+}
