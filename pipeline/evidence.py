@@ -78,6 +78,13 @@ def public_text(value):
     clean = re.sub(
         r"/(?:Users|home)/[^/\s\"']+/\.cache/wrapped-student/[a-f0-9]+", "<python-env>", clean
     )
+    # Keep both DuckDB extension searches visible without identifying the host.
+    # All other home paths, including any search results, still trigger screening.
+    clean = re.sub(
+        r"(?<=find )/(?:Users|home)/[\w.-]+(?=/\.duckdb -maxdepth | -path '\*/duckdb/\*parquet\*')",
+        "<home>",
+        clean,
+    )
     clean = re.sub(
         r"(?:/private)?/var/folders/[^/\s]+/[^/\s]+/T/taxi-client-[a-zA-Z0-9_-]+", "<client>", clean
     )
@@ -141,7 +148,8 @@ def excerpt(output):
 def actions(path, projection, attempt):
     by_index = {p["command"]: p for p in projection if p["attempt"] == attempt}
     commands = []
-    for line, raw in enumerate(path.read_text().splitlines(), 1):
+    # JSON strings may contain a literal U+0085, which splitlines() treats as a newline.
+    for line, raw in enumerate(path.read_text(encoding="utf-8").split("\n"), 1):
         if not raw.strip():
             continue
         event = json.loads(raw)

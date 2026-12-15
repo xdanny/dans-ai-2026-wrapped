@@ -166,7 +166,7 @@ def request_checks(folder, run, a, flags):
         f"Model metadata for `{req['model']}` not found. Defaulting to fallback metadata; "
         "this can degrade performance and cause issues."
     )
-    for line in (folder / (stem + ".events.jsonl")).read_text().splitlines():
+    for line in (folder / (stem + ".events.jsonl")).read_text(encoding="utf-8").split("\n"):
         if not line.strip():
             continue
         ev = json.loads(line)

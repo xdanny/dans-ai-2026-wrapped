@@ -34,6 +34,15 @@ def test_private_lines_are_dropped_while_relative_errors_survive():
         e.dump(Path("never-created.json"), {"text": parts[4]})
 
 
+def test_extension_search_roots_are_anonymous_but_unrelated_paths_are_blocked():
+    home = "/Users/" + "sample"
+    for suffix in ("/.duckdb -maxdepth 5", " -path '*/duckdb/*parquet*'"):
+        assert e.public_text("find " + home + suffix) == "find <home>" + suffix
+    for line in (home + "/.duckdb/extensions/file", "find " + home + " -maxdepth 3"):
+        with pytest.raises(ValueError, match="possible private"):
+            e.ensure_public(e.public_text(line), "fixture")
+
+
 def test_selects_public_source_only(tmp_path):
     for name in (
         "models/a.sql",
@@ -78,8 +87,8 @@ def test_observations_keep_command_order_and_skip_conversation(tmp_path):
             "aggregated_output": "hello",
         },
     }
-    ignored = {"type": "item.completed", "item": {"type": "agent_message", "text": "excluded"}}
-    path.write_text(json.dumps(ignored) + "\n\n" + json.dumps(event) + "\n")
+    ignored = {"type": "item.completed", "item": {"type": "agent_message", "text": "excluded\u0085x"}}
+    path.write_text(json.dumps(ignored, ensure_ascii=False) + "\n\n" + json.dumps(event) + "\n")
     projection = [
         {"anchor": "A1C0", "attempt": 1, "command": 0, "exit": 0, "mentions": [], "signals": []}
     ]

@@ -73,7 +73,7 @@ python3 native/runtime.py agent pipeline/.venv/bin/python -u pipeline/transfer.p
 python3 native/runtime.py agent pipeline/.venv/bin/python -u pipeline/transfer.py run --out pipeline/.demo/new-study
 ~~~
 
-The model sees only the staged files, including its assigned skills. It runs with a new conversation and client home. The host is shared and the sandbox does not establish machine-wide read isolation. Keep private logs out of Git.
+Each run gets a new conversation, client home and working directory. We staged only the assigned skills and project inputs. The Mac itself was shared. Some runs looked for DuckDB extensions or dbt settings in the home directory. A fresh workspace does not prevent reads elsewhere on the host. For a stronger isolation test, run each project in its own disposable account or VM. Keep private logs out of Git.
 
 ### Review and analyze a new cohort
 

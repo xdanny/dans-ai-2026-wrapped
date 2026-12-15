@@ -69,7 +69,9 @@ def simulate(root, events, external, exit_code, change=False):
     v = {"findings": [{"name": "outside dbt build passed", "evidence": external}]}
     (root / "attempt-1.request.json").write_text(json.dumps(req))
     (root / "attempt-1.verification.json").write_text(json.dumps(v))
-    (root / "attempt-1.events.jsonl").write_text("\n".join(json.dumps(ev) for ev in events))
+    (root / "attempt-1.events.jsonl").write_text(
+        "\n".join(json.dumps(ev, ensure_ascii=False) for ev in events)
+    )
     flags = set()
     assert c.request_checks(root, {"model": model}, a, flags) == "workspace"
     return flags
@@ -81,7 +83,7 @@ def test_separates_metadata_warning_and_generation_errors(tmp_path):
         "this can degrade performance and cause issues."
     )
     events = [
-        {"type": "turn.started"},
+        {"type": "turn.started", "text": "value\u0085still the same JSON record"},
         {"type": "item.completed", "item": {"type": "error", "message": warning}},
         {"type": "turn.completed"},
     ]
