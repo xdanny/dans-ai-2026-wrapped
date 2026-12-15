@@ -1,0 +1,15 @@
+{
+  "classification": "NYC TLC trip record sample normalized to the Taxi contract",
+  "files": {
+    "taxi_trips.parquet": {
+      "rows": 4096,
+      "sha256": "9cf4d313e0c593e558b82db2390bb06bbd19829fdf33bab07827828551399070"
+    },
+    "taxi_zones.csv": {
+      "rows": 265,
+      "sha256": "f48ff226d318db1cc1dc6908a05232d7645e291aeea4ff84cf279efcdcd77d04"
+    }
+  },
+  "fixtureRevision": "yellow-2025-01",
+  "schemaVersion": 1
+}

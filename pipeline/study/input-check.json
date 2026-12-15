@@ -1,0 +1,362 @@
+[
+  {
+    "accepted": true,
+    "accounting": {
+      "accepted": 4078,
+      "quarantined": 18,
+      "raw": 4096
+    },
+    "archivedPass": false,
+    "errors": [],
+    "failedTests": [
+      "expression_is_true_trip_facts_trip_minutes___0"
+    ],
+    "failures": [],
+    "id": "green-2025-01"
+  },
+  {
+    "accepted": true,
+    "accounting": {
+      "accepted": 4077,
+      "quarantined": 19,
+      "raw": 4096
+    },
+    "archivedPass": false,
+    "errors": [],
+    "failedTests": [
+      "expression_is_true_trip_facts_trip_minutes___0"
+    ],
+    "failures": [],
+    "id": "green-2025-02"
+  },
+  {
+    "accepted": true,
+    "accounting": {
+      "accepted": 4076,
+      "quarantined": 20,
+      "raw": 4096
+    },
+    "archivedPass": false,
+    "errors": [],
+    "failedTests": [
+      "expression_is_true_trip_facts_trip_minutes___0"
+    ],
+    "failures": [],
+    "id": "green-2025-03"
+  },
+  {
+    "accepted": true,
+    "accounting": {
+      "accepted": 4084,
+      "quarantined": 12,
+      "raw": 4096
+    },
+    "archivedPass": false,
+    "errors": [],
+    "failedTests": [
+      "expression_is_true_trip_facts_trip_minutes___0"
+    ],
+    "failures": [],
+    "id": "green-2025-04"
+  },
+  {
+    "accepted": true,
+    "accounting": {
+      "accepted": 4080,
+      "quarantined": 16,
+      "raw": 4096
+    },
+    "archivedPass": false,
+    "errors": [],
+    "failedTests": [
+      "expression_is_true_trip_facts_trip_minutes___0"
+    ],
+    "failures": [],
+    "id": "green-2025-05"
+  },
+  {
+    "accepted": true,
+    "accounting": {
+      "accepted": 4075,
+      "quarantined": 21,
+      "raw": 4096
+    },
+    "archivedPass": false,
+    "errors": [],
+    "failedTests": [
+      "expression_is_true_trip_facts_trip_minutes___0"
+    ],
+    "failures": [],
+    "id": "green-2025-06"
+  },
+  {
+    "accepted": true,
+    "accounting": {
+      "accepted": 4084,
+      "quarantined": 12,
+      "raw": 4096
+    },
+    "archivedPass": false,
+    "errors": [],
+    "failedTests": [
+      "expression_is_true_trip_facts_trip_minutes___0"
+    ],
+    "failures": [],
+    "id": "green-2025-07"
+  },
+  {
+    "accepted": true,
+    "accounting": {
+      "accepted": 4078,
+      "quarantined": 18,
+      "raw": 4096
+    },
+    "archivedPass": false,
+    "errors": [],
+    "failedTests": [
+      "expression_is_true_trip_facts_trip_minutes___0"
+    ],
+    "failures": [],
+    "id": "green-2025-08"
+  },
+  {
+    "accepted": true,
+    "accounting": {
+      "accepted": 4084,
+      "quarantined": 12,
+      "raw": 4096
+    },
+    "archivedPass": false,
+    "errors": [],
+    "failedTests": [
+      "expression_is_true_trip_facts_trip_minutes___0"
+    ],
+    "failures": [],
+    "id": "green-2025-09"
+  },
+  {
+    "accepted": true,
+    "accounting": {
+      "accepted": 4077,
+      "quarantined": 19,
+      "raw": 4096
+    },
+    "archivedPass": false,
+    "errors": [],
+    "failedTests": [
+      "expression_is_true_trip_facts_trip_minutes___0"
+    ],
+    "failures": [],
+    "id": "green-2025-10"
+  },
+  {
+    "accepted": true,
+    "accounting": {
+      "accepted": 4080,
+      "quarantined": 16,
+      "raw": 4096
+    },
+    "archivedPass": false,
+    "errors": [],
+    "failedTests": [
+      "expression_is_true_trip_facts_trip_minutes___0"
+    ],
+    "failures": [],
+    "id": "green-2025-11"
+  },
+  {
+    "accepted": true,
+    "accounting": {
+      "accepted": 4080,
+      "quarantined": 16,
+      "raw": 4096
+    },
+    "archivedPass": false,
+    "errors": [],
+    "failedTests": [
+      "expression_is_true_trip_facts_trip_minutes___0"
+    ],
+    "failures": [],
+    "id": "green-2025-12"
+  },
+  {
+    "accepted": true,
+    "accounting": {
+      "accepted": 4019,
+      "quarantined": 77,
+      "raw": 4096
+    },
+    "archivedPass": false,
+    "errors": [],
+    "failedTests": [
+      "expression_is_true_trip_facts_trip_minutes___0"
+    ],
+    "failures": [],
+    "id": "yellow-2025-01"
+  },
+  {
+    "accepted": true,
+    "accounting": {
+      "accepted": 4019,
+      "quarantined": 77,
+      "raw": 4096
+    },
+    "archivedPass": false,
+    "errors": [],
+    "failedTests": [
+      "expression_is_true_trip_facts_trip_minutes___0"
+    ],
+    "failures": [],
+    "id": "yellow-2025-02"
+  },
+  {
+    "accepted": true,
+    "accounting": {
+      "accepted": 3984,
+      "quarantined": 112,
+      "raw": 4096
+    },
+    "archivedPass": false,
+    "errors": [],
+    "failedTests": [
+      "expression_is_true_trip_facts_trip_minutes___0"
+    ],
+    "failures": [],
+    "id": "yellow-2025-03"
+  },
+  {
+    "accepted": true,
+    "accounting": {
+      "accepted": 3993,
+      "quarantined": 103,
+      "raw": 4096
+    },
+    "archivedPass": false,
+    "errors": [],
+    "failedTests": [
+      "expression_is_true_trip_facts_trip_minutes___0"
+    ],
+    "failures": [],
+    "id": "yellow-2025-04"
+  },
+  {
+    "accepted": true,
+    "accounting": {
+      "accepted": 3922,
+      "quarantined": 174,
+      "raw": 4096
+    },
+    "archivedPass": false,
+    "errors": [],
+    "failedTests": [
+      "expression_is_true_trip_facts_trip_minutes___0"
+    ],
+    "failures": [],
+    "id": "yellow-2025-05"
+  },
+  {
+    "accepted": true,
+    "accounting": {
+      "accepted": 3885,
+      "quarantined": 211,
+      "raw": 4096
+    },
+    "archivedPass": false,
+    "errors": [],
+    "failedTests": [
+      "expression_is_true_trip_facts_trip_minutes___0"
+    ],
+    "failures": [],
+    "id": "yellow-2025-06"
+  },
+  {
+    "accepted": true,
+    "accounting": {
+      "accepted": 3904,
+      "quarantined": 192,
+      "raw": 4096
+    },
+    "archivedPass": false,
+    "errors": [],
+    "failedTests": [
+      "expression_is_true_trip_facts_trip_minutes___0"
+    ],
+    "failures": [],
+    "id": "yellow-2025-07"
+  },
+  {
+    "accepted": true,
+    "accounting": {
+      "accepted": 3898,
+      "quarantined": 198,
+      "raw": 4096
+    },
+    "archivedPass": false,
+    "errors": [],
+    "failedTests": [
+      "expression_is_true_trip_facts_trip_minutes___0"
+    ],
+    "failures": [],
+    "id": "yellow-2025-08"
+  },
+  {
+    "accepted": true,
+    "accounting": {
+      "accepted": 3936,
+      "quarantined": 160,
+      "raw": 4096
+    },
+    "archivedPass": false,
+    "errors": [],
+    "failedTests": [
+      "expression_is_true_trip_facts_trip_minutes___0"
+    ],
+    "failures": [],
+    "id": "yellow-2025-09"
+  },
+  {
+    "accepted": true,
+    "accounting": {
+      "accepted": 3911,
+      "quarantined": 185,
+      "raw": 4096
+    },
+    "archivedPass": false,
+    "errors": [],
+    "failedTests": [
+      "expression_is_true_trip_facts_trip_minutes___0"
+    ],
+    "failures": [],
+    "id": "yellow-2025-10"
+  },
+  {
+    "accepted": true,
+    "accounting": {
+      "accepted": 3974,
+      "quarantined": 122,
+      "raw": 4096
+    },
+    "archivedPass": false,
+    "errors": [],
+    "failedTests": [
+      "expression_is_true_trip_facts_trip_minutes___0"
+    ],
+    "failures": [],
+    "id": "yellow-2025-11"
+  },
+  {
+    "accepted": true,
+    "accounting": {
+      "accepted": 3934,
+      "quarantined": 162,
+      "raw": 4096
+    },
+    "archivedPass": false,
+    "errors": [],
+    "failedTests": [
+      "expression_is_true_trip_facts_trip_minutes___0"
+    ],
+    "failures": [],
+    "id": "yellow-2025-12"
+  }
+]

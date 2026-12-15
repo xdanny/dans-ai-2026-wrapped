@@ -1,0 +1,10 @@
+*.parquet binary
+*.duckdb binary
+*.mp4 binary
+*.webm binary
+*.png binary
+*.jpg binary
+*.woff2 binary
+*.pdf binary
+*.zip binary
+pipeline/study/heldout/*/*.csv text eol=lf
