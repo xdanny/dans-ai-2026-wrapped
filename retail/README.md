@@ -1,8 +1,8 @@
-# Reproducing the two dbt skill studies
+# Earlier dbt skill development work
 
 This revision keeps the research code together. The default branch serves the three browser demos. You only need these tools to generate new runs or audit the original inputs.
 
-The [single-file study](runtime/long_plan.json) and the [incremental study](incremental/plan.json) each have 16 final submissions. Each model had 900 seconds for commands and responses. The grader then had a separate 60 seconds for each dbt build. Both studies use the same models, skills and reasoning settings. They have separate results.
+These development runs are separate from the December comparison. The [single-file study](runtime/long_plan.json) finished all 16 submissions. I stopped the [incremental study](incremental/plan.json) during attempt 10 of 16 to test the reviewed skill from scratch. I kept its nine completed attempts out of scoring. Each model had 900 seconds for commands and responses. The grader then had a separate 60 seconds for each dbt build. Both studies use the same models, skills and reasoning settings. They have separate results.
 
 ## From Taxi traces to retail invoices
 
@@ -16,7 +16,7 @@ The [source check](runtime/lineage.py) reconstructs the teacher workspace receip
 
 ## Proposed follow-up
 
-A separate trial would compare a skill based on the two starting files with the same file plus five reviewed additions. Neither measured study used this revision. The council [checked nine proposed rules](runtime/check_additions.py) on small, independent examples. Run `pipeline/.venv/bin/python -B -m retail.runtime.check_additions` with DuckDB 1.5.5 and fsspec 2026.7.0. The examples use in-memory data and simulated dbt records. They exercise specific checks and cannot measure whether a model follows the instructions.
+A separate trial would compare a skill based on the two starting files with the same file plus six reviewed additions. Neither measured study used this revision. The council [checked nine proposed rules](runtime/check_additions.py) on small, independent examples. Run `pipeline/.venv/bin/python -B -m retail.runtime.check_additions` with DuckDB 1.5.5 and fsspec 2026.7.0. The nine examples use in-memory data and simulated dbt records. On macOS, add `--dbt` to build a small meter dataset twice with dbt. The check matches an aliased table to its target, rejects records from a different target and rejects a manifest from a different invocation. These examples test the proposed checks. They cannot measure whether a model follows the instructions.
 
 The [single-file assignment](brief/assignment.md) asks for a retail ledger, exceptions, a daily cashbook and product rankings. The inputs come from [UCI Online Retail](https://doi.org/10.24432/C5BW33), Daqing Chen, 2015, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The [manifest](data/manifest.json) records the aliases, omitted columns, rounding and file hashes.
 
@@ -107,7 +107,7 @@ The [timing protocol](runtime/time_budget.md) also registered an observation of 
 
 Qwen4 passed all four single-file attempts without a skill. I designed the [follow-up](incremental/protocol.md) after seeing that result and froze it before the next 16 attempts. I kept the original Taxi skill, the control skill and their activation method. I changed the [assignment](incremental/brief/assignment.md), the months and the delivery format. These [June and July fixtures](incremental/data) use sales from the same public source with simulated refunds, late arrivals, corrections, duplicates and voids.
 
-Each agent saw only its first delivery. After all 16 agents stopped, the grader checked the initial database and exports. It ran dbt on a clean copy, supplied changes, repeated those changes and supplied corrections. The database persisted between builds. Each step had to match the [independent calculation](incremental/oracle.py). All four steps count toward one grade per attempt.
+Each agent saw only its first delivery. The grader requires 16 final submissions before it will check the initial database and exports. It runs dbt on a clean copy, supplies changes, repeats those changes and supplies corrections. The database persists between builds. Each step must match the [independent calculation](incremental/oracle.py). All four steps count toward one grade per attempt.
 
 Use the Mac setup above. The first three commands verify the registration, generated inputs, unit tests and reference project. The run command uses fresh workspaces and writes private records. Keep the log for verifying local effort and token counts.
 

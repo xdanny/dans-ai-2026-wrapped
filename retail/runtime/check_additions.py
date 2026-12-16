@@ -1,9 +1,11 @@
 """Run the nine independent examples used to review the proposed skill.
 
-Use DuckDB 1.5.5 and fsspec 2026.7.0. All data and files live in memory.
-No measured task, teacher command, dbt build or model runs in this script.
+Use DuckDB 1.5.5 and fsspec 2026.7.0. The nine default cases run in memory.
+Pass --dbt for two isolated builds with synthetic data on macOS. Neither
+option uses the study inputs, executes recorded commands or runs a model.
 """
 
+import argparse
 import json
 from collections import Counter
 
@@ -35,7 +37,7 @@ def record(key, verdict, recommendation, limit, **observed):
 def results(db):
     db.execute("CREATE TEMP TABLE trays AS SELECT 'N;3' AS shelf")
     batch = """-- shelf; current
-        SELECT shelf FROM trays;
+        SELECT shelf FROM trays WHERE shelf = 'N;3';
         -- missing
         SELECT shelf AS unfilled FROM trays WHERE false;"""
     last = db.execute(batch).fetchall()
@@ -250,7 +252,11 @@ def reconcile(db):
         == sum(x or 0 for x in cutoff.values())
         == 11
     )
-    assert expected_as_of(2)["a"] == 14
+    # A complete second snapshot has 14, but the new batch alone has only 10.
+    delta = db.execute(
+        "SELECT sum(units) FROM readings WHERE revision = 2 AND meter = 'a'"
+    ).fetchone()[0]
+    assert delta == 10 and expected_as_of(2)["a"] == cutoff["a"] + delta == 14
     record(
         "source-reconciliation",
         "keep",
@@ -258,7 +264,8 @@ def reconcile(db):
         "The live source changed after the cutoff. The export repeats a group swap while totals still agree. Checking only c and d would miss it.",
         expected_at_cutoff=cutoff,
         built_and_exported=built,
-        later_source_a=14,
+        delta_alone_a=delta,
+        later_source_a=expected_as_of(2)["a"],
         total_both=11,
     )
 
@@ -371,7 +378,94 @@ def grain(db):
     )
 
 
+def alias_example():
+    """Verify target and alias handling on two actual dbt builds, offline on macOS."""
+    from pathlib import Path
+    from tempfile import TemporaryDirectory
+
+    from retail import grade
+
+    with TemporaryDirectory() as tmp:
+
+        def build(name):
+            project = Path(tmp) / name / "project"
+            models, tests = project / "models", project / "tests"
+            models.mkdir(parents=True)
+            tests.mkdir()
+            (project / "dbt_project.yml").write_text(
+                "name: meters\nversion: '1.0.0'\nprofile: meters\nconfig-version: 2\n"
+            )
+            (project / "profiles.yml").write_text(
+                "meters:\n  target: dev\n  outputs:\n    dev:\n      type: duckdb\n"
+                f"      path: {name}.duckdb\n      threads: 1\n"
+            )
+            (
+                models / "daily.sql"
+            ).write_text("""{{ config(materialized='table',alias='energy') }}
+              select meter, day_no, sum(wh)::bigint as wh
+              from (values (1,1,7), (1,1,3), (2,1,8), (2,2,2)) t(meter, day_no, wh)
+              group by meter, day_no
+            """)
+            (tests / "grain.sql").write_text(
+                "select meter, day_no from {{ ref('daily') }} group by meter, day_no having count(*) > 1"
+            )
+            (tests / "keys.sql").write_text(
+                "select * from {{ ref('daily') }} where meter is null or day_no is null"
+            )
+            assert grade.run_build(project, project.parent / "dbt.log") == 0
+            assert grade.dbt_results(project)["pass"]
+
+            def read(file):
+                return json.loads((project / "target" / file).read_bytes())
+
+            return project, read("run_results.json"), read("manifest.json")
+
+        project, live, manifest = build("serving")
+        _, scratch, other = build("scratch")
+        with duckdb.connect(
+            str(project / "serving.duckdb"), read_only=True, config=CONFIG
+        ) as db:
+            assert db.execute(
+                "select * from energy order by meter, day_no"
+            ).fetchall() == [(1, 1, 10), (2, 1, 8), (2, 2, 2)]
+            target = db.execute("""select table_catalog, table_schema, table_name
+                from information_schema.tables where table_name='energy' and table_type='BASE TABLE'""").fetchone()
+            assert target == ("serving", "main", "energy")
+
+        def accepts(results, metadata):
+            statuses = {r["unique_id"]: r["status"] for r in results["results"]}
+            model = metadata["nodes"]["model.meters.daily"]
+            return (
+                metadata["metadata"]["invocation_id"]
+                == results["metadata"]["invocation_id"]
+                and statuses
+                == {
+                    "model.meters.daily": "success",
+                    "test.meters.grain": "pass",
+                    "test.meters.keys": "pass",
+                }
+                and (model["database"], model["schema"], model["alias"]) == target
+            )
+
+        assert accepts(live, manifest)
+        assert not accepts(scratch, other) and not accepts(live, other)
+        return {
+            "builds": 2,
+            "passed_tests_per_build": 2,
+            "matched_alias": True,
+            "rejected_other_target": True,
+            "rejected_mixed_invocations": True,
+        }
+
+
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--dbt",
+        action="store_true",
+        help="Also build the aliased table and check mixed run records",
+    )
+    args = parser.parse_args()
     if not __debug__:
         raise RuntimeError("Run without -O so checks execute")
     reviews.clear()
@@ -389,7 +483,10 @@ def main():
         ranks(db)
         grain(db)
     assert len(reviews) == 9
-    print(json.dumps({"duckdb": duckdb.__version__, "examples": reviews}, indent=2))
+    report = {"duckdb": duckdb.__version__, "examples": reviews}
+    if args.dbt:
+        report["dbt"] = alias_example()
+    print(json.dumps(report, indent=2))
 
 
 if __name__ == "__main__":
