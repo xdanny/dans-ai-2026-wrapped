@@ -1,0 +1,905 @@
+{
+  "2010-12-a": {
+    "inputs": 32451,
+    "tables": {
+      "ledger": {
+        "rows": 32259,
+        "sha256": "c8ff494597189a076e6c75247346baf48b72717a50df4e336030fc8efabd0368"
+      },
+      "exceptions": {
+        "rows": 192,
+        "sha256": "27bd7265b8a6113f3a71aea1b05fcb5865a4573ead75898ab79dec37e976b12b"
+      },
+      "cashbook": {
+        "rows": 15,
+        "sha256": "bc81bfe4d8300df9c2769824654c13ad5208b4330d27a200458c89c49e9b5a8f"
+      },
+      "product_leaders": {
+        "rows": 3426,
+        "sha256": "bc98ae5fbb254a456ca1f73da170ab7132307d3f636198604bacaebf0b885521"
+      }
+    },
+    "queries": [
+      "f86c72fdf7f74b51fdc9a9d984eb78b975f9f660baae3f50969e9b079b5444ef",
+      "7bc197f2671d056d44a4027187b1a0eea9569cb952817ef61208e0e0df43741f",
+      "b225d2428f403a570acd6af436e30653e17d3f574ada06c1370256faaa63025c"
+    ],
+    "quietDays": 2,
+    "reasons": {
+      "bad_price": 192
+    },
+    "referenceBuild": {
+      "pass": true,
+      "models": 4,
+      "tests": 2,
+      "allPassed": true
+    }
+  },
+  "2010-12-b": {
+    "inputs": 10030,
+    "tables": {
+      "ledger": {
+        "rows": 9949,
+        "sha256": "34c440f4c632e78dacd17b143850867aee04aeeb98551a14db126fa43e8a7749"
+      },
+      "exceptions": {
+        "rows": 81,
+        "sha256": "0c467ca45a4738fdc20f804f0c4a2f3512e56e4b6e7a0eb98efa2264a524fd50"
+      },
+      "cashbook": {
+        "rows": 16,
+        "sha256": "076ecd3f8a365d172b0de6f87f4e4b8d8fa5eca9baf5b6e72148d4e768f36b67"
+      },
+      "product_leaders": {
+        "rows": 2573,
+        "sha256": "ef4daf2745d7f6472a8bd2504cd6addd7ba398cd780631eb81caca344bbcbe22"
+      }
+    },
+    "queries": [
+      "07a815bb4b11783ea7d5f83d42aa531ac940aa9b464b75c8426da4ebea7ff6be",
+      "dd1cc1d4e35b5e9aaf01693fdfa9e012b2f9592c9a74219e7c5851654758066b",
+      "a3da7a01fee3e8774e60aa778c9fd9cb1a5429eac64fe8444264d21a371c3d19"
+    ],
+    "quietDays": 9,
+    "reasons": {
+      "bad_price": 81
+    },
+    "referenceBuild": {
+      "pass": true,
+      "models": 4,
+      "tests": 2,
+      "allPassed": true
+    }
+  },
+  "2011-01-a": {
+    "inputs": 15864,
+    "tables": {
+      "ledger": {
+        "rows": 15807,
+        "sha256": "f18be68c961b235a1bd103caf6ae62c265117b05e5af2550eaa1888dea961464"
+      },
+      "exceptions": {
+        "rows": 57,
+        "sha256": "5db1d9c94b7c4c4b5ec7b220bc57d63f580ded7a5f90e904ed7e544dcce383ad"
+      },
+      "cashbook": {
+        "rows": 15,
+        "sha256": "e1192984fcba96d4e06b1c37ec0e967c31cc841f373a829cfea1d246911fd9b9"
+      },
+      "product_leaders": {
+        "rows": 2892,
+        "sha256": "890cf708cb02f5df0a8e0364da947235748cfea5da1466fa673646c4af3151c8"
+      }
+    },
+    "queries": [
+      "db666a9d13b23b4730f62cfaed43c5d11ea26770928e3c2f58d3032f76d6120b",
+      "f8acb4189805f44f46d319d5dae22ac01d300c2a28489627618e94b3f7400e95",
+      "3c79988a430c6b5a9dd5566a10d3a5d923ed592e644b2de4cb662ed08c8e6608"
+    ],
+    "quietDays": 5,
+    "reasons": {
+      "bad_price": 57
+    },
+    "referenceBuild": {
+      "pass": true,
+      "models": 4,
+      "tests": 2,
+      "allPassed": true
+    }
+  },
+  "2011-01-b": {
+    "inputs": 19283,
+    "tables": {
+      "ledger": {
+        "rows": 19200,
+        "sha256": "604483df10116ecf47bf523a1bc3729893f8d22b5bb5d5a90bace0c1305f3723"
+      },
+      "exceptions": {
+        "rows": 83,
+        "sha256": "7f8cd8ffc2b3691384b84512d41444293a29d0a184d25b85dd0f029b36c027d2"
+      },
+      "cashbook": {
+        "rows": 16,
+        "sha256": "5be923b9630bc09a2a4e72fd3848be3947b1dd7383e207aab4c769aa000d1cf2"
+      },
+      "product_leaders": {
+        "rows": 3113,
+        "sha256": "00457cc61264b473e6051c836912028c9ff0e5db6a0f3787a7c8a60a9105dda2"
+      }
+    },
+    "queries": [
+      "4894fe747c7f81e7b9af3f0d5de6f5661d6d86ca76c5202f80afc8ba03393bee",
+      "3c09d1652b4533bd81b17dfa1b83a0204104b448caa8317393f42c60cfbe5f8f",
+      "75b8ebcfce10cd4d278413e3e4f4c4d07421a1ba8b2897bad065d0a33ac6fd24"
+    ],
+    "quietDays": 2,
+    "reasons": {
+      "bad_price": 83
+    },
+    "referenceBuild": {
+      "pass": true,
+      "models": 4,
+      "tests": 2,
+      "allPassed": true
+    }
+  },
+  "2011-02-a": {
+    "inputs": 13662,
+    "tables": {
+      "ledger": {
+        "rows": 13607,
+        "sha256": "22ac691653836adebdc4edff8e545bf3a0fc02771a27eff15107b23dc9b41ad1"
+      },
+      "exceptions": {
+        "rows": 55,
+        "sha256": "c6dde3856ed6ac41d09f65d6ca9b07826471ca3dbbef0da3f16eb86509e17645"
+      },
+      "cashbook": {
+        "rows": 15,
+        "sha256": "1c4f01084c1e940e9cc4d7a29cc83e6c6ac630ea72931cd36f36660b255bc800"
+      },
+      "product_leaders": {
+        "rows": 2751,
+        "sha256": "e1573284a0f14191cfa454d4197d0436076c74129db3a19bc85bdfd9ade22da1"
+      }
+    },
+    "queries": [
+      "f1dad6c77ad6b3351969c4ee14163270feaf4c361492857652dc69200f2d6eff",
+      "b8cd4857065c8f07e65a324d19b7321ae884e7c07cc593457ed3cab56a1a987e",
+      "d3209532db5ae194ae6d3149f98d2b0d90409235e9bb58c5b17ea14266aaf65f"
+    ],
+    "quietDays": 2,
+    "reasons": {
+      "bad_price": 55
+    },
+    "referenceBuild": {
+      "pass": true,
+      "models": 4,
+      "tests": 2,
+      "allPassed": true
+    }
+  },
+  "2011-02-b": {
+    "inputs": 14045,
+    "tables": {
+      "ledger": {
+        "rows": 13973,
+        "sha256": "b9f0f5f501a0e94cee5723086410add2cc9e2660834f757617f74e90eb71a599"
+      },
+      "exceptions": {
+        "rows": 72,
+        "sha256": "45976b76a26962b9b109fe0fd2b36513d2318bdea77704ec3a20e02af0d13925"
+      },
+      "cashbook": {
+        "rows": 13,
+        "sha256": "7ba9c9ae747c88105f049c8bc9916070e7686b63480bdddf65a5e5d339d55928"
+      },
+      "product_leaders": {
+        "rows": 2621,
+        "sha256": "0cbf7086a1052c5702918860bb28bc9705564e0918bcb90802eed8757d3de1c8"
+      }
+    },
+    "queries": [
+      "acce135a9e43c700603af5b1f1ed14c06ef2e3fb5f90cbd4d8374e5687d4c433",
+      "d48c9ef44efa89183a72ca64e082f2b9228eef765ec0b212765e018ceb54e9a0",
+      "0526f87aa655b64a184ca2a774a81bd69545894df7413659749cd1ebaa970b18"
+    ],
+    "quietDays": 2,
+    "reasons": {
+      "bad_price": 72
+    },
+    "referenceBuild": {
+      "pass": true,
+      "models": 4,
+      "tests": 2,
+      "allPassed": true
+    }
+  },
+  "2011-03-a": {
+    "inputs": 15514,
+    "tables": {
+      "ledger": {
+        "rows": 15440,
+        "sha256": "3c996e1c5e95f3304a31c4ed4c2d6c53650f4d94a3acd0d107e7c6aa835ad7af"
+      },
+      "exceptions": {
+        "rows": 74,
+        "sha256": "4c3954a6addd246b12eaf4f25c5e19e16e17f753f7c390e5b7dd1780b3256f73"
+      },
+      "cashbook": {
+        "rows": 15,
+        "sha256": "0c5dc9a7027f002429a30751eb4a77f71afa94309c6a22a981540f4317b2846f"
+      },
+      "product_leaders": {
+        "rows": 2881,
+        "sha256": "15c88aff7bad8b95eeaec6d911cba1b6393b1617b15f6fb4204f2887d632c167"
+      }
+    },
+    "queries": [
+      "569034fdac65b4003bd82a8efe2339bd3f5f059662d3745c70810611f2803eab",
+      "f7bf575f5e860a4256ec367cb4695a67c44f9f75ccec6aad50b5d0a3ada8e591",
+      "1fa26954758adf88dcd43f925af6bc955539c84d4f30bd68197ab7dad71421eb"
+    ],
+    "quietDays": 2,
+    "reasons": {
+      "bad_price": 74
+    },
+    "referenceBuild": {
+      "pass": true,
+      "models": 4,
+      "tests": 2,
+      "allPassed": true
+    }
+  },
+  "2011-03-b": {
+    "inputs": 21234,
+    "tables": {
+      "ledger": {
+        "rows": 21062,
+        "sha256": "4e521b676bd8aecaccef507659f7392ae383617de3009fddf846b34f61fe325a"
+      },
+      "exceptions": {
+        "rows": 172,
+        "sha256": "bd2cc0c9e7d551aae348af3f8cc721b69d486d006f665719305c8cb8bae2ab86"
+      },
+      "cashbook": {
+        "rows": 16,
+        "sha256": "1da0f6cafcb5df8f572c4125a5c5b58bd9b0b92c156dd048c9cf926e9ebb811a"
+      },
+      "product_leaders": {
+        "rows": 2987,
+        "sha256": "61944c976dc4cbb9cab26ba2d754410d21f3895beef64344f7d893cbe59b63eb"
+      }
+    },
+    "queries": [
+      "fa739f771b896be79efb1664555793a49dd22f5212ea1dfcba517d38316f1280",
+      "5194436ddb8e58a68c7d650a4ecc9f3a67b02ac5fec861fa163cc0eea3e2001a",
+      "eef274a637e50781a3b28795af1898a46fe5d7fb69efeb0fc5ad29eae74d737a"
+    ],
+    "quietDays": 2,
+    "reasons": {
+      "bad_price": 172
+    },
+    "referenceBuild": {
+      "pass": true,
+      "models": 4,
+      "tests": 2,
+      "allPassed": true
+    }
+  },
+  "2011-04-a": {
+    "inputs": 16496,
+    "tables": {
+      "ledger": {
+        "rows": 16321,
+        "sha256": "8b69e0216a6c7a474076d769d9a69760d1cd39ab95c76d3723cf408ad15a6d56"
+      },
+      "exceptions": {
+        "rows": 175,
+        "sha256": "f79f72270975e1d0ac1bfa49b397ed592363389d84559a289b523af1b28c1e48"
+      },
+      "cashbook": {
+        "rows": 15,
+        "sha256": "15f2db0a02c429fdef81a6dcca364c561c800a951ccb8593d29bd372d90fec9e"
+      },
+      "product_leaders": {
+        "rows": 2708,
+        "sha256": "9fe22aaf248220b3a2612381e964a264c2a21d92696965b4eae6057895dcbda2"
+      }
+    },
+    "queries": [
+      "fbf46a61b78f0ab0b1ff2e39cdb554228d8d776798759a898c351c1a31485467",
+      "288c58e0eaa46759579f50284081cf6e277dee01a3c2c6cf3fd974954b9fb9e8",
+      "adb1a9ea11f69484d45cfc1d66ef1dfeb3542428c0e2537df9b54cb20e4c79a8"
+    ],
+    "quietDays": 2,
+    "reasons": {
+      "bad_price": 175
+    },
+    "referenceBuild": {
+      "pass": true,
+      "models": 4,
+      "tests": 2,
+      "allPassed": true
+    }
+  },
+  "2011-04-b": {
+    "inputs": 13420,
+    "tables": {
+      "ledger": {
+        "rows": 13333,
+        "sha256": "f978d32e276e687ff82933dbd6ba5313a1dce2d127f15147d3755407f4488c62"
+      },
+      "exceptions": {
+        "rows": 87,
+        "sha256": "b2510d9125d5687b96c4902fe6b3673ffcbdcedc3af62ca0b183071f05009122"
+      },
+      "cashbook": {
+        "rows": 15,
+        "sha256": "6f9b706d6d0b8a895c073677ab301c6a02bfd22a433241c945e3b1600717e19c"
+      },
+      "product_leaders": {
+        "rows": 2503,
+        "sha256": "8706364f9bde37569b8ba424ef6cc6d180d1fa1ce9a87ec8ca36a5c78cd43f66"
+      }
+    },
+    "queries": [
+      "10e79516a80c8a390a5c3d8938cb0d51778f0893a9d7b1fbdb22f0c8bc1c45b0",
+      "cd30b6ed8e0122089faf93fe3f831dbcf4942ddab4b14a7b7b4f5bcc1de17f9a",
+      "30970cdea3d4e26cbe0be38aa82c72fb1b0251bd1caf6f0c5a4bab7739f82011"
+    ],
+    "quietDays": 7,
+    "reasons": {
+      "bad_price": 87
+    },
+    "referenceBuild": {
+      "pass": true,
+      "models": 4,
+      "tests": 2,
+      "allPassed": true
+    }
+  },
+  "2011-05-a": {
+    "inputs": 18709,
+    "tables": {
+      "ledger": {
+        "rows": 18621,
+        "sha256": "baca39521b577e03faadefd8801cbede06820306f32edd14134f31282b2a58cc"
+      },
+      "exceptions": {
+        "rows": 88,
+        "sha256": "f60fcbcc909df485142b89a2f02091402a99643aa66ccb00dc1d9953c318c5e7"
+      },
+      "cashbook": {
+        "rows": 15,
+        "sha256": "b274046a4e26f5dc7b57e64ca58f5ff6a52b8d3805afa0e425ada41765c8beb2"
+      },
+      "product_leaders": {
+        "rows": 2883,
+        "sha256": "1d765ae54795ade918024cae3b6721501478a45e96fec4dad94cffd45c809864"
+      }
+    },
+    "queries": [
+      "0c2bccf91918ab63f92cf133a909cbd8c3f0c61a7ac94833b9eb4aa4eb7c8f26",
+      "20637a7b9f9c6fb098877a6c44e17ae235131083d570425dd6df9ad424a32c70",
+      "d903bdcdd0275e9b788e225bb59d3806acf4bf2fd6a4c34cf0db47ea1c3fc187"
+    ],
+    "quietDays": 3,
+    "reasons": {
+      "bad_price": 88
+    },
+    "referenceBuild": {
+      "pass": true,
+      "models": 4,
+      "tests": 2,
+      "allPassed": true
+    }
+  },
+  "2011-05-b": {
+    "inputs": 18321,
+    "tables": {
+      "ledger": {
+        "rows": 18164,
+        "sha256": "347b8815d50c6100e0638c2488a44fa996a8101305f4057b37d7334cfe0bb2aa"
+      },
+      "exceptions": {
+        "rows": 157,
+        "sha256": "23838af3d2118ecfd960efbf7d828f348113e8bdc0b8dd9b118225456718a1f0"
+      },
+      "cashbook": {
+        "rows": 16,
+        "sha256": "86acf7e55f9a8522a7d1b780996ba16dc82988175c9ab7d05fc105ee156cc829"
+      },
+      "product_leaders": {
+        "rows": 2836,
+        "sha256": "ee0a48c18ff37714289ca00ad7264f1d9ce75a4ba455e2dee2c7ee0f24a0be1a"
+      }
+    },
+    "queries": [
+      "f464ff67ee0b9ffb3fdd6a267f5392cfd7287e116639ebb557547cfa61dc7af9",
+      "78e3dddcbe9ed2d838017102e365a90f908d0419a209ac114cb2e432019a8b71",
+      "6c5ba6b3f97b7386f5bae036c180c9d43a41a3bfe7cf81c1978698e8ac63e180"
+    ],
+    "quietDays": 3,
+    "reasons": {
+      "bad_price": 157
+    },
+    "referenceBuild": {
+      "pass": true,
+      "models": 4,
+      "tests": 2,
+      "allPassed": true
+    }
+  },
+  "2011-06-a": {
+    "inputs": 19714,
+    "tables": {
+      "ledger": {
+        "rows": 19628,
+        "sha256": "08c4fcb8bcf8da2db23eb00f5821b531a22035ed2c26588be4c9908e9ece9b5a"
+      },
+      "exceptions": {
+        "rows": 86,
+        "sha256": "40cec6d66e5bd4128590e6d3e89ea7656f70a8144c77ec710057febf78c6c1f1"
+      },
+      "cashbook": {
+        "rows": 15,
+        "sha256": "82fae1f7a45b7422e746928a5d7f0cbf0bbf0876121ea1f609fb62aa6e8687f8"
+      },
+      "product_leaders": {
+        "rows": 3095,
+        "sha256": "d107a124ed7454a244e6f13468809fd60f692089091f59fe7bb1dc0187e4d9f5"
+      }
+    },
+    "queries": [
+      "f0dda25dd3bc86774f6315b013ec385e51b520fd71c7a9b2769835f162fc9ecd",
+      "deaf02ef27a97230a2debdb1dd94f5c14a1920b8c9448512bdb285b1dcb43ed9",
+      "9145d460a4dd2e74648796109f76064726d458ec525940804fc635ae8ee8ebc9"
+    ],
+    "quietDays": 2,
+    "reasons": {
+      "bad_price": 86
+    },
+    "referenceBuild": {
+      "pass": true,
+      "models": 4,
+      "tests": 2,
+      "allPassed": true
+    }
+  },
+  "2011-06-b": {
+    "inputs": 17160,
+    "tables": {
+      "ledger": {
+        "rows": 17060,
+        "sha256": "26ddc71570a8b0d3b6a0a24a33b68ebed4fb29d31e7c9a63ace768d7fba00349"
+      },
+      "exceptions": {
+        "rows": 100,
+        "sha256": "fa0249beaa4d4c34e135c6029bb8b7d58983c5662ff22bd4c5369beb7b126b1a"
+      },
+      "cashbook": {
+        "rows": 15,
+        "sha256": "bb76d524ce024c59839272e4be2e70b31f469f94f8bb3e8b93f7a43529ddb55b"
+      },
+      "product_leaders": {
+        "rows": 3094,
+        "sha256": "e20123c29ae1b837b981d16150467b27b72b30def49e472c7abede239517f58a"
+      }
+    },
+    "queries": [
+      "f239136aa64622d0a6eb983f0f909ac46482be295743f060ca2ed1c42a9d4baf",
+      "28cfa2662d0633df2da9e05e556e1bca3ecd54aeecfcc4e5dccdfca3966dfc2d",
+      "beee1bde7c1a5af029db382f3ca66cfe1f5cf867d3b68130ea476f58cde9dc4e"
+    ],
+    "quietDays": 2,
+    "reasons": {
+      "bad_price": 100
+    },
+    "referenceBuild": {
+      "pass": true,
+      "models": 4,
+      "tests": 2,
+      "allPassed": true
+    }
+  },
+  "2011-07-a": {
+    "inputs": 19907,
+    "tables": {
+      "ledger": {
+        "rows": 19846,
+        "sha256": "62bf0b1f836692de4641b09ab8134daa1917b7f235adc83cbc08e62d7f0c7e6f"
+      },
+      "exceptions": {
+        "rows": 61,
+        "sha256": "105c3c7d8ff6ec6720f22ff9e8f78286e67d1d2b11aa29f0ad75c9811b664380"
+      },
+      "cashbook": {
+        "rows": 15,
+        "sha256": "7454c00c8f1a018bbd1d45fa90050e81c621db0dabc9dc7cc75e5c2c79d1606e"
+      },
+      "product_leaders": {
+        "rows": 3097,
+        "sha256": "24e0577a7570838eabad3d62525005257f06dee4bcc0e0e679d206029480c48f"
+      }
+    },
+    "queries": [
+      "e4000b828a3b24093da6a96a3e4b26a5f49f246a943b2330148d0d8d8626fcc5",
+      "d374a0cb885a92d76738e32478798e424bd9bc5e92200283143330f0cdac3960",
+      "b836a382c949acb76392e78800fd234e02bb5880f4604603f38087a7ec10f29f"
+    ],
+    "quietDays": 2,
+    "reasons": {
+      "bad_price": 61
+    },
+    "referenceBuild": {
+      "pass": true,
+      "models": 4,
+      "tests": 2,
+      "allPassed": true
+    }
+  },
+  "2011-07-b": {
+    "inputs": 19611,
+    "tables": {
+      "ledger": {
+        "rows": 19483,
+        "sha256": "39ba9daefd67e1d103867364ad68a98b3cda5eb8e9036fd3c28ef6408ea3f8cb"
+      },
+      "exceptions": {
+        "rows": 128,
+        "sha256": "e25c60cd6f3e01802509be8e6c0984d5d507ce5c2fc788f8047376ee26196604"
+      },
+      "cashbook": {
+        "rows": 16,
+        "sha256": "4b80cc27e3c389f77a264385216520358857113a526c75460e77ed11127004ea"
+      },
+      "product_leaders": {
+        "rows": 3247,
+        "sha256": "5e3f705a06d39d95ae0dfefdca50f3539e4f94e26a0b6e4761917bd9aa2690b1"
+      }
+    },
+    "queries": [
+      "1a78fa69fcc81e8e4febbd24f6039b8b6131e38c9dbe8e801cecf49c517eadf2",
+      "b1c3d8752b4dece2ab2b529a22380ac3255d91507873809055efb6d2507fe012",
+      "0f6044036dfe44a2f6d43f6078aca071fd4325333e132fb2688dcf16a8862124"
+    ],
+    "quietDays": 3,
+    "reasons": {
+      "bad_price": 128
+    },
+    "referenceBuild": {
+      "pass": true,
+      "models": 4,
+      "tests": 2,
+      "allPassed": true
+    }
+  },
+  "2011-08-a": {
+    "inputs": 16538,
+    "tables": {
+      "ledger": {
+        "rows": 16491,
+        "sha256": "13e65f7558504d908620ea658ad841cbbd6a8cff6a2f897aa2b769b043a2dc92"
+      },
+      "exceptions": {
+        "rows": 47,
+        "sha256": "f74547966a689ccbd5620d500a870e2a381fea4078b72146007dfc5c8b66be02"
+      },
+      "cashbook": {
+        "rows": 15,
+        "sha256": "0a46c36cbb8ab528c3c2b5a4cb875db560d8c0fd55f96001c35a97200971aca9"
+      },
+      "product_leaders": {
+        "rows": 3040,
+        "sha256": "05c3cb68ec8ffc914b53684a18b83b1ebd47743231cfa07618be1222e4f037c0"
+      }
+    },
+    "queries": [
+      "bfa1caf07319707652f0c71151137d7bea4d483e5d1627ae31241f7c4257e9e7",
+      "77174339c0afe660f1a70b3605c150a15eebfd427bb199f608576a09604fbc2e",
+      "a5b77c702a68d06b2a5d0cbf14999cc84938aa29d0185ec1414d37c847b4d33c"
+    ],
+    "quietDays": 2,
+    "reasons": {
+      "bad_price": 44,
+      "adjustment": 3
+    },
+    "referenceBuild": {
+      "pass": true,
+      "models": 4,
+      "tests": 2,
+      "allPassed": true
+    }
+  },
+  "2011-08-b": {
+    "inputs": 18746,
+    "tables": {
+      "ledger": {
+        "rows": 18659,
+        "sha256": "eaacf0eb2881b4911e198b25995b0afa89eed49d9153122b48bbd4c4d7a3e200"
+      },
+      "exceptions": {
+        "rows": 87,
+        "sha256": "d0758fe1f8124ca2fe4855f4cb041e9ad8ae6e3ef30b781b6006032f9332a2d4"
+      },
+      "cashbook": {
+        "rows": 16,
+        "sha256": "ab523e5a876cc01365be9051dd22978538e6f190ed412a4068c004d254f039f0"
+      },
+      "product_leaders": {
+        "rows": 3230,
+        "sha256": "d48208682dfad87ef28080832a4a88bcd94939d5128b391f7c2a6d42d8650d2c"
+      }
+    },
+    "queries": [
+      "9cfefc19c818f8b0e28214a62618e26f78212a3d6e7d2e1a247cc7b8f23e28d0",
+      "f12f8fca421cb19c88cb81085641450a3fa37f2200f0fff8a9575da6ccc5b6d3",
+      "2c62b9502af6fdceef70bb26e563fd36eded6f0ba7d3f0502b23ddd218e6247f"
+    ],
+    "quietDays": 3,
+    "reasons": {
+      "bad_price": 87
+    },
+    "referenceBuild": {
+      "pass": true,
+      "models": 4,
+      "tests": 2,
+      "allPassed": true
+    }
+  },
+  "2011-09-a": {
+    "inputs": 23094,
+    "tables": {
+      "ledger": {
+        "rows": 23035,
+        "sha256": "c921c81a17c19150270c170b1034975cd0c987b9455cf55f981a3497ef35c3b4"
+      },
+      "exceptions": {
+        "rows": 59,
+        "sha256": "809762c289c002adab870b2e924f22452bcc9b15bea3e0f2562c72493945c843"
+      },
+      "cashbook": {
+        "rows": 15,
+        "sha256": "bbd7959f0b8303718defa47f5519f484d374cfad4ed5c460806745ad2c879644"
+      },
+      "product_leaders": {
+        "rows": 3268,
+        "sha256": "0b648b928fae94e545d3d6fa510f0f47b57b40bc7208831079dae57dd652309c"
+      }
+    },
+    "queries": [
+      "95d5d7cffbf3f3fa3a94fb652bf2fc6f77dac320ce480bceb4a23a3aaa83847f",
+      "dba1829249b82ea9a4822ea0f7d3c4a0d0414b6be4ff9e5a9f51f94536366792",
+      "8048b1a720fc2b5e830337ecb492772f5ca16192057c46a0ff7656f816e35d2e"
+    ],
+    "quietDays": 2,
+    "reasons": {
+      "bad_price": 59
+    },
+    "referenceBuild": {
+      "pass": true,
+      "models": 4,
+      "tests": 2,
+      "allPassed": true
+    }
+  },
+  "2011-09-b": {
+    "inputs": 27132,
+    "tables": {
+      "ledger": {
+        "rows": 27029,
+        "sha256": "8ce20fdd33fad88dd8e2ddecff7df027631563a2d5b7db71a2658fe725e55266"
+      },
+      "exceptions": {
+        "rows": 103,
+        "sha256": "e3a42bad5acd45d531009477cb8311eca3016f7eb95a1576783c6b1c466059cd"
+      },
+      "cashbook": {
+        "rows": 15,
+        "sha256": "a5dc519ca7db809f6e9cf1d1dd91bbbcd75d61307db0a4e54862352e8781c3ea"
+      },
+      "product_leaders": {
+        "rows": 3505,
+        "sha256": "640cc916d0b0f8ef9757925e9ec8caef8d92546da587934b658eade144885d35"
+      }
+    },
+    "queries": [
+      "cedecc145bcc3f412bf97822e1388f081bef4f64f59f25cc622b802d8894f881",
+      "be88589225ad19d37831053724bec2f48d3cacde9a7a2a84b5349fa2465db311",
+      "73caf90699d6e432ea7f86c037f2854f6fad83537c8cd337826288d0d9a5e185"
+    ],
+    "quietDays": 2,
+    "reasons": {
+      "bad_price": 103
+    },
+    "referenceBuild": {
+      "pass": true,
+      "models": 4,
+      "tests": 2,
+      "allPassed": true
+    }
+  },
+  "2011-10-a": {
+    "inputs": 27936,
+    "tables": {
+      "ledger": {
+        "rows": 27817,
+        "sha256": "537ef537bb862c43a66cf62f81ec12bc584324073321e4386373bb7d324f9f6c"
+      },
+      "exceptions": {
+        "rows": 119,
+        "sha256": "5637800972ad879b33ad0c05fccf0ddedbeb2c6679ba796855f19b1ff37d5987"
+      },
+      "cashbook": {
+        "rows": 15,
+        "sha256": "f1d712d4933572830cb2991d7c97604caf77bd54ec2015cb980a29a93d5fd130"
+      },
+      "product_leaders": {
+        "rows": 3704,
+        "sha256": "5e6ec7cd039c2c60c16bf93a62b26a032f05557bbd29a8a65a518413bc0b24be"
+      }
+    },
+    "queries": [
+      "e6c3ee8cb758acf29719228f23e80f92786e5fe22eafce028e6027f07c746fc5",
+      "d740565786db837c910c2618bb67c9b43e2a8fa50fea536a4e5bf55c150a3c06",
+      "07dff6bc5bdd973606b4cd64f6ca295805f7df0119cc7703a06ce3eacdee7fd5"
+    ],
+    "quietDays": 3,
+    "reasons": {
+      "bad_price": 119
+    },
+    "referenceBuild": {
+      "pass": true,
+      "models": 4,
+      "tests": 2,
+      "allPassed": true
+    }
+  },
+  "2011-10-b": {
+    "inputs": 32806,
+    "tables": {
+      "ledger": {
+        "rows": 32687,
+        "sha256": "87badbbb0e1f85621e157c1f3f88ef453caef9d5d817aec39f43618ab12e0128"
+      },
+      "exceptions": {
+        "rows": 119,
+        "sha256": "6d8535cba3748ae5e3244ff1214792e186e9fd9aef81c9602ab84dd19e9cc9be"
+      },
+      "cashbook": {
+        "rows": 16,
+        "sha256": "31a53af559524b1d9bfc8f8617eeba6ad00423dbdd3fddc2cda68910ba91e8f6"
+      },
+      "product_leaders": {
+        "rows": 3843,
+        "sha256": "b6a440f63fdd50df6e8f6f6bbc21bfc3c9c73f33a508cb80626a724294ed7e13"
+      }
+    },
+    "queries": [
+      "d0750d69023744e1103607e13c2af4c4ea3bfdc2c0ec19aaee6236554922389e",
+      "fceeab670b425a982a906ebbf419a575e9dfcc7d5a87a14ecd7621e521ef4da4",
+      "26c01dd45dfc93ffe7c91ac7b6e7e3f9a1d2ddeb59c143ada0e49d9a2381cadf"
+    ],
+    "quietDays": 2,
+    "reasons": {
+      "bad_price": 119
+    },
+    "referenceBuild": {
+      "pass": true,
+      "models": 4,
+      "tests": 2,
+      "allPassed": true
+    }
+  },
+  "2011-11-a": {
+    "inputs": 39594,
+    "tables": {
+      "ledger": {
+        "rows": 39467,
+        "sha256": "8dc2d1f6c4dba352e7f2cd6c5b2519f455b753725bbee7d6a7096bf6e95ef9e5"
+      },
+      "exceptions": {
+        "rows": 127,
+        "sha256": "82dbac02c5703ff5340fd43f92315d909885c3170f41416373d34d55d57a3151"
+      },
+      "cashbook": {
+        "rows": 15,
+        "sha256": "94d2fdcaef55a8244aaa20c69bb9c5a1a28ac80f12dae95a6a8c4f56d664d706"
+      },
+      "product_leaders": {
+        "rows": 3751,
+        "sha256": "1de7328559e253a69723f11d793a17c7c52a79f1917f3e6f2684a327c7e8663c"
+      }
+    },
+    "queries": [
+      "1e3643bf1db08c64596aa2458d88035955b62cd2b96e6823320ff6cbde02bdd5",
+      "ba72565140bfdb3ad0b2e8766ea6fbc187b5d35b6b587a39f2d0eba017655cbd",
+      "302274f0e4cc10d3241fa64b242bcc2926056e2e8242826bb03f7784e8532ed2"
+    ],
+    "quietDays": 2,
+    "reasons": {
+      "bad_price": 127
+    },
+    "referenceBuild": {
+      "pass": true,
+      "models": 4,
+      "tests": 2,
+      "allPassed": true
+    }
+  },
+  "2011-11-b": {
+    "inputs": 45117,
+    "tables": {
+      "ledger": {
+        "rows": 44978,
+        "sha256": "49266f988ef22ec9e33ddb2b3a6ba91b69a072f81420a18d8372514e1f67e5ef"
+      },
+      "exceptions": {
+        "rows": 139,
+        "sha256": "74085f7f1f6d70578befb943a2f2438e6d01c7eb88f6a8e99326cf891fb2d40a"
+      },
+      "cashbook": {
+        "rows": 15,
+        "sha256": "84351c3bbab60ce63c4586ca45e0ce15494caa51f491d776b4237322ea5e46bd"
+      },
+      "product_leaders": {
+        "rows": 3893,
+        "sha256": "0d2b28e25126d0414860079afcfd5cf7d5adf682dbf9885a454271a3cbb904a8"
+      }
+    },
+    "queries": [
+      "d464b42d8af21e904f4c021acbc2400c54758823aa5ad7af6badd4ce2aaaafec",
+      "3ddc2a2047b3980baf59dfffe1be5806d3a772cd920020a09a83de539ec693b1",
+      "182600dc7d801a2dcceab87bc0a7f7f03e670b6e918dbcda0a19a058854a214e"
+    ],
+    "quietDays": 2,
+    "reasons": {
+      "bad_price": 139
+    },
+    "referenceBuild": {
+      "pass": true,
+      "models": 4,
+      "tests": 2,
+      "allPassed": true
+    }
+  },
+  "challenge": {
+    "inputs": 18,
+    "tables": {
+      "ledger": {
+        "rows": 11,
+        "sha256": "0f00b821ac4930ec610e11951e96f431752dd83a01297dceb9829f0d9b217828"
+      },
+      "exceptions": {
+        "rows": 7,
+        "sha256": "bf519d355c7e7218e42b50d84071968c55105310228f7413c1f2f00285893131"
+      },
+      "cashbook": {
+        "rows": 8,
+        "sha256": "b248843d1f1205461f520de996918a08503b4cf606a7c82785be981a95813a2f"
+      },
+      "product_leaders": {
+        "rows": 8,
+        "sha256": "282ea8dbadedbe9c14af915eea0b96eb08b31798400b4559a6340c31ed59b51f"
+      }
+    },
+    "queries": [
+      "a4c28454aff390e668fdcfbc319d4b899115939511cf11e7c609fb65a32d9723",
+      "370feaf71e58aae146ea99b1b8c79ba8bccf77187eaa6bc65b63d32b274ab600",
+      "ba57f2146ffdd31ea02dc5555e57d65bc8025098df93c95b450d574676ff4f88"
+    ],
+    "quietDays": 5,
+    "reasons": {
+      "bad_sign": 3,
+      "adjustment": 2,
+      "bad_price": 2
+    },
+    "referenceBuild": {
+      "pass": true,
+      "models": 4,
+      "tests": 2,
+      "allPassed": true
+    }
+  }
+}

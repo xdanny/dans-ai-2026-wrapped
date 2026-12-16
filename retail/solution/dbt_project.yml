@@ -1,0 +1,9 @@
+name: books
+version: '1.0.0'
+profile: books
+config-version: 2
+models:
+  books:
+    +materialized: table
+    prep:
+      +materialized: ephemeral
