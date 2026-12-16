@@ -1,0 +1,76 @@
+{
+  "model": "Qwen4-35B-A3B-UD-Q6_K_XL",
+  "version": "1.8.0",
+  "wire": 18,
+  "quail": "3a1436a707ec43ea179206013c2fa6618e1c5a4c",
+  "files": {
+    "config.json": {
+      "bytes": 317,
+      "sha256": "941881caf66e530923ac061ec6e6a52f2c7283a0e8ffaf1d3fb8f65f695c1494"
+    },
+    "draft/config.json": {
+      "bytes": 2072,
+      "sha256": "62812584d0cb5a1824a8141d7996cd546a97df952fe785a8e6e0c07e96a0801f"
+    },
+    "draft/model.safetensors": {
+      "bytes": 790326328,
+      "sha256": "9b707b7f542bedc150929ccaa303f1d9a86214d9ea8dabdb24f09189373881a1"
+    },
+    "target/Qwen4-35B-A3B-UD-Q6_K_XL-00001-of-00002.gguf": {
+      "bytes": 30450999392,
+      "sha256": "106ea147064cf7844dd3c078c294542cdf71280bb71cd9fed33a3cfebbf41f33"
+    },
+    "target/Qwen4-35B-A3B-UD-Q6_K_XL-00002-of-00002.gguf": {
+      "bytes": 40960917696,
+      "sha256": "2cf77ce1e61964fd7f6ed9e2e8a478f2ee01ecb8a1ec0a589946b824c73cefc0"
+    },
+    "tokenizer/chat_template.jinja": {
+      "bytes": 11373,
+      "sha256": "50383841da44f207c2963a785171af043576cd160e905140878537cf72dd4e78"
+    },
+    "tokenizer/config.json": {
+      "bytes": 317,
+      "sha256": "941881caf66e530923ac061ec6e6a52f2c7283a0e8ffaf1d3fb8f65f695c1494"
+    },
+    "tokenizer/tokenizer.json": {
+      "bytes": 10085554,
+      "sha256": "aaa11f4df413fe6adfc94feb135ba1cfecf0f9df04183057d1f2ef5096c32304"
+    },
+    "tokenizer/tokenizer_config.json": {
+      "bytes": 6181,
+      "sha256": "15cc625097ff522aebc535e6ff1b530b1dadb496ef8ef4aa239f2f7f2fe827b9"
+    }
+  },
+  "serving": [
+    "--offline",
+    "--language-only",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "8317",
+    "--no-webui",
+    "--max-memory",
+    "40G",
+    "--max-context",
+    "64K",
+    "--kv-format",
+    "nvfp4",
+    "--activations",
+    "bf16",
+    "--cached-states",
+    "int8",
+    "--max-cache-disk",
+    "0",
+    "--max-concurrent-requests",
+    "1",
+    "--idle-release",
+    "off",
+    "--reasoning-effort",
+    "none",
+    "--sampling-default",
+    "temperature=0.6",
+    "--served-model-name",
+    "Qwen4-35B-A3B-UD-Q6_K_XL",
+    "--announce-served-name"
+  ]
+}

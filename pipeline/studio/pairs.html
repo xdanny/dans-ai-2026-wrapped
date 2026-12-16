@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Could a teammate rebuild it? · Taxi · Dan's AI 2026 wrapped</title>
+<meta name="description" content="Explore 48 matched Taxi builds and see how a stricter handover check changes each comparison.">
+<link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/lab.css"><link rel="stylesheet" href="../../assets/essay.css"><link rel="stylesheet" href="pairs.css">
+<script type="module" src="pairs.mjs"></script>
+</head><body>
+<main class="essay">
+<header class="bar"><a class="brand" href="../../"><img src="../../assets/mark.svg" alt="">Project notebook</a>
+<nav class="links" aria-label="Taxi"><a href="./#results">Study results</a><a href="../../report/#handover">The missing table</a><a href="traces.html">Trace viewer</a></nav></header>
+<header class="mast">
+<p class="kicker">01 &nbsp; / &nbsp; Taxi &nbsp; / &nbsp; Try a different check</p>
+<h1>Could a teammate <em>rebuild it?</em></h1>
+<p class="lede">A project can pass when you keep the database the agent left behind. What happens when you give the same files to a teammate with an empty database?</p>
+</header>
+<p id="status" class="notice" role="status">Reading the complete study…</p>
+<noscript><p>Enable JavaScript to compare each pair. The <a href="../../report/#evidence">written results</a> work without it.</p></noscript>
+<section id="compare" hidden aria-label="Matched results">
+<div class="filters">
+<div>
+<span class="cap" id="rule-label">Grade each first attempt using</span>
+<div class="choices" role="group" aria-labelledby="rule-label">
+<button class="choice" data-rule="accepted" aria-pressed="true" type="button">Original check</button>
+<button class="choice" data-rule="independent" aria-pressed="false" type="button">Independent rebuild</button>
+</div></div>
+<div>
+<label class="cap" for="baseline">Compare the learned guide with</label>
+<select id="baseline"><option value="standard">Standard skills</option><option value="general">General checklist</option></select>
+</div></div>
+<p id="how" class="copy"></p>
+<div class="layout"><div>
+<h2 id="tally" aria-live="polite"></h2>
+<p id="contrast" class="fine"></p>
+<figure>
+<div id="cells" role="group" aria-label="48 matched pairs by service, month and repetition" aria-describedby="instruction"></div>
+<div id="legend"></div>
+<figcaption id="instruction">Choose a square or use the arrow keys. Each square compares the same month, service and run. Green and Yellow are taxi services. 1 and 2 are fresh runs.</figcaption>
+</figure>
+</div>
+<aside aria-labelledby="selection" class="focus" aria-live="polite">
+<span class="flag">Selected pair</span>
+<h3 id="selection"></h3>
+<div id="details"></div>
+<p id="result"></p>
+<button type="button" class="text" id="repeat">See the other run →</button>
+</aside>
+</div>
+<div class="pair-notes">
+<h2>A stricter handover</h2>
+<div>
+<p class="copy"><strong>19 of the 117 first submissions that passed failed on a clean rebuild.</strong> In 16 projects dbt could no longer build the tables. In three others it put them in a different schema, so the analyst’s queries could no longer find them.</p>
+<p class="copy">The original check decides the study’s score. The independent audit also checks the delivered data, copies the project without the serving database or cached dbt output, and builds it again. It checks every exported value and every row of the three query answers.</p>
+<p class="copy">Try the first <button id="sample" class="text" type="button">August Yellow pair</button> with standard skills. Both projects passed the original check. One expected a zone table to exist before dbt ran. Open its checks to see exactly what failed.</p>
+<p class="fine">This comparison uses the same submissions under both rules. It cannot tell us why an agent chose a particular design. Repairs never enter this chart.</p>
+</div></div>
+</section>
+<footer class="btm"><a href="./#results">← Back to the registered result</a><a href="../../report/#handover">Read the example →</a></footer>
+</main></body></html>

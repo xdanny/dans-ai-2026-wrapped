@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Presenter guide · Dan's AI 2026 wrapped</title>
+<meta name="description" content="An 18-minute run sheet for the team session, with questions for the room, working demos and a downloadable slide deck.">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/lab.css"><link rel="stylesheet" href="../assets/essay.css"><link rel="stylesheet" href="guide.css">
+</head><body>
+<main class="essay">
+<header class="bar"><a class="brand" href="../"><img src="../assets/mark.svg" alt="">Project notebook</a><nav class="links"><a href="../report/">Read the report</a><a href="deck.html">Present ↗</a></nav></header>
+<section class="mast"><p class="kicker">Presenter guide &nbsp; / &nbsp; 16 slides &nbsp; / &nbsp; 18 minutes</p>
+<h1>Take the team through <em>three experiments.</em></h1>
+<p class="lede">Start with a wait they remember. Then let them spot a missing trip, test a broken SQL conversation and try to steer a hedgehog with gravity.</p>
+<div class="action-list"><a class="action" href="deck.html">Start presenting <span aria-hidden="true">→</span></a><a class="text" href="../output/pdf/dans-ai-2026-wrapped.pdf" download>PDF</a><a class="text" href="../output/slides/dans-ai-2026-wrapped.pptx" download>PowerPoint with notes</a></div>
+</section>
+<div class="prep">
+<div><h2>Before the room fills</h2><p>The recorded demos run without a model. From the repository root, start the notebook with <code>python3 lab.py --open</code>. The PowerPoint has speaker notes. The PDF has one slide per page.</p></div>
+<div><h3>Rehearse two clicks</h3><p>Open the <a href="../pipeline/timing/#queries">saved database</a> and select <strong>Run in DuckDB</strong>. Make sure you see five rejected rides. Try the <a href="../hyperplane/game/">opening launch</a> on the presentation machine. Use the <a href="../hyperplane/studio/">film</a> if WebGL is unavailable.</p></div>
+<div><h3>While presenting</h3><p><kbd>←</kbd> <kbd>→</kbd> move &nbsp; <kbd>G</kbd> jump &nbsp; <kbd>F</kbd> full screen<br><kbd>D</kbd> demo &nbsp; <kbd>N</kbd> notes &nbsp; <kbd>Esc</kbd> dismiss</p><p>Demos open in a new tab. Notes appear on the shared screen. Keep this page on a second device for private cues.</p></div>
+</div>
+<section class="run" aria-labelledby="rundown"><p class="kicker">Run sheet</p><h2 id="rundown">Where to pause and what to ask</h2>
+<article>
+<div><span>00:00 – 02:00</span><a href="deck.html#start">Slides 1–2</a></div>
+<div><h3>“How long did we wait last time?”</h3><p>Show August’s 17m 40s and December’s 73 seconds. Run the analyst query in the actual December database. It accounts for 995 accepted and five rejected trips.</p><details><summary>What changed between builds?</summary><p>The earlier <a href="../pipeline/timing/#terra">11m 56s and 8m 20s comparison</a> was hosted Terra. Here we’re comparing two local builds. August used Qwen3.8 27B and an older guide on 300 synthetic rides. December used Qwen4 with the standard skills on 1,000. The runtime and output length also changed. The new guide was absent from the December pilot.</p></details></div>
+<a class="text" href="../pipeline/timing/#queries">Run the query ↗</a>
+</article>
+<article>
+<div><span>02:00 – 05:00</span><a href="deck.html#ride">Slides 3–4</a></div>
+<div><h3>“What does a zero-minute trip mean?”</h3><p>Compare a 56-second ride with a seven-second one. Ask which one crosses a minute boundary. Open Sol 01 on line 16, where the database wrapper rejected its command. Select line 18 to see the fix that became step five of the guide.</p><details><summary>Why ten agents?</summary><p>The ten independent Sol builds gave us several ways of doing the same job. Three of the agents ran into this command-line error. The distiller could cite the error and the recovery. The team can open any of the 27 citations.</p></details></div>
+<div class="links-column"><a class="text" href="../pipeline/lesson/#predict">Predict a trip ↗</a><a class="text" href="../pipeline/studio/traces.html#teacher=20261215-194950-sol-02a982d6&amp;line=16&amp;lesson=8">See the error ↗</a></div>
+</article>
+<article>
+<div><span>05:00 – 08:00</span><a href="deck.html#comparison">Slides 5–7</a></div>
+<div><h3>“Did the model deliver a better project?”</h3><p>The guide finished eight passes ahead of standard skills. Switch to the general checklist. The lead falls to one. Find the SQL parser in a student command and add a note.</p><details><summary>If there’s time for a second check</summary><p>Switch to the empty database check. Of 117 accepted first attempts, 19 failed here. Open August’s first Yellow taxi pair and ask how the zone table got into the original database. Notes stay in this browser unless you export them.</p></details></div>
+<div class="links-column"><a class="text" href="../pipeline/studio/#results">See the scores ↗</a><a class="text" href="../pipeline/studio/pairs.html">Try the rebuild ↗</a><a class="text" href="../pipeline/studio/#uptake">Find a technique ↗</a></div>
+</article>
+<article>
+<div><span>08:00 – 10:30</span><a href="deck.html#there">Slides 8–9</a></div>
+<div><h3>“Who spent the most there?”</h3><p>Keep <code>FR</code>, switch to <code>France</code>, then remove the filter entirely. Alice wins in France. Cara wins worldwide. A repair can return a row and still answer the wrong question.</p><details><summary>What did the training change?</summary><p>This example illustrates the original Qwen3.5-9B results. The direct adapter scored 237/680 with expert history and 61/680 with its own. The later pipeline got 392 with expert history, but <a href="../training/report.html#sql">we also restored the schema</a> in all 2,159 training dialogues. We can’t isolate the benefit of planning. The <a href="../training/rebuild/">RTX 5090 plan</a> starts with a search for the original weights.</p></details></div>
+<a class="text" href="../training/story/#sql-exercise">Change history ↗</a>
+</article>
+<article>
+<div><span>10:30 – 13:30</span><a href="deck.html#loop">Slides 10–12</a></div>
+<div><h3>“Would you count a patch left at timeout?”</h3><p>Switch the verifier rule. All six successful DeepSWE patches hit a limit. Then grade the replies saved on this Mac and try stripping one pair of backticks. Keep the original result visible.</p><details><summary>What did the adapter change?</summary><p>The <a href="../training/adapter/">CPU probe</a> exercises the four-pass adapter on synthetic vectors. The <a href="../training/adapter/policy.html">Mac run</a> generated eight real replies. The 107-task comparison comes from an earlier coding benchmark and uses different tasks and a different verifier.</p></details></div>
+<div class="links-column"><a class="text" href="../training/story/#deepswe-exercise">Grade patches ↗</a><a class="text" href="../training/adapter/policy.html">Grade replies ↗</a></div>
+</article>
+<article>
+<div><span>13:30 – 17:00</span><a href="deck.html#orchard">Slides 13–15</a></div>
+<div><h3>“Can you tell why you missed?”</h3><p>Press Enter, hold Space until fully charged, then release. Ask someone to try a shot. On slide 14, let them spot the mismatch before you show the fix. In the audience model, choose Breakout. Reduce exposure from 25% to 20%. The projection falls below the target.</p><details><summary>What did the two critics verify?</summary><p>The designer and gamer chose their moves in separate browsers with pauses. They flew 48 trials across two builds of the same idea, each revised twice. A separate automated pilot cleared 216 deliveries in each final version. Both took over 34 minutes of successful flight. We still need evidence of human playtime and audience reach.</p></details></div>
+<div class="links-column"><a class="text" href="../hyperplane/game/">Play the game ↗</a><a class="text" href="../hyperplane/studio/#controls">Show the fix ↗</a><a class="text" href="../hyperplane/film/hyperplane.mp4">96-second film ↗</a><a class="text" href="../workshop/">Extra · the missing frame ↗</a></div>
+</article>
+<article>
+<div><span>17:00 – 18:00</span><a href="deck.html#finish">Slide 16</a></div>
+<div><h3>“What should we test with our own work?”</h3><p>Choose one repeated task, someone whose process we could learn from and a new input that would expose a mistake. Agree on the check before anyone sees the result.</p></div>
+<a class="text" href="../report/">Open the report ↗</a>
+</article>
+</section>
+<aside class="notice"><strong>Only six minutes?</strong> Use <a href="deck.html#wait">the two clocks</a>, <a href="deck.html#outcome">the paired results</a>, <a href="deck.html#sft">conversation history</a>, <a href="deck.html#draw">the draw</a> and <a href="deck.html#orchard">the game</a>. End with one question for the team.</aside>
+<footer class="btm"><a href="../">Dan’s AI 2026 wrapped</a><a href="deck.html">Start presenting →</a></footer>
+</main></body></html>

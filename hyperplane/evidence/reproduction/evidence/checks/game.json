@@ -1,0 +1,13 @@
+{
+  "section": "game",
+  "workspaceSha256": "12aa6a980b3475337ce8d18ed72cd39f3e3e89ce7f041e1b23051cbd9aef95e8",
+  "checks": [
+    "physics.test.mjs · 6 passed",
+    "First launch with Enter and Space",
+    "First blossom captured"
+  ],
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "runId": "20261215-201539.428-ticket-c709872d6dc057c2",
+  "decision": "advance",
+  "actor": "lab supervisor · deterministic checks"
+}

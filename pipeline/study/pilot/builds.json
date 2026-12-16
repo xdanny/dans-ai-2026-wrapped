@@ -1,0 +1,111 @@
+{
+  "schema": 1,
+  "archive": {
+    "accepted": true,
+    "arm": "qwen-skill",
+    "attemptCount": 1,
+    "elapsedSeconds": 1059.5783044160344,
+    "experimentId": "20260826-060242-41bf1a61",
+    "inputReceiptSha256": "48593869b34621a5e9be0ae64205240ee6b2bbcdcd6bd74dbbfcfb64c21d6e8a",
+    "model": "qwen3.8-27b",
+    "promptSha256": "605f68b971ba01bf471989006ec49bae5ec65a9b2cd3eceeeb6c95e0c9d1b018",
+    "provider": "lmstudio",
+    "runId": "20260826-142447-qwen-skill-fe42bfa8",
+    "selectedSkills": [
+      "dbt-data-product",
+      "duckdb-analysis",
+      "taxi-data-product-delivery"
+    ],
+    "sourceFixture": {
+      "classification": "deterministic synthetic NYC Yellow Taxi-shaped fixture",
+      "rows": 300
+    },
+    "usage": {
+      "cachedInputTokens": 4608782,
+      "inputTokens": 4715516,
+      "outputTokens": 34054
+    }
+  },
+  "archiveSha256": "9163cfdc27c8845b059cc7f2788fc3cab10efd40a00a79caed414b3d180ebfa3",
+  "pilot": {
+    "accepted": true,
+    "attempts": [
+      {
+        "accepted": true,
+        "attempt": 1,
+        "budget": 300,
+        "elapsed_seconds": 73.0303,
+        "events_file": "attempt-1.events.jsonl",
+        "exit_code": 0,
+        "findings": [],
+        "independent": true,
+        "promptSha256": "a9eb24d213bc073560230ef1d522c122336261e01e099873709bdf19a51b8081",
+        "receiptIntact": true,
+        "timeout": false,
+        "usage": {
+          "cached_input_tokens": 362432,
+          "input_tokens": 390046,
+          "output_tokens": 8111
+        },
+        "verification_file": "attempt-1.verification.json",
+        "workspace_snapshot": "attempt-1.workspace",
+        "commands": 27
+      }
+    ],
+    "finished_at": "2026-12-15T20:06:33.396436+00:00",
+    "input_receipt_sha256": "992b8ae6b5ffb2a3950d66108160b2bedfe800f85c192786f9e6e199d5a16eb6",
+    "model": "Qwen4-35B-A3B-UD-Q6_K_XL",
+    "provider": "splash",
+    "run_id": "synthetic-smoke",
+    "scheduleSha256": "engineering-smoke-only",
+    "schema_version": 1,
+    "selected_skills": [
+      "dbt-data-product",
+      "duckdb-analysis"
+    ],
+    "slot": {
+      "condition": "standard",
+      "dataset": "original-synthetic",
+      "id": "synthetic-smoke",
+      "rep": 0
+    },
+    "started_at": "2026-12-15T20:05:16.753776+00:00"
+  },
+  "slotSeconds": 76.64266,
+  "dbt": {
+    "model": 7,
+    "seed": 1,
+    "test": 27
+  },
+  "files": {
+    "dbt_project.yml": "b0b4c65ea153192fd35d3f2ed6579befcd2055acc067b0c7050a59fccd4808ae",
+    "exports/daily_route_metrics.parquet": "8bf35380aa5565126dffe123c6e9900067b1b214b4d3135080d6a21a4b62242f",
+    "exports/data_quality_summary.parquet": "bf3a4a50949d5e92a5cd7478200b4f4b83eacf768da9246e68ed7aa3b0c8a41c",
+    "exports/hourly_zone_metrics.parquet": "24fbf8f8a3bf9f65739a3b675c97f96f32a5c6713ea4ed64b06249f28a8f5749",
+    "exports/quarantined_trips.parquet": "ce5a499ad0c0bbf471100efebaf2d64bd7de6af68eb4d40495917229799ed01f",
+    "exports/trip_facts.parquet": "af07b9291a18297487e078f3dd5b36a7233e609b2d38ad17495f0f735fd39355",
+    "input/dataset-manifest.json": "c0aa0e88c6efaf7a1b3ca474b89a4e49235e93f665026b6b5799e0899d4b394c",
+    "input/taxi_trips.parquet": "3b9045916d204be2c67218b47a8f2610b985b6205009a86745d0d2c3573c78f0",
+    "input/taxi_zones.csv": "11a0c3bd5e4807c7e7b72e960a47358f2efb66fdacf1083c5cd6cdd5e1a321be",
+    "model-inputs/ANALYST-REQUIREMENT.md": "88f4866b1f037d4824896b1406fd73d89a8ee06165e4a0ed113e6912de8492fe",
+    "model-inputs/analyst-questions.sql": "d2e6a86d8b364f65a1a49bb4b7e29ecf11cb929063ae778bf4ba7c9ac5c4778c",
+    "model-inputs/product-contract.json": "19971d67714e0c4608c857dda731f3fcf8596d16b744b43bfa12b33109a8dd74",
+    "model-inputs/review-rubric.md": "0a20c13f21873ace4373a28add520b17ff562eb899b5f0c101dde6f9d1b5053a",
+    "models/marts/daily_route_metrics.sql": "18f6f9e09c6d8648b5cbf2b7b1e1e62e03cd0cc3da85d8e98f488a73bcb81ae7",
+    "models/marts/data_quality_summary.sql": "4a852bbd7705737ab40f0fee6991515bff7b196af0b64ed87eb2990d60569a88",
+    "models/marts/hourly_zone_metrics.sql": "f48c128c439e7c33ebfedfe688e75f4d2d2cb6653fed9a294f3c51fb9e7dc7c7",
+    "models/marts/quarantined_trips.sql": "54ecea2e5877c92cff838205e28ea5add962efe53fd1cef49b1ca4a1fc33e27a",
+    "models/marts/schema.yml": "67aae82686282bfd185002a6f2769c9023f9b6288c4ae918442b984d17bd8782",
+    "models/marts/trip_facts.sql": "915cc9f502b44b8622cdcc2a1f1c0586a2080478d1ac620a64583f6f055ccfd6",
+    "models/staging/stg_taxi_trips.sql": "a758d56ffb842276b990037f491b18f3b1f80f9cd122fcea6beb47442da9a5f9",
+    "models/staging/stg_trip_classification.sql": "7cbafb1c6e94a396b9f4459772f850fbb6ec2d741764b240dc7b565b4b0cc33f",
+    "profiles.yml": "41b7b7edc360c3d0274a8bf322a9021b290b6c94a93f26d237ef842c4ca45914",
+    "seeds/taxi_zones.csv": "9ef3bf3fd0361580eb5ed96e7d6b50ca6326bb1b7eda5913008b784eea75fe53",
+    "serving.duckdb": "4ffccaee4a2d1b12e87a0d9216027c578c552b7298a6e2e7c1a9fb51fd06e0e4",
+    "tests/test_non_negative_fare_amount.sql": "3ac9816c9182e5a28adc18ae63ff4100c14cc16ad9b0c72015e6308029fddf0f",
+    "tests/test_non_negative_trip_distance.sql": "29d56ee58c9d082a1e644c5b4dabb6aed97d171b2a3d540ab5c50eb7a4f9116d",
+    "tests/test_positive_trip_duration.sql": "a840a094c98114990217e96b45a5e114b8303ce67e8bd1258943d805160fa39e",
+    "tests/test_reason_accounting.sql": "6fa61f8f57aeb0fe9696d5c8965d6be3c9ecb208301ab8cf04382b464b0d1cc2",
+    "tests/test_row_accounting.sql": "767a51a4042be0cecc53ef993619ed3fb70019e64ac98be2456a0d8505f45c4b"
+  }
+}

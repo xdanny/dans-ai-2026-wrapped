@@ -1,0 +1,15 @@
+{
+  "classification": "deterministic synthetic NYC Yellow Taxi-shaped fixture",
+  "files": {
+    "taxi_trips.parquet": {
+      "rows": 1000,
+      "sha256": "3b9045916d204be2c67218b47a8f2610b985b6205009a86745d0d2c3573c78f0"
+    },
+    "taxi_zones.csv": {
+      "rows": 7,
+      "sha256": "11a0c3bd5e4807c7e7b72e960a47358f2efb66fdacf1083c5cd6cdd5e1a321be"
+    }
+  },
+  "fixtureRevision": "taxi-shaped-v2-1000-rows",
+  "schemaVersion": 1
+}

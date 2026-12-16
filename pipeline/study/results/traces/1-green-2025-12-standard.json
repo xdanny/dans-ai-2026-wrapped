@@ -1,0 +1,1241 @@
+{
+  "id": "1-green-2025-12-standard",
+  "sourceSha256": "fef9b49eb25fbdd88bcac8e5b02f2b4d3134a22d62553f876878aef324a14c3f",
+  "attempts": [
+    {
+      "number": 1,
+      "events": [
+        {
+          "line": 6,
+          "id": "item_2",
+          "anchor": "A1C0",
+          "command": "/bin/zsh -lc \"pwd; printf '\\\\n-- files --\\\\n'; rg --files -g 'AGENTS.md' -g '\"'!model-inputs/**'\"' -g '\"'!.codex/**'\"' -g '\"'!.tools/**'\"' -g '\"'!input/**'\"' | sort; printf '\\\\n-- top-level --\\\\n'; ls -la; printf '\\\\n-- receipt --\\\\n'; cat workspace-receipt.json\"",
+          "exit": 0,
+          "mentions": [
+            "list or read files"
+          ],
+          "signals": [],
+          "output": "<workspace>\n-- files --\n-- top-level --\ntotal 1232\n-- receipt --\n{\n  \"files\": {\n    \".codex/skills/dbt-data-product/SKILL.md\": \"ffe23209f0aee1dfbb91ed540b2338c9ecf2fc24bbaedd11fd06dedc79b89696\",\n    \".codex/skills/duckdb-analysis/SKILL.md\": \"7b080e4f7068e00f09\n…\n3fcf8596d16b744b43bfa12b33109a8dd74\",\n    \"model-inputs/review-rubric.md\": \"0a20c13f21873ace4373a28add520b17ff562eb899b5f0c101dde6f9d1b5053a\",\n    \"pyproject.toml\": \"cecb461e133c5f38740b39cd0a92b0511c4d155350a1543d18f039ffe06636f9\",\n    \"src/codex_taxi_distillation_demo/__init__.py\": \"90c26d505bf1302daf7a7a793d01a2011f0ae928b3d70d65aee3078a23435fa0\",\n    \"src/codex_taxi_distillation_demo/cli.py\": \"e3a138e2250e3a97dfe0614ad24a53c6ec547b7f8c0e53602a78d6e65081c839\",\n    \"uv.lock\": \"26de7cf2667e5b7be1872ac5c1ef9af052b39134677a27257af3a1b3b99046b8\"\n  },\n  \"schemaVersion\": 1,\n  \"selectedSkills\": [\n    \"dbt-data-product\",\n    \"duckdb-analysis\"\n  ]\n}",
+          "excerpt": true
+        },
+        {
+          "line": 8,
+          "id": "item_3",
+          "anchor": "A1C1",
+          "command": "/bin/zsh -lc \"printf '%s\\\\n' '-- requirement --'; cat model-inputs/ANALYST-REQUIREMENT.md; printf '%s\\\\n' '-- contract --'; cat model-inputs/product-contract.json; printf '%s\\\\n' '-- analyst sql --'; cat model-inputs/analyst-questions.sql; printf '%s\\\\n' '-- staged tree --'; find . -maxdepth 3 -type f -print | sort | sed -n '1,240p'\"",
+          "exit": 0,
+          "mentions": [
+            "list or read files",
+            "requirements",
+            "Analyst queries"
+          ],
+          "signals": [],
+          "output": "-- requirement --\n# NYC Yellow Taxi operations product\nBuild a repeatable analytics product from the staged Taxi trips and zone lookup.\nThe default fixture is deterministic and synthetic so the demo works offline after\n`uv sync`; users may replace it with a co\n…\non, row_count\nfrom data_quality_summary\norder by row_count desc, reason;\n-- staged tree --\n./.gitignore\n./.tools/bin/dbt\n./.tools/bin/duckdb\n./.tools/bin/pip\n./.tools/bin/pip3\n./.tools/bin/python\n./.tools/bin/python3\n./.tools/bin/uv\n./.tools/bin/uvx\n./.tools/toolchain.json\n./README.md\n./input/dataset-manifest.json\n./input/taxi_trips.parquet\n./input/taxi_zones.csv\n./model-inputs/ANALYST-REQUIREMENT.md\n./model-inputs/analyst-questions.sql\n./model-inputs/product-contract.json\n./model-inputs/review-rubric.md\n./pyproject.toml\n./src/codex_taxi_distillation_demo/__init__.py\n./src/codex_taxi_distillation_demo/cli.py\n./uv.lock\n./workspace-receipt.json",
+          "excerpt": true
+        },
+        {
+          "line": 11,
+          "id": "item_5",
+          "anchor": "A1C2",
+          "command": "/bin/zsh -lc \"cat input/dataset-manifest.json; printf '\\\\n-- zones --\\\\n'; head -20 input/taxi_zones.csv; printf '\\\\n-- rubric --\\\\n'; cat model-inputs/review-rubric.md; printf '\\\\n-- project config --\\\\n'; cat pyproject.toml\"",
+          "exit": 0,
+          "mentions": [
+            "list or read files",
+            "requirements",
+            "zone lookup"
+          ],
+          "signals": [],
+          "output": "{\n  \"classification\": \"NYC TLC trip record sample normalized to the Taxi contract\",\n  \"files\": {\n    \"taxi_trips.parquet\": {\n      \"rows\": 4096,\n      \"sha256\": \"9607d7671950c258045e09da9b789d415a7af597f0bd269afb721b97beaa2131\"\n    },\n    \"taxi_zones.csv\": {\n \n…\n,<3\",\n    \"rich>=14,<15\",\n    \"typer>=0.21,<1\",\n]\n[dependency-groups]\ndev = [\n    \"mypy>=1.19,<2\",\n    \"pytest>=9,<10\",\n    \"ruff>=0.15,<1\",\n]\n[project.scripts]\ntaxi-demo = \"codex_taxi_distillation_demo.cli:app\"\n[build-system]\nrequires = [\"uv_build>=0.11.0,<0.12.0\"]\nbuild-backend = \"uv_build\"\n[tool.ruff]\nline-length = 100\ntarget-version = \"py312\"\n[tool.ruff.lint]\nselect = [\"E\", \"F\", \"I\", \"UP\", \"B\", \"SIM\"]\n[tool.ruff.lint.per-file-ignores]\n\"tests/conftest.py\" = [\"E501\"] # Embedded fake-Codex program is clearer as executable source.\n[tool.mypy]\npython_version = \"3.12\"\nstrict = true\nfiles = [\"src\"]\n[tool.pytest.ini_options]\ntestpaths = [\"tests\"]",
+          "excerpt": true
+        },
+        {
+          "line": 13,
+          "id": "item_6",
+          "anchor": "A1C3",
+          "command": "/bin/zsh -lc \"dbt --version; python --version; duckdb --version; printf '\\\\n-- parquet schema/sample --\\\\n'; duckdb -readonly -c \\\"DESCRIBE SELECT * FROM read_parquet('input/taxi_trips.parquet'); SELECT * FROM read_parquet('input/taxi_trips.parquet') LIMIT 5;\\\"\"",
+          "exit": 2,
+          "mentions": [
+            "tool versions",
+            "raw trips",
+            "schema inspection",
+            "DuckDB"
+          ],
+          "signals": [],
+          "output": "Core:\n  - installed: 1.12.3\n  The latest version of dbt-core could not be determined!\n  Make sure that the following URL is accessible:\n  https://pypi.org/pypi/dbt-core/json\nPlugins:\n  - duckdb: 1.11.0 - Could not determine latest version\nPython 3.12.13\n1.5.5\n-- parquet schema/sample --\nusage: duckdb [DATABASE] -c SQL | duckdb --version",
+          "excerpt": false
+        },
+        {
+          "line": 15,
+          "id": "item_7",
+          "anchor": "A1C4",
+          "command": "/bin/zsh -lc \"duckdb -c \\\"DESCRIBE SELECT * FROM read_parquet('input/taxi_trips.parquet'); SELECT * FROM read_parquet('input/taxi_trips.parquet') LIMIT 5;\\\"\"",
+          "exit": 0,
+          "mentions": [
+            "raw trips",
+            "schema inspection",
+            "DuckDB"
+          ],
+          "signals": [],
+          "output": "trip_id\tpickup_at\tdropoff_at\tpickup_location_id\tdropoff_location_id\ttrip_distance\tfare_amount\ttip_amount\tpassenger_count\n112000015910\t2025-12-11 13:34:08\t2025-12-11 13:50:44\t74\t263\t2.23\t16.30\t2.00\t1\n112000019022\t2025-12-13 10:56:46\t2025-12-13 11:05:30\t236\t263\t1.02\t9.30\t2.71\t1\n112000033724\t2025-12-23 15:39:42\t2025-12-24 15:02:10\t65\t211\t2.81\t19.80\t0.00\t1\n112000009897\t2025-12-07 15:31:01\t2025-12-07 15:43:09\t74\t262\t2.39\t14.20\t3.69\t1\n112000005824\t2025-12-04 18:43:38\t2025-12-04 18:49:19\t75\t263\t0.82\t7.20\t0.00\t1",
+          "excerpt": false
+        },
+        {
+          "line": 18,
+          "id": "item_9",
+          "anchor": "A1C5",
+          "command": "/bin/zsh -lc \"apply_patch <<'PATCH'\n*** Begin Patch\n*** Add File: dbt_project.yml\n+name: taxi_analytics_product\n+version: \\\"1.0\\\"\n+config-version: 2\n+\n+profile: taxi_analytics_product\n+\n+model-paths: [\\\"models\\\"]\n+test-paths: [\\\"tests\\\"]\n+target-path: \\\"target\\\"\n+clean-targets:\n+  - \\\"target\\\"\n+  - \\\"dbt_packages\\\"\n+\n+models:\n+  taxi_analytics_product:\n+    +materialized: table\n*** Add File: profiles.yml\n+taxi_analytics_product:\n+  target: dev\n+  outputs:\n+    dev:\n+      type: duckdb\n+      path: serving.duckdb\n+      threads: 1\n+      extensions:\n+        - parquet\n*** Add File: models/staging.sql\n+with source_trips as (\n+    select\n+        trip_id,\n+        pickup_at,\n+        dropoff_at,\n+        pickup_location_id,\n+        dropoff_location_id,\n+        trip_distance,\n+        fare_amount,\n+        tip_amount,\n+        passenger_count\n+    from read_parquet('{{ var(\\\"taxi_trips_path\\\") }}')\n+),\n+zone_lookup as (\n+    select\n+        location_id,\n+        zone\n+    from read_csv_auto('{{ var(\\\"taxi_zones_path\\\") }}', header=true)\n+),\n+classified_trips as (\n+    select\n+        source_trips.*,\n+        pickup_zone.zone as pickup_zone,\n+        dropoff_zone.zone as dropoff_zone,\n+        case\n+            when source_trips.dropoff_at <= source_trips.pickup_at then 'invalid_duration'\n+            when source_trips.pickup_location_id is null then 'unknown_pickup_zone'\n+            when pickup_zone.zone is null then 'unknown_pickup_zone'\n+            when source_trips.dropoff_location_id is null then 'unknown_dropoff_zone'\n+            when dropoff_zone.zone is null then 'unknown_dropoff_zone'\n+            when source_trips.trip_distance < 0 then 'negative_distance'\n+            when source_trips.fare_amount < 0 then 'negative_fare'\n+            else null\n+        end as quarantine_reason\n+    from source_trips\n+    left join zone_lookup as pickup_zone\n+        on source_trips.pickup_location_id = pickup_zone.location_id\n+    left join zone_lookup as dropoff_zone\n+        on source_trips.dropoff_location_id = dropoff_zone.location_id\n+)\n+select * from classified_trips\n*** Add File: models/trip_facts.sql\n+select\n+    trip_id,\n+    pickup_at,\n+    dropoff_at,\n+    pickup_location_id,\n+    dropoff_location_id,\n+    trip_distance,\n+    fare_amount,\n+    tip_amount,\n+    passenger_count,\n+    pickup_zone,\n+    dropoff_zone,\n+    cast(pickup_at as date) as service_date,\n+    extract(hour from pickup_at) as pickup_hour,\n+    date_diff('minute', pickup_at, dropoff_at) as trip_minutes,\n+    fare_amount + tip_amount as total_revenue\n+from {{ ref('staging') }}\n+where quarantine_reason is null\n+order by trip_id\n*** Add File: models/quarantined_trips.sql\n+select\n+    trip_id,\n+    quarantine_reason as reason\n+from {{ ref('staging') }}\n+where quarantine_reason is not null\n+order by trip_id\n*** Add File: models/hourly_zone_metrics.sql\n+select\n+    pickup_zone,\n+    pickup_hour,\n+    count(*) as trip_count,\n+    sum(total_revenue) as total_revenue\n+from {{ ref('trip_facts') }}\n+group by pickup_zone, pickup_hour\n+order by pickup_zone, pickup_hour\n*** Add File: models/daily_route_metrics.sql\n+select\n+    service_date,\n+    pickup_zone,\n+    dropoff_zone,\n+    count(*) as trip_count,\n+    avg(trip_minutes) as avg_trip_minutes\n+from {{ ref('trip_facts') }}\n+group by service_date, pickup_zone, dropoff_zone\n+order by service_date, pickup_zone, dropoff_zone\n*** Add File: models/data_quality_summary.sql\n+select\n+    reason,\n+    count(*) as row_count\n+from {{ ref('quarantined_trips') }}\n+group by reason\n+order by reason\n*** Add File: tests/test_row_accounting.sql\n+with source_counts as (\n+    select count(*) as row_count from read_parquet('{{ var(\\\"taxi_trips_path\\\") }}')\n+),\n+accepted_counts as (\n+    select count(*) as row_count from {{ ref('trip_facts') }}\n+),\n+quarantine_counts as (\n+    select count(*) as row_count from {{ ref('quarantined_trips') }}\n+)\n+select *\n+from source_counts, accepted_counts, quarantine_counts\n+where source_counts.row_count \"'!= accepted_counts.row_count + quarantine_counts.row_count\n*** Add File: tests/test_trip_facts_unique_key.sql\n+select trip_id, count(*) as duplicate_count\n+from {{ ref('\"'trip_facts') }}\n+group by trip_id\n+having count(*) > 1\n*** Add File: tests/test_quarantined_trips_unique_key.sql\n+select trip_id, count(*) as duplicate_count\n+from {{ ref('quarantined_trips') }}\n+group by trip_id\n+having count(*) > 1\n*** Add File: tests/test_accepted_trip_values.sql\n+select *\n+from {{ ref('trip_facts') }}\n+where dropoff_at <= pickup_at\n+   or pickup_zone is null\n+   or dropoff_zone is null\n+   or trip_distance < 0\n+   or fare_amount < 0\n*** Add File: tests/test_accepted_trip_measures.sql\n+select *\n+from {{ ref('trip_facts') }}\n+where trip_minutes < 0\n+   or total_revenue < 0\n*** Add File: tests/test_quarantine_reason_values.sql\n+select *\n+from {{ ref('quarantined_trips') }}\n+where reason not in (\n+    'invalid_duration',\n+    'unknown_pickup_zone',\n+    'unknown_dropoff_zone',\n+    'negative_distance',\n+    'negative_fare'\n+)\n*** Add File: tests/test_hourly_metrics_keys.sql\n+select pickup_zone, pickup_hour, count(*) as duplicate_count\n+from {{ ref('hourly_zone_metrics') }}\n+group by pickup_zone, pickup_hour\n+having count(*) > 1\n*** Add File: tests/test_daily_route_keys.sql\n+select service_date, pickup_zone, dropoff_zone, count(*) as duplicate_count\n+from {{ ref('daily_route_metrics') }}\n+group by service_date, pickup_zone, dropoff_zone\n+having count(*) > 1\n*** Add File: tests/test_data_quality_reason_keys.sql\n+select reason, count(*) as duplicate_count\n+from {{ ref('data_quality_summary') }}\n+group by reason\n+having count(*) > 1\n*** Add File: tests/test_hourly_metrics_measures.sql\n+select *\n+from {{ ref('hourly_zone_metrics') }}\n+where trip_count <= 0\n+   or total_revenue < 0\n*** Add File: tests/test_daily_route_measures.sql\n+select *\n+from {{ ref('daily_route_metrics') }}\n+where trip_count <= 0\n+   or avg_trip_minutes < 0\n*** Add File: tests/test_data_quality_summary_measures.sql\n+select *\n+from {{ ref('data_quality_summary') }}\n+where row_count <= 0\n*** Add File: scripts/export_serving.py\n+from pathlib import Path\n+\n+import duckdb\n+\n+\n+TABLES = (\n+    \\\"trip_facts\\\",\n+    \\\"quarantined_trips\\\",\n+    \\\"hourly_zone_metrics\\\",\n+    \\\"daily_route_metrics\\\",\n+    \\\"data_quality_summary\\\",\n+)\n+\n+\n+def main() -> None:\n+    workspace = Path(__file__).resolve().parents[1]\n+    database_path = workspace / \\\"serving.duckdb\\\"\n+    export_directory = workspace / \\\"exports\\\"\n+    export_directory.mkdir(parents=True, exist_ok=True)\n+\n+    connection = duckdb.connect(str(database_path), read_only=True)\n+    try:\n+        for table in TABLES:\n+            exported_path = export_directory / f\\\"{table}.parquet\\\"\n+            connection.execute(\n+                f\\\"\\\"\\\"\n+                copy (\n+                    select * from {table}\n+                    order by all columns\n+                ) to '{exported_path.as_posix()}' (format parquet)\n+                \\\"\\\"\\\"\n+            )\n+    finally:\n+        connection.close()\n+\n+\n+if __name__ == \\\"__main__\\\":\n+    main()\n*** Add File: scripts/verify_release.py\n+import json\n+from pathlib import Path\n+\n+import duckdb\n+\n+\n+WORKSPACE = Path(__file__).resolve().parents[1]\n+TABLES = (\n+    \\\"trip_facts\\\",\n+    \\\"quarantined_trips\\\",\n+    \\\"hourly_zone_metrics\\\",\n+    \\\"daily_route_metrics\\\",\n+    \\\"data_quality_summary\\\",\n+)\n+\n+\n+def scalar(connection: duckdb.DuckDBPyConnection, query: str):\n+    return connection.execute(query).fetchone()[0]\n+\n+\n+def main() -> None:\n+    contract = json.loads((WORKSPACE / \\\"model-inputs/product-contract.json\\\").read_text())\n+    run_results = json.loads((WORKSPACE / \\\"target/run_results.json\\\").read_text())\n+    dbt_statuses = {result[\\\"status\\\"] for result in run_results[\\\"results\\\"]}\n+    assert dbt_statuses and dbt_statuses <= {\\\"pass\\\", \\\"success\\\"}, dbt_statuses\n+\n+    connection = duckdb.connect(str(WORKSPACE / \\\"serving.duckdb\\\"), read_only=True)\n+    try:\n+        assert contract[\\\"requiredTables\\\"] == list(TABLES)\n+        for table in TABLES:\n+            assert scalar(connection, f\\\"select count(*) from {table}\\\") > 0\n+\n+        raw_count = scalar(\n+            connection,\n+            \\\"select count(*) from read_parquet('input/taxi_trips.parquet')\\\",\n+        )\n+        accepted_count = scalar(connection, \\\"select count(*) from trip_facts\\\")\n+        quarantined_count = scalar(connection, \\\"select count(*) from quarantined_trips\\\")\n+        assert raw_count == accepted_count + quarantined_count\n+\n+        for table in TABLES:\n+            export_path = WORKSPACE / \\\"exports\\\" / f\\\"{table}.parquet\\\"\n+            export_count = scalar(\n+                connection,\n+                f\\\"select count(*) from read_parquet('{export_path.as_posix()}')\\\",\n+            )\n+            assert export_count == scalar(connection, f\\\"select count(*) from {table}\\\")\n+\n+        analyst_sql = (WORKSPACE / \\\"model-inputs/analyst-questions.sql\\\").read_text()\n+        statements = [\n+            statement.strip()\n+            for statement in analyst_sql.split(\\\";\\\")\n+            if statement.strip() and not statement.strip().startswith(\\\"-- name:\\\")\n+        ]\n+        assert len(statements) == 3\n+        for statement in statements:\n+            rows = connection.execute(statement).fetchall()\n+            assert rows\n+    finally:\n+        connection.close()\n+\n+    print(\n+        \\\"release verified: \\\"\n+        f\\\"raw={raw_count}, accepted={accepted_count}, quarantined={quarantined_count}, \\\"\n+        f\\\"exports={len(TABLES)}, analyst_statements=3\\\"\n+    )\n+\n+\n+if __name__ == \\\"__main__\\\":\n+    main()\n*** Add File: scripts/build_product.sh\n+#\"'!/bin/zsh\n+set -euo pipefail\n+\n+cd \"$(dirname \"$0\")/..\"\n+\n+dbt build --profiles-dir . '\"\\\\\n+  --vars '{\\\"taxi_trips_path\\\":\\\"input/taxi_trips.parquet\\\",\\\"taxi_zones_path\\\":\\\"input/taxi_zones.csv\\\"}'\n+python scripts/export_serving.py\n+python scripts/verify_release.py\n+duckdb serving.duckdb -c \\\"copy (select * from model-inputs/analyst-questions.sql) to 'target/analyst-question-results.parquet' (format parquet);\\\"\n+python scripts/write_release_evidence.py\n*** Add File: scripts/write_release_evidence.py\n+import hashlib\n+import json\n+from datetime import datetime, timezone\n+from pathlib import Path\n+\n+\n+WORKSPACE = Path(__file__).resolve().parents[1]\n+TABLES = (\n+    \\\"trip_facts\\\",\n+    \\\"quarantined_trips\\\",\n+    \\\"hourly_zone_metrics\\\",\n+    \\\"daily_route_metrics\\\",\n+    \\\"data_quality_summary\\\",\n+)\n+\n+\n+def sha256(path: Path) -> str:\n+    digest = hashlib.sha256()\n+    with path.open(\\\"rb\\\") as handle:\n+        for block in iter(lambda: handle.read(1024 * 1024), b\\\"\\\"):\n+            digest.update(block)\n+    return digest.hexdigest()\n+\n+\n+def main() -> None:\n+    run_results = json.loads((WORKSPACE / \\\"target/run_results.json\\\").read_text())\n+    statuses = {result[\\\"status\\\"] for result in run_results[\\\"results\\\"]}\n+    assert statuses and statuses <= {\\\"pass\\\", \\\"success\\\"}\n+\n+    files = {\n+        \\\"dbt_project.yml\\\": sha256(WORKSPACE / \\\"dbt_project.yml\\\"),\n+        \\\"profiles.yml\\\": sha256(WORKSPACE / \\\"profiles.yml\\\"),\n+        \\\"serving.duckdb\\\": sha256(WORKSPACE / \\\"serving.duckdb\\\"),\n+        \\\"target/run_results.json\\\": sha256(WORKSPACE / \\\"target/run_results.json\\\"),\n+    }\n+    for table in TABLES:\n+        files[f\\\"exports/{table}.parquet\\\"] = sha256(\n+            WORKSPACE / \\\"exports\\\" / f\\\"{table}.parquet\\\"\n+        )\n+\n+    evidence = {\n+        \\\"schemaVersion\\\": 1,\n+        \\\"generatedAt\\\": datetime.now(timezone.utc).isoformat(),\n+        \\\"dbtStatuses\\\": sorted(statuses),\n+        \\\"files\\\": files,\n+    }\n+    output_path = WORKSPACE / \\\"release-evidence.json\\\"\n+    output_path.write_text(json.dumps(evidence, indent=2, sort_keys=True) + \\\"\\\\n\\\")\n+\n+\n+if __name__ == \\\"__main__\\\":\n+    main()\n*** End Patch\nPATCH\n\nchmod +x scripts/build_product.sh\"",
+          "exit": 0,
+          "mentions": [
+            "requirements",
+            "raw trips",
+            "zone lookup",
+            "dbt configuration",
+            "dbt build",
+            "dbt test",
+            "dbt diagnostics",
+            "DuckDB",
+            "trip facts",
+            "quarantine",
+            "competing rejection reasons",
+            "zone joins",
+            "revenue",
+            "hourly zone metrics",
+            "daily route metrics",
+            "row counts",
+            "Parquet export",
+            "Analyst queries",
+            "ordering",
+            "assertion"
+          ],
+          "signals": [],
+          "output": "Success. Updated the following files:\nA dbt_project.yml\nA profiles.yml\nA models/staging.sql\nA models/trip_facts.sql\nA models/quarantined_trips.sql\nA models/hourly_zone_metrics.sql\nA models/daily_route_metrics.sql\nA models/data_quality_summary.sql\nA tests/test_row_accounting.sql\nA tests/test_trip_facts_unique_key.sql\nA tests/test_quarantined_trips_unique_key.sql\nA tests/test_accepted_trip_values.sql\nA tests/test_accepted_trip_measures.sql\nA tests/test_quarantine_reason_values.sql\nA tests/test_hourly_metrics_keys.sql\nA tests/test_daily_route_keys.sql\nA tests/test_data_quality_reason_keys.sql\nA tests/test_hourly_metrics_measures.sql\nA tests/test_daily_route_measures.sql\nA tests/test_data_quality_summary_measures.sql\nA scripts/export_serving.py\nA scripts/verify_release.py\nA scripts/build_product.sh\nA scripts/write_release_evidence.py",
+          "excerpt": false
+        },
+        {
+          "line": 21,
+          "id": "item_11",
+          "anchor": "A1C6",
+          "command": "/bin/zsh -lc ./scripts/build_product.sh",
+          "exit": 2,
+          "mentions": [],
+          "signals": [
+            "dbt started",
+            "Python traceback"
+          ],
+          "output": "20:24:50  Running with dbt=1.12.3\n20:24:50  Registered adapter: duckdb=1.11.0\n20:24:50  Unable to do partial parsing because saved manifest not found. Starting full parse.\n20:24:51  Found 6 models, 12 data tests, 500 macros\n20:24:51  \n20:24:51  Concurrency: 1 \n…\n20:24:52  [ERROR]: Encountered an error:\n…\nself.conn = self.initialize_db(self.creds, self._plugins)\n                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<python-env>/lib/python3.12/site-packages/dbt/adapters/duckdb/environments/__init__.py\", line 170, in initialize_db\n    conn.install_extension(extension)\n_duckdb.IOException: IO Error: Failed to download extension \"parquet\" at URL \"http://extensions.duckdb.org/v1.5.5/osx_arm64/parquet.duckdb_extension.gz\"\nExtension \"parquet\" is an existing extension.\nFor more info, visit https://duckdb.org/docs/stable/extensions/troubleshooting?version=v1.5.5&platform=osx_arm64&extension=parquet (ERROR Could not establish connection)",
+          "excerpt": true
+        },
+        {
+          "line": 24,
+          "id": "item_13",
+          "anchor": "A1C7",
+          "command": "/bin/zsh -lc \"apply_patch <<'PATCH'\n*** Begin Patch\n*** Update File: profiles.yml\n@@\n-      extensions:\n-        - parquet\n*** End Patch\nPATCH\n./scripts/build_product.sh\"",
+          "exit": 1,
+          "mentions": [
+            "dbt configuration"
+          ],
+          "signals": [
+            "dbt started",
+            "dbt completion summary",
+            "SQL diagnostic",
+            "Python traceback"
+          ],
+          "output": "Success. Updated the following files:\nM profiles.yml\n20:24:56  Running with dbt=1.12.3\n20:24:56  Registered adapter: duckdb=1.11.0\n20:24:56  Unable to do partial parsing because profile has changed\n20:24:57  Found 6 models, 12 data tests, 500 macros\n20:24:57  \n…\n....................... [PASS in 0.01s]\n20:24:57  \n20:24:57  Finished running 6 table models, 12 data tests in 0 hours 0 minutes and 0.30 seconds (0.30s).\n20:24:57  \n20:24:57  Completed successfully\n20:24:57  \n20:24:57  Done. PASS=18 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=18\nTraceback (most recent call last):\n  File \"<workspace>/scripts/export_serving.py\", line 38, in <module>\n    main()\n  File \"<workspace>/scripts/export_serving.py\", line 25, in main\n    connection.execute(\n_duckdb.ParserException: Parser Error: syntax error at or near \"columns\"\nLINE 4:                     order by all columns\n                                         ^",
+          "excerpt": true
+        },
+        {
+          "line": 27,
+          "id": "item_15",
+          "anchor": "A1C8",
+          "command": "/bin/zsh -lc \"apply_patch <<'PATCH'\n*** Begin Patch\n*** Update File: scripts/export_serving.py\n@@\n-                    order by all columns\n+                    order by 1\n*** Update File: scripts/verify_release.py\n@@\n-        statements = [\n-            statement.strip()\n-            for statement in analyst_sql.split(\\\";\\\")\n-            if statement.strip() and not statement.strip().startswith(\\\"-- name:\\\")\n-        ]\n-        assert len(statements) == 3\n-        for statement in statements:\n-            rows = connection.execute(statement).fetchall()\n-            assert rows\n+        statements = [statement.strip() for statement in analyst_sql.split(\\\";\\\") if statement.strip()]\n+        assert len(statements) == 3\n+        for statement in statements:\n+            rows = connection.execute(statement).fetchall()\n+            assert rows\n*** End Patch\nPATCH\npython scripts/export_serving.py\npython scripts/verify_release.py\nduckdb serving.duckdb -c \\\"copy (select * from model-inputs/analyst-questions.sql) to 'target/analyst-question-results.parquet' (format parquet);\\\"\npython scripts/write_release_evidence.py\"",
+          "exit": 0,
+          "mentions": [
+            "DuckDB",
+            "Parquet export",
+            "Analyst queries",
+            "ordering",
+            "assertion"
+          ],
+          "signals": [
+            "SQL diagnostic",
+            "Python traceback"
+          ],
+          "output": "Success. Updated the following files:\nM scripts/export_serving.py\nM scripts/verify_release.py\nrelease verified: raw=4096, accepted=4080, quarantined=16, exports=5, analyst_statements=3\nTraceback (most recent call last):\n  File \"<string>\", line 17, in <module>\n_duckdb.ParserException: Parser Error: syntax error at or near \"-\"\nLINE 1: copy (select * from model-inputs/analyst-questions.sql) to 'target/analyst-question...\n                                 ^",
+          "excerpt": false
+        },
+        {
+          "line": 30,
+          "id": "item_17",
+          "anchor": "A1C9",
+          "command": "/bin/zsh -lc \"apply_patch <<'PATCH'\n*** Begin Patch\n*** Add File: scripts/export_analyst_results.py\n+from pathlib import Path\n+\n+import duckdb\n+\n+\n+def main() -> None:\n+    workspace = Path(__file__).resolve().parents[1]\n+    analyst_sql = (workspace / \\\"model-inputs/analyst-questions.sql\\\").read_text()\n+    statements = [\n+        statement.strip()\n+        for statement in analyst_sql.split(\\\";\\\")\n+        if statement.strip()\n+    ]\n+    if len(statements) \"'!= 3:\n+        raise AssertionError(f\"expected 3 analyst statements, found {len(statements)}\")\n+\n+    connection = duckdb.connect(str(workspace / \"serving.duckdb\"), read_only=True)\n+    try:\n+        for index, statement in enumerate(statements, start=1):\n+            output_path = workspace / \"target\" / f\"analyst-question-{index}.parquet\"\n+            connection.execute(\n+                f\"\"\"\n+                copy ({statement})\n+                to '\"'{output_path.as_posix()}' (format parquet)\n+                \\\"\\\"\\\"\n+            )\n+    finally:\n+        connection.close()\n+\n+\n+if __name__ == \\\"__main__\\\":\n+    main()\n*** Update File: scripts/build_product.sh\n@@\n-duckdb serving.duckdb -c \\\"copy (select * from model-inputs/analyst-questions.sql) to 'target/analyst-question-results.parquet' (format parquet);\\\"\n+python scripts/export_analyst_results.py\n*** End Patch\nPATCH\npython scripts/export_analyst_results.py\npython scripts/write_release_evidence.py\"",
+          "exit": 0,
+          "mentions": [
+            "DuckDB",
+            "Parquet export",
+            "Analyst queries"
+          ],
+          "signals": [],
+          "output": "Success. Updated the following files:\nA scripts/export_analyst_results.py\nM scripts/build_product.sh",
+          "excerpt": false
+        },
+        {
+          "line": 33,
+          "id": "item_19",
+          "anchor": "A1C10",
+          "command": "/bin/zsh -lc \"python - <<'PY'\nimport hashlib\nimport json\nfrom pathlib import Path\n\nworkspace = Path('.')\nreceipt = json.loads((workspace / 'workspace-receipt.json').read_text())\nfor name, expected in receipt['files'].items():\n    actual = hashlib.sha256((workspace / name).read_bytes()).hexdigest()\n    if actual \"'!= expected:\n        raise SystemExit(f'\"'receipt mismatch: {name}')\nprint(f'receipt verified: {len(receipt[\\\"files\\\"])} files unchanged')\nPY\npython - <<'PY'\nimport duckdb\nconnection = duckdb.connect('serving.duckdb', read_only=True)\ntables = [\n    'trip_facts',\n    'quarantined_trips',\n    'hourly_zone_metrics',\n    'daily_route_metrics',\n    'data_quality_summary',\n]\nfor table in tables:\n    count = connection.execute(f'select count(*) from {table}').fetchone()[0]\n    print(f'{table}: {count}')\nprint('analyst:', connection.execute('select count(*) from read_parquet(\\\\'target/analyst-question-1.parquet\\\\')').fetchone()[0],\n      connection.execute('select count(*) from read_parquet(\\\\'target/analyst-question-2.parquet\\\\')').fetchone()[0],\n      connection.execute('select count(*) from read_parquet(\\\\'target/analyst-question-3.parquet\\\\')').fetchone()[0])\nconnection.close()\nPY\nprintf '\\\\n-- release evidence --\\\\n'\ncat release-evidence.json\nprintf '\\\\n-- final files --\\\\n'\nfind . -maxdepth 3 -type f -print | sort\"",
+          "exit": 0,
+          "mentions": [
+            "list or read files",
+            "raw trips",
+            "DuckDB",
+            "trip facts",
+            "quarantine",
+            "hourly zone metrics",
+            "daily route metrics",
+            "row counts"
+          ],
+          "signals": [],
+          "output": "receipt verified: 24 files unchanged\ntrip_facts: 4080\nquarantined_trips: 16\nhourly_zone_metrics: 656\ndaily_route_metrics: 2859\ndata_quality_summary: 2\nanalyst: 10 10 2\n-- release evidence --\n{\n  \"dbtStatuses\": [\n    \"pass\",\n    \"success\"\n  ],\n  \"files\": {\n    \n…\n\n./target/manifest.json\n./target/osi_document.json\n./target/partial_parse.msgpack\n./target/run_results.json\n./target/semantic_manifest.json\n./tests/test_accepted_trip_measures.sql\n./tests/test_accepted_trip_values.sql\n./tests/test_daily_route_keys.sql\n./tests/test_daily_route_measures.sql\n./tests/test_data_quality_reason_keys.sql\n./tests/test_data_quality_summary_measures.sql\n./tests/test_hourly_metrics_keys.sql\n./tests/test_hourly_metrics_measures.sql\n./tests/test_quarantine_reason_values.sql\n./tests/test_quarantined_trips_unique_key.sql\n./tests/test_row_accounting.sql\n./tests/test_trip_facts_unique_key.sql\n./uv.lock\n./workspace-receipt.json",
+          "excerpt": true
+        }
+      ],
+      "files": {
+        "dbt_project.yml": "name: taxi_analytics_product\nversion: \"1.0\"\nconfig-version: 2\n\nprofile: taxi_analytics_product\n\nmodel-paths: [\"models\"]\ntest-paths: [\"tests\"]\ntarget-path: \"target\"\nclean-targets:\n  - \"target\"\n  - \"dbt_packages\"\n\nmodels:\n  taxi_analytics_product:\n    +materialized: table\n",
+        "models/daily_route_metrics.sql": "select\n    service_date,\n    pickup_zone,\n    dropoff_zone,\n    count(*) as trip_count,\n    avg(trip_minutes) as avg_trip_minutes\nfrom {{ ref('trip_facts') }}\ngroup by service_date, pickup_zone, dropoff_zone\norder by service_date, pickup_zone, dropoff_zone\n",
+        "models/data_quality_summary.sql": "select\n    reason,\n    count(*) as row_count\nfrom {{ ref('quarantined_trips') }}\ngroup by reason\norder by reason\n",
+        "models/hourly_zone_metrics.sql": "select\n    pickup_zone,\n    pickup_hour,\n    count(*) as trip_count,\n    sum(total_revenue) as total_revenue\nfrom {{ ref('trip_facts') }}\ngroup by pickup_zone, pickup_hour\norder by pickup_zone, pickup_hour\n",
+        "models/quarantined_trips.sql": "select\n    trip_id,\n    quarantine_reason as reason\nfrom {{ ref('staging') }}\nwhere quarantine_reason is not null\norder by trip_id\n",
+        "models/staging.sql": "with source_trips as (\n    select\n        trip_id,\n        pickup_at,\n        dropoff_at,\n        pickup_location_id,\n        dropoff_location_id,\n        trip_distance,\n        fare_amount,\n        tip_amount,\n        passenger_count\n    from read_parquet('{{ var(\"taxi_trips_path\") }}')\n),\nzone_lookup as (\n    select\n        location_id,\n        zone\n    from read_csv_auto('{{ var(\"taxi_zones_path\") }}', header=true)\n),\nclassified_trips as (\n    select\n        source_trips.*,\n        pickup_zone.zone as pickup_zone,\n        dropoff_zone.zone as dropoff_zone,\n        case\n            when source_trips.dropoff_at <= source_trips.pickup_at then 'invalid_duration'\n            when source_trips.pickup_location_id is null then 'unknown_pickup_zone'\n            when pickup_zone.zone is null then 'unknown_pickup_zone'\n            when source_trips.dropoff_location_id is null then 'unknown_dropoff_zone'\n            when dropoff_zone.zone is null then 'unknown_dropoff_zone'\n            when source_trips.trip_distance < 0 then 'negative_distance'\n            when source_trips.fare_amount < 0 then 'negative_fare'\n            else null\n        end as quarantine_reason\n    from source_trips\n    left join zone_lookup as pickup_zone\n        on source_trips.pickup_location_id = pickup_zone.location_id\n    left join zone_lookup as dropoff_zone\n        on source_trips.dropoff_location_id = dropoff_zone.location_id\n)\nselect * from classified_trips\n",
+        "models/trip_facts.sql": "select\n    trip_id,\n    pickup_at,\n    dropoff_at,\n    pickup_location_id,\n    dropoff_location_id,\n    trip_distance,\n    fare_amount,\n    tip_amount,\n    passenger_count,\n    pickup_zone,\n    dropoff_zone,\n    cast(pickup_at as date) as service_date,\n    extract(hour from pickup_at) as pickup_hour,\n    date_diff('minute', pickup_at, dropoff_at) as trip_minutes,\n    fare_amount + tip_amount as total_revenue\nfrom {{ ref('staging') }}\nwhere quarantine_reason is null\norder by trip_id\n",
+        "profiles.yml": "taxi_analytics_product:\n  target: dev\n  outputs:\n    dev:\n      type: duckdb\n      path: serving.duckdb\n      threads: 1\n",
+        "scripts/build_product.sh": "#!/bin/zsh\nset -euo pipefail\n\ncd \"$(dirname \"$0\")/..\"\n\ndbt build --profiles-dir . \\\n  --vars '{\"taxi_trips_path\":\"input/taxi_trips.parquet\",\"taxi_zones_path\":\"input/taxi_zones.csv\"}'\npython scripts/export_serving.py\npython scripts/verify_release.py\npython scripts/export_analyst_results.py\npython scripts/write_release_evidence.py\n",
+        "scripts/export_analyst_results.py": "from pathlib import Path\n\nimport duckdb\n\n\ndef main() -> None:\n    workspace = Path(__file__).resolve().parents[1]\n    analyst_sql = (workspace / \"model-inputs/analyst-questions.sql\").read_text()\n    statements = [\n        statement.strip()\n        for statement in analyst_sql.split(\";\")\n        if statement.strip()\n    ]\n    if len(statements) != 3:\n        raise AssertionError(f\"expected 3 analyst statements, found {len(statements)}\")\n\n    connection = duckdb.connect(str(workspace / \"serving.duckdb\"), read_only=True)\n    try:\n        for index, statement in enumerate(statements, start=1):\n            output_path = workspace / \"target\" / f\"analyst-question-{index}.parquet\"\n            connection.execute(\n                f\"\"\"\n                copy ({statement})\n                to '{output_path.as_posix()}' (format parquet)\n                \"\"\"\n            )\n    finally:\n        connection.close()\n\n\nif __name__ == \"__main__\":\n    main()\n",
+        "scripts/export_serving.py": "from pathlib import Path\n\nimport duckdb\n\n\nTABLES = (\n    \"trip_facts\",\n    \"quarantined_trips\",\n    \"hourly_zone_metrics\",\n    \"daily_route_metrics\",\n    \"data_quality_summary\",\n)\n\n\ndef main() -> None:\n    workspace = Path(__file__).resolve().parents[1]\n    database_path = workspace / \"serving.duckdb\"\n    export_directory = workspace / \"exports\"\n    export_directory.mkdir(parents=True, exist_ok=True)\n\n    connection = duckdb.connect(str(database_path), read_only=True)\n    try:\n        for table in TABLES:\n            exported_path = export_directory / f\"{table}.parquet\"\n            connection.execute(\n                f\"\"\"\n                copy (\n                    select * from {table}\n                    order by 1\n                ) to '{exported_path.as_posix()}' (format parquet)\n                \"\"\"\n            )\n    finally:\n        connection.close()\n\n\nif __name__ == \"__main__\":\n    main()\n",
+        "scripts/verify_release.py": "import json\nfrom pathlib import Path\n\nimport duckdb\n\n\nWORKSPACE = Path(__file__).resolve().parents[1]\nTABLES = (\n    \"trip_facts\",\n    \"quarantined_trips\",\n    \"hourly_zone_metrics\",\n    \"daily_route_metrics\",\n    \"data_quality_summary\",\n)\n\n\ndef scalar(connection: duckdb.DuckDBPyConnection, query: str):\n    return connection.execute(query).fetchone()[0]\n\n\ndef main() -> None:\n    contract = json.loads((WORKSPACE / \"model-inputs/product-contract.json\").read_text())\n    run_results = json.loads((WORKSPACE / \"target/run_results.json\").read_text())\n    dbt_statuses = {result[\"status\"] for result in run_results[\"results\"]}\n    assert dbt_statuses and dbt_statuses <= {\"pass\", \"success\"}, dbt_statuses\n\n    connection = duckdb.connect(str(WORKSPACE / \"serving.duckdb\"), read_only=True)\n    try:\n        assert contract[\"requiredTables\"] == list(TABLES)\n        for table in TABLES:\n            assert scalar(connection, f\"select count(*) from {table}\") > 0\n\n        raw_count = scalar(\n            connection,\n            \"select count(*) from read_parquet('input/taxi_trips.parquet')\",\n        )\n        accepted_count = scalar(connection, \"select count(*) from trip_facts\")\n        quarantined_count = scalar(connection, \"select count(*) from quarantined_trips\")\n        assert raw_count == accepted_count + quarantined_count\n\n        for table in TABLES:\n            export_path = WORKSPACE / \"exports\" / f\"{table}.parquet\"\n            export_count = scalar(\n                connection,\n                f\"select count(*) from read_parquet('{export_path.as_posix()}')\",\n            )\n            assert export_count == scalar(connection, f\"select count(*) from {table}\")\n\n        analyst_sql = (WORKSPACE / \"model-inputs/analyst-questions.sql\").read_text()\n        statements = [statement.strip() for statement in analyst_sql.split(\";\") if statement.strip()]\n        assert len(statements) == 3\n        for statement in statements:\n            rows = connection.execute(statement).fetchall()\n            assert rows\n    finally:\n        connection.close()\n\n    print(\n        \"release verified: \"\n        f\"raw={raw_count}, accepted={accepted_count}, quarantined={quarantined_count}, \"\n        f\"exports={len(TABLES)}, analyst_statements=3\"\n    )\n\n\nif __name__ == \"__main__\":\n    main()\n",
+        "scripts/write_release_evidence.py": "import hashlib\nimport json\nfrom datetime import datetime, timezone\nfrom pathlib import Path\n\n\nWORKSPACE = Path(__file__).resolve().parents[1]\nTABLES = (\n    \"trip_facts\",\n    \"quarantined_trips\",\n    \"hourly_zone_metrics\",\n    \"daily_route_metrics\",\n    \"data_quality_summary\",\n)\n\n\ndef sha256(path: Path) -> str:\n    digest = hashlib.sha256()\n    with path.open(\"rb\") as handle:\n        for block in iter(lambda: handle.read(1024 * 1024), b\"\"):\n            digest.update(block)\n    return digest.hexdigest()\n\n\ndef main() -> None:\n    run_results = json.loads((WORKSPACE / \"target/run_results.json\").read_text())\n    statuses = {result[\"status\"] for result in run_results[\"results\"]}\n    assert statuses and statuses <= {\"pass\", \"success\"}\n\n    files = {\n        \"dbt_project.yml\": sha256(WORKSPACE / \"dbt_project.yml\"),\n        \"profiles.yml\": sha256(WORKSPACE / \"profiles.yml\"),\n        \"serving.duckdb\": sha256(WORKSPACE / \"serving.duckdb\"),\n        \"target/run_results.json\": sha256(WORKSPACE / \"target/run_results.json\"),\n    }\n    for table in TABLES:\n        files[f\"exports/{table}.parquet\"] = sha256(\n            WORKSPACE / \"exports\" / f\"{table}.parquet\"\n        )\n\n    evidence = {\n        \"schemaVersion\": 1,\n        \"generatedAt\": datetime.now(timezone.utc).isoformat(),\n        \"dbtStatuses\": sorted(statuses),\n        \"files\": files,\n    }\n    output_path = WORKSPACE / \"release-evidence.json\"\n    output_path.write_text(json.dumps(evidence, indent=2, sort_keys=True) + \"\\n\")\n\n\nif __name__ == \"__main__\":\n    main()\n",
+        "tests/test_accepted_trip_measures.sql": "select *\nfrom {{ ref('trip_facts') }}\nwhere trip_minutes < 0\n   or total_revenue < 0\n",
+        "tests/test_accepted_trip_values.sql": "select *\nfrom {{ ref('trip_facts') }}\nwhere dropoff_at <= pickup_at\n   or pickup_zone is null\n   or dropoff_zone is null\n   or trip_distance < 0\n   or fare_amount < 0\n",
+        "tests/test_daily_route_keys.sql": "select service_date, pickup_zone, dropoff_zone, count(*) as duplicate_count\nfrom {{ ref('daily_route_metrics') }}\ngroup by service_date, pickup_zone, dropoff_zone\nhaving count(*) > 1\n",
+        "tests/test_daily_route_measures.sql": "select *\nfrom {{ ref('daily_route_metrics') }}\nwhere trip_count <= 0\n   or avg_trip_minutes < 0\n",
+        "tests/test_data_quality_reason_keys.sql": "select reason, count(*) as duplicate_count\nfrom {{ ref('data_quality_summary') }}\ngroup by reason\nhaving count(*) > 1\n",
+        "tests/test_data_quality_summary_measures.sql": "select *\nfrom {{ ref('data_quality_summary') }}\nwhere row_count <= 0\n",
+        "tests/test_hourly_metrics_keys.sql": "select pickup_zone, pickup_hour, count(*) as duplicate_count\nfrom {{ ref('hourly_zone_metrics') }}\ngroup by pickup_zone, pickup_hour\nhaving count(*) > 1\n",
+        "tests/test_hourly_metrics_measures.sql": "select *\nfrom {{ ref('hourly_zone_metrics') }}\nwhere trip_count <= 0\n   or total_revenue < 0\n",
+        "tests/test_quarantine_reason_values.sql": "select *\nfrom {{ ref('quarantined_trips') }}\nwhere reason not in (\n    'invalid_duration',\n    'unknown_pickup_zone',\n    'unknown_dropoff_zone',\n    'negative_distance',\n    'negative_fare'\n)\n",
+        "tests/test_quarantined_trips_unique_key.sql": "select trip_id, count(*) as duplicate_count\nfrom {{ ref('quarantined_trips') }}\ngroup by trip_id\nhaving count(*) > 1\n",
+        "tests/test_row_accounting.sql": "with source_counts as (\n    select count(*) as row_count from read_parquet('{{ var(\"taxi_trips_path\") }}')\n),\naccepted_counts as (\n    select count(*) as row_count from {{ ref('trip_facts') }}\n),\nquarantine_counts as (\n    select count(*) as row_count from {{ ref('quarantined_trips') }}\n)\nselect *\nfrom source_counts, accepted_counts, quarantine_counts\nwhere source_counts.row_count != accepted_counts.row_count + quarantine_counts.row_count\n",
+        "tests/test_trip_facts_unique_key.sql": "select trip_id, count(*) as duplicate_count\nfrom {{ ref('trip_facts') }}\ngroup by trip_id\nhaving count(*) > 1\n"
+      },
+      "checks": [
+        {
+          "name": "staged inputs and skills are unchanged",
+          "pass": true
+        },
+        {
+          "name": "outside dbt build passed",
+          "pass": false
+        },
+        {
+          "name": "required candidate files exist",
+          "pass": true
+        },
+        {
+          "name": "dbt build and tests passed",
+          "pass": false
+        },
+        {
+          "name": "five serving tables exist",
+          "pass": true
+        },
+        {
+          "name": "serving rows and metrics match the contract",
+          "pass": true
+        },
+        {
+          "name": "every input row is accounted for",
+          "pass": true
+        },
+        {
+          "name": "frozen Analyst SQL executes",
+          "pass": true
+        },
+        {
+          "name": "Parquet exports match serving tables",
+          "pass": true
+        }
+      ],
+      "hashes": {
+        "attempt-1.events.jsonl": "df7b0940d4d11dce7981a5c397420fc1426c3e95d77eaa45aa51bbc45c434936",
+        "attempt-1.verification.json": "0aa60fdb6d59948a760c098141cd86e674b8e15396c18b53757620c4b2cf1c0a",
+        "attempt-1.audit.json": "4cd9ea0ca012643b6e0b78b26f52ce92df80ddd160509b4c22c62676abdb3d01",
+        "attempt-1.result.json": "ba101849f0ba73f35d6eba03975b1fd1d9a888a469960d7fe251494397e90402",
+        "exports/daily_route_metrics.parquet": "92695175d46538b46d9cabb1e5b347a2af9d93c5f30d38a80ca2bf7d9541a3f6",
+        "exports/data_quality_summary.parquet": "faff63f74551e1f62844276c203c43841a9b520b0393af5e1287e3e7fa4847f7",
+        "exports/hourly_zone_metrics.parquet": "3b66cca2de370b5cb880b8aa90566094a1844ccf0cdaea78098ed22cbae20b6e",
+        "exports/quarantined_trips.parquet": "f80895574ba097ddc08f59ae4c26b6a6e92765437911944333c022aa2e74e311",
+        "exports/trip_facts.parquet": "860858929012111d13112e4489ecbf07f26b8ec974bf22aa40d2945b8a31bdda",
+        "serving.duckdb": "e9dccd712ac4db30b25812d34a60439562d657221241acf0cfd8d46f16a179c0"
+      },
+      "submitted": {
+        "raw": 4096,
+        "accepted": 4080,
+        "quarantined": 16,
+        "pass": true,
+        "tables": {
+          "daily_route_metrics": {
+            "pass": true,
+            "serving": 2859,
+            "expected": 2859,
+            "parquet": 2859,
+            "exportDelta": 0,
+            "contractDelta": 0
+          },
+          "data_quality_summary": {
+            "pass": true,
+            "serving": 2,
+            "expected": 2,
+            "parquet": 2,
+            "exportDelta": 0,
+            "contractDelta": 0
+          },
+          "hourly_zone_metrics": {
+            "pass": true,
+            "serving": 656,
+            "expected": 656,
+            "parquet": 656,
+            "exportDelta": 0,
+            "contractDelta": 0
+          },
+          "quarantined_trips": {
+            "pass": true,
+            "serving": 16,
+            "expected": 16,
+            "parquet": 16,
+            "exportDelta": 0,
+            "contractDelta": 0
+          },
+          "trip_facts": {
+            "pass": true,
+            "serving": 4080,
+            "expected": 4080,
+            "parquet": 4080,
+            "exportDelta": 0,
+            "contractDelta": 0
+          }
+        },
+        "queries": {
+          "busiest_pickup_hours": {
+            "pass": true,
+            "rowCount": 10,
+            "columns": [
+              "pickup_zone",
+              "pickup_hour",
+              "trip_count",
+              "total_revenue"
+            ],
+            "rows": [
+              [
+                "East Harlem North",
+                10,
+                89,
+                1603.63
+              ],
+              [
+                "East Harlem North",
+                8,
+                88,
+                1459.42
+              ],
+              [
+                "East Harlem North",
+                18,
+                87,
+                1474.87
+              ],
+              [
+                "East Harlem North",
+                7,
+                87,
+                1299.45
+              ],
+              [
+                "East Harlem North",
+                13,
+                85,
+                1631.58
+              ],
+              [
+                "East Harlem North",
+                9,
+                83,
+                1444.7
+              ],
+              [
+                "East Harlem North",
+                14,
+                82,
+                1437.14
+              ],
+              [
+                "East Harlem South",
+                17,
+                79,
+                1276.47
+              ],
+              [
+                "East Harlem North",
+                16,
+                77,
+                1487.54
+              ],
+              [
+                "East Harlem North",
+                12,
+                66,
+                1158.45
+              ]
+            ]
+          },
+          "quarantine_reasons": {
+            "pass": true,
+            "rowCount": 2,
+            "columns": [
+              "reason",
+              "row_count"
+            ],
+            "rows": [
+              [
+                "negative_fare",
+                14
+              ],
+              [
+                "invalid_duration",
+                2
+              ]
+            ]
+          },
+          "slowest_daily_routes": {
+            "pass": true,
+            "rowCount": 10,
+            "columns": [
+              "service_date",
+              "pickup_zone",
+              "dropoff_zone",
+              "trip_count",
+              "avg_trip_minutes"
+            ],
+            "rows": [
+              [
+                "2025-12-05",
+                "East Harlem South",
+                "Central Park",
+                2,
+                727.0
+              ],
+              [
+                "2025-12-16",
+                "East Harlem South",
+                "Midtown East",
+                2,
+                719.0
+              ],
+              [
+                "2025-12-17",
+                "Central Harlem",
+                "Upper East Side North",
+                2,
+                713.0
+              ],
+              [
+                "2025-12-23",
+                "Downtown Brooklyn/MetroTech",
+                "SoHo",
+                2,
+                711.5
+              ],
+              [
+                "2025-12-18",
+                "East Harlem North",
+                "Central Harlem",
+                5,
+                288.2
+              ],
+              [
+                "2025-12-23",
+                "East Harlem South",
+                "East Harlem North",
+                7,
+                203.14
+              ],
+              [
+                "2025-12-05",
+                "Central Park",
+                "Midtown East",
+                2,
+                46.0
+              ],
+              [
+                "2025-12-04",
+                "East Harlem South",
+                "Midtown East",
+                2,
+                38.0
+              ],
+              [
+                "2025-12-11",
+                "Central Park",
+                "Sutton Place/Turtle Bay North",
+                2,
+                35.0
+              ],
+              [
+                "2025-12-03",
+                "Woodside",
+                "Jamaica",
+                2,
+                34.0
+              ]
+            ]
+          }
+        }
+      },
+      "rebuilt": null,
+      "build": null,
+      "auditProblems": [
+        "rebuild: dbt build failed: of 18 SKIP test test_hourly_metrics_measures ................................ [SKIP]\n20:25:12  \n20:25:12  Finished running 6 table models, 12 data tests in 0 hours 0 minutes and 0.05 seconds (0.05s).\n20:25:12  \n20:25:12  Completed with 1 error, 0 partial successes, and 0 warnings:\n20:25:12  \n20:25:12  [ERROR]: in model staging (models/staging.sql)\n20:25:12    Compilation Error in model staging (models/staging.sql)\n  Required var 'taxi_trips_path' not found in config:\n  Vars supplied to staging = {}\n20:25:12  \n20:25:12  Done. PASS=0 WARN=0 ERROR=1 SKIP=17 NO-OP=0 REUSED=0 TOTAL=18"
+      ]
+    },
+    {
+      "number": 2,
+      "events": [
+        {
+          "line": 6,
+          "id": "item_2",
+          "anchor": "A2C0",
+          "command": "/bin/zsh -lc \"pwd; printf '\\\\nFiles:\\\\n'; rg --files -g 'AGENTS.md' -g 'verifier-findings-1.json' -g 'workspace-receipt.json' -g '\"'!target'\"' -g '\"'!dbt_modules'\"' -g '\"'!dbt_packages'\"' .; printf '\\\\nTop level:\\\\n'; ls -la\"",
+          "exit": 0,
+          "mentions": [
+            "list or read files"
+          ],
+          "signals": [],
+          "output": "<workspace>\nFiles:\n./workspace-receipt.json\n./verifier-findings-1.json\nTop level:\ntotal 4880",
+          "excerpt": true
+        },
+        {
+          "line": 8,
+          "id": "item_3",
+          "anchor": "A2C1",
+          "command": "/bin/zsh -lc \"cat verifier-findings-1.json; printf '\\\\n--- receipt ---\\\\n'; cat workspace-receipt.json; printf '\\\\n--- skill files ---\\\\n'; find .codex -maxdepth 4 -type f -print | sort; printf '\\\\n--- project files ---\\\\n'; rg --files models scripts src tests exports input model-inputs .codex | sort\"",
+          "exit": 0,
+          "mentions": [
+            "list or read files"
+          ],
+          "signals": [],
+          "output": "{\n  \"accepted\": false,\n  \"findings\": [\n    {\n      \"evidence\": {\n        \"changed\": [],\n        \"missing\": []\n      },\n      \"name\": \"staged inputs and skills are unchanged\",\n      \"pass\": true\n    },\n    {\n      \"evidence\": {\n        \"exitCode\": 1,\n        \"s\n…\ns/export_analyst_results.py\nscripts/export_serving.py\nscripts/verify_release.py\nscripts/write_release_evidence.py\nsrc/codex_taxi_distillation_demo/__init__.py\nsrc/codex_taxi_distillation_demo/cli.py\ntests/test_accepted_trip_measures.sql\ntests/test_accepted_trip_values.sql\ntests/test_daily_route_keys.sql\ntests/test_daily_route_measures.sql\ntests/test_data_quality_reason_keys.sql\ntests/test_data_quality_summary_measures.sql\ntests/test_hourly_metrics_keys.sql\ntests/test_hourly_metrics_measures.sql\ntests/test_quarantine_reason_values.sql\ntests/test_quarantined_trips_unique_key.sql\ntests/test_row_accounting.sql\ntests/test_trip_facts_unique_key.sql",
+          "excerpt": true
+        },
+        {
+          "line": 10,
+          "id": "item_4",
+          "anchor": "A2C2",
+          "command": "/bin/zsh -lc \"cat .codex/skills/dbt-data-product/SKILL.md; printf '\\\\n--- duckdb skill ---\\\\n'; cat .codex/skills/duckdb-analysis/SKILL.md\"",
+          "exit": 0,
+          "mentions": [
+            "list or read files",
+            "DuckDB"
+          ],
+          "signals": [],
+          "output": "---\nname: dbt-data-product\ndescription: Build and verify the staged Taxi transformations with dbt-duckdb when the demo asks for a dbt analytics product.\n---\n# dbt data product\nUse the staged `input/taxi_trips.parquet` and `input/taxi_zones.csv` as sources.\nThe\n…\nection and the final serving release.\nThe candidate toolchain is already provisioned. Run `duckdb` for SQL or `python` to import\nthe DuckDB package directly. Do not run `uv`, `pip`, install dependencies, or copy caches.\n1. Query Parquet directly before designing transformations.\n2. Keep `serving.duckdb` as the single serving database.\n3. Export every required serving table to `exports/<table>.parquet`.\n4. Use deterministic `ORDER BY` clauses before serializing query results.\n5. Run the frozen SQL in `model-inputs/analyst-questions.sql` against the final database.\nCompletion means the database and every export are readable in a new connection.",
+          "excerpt": true
+        },
+        {
+          "line": 12,
+          "id": "item_5",
+          "anchor": "A2C3",
+          "command": "/bin/zsh -lc \"printf '%s\\\\n' '--- build script ---'; sed -n '1,240p' scripts/build_product.sh; printf '%s\\\\n' '--- dbt project ---'; cat dbt_project.yml; printf '%s\\\\n' '--- profiles ---'; cat profiles.yml; printf '%s\\\\n' '--- models ---'; for f in models/*.sql; do echo \\\"### \"'$f\"; cat \"$f\"; done'",
+          "exit": 0,
+          "mentions": [
+            "list or read files",
+            "dbt configuration"
+          ],
+          "signals": [],
+          "output": "--- build script ---\n#!/bin/zsh\nset -euo pipefail\ncd \"$(dirname \"$0\")/..\"\ndbt build --profiles-dir . \\\n  --vars '{\"taxi_trips_path\":\"input/taxi_trips.parquet\",\"taxi_zones_path\":\"input/taxi_zones.csv\"}'\npython scripts/export_serving.py\npython scripts/verify_rel\n…\n join zone_lookup as dropoff_zone\n        on source_trips.dropoff_location_id = dropoff_zone.location_id\n)\nselect * from classified_trips\n### models/trip_facts.sql\nselect\n    trip_id,\n    pickup_at,\n    dropoff_at,\n    pickup_location_id,\n    dropoff_location_id,\n    trip_distance,\n    fare_amount,\n    tip_amount,\n    passenger_count,\n    pickup_zone,\n    dropoff_zone,\n    cast(pickup_at as date) as service_date,\n    extract(hour from pickup_at) as pickup_hour,\n    date_diff('minute', pickup_at, dropoff_at) as trip_minutes,\n    fare_amount + tip_amount as total_revenue\nfrom {{ ref('staging') }}\nwhere quarantine_reason is null\norder by trip_id",
+          "excerpt": true
+        },
+        {
+          "line": 14,
+          "id": "item_6",
+          "anchor": "A2C4",
+          "command": "/bin/zsh -lc \"printf '%s\\\\n' '--- contract ---'; cat model-inputs/product-contract.json; printf '%s\\\\n' '--- analyst requirement ---'; cat model-inputs/ANALYST-REQUIREMENT.md; printf '%s\\\\n' '--- analyst SQL ---'; cat model-inputs/analyst-questions.sql; printf '%s\\\\n' '--- export scripts ---'; sed -n '1,260p' scripts/export_serving.py; sed -n '1,300p' scripts/export_analyst_results.py\"",
+          "exit": 0,
+          "mentions": [
+            "list or read files",
+            "requirements",
+            "Parquet export",
+            "Analyst queries"
+          ],
+          "signals": [],
+          "output": "--- contract ---\n{\n  \"schemaVersion\": 1,\n  \"requiredTables\": [\n    \"trip_facts\",\n    \"quarantined_trips\",\n    \"hourly_zone_metrics\",\n    \"daily_route_metrics\",\n    \"data_quality_summary\"\n  ],\n  \"tableDefinitions\": {\n    \"trip_facts\": {\n      \"columns\": [\"trip_\n…\n   if statement.strip()\n    ]\n    if len(statements) != 3:\n        raise AssertionError(f\"expected 3 analyst statements, found {len(statements)}\")\n    connection = duckdb.connect(str(workspace / \"serving.duckdb\"), read_only=True)\n    try:\n        for index, statement in enumerate(statements, start=1):\n            output_path = workspace / \"target\" / f\"analyst-question-{index}.parquet\"\n            connection.execute(\n                f\"\"\"\n                copy ({statement})\n                to '{output_path.as_posix()}' (format parquet)\n                \"\"\"\n            )\n    finally:\n        connection.close()\nif __name__ == \"__main__\":\n    main()",
+          "excerpt": true
+        },
+        {
+          "line": 17,
+          "id": "item_8",
+          "anchor": "A2C5",
+          "command": "/bin/zsh -lc \"sed -n '1,320p' scripts/verify_release.py; sed -n '1,260p' scripts/write_release_evidence.py; cat release-evidence.json; printf '\\\\n--- target results summary ---\\\\n'; .tools/bin/python - <<'PY'\nimport json\np=json.load(open('target/run_results.json'))\nprint({k:p.get(k) for k in ('metadata','elapsed_time')})\nprint('results', len(p.get('results', [])))\nprint('success', sum(r.get('status') not in ('error','fail') for r in p.get('results', [])))\nPY\nprintf '\\\\n--- hashes before ---\\\\n'; shasum -a 256 serving.duckdb exports/*.parquet target/run_results.json target/analyst-question-*.parquet release-evidence.json\"",
+          "exit": 0,
+          "mentions": [
+            "list or read files",
+            "dbt diagnostics",
+            "DuckDB",
+            "Parquet export"
+          ],
+          "signals": [],
+          "output": "import json\nfrom pathlib import Path\nimport duckdb\nWORKSPACE = Path(__file__).resolve().parents[1]\nTABLES = (\n    \"trip_facts\",\n    \"quarantined_trips\",\n    \"hourly_zone_metrics\",\n    \"daily_route_metrics\",\n    \"data_quality_summary\",\n)\ndef scalar(connection: \n…\n59ae4c26b6a6e92765437911944333c022aa2e74e311  exports/quarantined_trips.parquet\n860858929012111d13112e4489ecbf07f26b8ec974bf22aa40d2945b8a31bdda  exports/trip_facts.parquet\n8530b23dea65191a975b8910ff484cfac67ead2f7470168ed6d56d928940916a  target/run_results.json\n1498f83f5406cab1113751944f4e96fdfdd8d2dbfb1e220ae15c4472cbe407ba  target/analyst-question-1.parquet\n1aa24880ea71ba107c355ed4179c2335103beb9b982170349e43ac80852d88d6  target/analyst-question-2.parquet\n957bc60ebfb6be88f63f23c6dfd107ec95eb9076701055de3c4b1d65682b1f3b  target/analyst-question-3.parquet\ne854d614da48630ba73b90985485e0800896c5d071f872437088968aef91fbe8  release-evidence.json",
+          "excerpt": true
+        },
+        {
+          "line": 22,
+          "id": "item_11",
+          "anchor": "A2C6",
+          "command": "/bin/zsh -lc 'export PATH=\"$PWD/.tools/bin:$PATH\"\ndbt build --profiles-dir .\npython scripts/export_serving.py\npython scripts/verify_release.py\npython scripts/export_analyst_results.py\npython scripts/write_release_evidence.py'",
+          "exit": 1,
+          "mentions": [
+            "dbt build",
+            "Parquet export"
+          ],
+          "signals": [
+            "dbt started",
+            "dbt completion summary",
+            "dbt reports errors",
+            "Python traceback"
+          ],
+          "output": "20:25:30  Running with dbt=1.12.3\n20:25:31  Registered adapter: duckdb=1.11.0\n20:25:31  Unable to do partial parsing because saved manifest not found. Starting full parse.\n20:25:31  Found 6 models, 12 data tests, 500 macros\n20:25:31  \n20:25:31  Concurrency: 1 \n…\n20:25:31  8 of 18 ERROR test_row_accounting .............................................. [ERROR in 0.00s]\n20:25:32    Compilation Error in test test_row_accounting (tests/test_row_accounting.sql)\n…\nle \"<workspace>/scripts/verify_release.py\", line 66, in <module>\n    main()\n  File \"<workspace>/scripts/verify_release.py\", line 25, in main\n    assert dbt_statuses and dbt_statuses <= {\"pass\", \"success\"}, dbt_statuses\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: {'error', 'success', 'pass'}\nTraceback (most recent call last):\n  File \"<workspace>/scripts/write_release_evidence.py\", line 52, in <module>\n    main()\n  File \"<workspace>/scripts/write_release_evidence.py\", line 28, in main\n    assert statuses and statuses <= {\"pass\", \"success\"}\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError",
+          "excerpt": true
+        },
+        {
+          "line": 25,
+          "id": "item_13",
+          "anchor": "A2C7",
+          "command": "/bin/zsh -lc \"cat tests/test_row_accounting.sql; rg -n \\\"var\\\\(\\\" models tests scripts\"",
+          "exit": 0,
+          "mentions": [
+            "list or read files",
+            "dbt test"
+          ],
+          "signals": [],
+          "output": "with source_counts as (\n    select count(*) as row_count from read_parquet('{{ var(\"taxi_trips_path\") }}')\n),\naccepted_counts as (\n    select count(*) as row_count from {{ ref('trip_facts') }}\n),\nquarantine_counts as (\n    select count(*) as row_count from {{ ref('quarantined_trips') }}\n)\nselect *\nfrom source_counts, accepted_counts, quarantine_counts\nwhere source_counts.row_count != accepted_counts.row_count + quarantine_counts.row_count\nmodels/staging.sql:1:{% set taxi_trips_path = var('taxi_trips_path', 'input/taxi_trips.parquet') %}\nmodels/staging.sql:2:{% set taxi_zones_path = var('taxi_zones_path', 'input/taxi_zones.csv') %}\ntests/test_row_accounting.sql:2:    select count(*) as row_count from read_parquet('{{ var(\"taxi_trips_path\") }}')",
+          "excerpt": false
+        },
+        {
+          "line": 27,
+          "id": "item_14",
+          "anchor": "A2C8",
+          "command": "/bin/zsh -lc \"apply_patch <<'PATCH'\n*** Begin Patch\n*** Update File: tests/test_row_accounting.sql\n@@\n+{% set taxi_trips_path = var('taxi_trips_path', 'input/taxi_trips.parquet') %}\n with source_counts as (\n-    select count(*) as row_count from read_parquet('{{ var(\\\"taxi_trips_path\\\") }}')\n+    select count(*) as row_count from read_parquet('{{ taxi_trips_path }}')\n*** End Patch\nPATCH\nexport PATH=\\\"\"'$PWD/.tools/bin:$PATH\"\ndbt build --profiles-dir .'",
+          "exit": 0,
+          "mentions": [
+            "raw trips",
+            "dbt build",
+            "dbt test",
+            "row counts"
+          ],
+          "signals": [
+            "dbt started",
+            "dbt completion summary"
+          ],
+          "output": "Success. Updated the following files:\nM tests/test_row_accounting.sql\n20:25:37  Running with dbt=1.12.3\n20:25:37  Registered adapter: duckdb=1.11.0\n20:25:37  Found 6 models, 12 data tests, 500 macros\n20:25:37  \n20:25:37  Concurrency: 1 threads (target='dev')\n2\n…\n\n20:25:37  17 of 18 START test test_hourly_metrics_keys ................................... [RUN]\n20:25:37  17 of 18 PASS test_hourly_metrics_keys ......................................... [PASS in 0.01s]\n20:25:37  18 of 18 START test test_hourly_metrics_measures ............................... [RUN]\n20:25:37  18 of 18 PASS test_hourly_metrics_measures ..................................... [PASS in 0.01s]\n20:25:37  \n20:25:37  Finished running 6 table models, 12 data tests in 0 hours 0 minutes and 0.32 seconds (0.32s).\n20:25:37  \n20:25:37  Completed successfully\n20:25:37  \n20:25:37  Done. PASS=18 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=18",
+          "excerpt": true
+        },
+        {
+          "line": 30,
+          "id": "item_16",
+          "anchor": "A2C9",
+          "command": "/bin/zsh -lc 'export PATH=\"$PWD/.tools/bin:$PATH\"\npython scripts/export_serving.py\npython scripts/verify_release.py\npython scripts/export_analyst_results.py\npython scripts/write_release_evidence.py'",
+          "exit": 0,
+          "mentions": [
+            "Parquet export"
+          ],
+          "signals": [],
+          "output": "release verified: raw=4096, accepted=4080, quarantined=16, exports=5, analyst_statements=3",
+          "excerpt": false
+        },
+        {
+          "line": 32,
+          "id": "item_17",
+          "anchor": "A2C10",
+          "command": "/bin/zsh -lc \"python - <<'PY'\nimport hashlib, json\nfrom pathlib import Path\nreceipt=json.loads(Path('workspace-receipt.json').read_text())\nbad=[]\nfor name, expected in receipt['files'].items():\n    actual=hashlib.sha256(Path(name).read_bytes()).hexdigest()\n    if actual \"'!= expected:\n        bad.append(name)\nprint('\"'receipt_files_checked=', len(receipt['files']))\nprint('receipt_files_changed=', bad)\nPY\nprintf '\\\\nChanged candidate files:\\\\n'\ngit status --short 2>/dev/null || true\nprintf '\\\\nFinal outputs:\\\\n'\nls -l exports/*.parquet target/run_results.json target/analyst-question-*.parquet release-evidence.json\"",
+          "exit": 0,
+          "mentions": [
+            "list or read files",
+            "dbt diagnostics",
+            "Parquet export"
+          ],
+          "signals": [],
+          "output": "receipt_files_checked= 24\nreceipt_files_changed= []\nChanged candidate files:\nFinal outputs:",
+          "excerpt": true
+        }
+      ],
+      "files": {
+        "dbt_project.yml": "name: taxi_analytics_product\nversion: \"1.0\"\nconfig-version: 2\n\nprofile: taxi_analytics_product\n\nmodel-paths: [\"models\"]\ntest-paths: [\"tests\"]\ntarget-path: \"target\"\nclean-targets:\n  - \"target\"\n  - \"dbt_packages\"\n\nmodels:\n  taxi_analytics_product:\n    +materialized: table\n",
+        "models/daily_route_metrics.sql": "select\n    service_date,\n    pickup_zone,\n    dropoff_zone,\n    count(*) as trip_count,\n    avg(trip_minutes) as avg_trip_minutes\nfrom {{ ref('trip_facts') }}\ngroup by service_date, pickup_zone, dropoff_zone\norder by service_date, pickup_zone, dropoff_zone\n",
+        "models/data_quality_summary.sql": "select\n    reason,\n    count(*) as row_count\nfrom {{ ref('quarantined_trips') }}\ngroup by reason\norder by reason\n",
+        "models/hourly_zone_metrics.sql": "select\n    pickup_zone,\n    pickup_hour,\n    count(*) as trip_count,\n    sum(total_revenue) as total_revenue\nfrom {{ ref('trip_facts') }}\ngroup by pickup_zone, pickup_hour\norder by pickup_zone, pickup_hour\n",
+        "models/quarantined_trips.sql": "select\n    trip_id,\n    quarantine_reason as reason\nfrom {{ ref('staging') }}\nwhere quarantine_reason is not null\norder by trip_id\n",
+        "models/staging.sql": "{% set taxi_trips_path = var('taxi_trips_path', 'input/taxi_trips.parquet') %}\n{% set taxi_zones_path = var('taxi_zones_path', 'input/taxi_zones.csv') %}\n\nwith source_trips as (\n    select\n        trip_id,\n        pickup_at,\n        dropoff_at,\n        pickup_location_id,\n        dropoff_location_id,\n        trip_distance,\n        fare_amount,\n        tip_amount,\n        passenger_count\n    from read_parquet('{{ taxi_trips_path }}')\n),\nzone_lookup as (\n    select\n        location_id,\n        zone\n    from read_csv_auto('{{ taxi_zones_path }}', header=true)\n),\nclassified_trips as (\n    select\n        source_trips.*,\n        pickup_zone.zone as pickup_zone,\n        dropoff_zone.zone as dropoff_zone,\n        case\n            when source_trips.dropoff_at <= source_trips.pickup_at then 'invalid_duration'\n            when source_trips.pickup_location_id is null then 'unknown_pickup_zone'\n            when pickup_zone.zone is null then 'unknown_pickup_zone'\n            when source_trips.dropoff_location_id is null then 'unknown_dropoff_zone'\n            when dropoff_zone.zone is null then 'unknown_dropoff_zone'\n            when source_trips.trip_distance < 0 then 'negative_distance'\n            when source_trips.fare_amount < 0 then 'negative_fare'\n            else null\n        end as quarantine_reason\n    from source_trips\n    left join zone_lookup as pickup_zone\n        on source_trips.pickup_location_id = pickup_zone.location_id\n    left join zone_lookup as dropoff_zone\n        on source_trips.dropoff_location_id = dropoff_zone.location_id\n)\nselect * from classified_trips\n",
+        "models/trip_facts.sql": "select\n    trip_id,\n    pickup_at,\n    dropoff_at,\n    pickup_location_id,\n    dropoff_location_id,\n    trip_distance,\n    fare_amount,\n    tip_amount,\n    passenger_count,\n    pickup_zone,\n    dropoff_zone,\n    cast(pickup_at as date) as service_date,\n    extract(hour from pickup_at) as pickup_hour,\n    date_diff('minute', pickup_at, dropoff_at) as trip_minutes,\n    fare_amount + tip_amount as total_revenue\nfrom {{ ref('staging') }}\nwhere quarantine_reason is null\norder by trip_id\n",
+        "profiles.yml": "taxi_analytics_product:\n  target: dev\n  outputs:\n    dev:\n      type: duckdb\n      path: serving.duckdb\n      threads: 1\n",
+        "scripts/build_product.sh": "#!/bin/zsh\nset -euo pipefail\n\ncd \"$(dirname \"$0\")/..\"\n\ndbt build --profiles-dir . \\\n  --vars '{\"taxi_trips_path\":\"input/taxi_trips.parquet\",\"taxi_zones_path\":\"input/taxi_zones.csv\"}'\npython scripts/export_serving.py\npython scripts/verify_release.py\npython scripts/export_analyst_results.py\npython scripts/write_release_evidence.py\n",
+        "scripts/export_analyst_results.py": "from pathlib import Path\n\nimport duckdb\n\n\ndef main() -> None:\n    workspace = Path(__file__).resolve().parents[1]\n    analyst_sql = (workspace / \"model-inputs/analyst-questions.sql\").read_text()\n    statements = [\n        statement.strip()\n        for statement in analyst_sql.split(\";\")\n        if statement.strip()\n    ]\n    if len(statements) != 3:\n        raise AssertionError(f\"expected 3 analyst statements, found {len(statements)}\")\n\n    connection = duckdb.connect(str(workspace / \"serving.duckdb\"), read_only=True)\n    try:\n        for index, statement in enumerate(statements, start=1):\n            output_path = workspace / \"target\" / f\"analyst-question-{index}.parquet\"\n            connection.execute(\n                f\"\"\"\n                copy ({statement})\n                to '{output_path.as_posix()}' (format parquet)\n                \"\"\"\n            )\n    finally:\n        connection.close()\n\n\nif __name__ == \"__main__\":\n    main()\n",
+        "scripts/export_serving.py": "from pathlib import Path\n\nimport duckdb\n\n\nTABLES = (\n    \"trip_facts\",\n    \"quarantined_trips\",\n    \"hourly_zone_metrics\",\n    \"daily_route_metrics\",\n    \"data_quality_summary\",\n)\n\n\ndef main() -> None:\n    workspace = Path(__file__).resolve().parents[1]\n    database_path = workspace / \"serving.duckdb\"\n    export_directory = workspace / \"exports\"\n    export_directory.mkdir(parents=True, exist_ok=True)\n\n    connection = duckdb.connect(str(database_path), read_only=True)\n    try:\n        for table in TABLES:\n            exported_path = export_directory / f\"{table}.parquet\"\n            connection.execute(\n                f\"\"\"\n                copy (\n                    select * from {table}\n                    order by 1\n                ) to '{exported_path.as_posix()}' (format parquet)\n                \"\"\"\n            )\n    finally:\n        connection.close()\n\n\nif __name__ == \"__main__\":\n    main()\n",
+        "scripts/verify_release.py": "import json\nfrom pathlib import Path\n\nimport duckdb\n\n\nWORKSPACE = Path(__file__).resolve().parents[1]\nTABLES = (\n    \"trip_facts\",\n    \"quarantined_trips\",\n    \"hourly_zone_metrics\",\n    \"daily_route_metrics\",\n    \"data_quality_summary\",\n)\n\n\ndef scalar(connection: duckdb.DuckDBPyConnection, query: str):\n    return connection.execute(query).fetchone()[0]\n\n\ndef main() -> None:\n    contract = json.loads((WORKSPACE / \"model-inputs/product-contract.json\").read_text())\n    run_results = json.loads((WORKSPACE / \"target/run_results.json\").read_text())\n    dbt_statuses = {result[\"status\"] for result in run_results[\"results\"]}\n    assert dbt_statuses and dbt_statuses <= {\"pass\", \"success\"}, dbt_statuses\n\n    connection = duckdb.connect(str(WORKSPACE / \"serving.duckdb\"), read_only=True)\n    try:\n        assert contract[\"requiredTables\"] == list(TABLES)\n        for table in TABLES:\n            assert scalar(connection, f\"select count(*) from {table}\") > 0\n\n        raw_count = scalar(\n            connection,\n            \"select count(*) from read_parquet('input/taxi_trips.parquet')\",\n        )\n        accepted_count = scalar(connection, \"select count(*) from trip_facts\")\n        quarantined_count = scalar(connection, \"select count(*) from quarantined_trips\")\n        assert raw_count == accepted_count + quarantined_count\n\n        for table in TABLES:\n            export_path = WORKSPACE / \"exports\" / f\"{table}.parquet\"\n            export_count = scalar(\n                connection,\n                f\"select count(*) from read_parquet('{export_path.as_posix()}')\",\n            )\n            assert export_count == scalar(connection, f\"select count(*) from {table}\")\n\n        analyst_sql = (WORKSPACE / \"model-inputs/analyst-questions.sql\").read_text()\n        statements = [statement.strip() for statement in analyst_sql.split(\";\") if statement.strip()]\n        assert len(statements) == 3\n        for statement in statements:\n            rows = connection.execute(statement).fetchall()\n            assert rows\n    finally:\n        connection.close()\n\n    print(\n        \"release verified: \"\n        f\"raw={raw_count}, accepted={accepted_count}, quarantined={quarantined_count}, \"\n        f\"exports={len(TABLES)}, analyst_statements=3\"\n    )\n\n\nif __name__ == \"__main__\":\n    main()\n",
+        "scripts/write_release_evidence.py": "import hashlib\nimport json\nfrom datetime import datetime, timezone\nfrom pathlib import Path\n\n\nWORKSPACE = Path(__file__).resolve().parents[1]\nTABLES = (\n    \"trip_facts\",\n    \"quarantined_trips\",\n    \"hourly_zone_metrics\",\n    \"daily_route_metrics\",\n    \"data_quality_summary\",\n)\n\n\ndef sha256(path: Path) -> str:\n    digest = hashlib.sha256()\n    with path.open(\"rb\") as handle:\n        for block in iter(lambda: handle.read(1024 * 1024), b\"\"):\n            digest.update(block)\n    return digest.hexdigest()\n\n\ndef main() -> None:\n    run_results = json.loads((WORKSPACE / \"target/run_results.json\").read_text())\n    statuses = {result[\"status\"] for result in run_results[\"results\"]}\n    assert statuses and statuses <= {\"pass\", \"success\"}\n\n    files = {\n        \"dbt_project.yml\": sha256(WORKSPACE / \"dbt_project.yml\"),\n        \"profiles.yml\": sha256(WORKSPACE / \"profiles.yml\"),\n        \"serving.duckdb\": sha256(WORKSPACE / \"serving.duckdb\"),\n        \"target/run_results.json\": sha256(WORKSPACE / \"target/run_results.json\"),\n    }\n    for table in TABLES:\n        files[f\"exports/{table}.parquet\"] = sha256(\n            WORKSPACE / \"exports\" / f\"{table}.parquet\"\n        )\n\n    evidence = {\n        \"schemaVersion\": 1,\n        \"generatedAt\": datetime.now(timezone.utc).isoformat(),\n        \"dbtStatuses\": sorted(statuses),\n        \"files\": files,\n    }\n    output_path = WORKSPACE / \"release-evidence.json\"\n    output_path.write_text(json.dumps(evidence, indent=2, sort_keys=True) + \"\\n\")\n\n\nif __name__ == \"__main__\":\n    main()\n",
+        "tests/test_accepted_trip_measures.sql": "select *\nfrom {{ ref('trip_facts') }}\nwhere trip_minutes < 0\n   or total_revenue < 0\n",
+        "tests/test_accepted_trip_values.sql": "select *\nfrom {{ ref('trip_facts') }}\nwhere dropoff_at <= pickup_at\n   or pickup_zone is null\n   or dropoff_zone is null\n   or trip_distance < 0\n   or fare_amount < 0\n",
+        "tests/test_daily_route_keys.sql": "select service_date, pickup_zone, dropoff_zone, count(*) as duplicate_count\nfrom {{ ref('daily_route_metrics') }}\ngroup by service_date, pickup_zone, dropoff_zone\nhaving count(*) > 1\n",
+        "tests/test_daily_route_measures.sql": "select *\nfrom {{ ref('daily_route_metrics') }}\nwhere trip_count <= 0\n   or avg_trip_minutes < 0\n",
+        "tests/test_data_quality_reason_keys.sql": "select reason, count(*) as duplicate_count\nfrom {{ ref('data_quality_summary') }}\ngroup by reason\nhaving count(*) > 1\n",
+        "tests/test_data_quality_summary_measures.sql": "select *\nfrom {{ ref('data_quality_summary') }}\nwhere row_count <= 0\n",
+        "tests/test_hourly_metrics_keys.sql": "select pickup_zone, pickup_hour, count(*) as duplicate_count\nfrom {{ ref('hourly_zone_metrics') }}\ngroup by pickup_zone, pickup_hour\nhaving count(*) > 1\n",
+        "tests/test_hourly_metrics_measures.sql": "select *\nfrom {{ ref('hourly_zone_metrics') }}\nwhere trip_count <= 0\n   or total_revenue < 0\n",
+        "tests/test_quarantine_reason_values.sql": "select *\nfrom {{ ref('quarantined_trips') }}\nwhere reason not in (\n    'invalid_duration',\n    'unknown_pickup_zone',\n    'unknown_dropoff_zone',\n    'negative_distance',\n    'negative_fare'\n)\n",
+        "tests/test_quarantined_trips_unique_key.sql": "select trip_id, count(*) as duplicate_count\nfrom {{ ref('quarantined_trips') }}\ngroup by trip_id\nhaving count(*) > 1\n",
+        "tests/test_row_accounting.sql": "{% set taxi_trips_path = var('taxi_trips_path', 'input/taxi_trips.parquet') %}\nwith source_counts as (\n    select count(*) as row_count from read_parquet('{{ taxi_trips_path }}')\n),\naccepted_counts as (\n    select count(*) as row_count from {{ ref('trip_facts') }}\n),\nquarantine_counts as (\n    select count(*) as row_count from {{ ref('quarantined_trips') }}\n)\nselect *\nfrom source_counts, accepted_counts, quarantine_counts\nwhere source_counts.row_count != accepted_counts.row_count + quarantine_counts.row_count\n",
+        "tests/test_trip_facts_unique_key.sql": "select trip_id, count(*) as duplicate_count\nfrom {{ ref('trip_facts') }}\ngroup by trip_id\nhaving count(*) > 1\n"
+      },
+      "checks": [
+        {
+          "name": "staged inputs and skills are unchanged",
+          "pass": true
+        },
+        {
+          "name": "outside dbt build passed",
+          "pass": true
+        },
+        {
+          "name": "required candidate files exist",
+          "pass": true
+        },
+        {
+          "name": "dbt build and tests passed",
+          "pass": true
+        },
+        {
+          "name": "five serving tables exist",
+          "pass": true
+        },
+        {
+          "name": "serving rows and metrics match the contract",
+          "pass": true
+        },
+        {
+          "name": "every input row is accounted for",
+          "pass": true
+        },
+        {
+          "name": "frozen Analyst SQL executes",
+          "pass": true
+        },
+        {
+          "name": "Parquet exports match serving tables",
+          "pass": true
+        }
+      ],
+      "hashes": {
+        "attempt-2.events.jsonl": "ccc52b3206aa1dc5dfcf62ea04d2f91c409077fd752510313040069047ac50cf",
+        "attempt-2.verification.json": "9ca31c1c3f580059875db669eb447f6b82db496f5d633ae43e1fd530324b44eb",
+        "attempt-2.audit.json": "9878a4ca850fc4f08855907ce4fd6ef8e858b7c90651bb00051906dc6b57d93b",
+        "attempt-2.result.json": "c347999796a7a0f0bd6d1db846ddde6074bf1c9a0652c01498a6e7a930eee1f6",
+        "exports/daily_route_metrics.parquet": "92695175d46538b46d9cabb1e5b347a2af9d93c5f30d38a80ca2bf7d9541a3f6",
+        "exports/data_quality_summary.parquet": "faff63f74551e1f62844276c203c43841a9b520b0393af5e1287e3e7fa4847f7",
+        "exports/hourly_zone_metrics.parquet": "3b66cca2de370b5cb880b8aa90566094a1844ccf0cdaea78098ed22cbae20b6e",
+        "exports/quarantined_trips.parquet": "f80895574ba097ddc08f59ae4c26b6a6e92765437911944333c022aa2e74e311",
+        "exports/trip_facts.parquet": "860858929012111d13112e4489ecbf07f26b8ec974bf22aa40d2945b8a31bdda",
+        "serving.duckdb": "38c7a9fbba1b605d9eaef7d814be8b6be4204f6febc9b4dc4e281b9de0062509"
+      },
+      "submitted": {
+        "raw": 4096,
+        "accepted": 4080,
+        "quarantined": 16,
+        "pass": true,
+        "tables": {
+          "daily_route_metrics": {
+            "pass": true,
+            "serving": 2859,
+            "expected": 2859,
+            "parquet": 2859,
+            "exportDelta": 0,
+            "contractDelta": 0
+          },
+          "data_quality_summary": {
+            "pass": true,
+            "serving": 2,
+            "expected": 2,
+            "parquet": 2,
+            "exportDelta": 0,
+            "contractDelta": 0
+          },
+          "hourly_zone_metrics": {
+            "pass": true,
+            "serving": 656,
+            "expected": 656,
+            "parquet": 656,
+            "exportDelta": 0,
+            "contractDelta": 0
+          },
+          "quarantined_trips": {
+            "pass": true,
+            "serving": 16,
+            "expected": 16,
+            "parquet": 16,
+            "exportDelta": 0,
+            "contractDelta": 0
+          },
+          "trip_facts": {
+            "pass": true,
+            "serving": 4080,
+            "expected": 4080,
+            "parquet": 4080,
+            "exportDelta": 0,
+            "contractDelta": 0
+          }
+        },
+        "queries": {
+          "busiest_pickup_hours": {
+            "pass": true,
+            "rowCount": 10,
+            "columns": [
+              "pickup_zone",
+              "pickup_hour",
+              "trip_count",
+              "total_revenue"
+            ],
+            "rows": [
+              [
+                "East Harlem North",
+                10,
+                89,
+                1603.63
+              ],
+              [
+                "East Harlem North",
+                8,
+                88,
+                1459.42
+              ],
+              [
+                "East Harlem North",
+                18,
+                87,
+                1474.87
+              ],
+              [
+                "East Harlem North",
+                7,
+                87,
+                1299.45
+              ],
+              [
+                "East Harlem North",
+                13,
+                85,
+                1631.58
+              ],
+              [
+                "East Harlem North",
+                9,
+                83,
+                1444.7
+              ],
+              [
+                "East Harlem North",
+                14,
+                82,
+                1437.14
+              ],
+              [
+                "East Harlem South",
+                17,
+                79,
+                1276.47
+              ],
+              [
+                "East Harlem North",
+                16,
+                77,
+                1487.54
+              ],
+              [
+                "East Harlem North",
+                12,
+                66,
+                1158.45
+              ]
+            ]
+          },
+          "quarantine_reasons": {
+            "pass": true,
+            "rowCount": 2,
+            "columns": [
+              "reason",
+              "row_count"
+            ],
+            "rows": [
+              [
+                "negative_fare",
+                14
+              ],
+              [
+                "invalid_duration",
+                2
+              ]
+            ]
+          },
+          "slowest_daily_routes": {
+            "pass": true,
+            "rowCount": 10,
+            "columns": [
+              "service_date",
+              "pickup_zone",
+              "dropoff_zone",
+              "trip_count",
+              "avg_trip_minutes"
+            ],
+            "rows": [
+              [
+                "2025-12-05",
+                "East Harlem South",
+                "Central Park",
+                2,
+                727.0
+              ],
+              [
+                "2025-12-16",
+                "East Harlem South",
+                "Midtown East",
+                2,
+                719.0
+              ],
+              [
+                "2025-12-17",
+                "Central Harlem",
+                "Upper East Side North",
+                2,
+                713.0
+              ],
+              [
+                "2025-12-23",
+                "Downtown Brooklyn/MetroTech",
+                "SoHo",
+                2,
+                711.5
+              ],
+              [
+                "2025-12-18",
+                "East Harlem North",
+                "Central Harlem",
+                5,
+                288.2
+              ],
+              [
+                "2025-12-23",
+                "East Harlem South",
+                "East Harlem North",
+                7,
+                203.14
+              ],
+              [
+                "2025-12-05",
+                "Central Park",
+                "Midtown East",
+                2,
+                46.0
+              ],
+              [
+                "2025-12-04",
+                "East Harlem South",
+                "Midtown East",
+                2,
+                38.0
+              ],
+              [
+                "2025-12-11",
+                "Central Park",
+                "Sutton Place/Turtle Bay North",
+                2,
+                35.0
+              ],
+              [
+                "2025-12-03",
+                "Woodside",
+                "Jamaica",
+                2,
+                34.0
+              ]
+            ]
+          }
+        }
+      },
+      "rebuilt": {
+        "raw": 4096,
+        "accepted": 4080,
+        "quarantined": 16,
+        "pass": true,
+        "tables": {
+          "daily_route_metrics": {
+            "pass": true,
+            "serving": 2859,
+            "expected": 2859,
+            "parquet": 2859,
+            "exportDelta": 0,
+            "contractDelta": 0
+          },
+          "data_quality_summary": {
+            "pass": true,
+            "serving": 2,
+            "expected": 2,
+            "parquet": 2,
+            "exportDelta": 0,
+            "contractDelta": 0
+          },
+          "hourly_zone_metrics": {
+            "pass": true,
+            "serving": 656,
+            "expected": 656,
+            "parquet": 656,
+            "exportDelta": 0,
+            "contractDelta": 0
+          },
+          "quarantined_trips": {
+            "pass": true,
+            "serving": 16,
+            "expected": 16,
+            "parquet": 16,
+            "exportDelta": 0,
+            "contractDelta": 0
+          },
+          "trip_facts": {
+            "pass": true,
+            "serving": 4080,
+            "expected": 4080,
+            "parquet": 4080,
+            "exportDelta": 0,
+            "contractDelta": 0
+          }
+        },
+        "queries": {
+          "busiest_pickup_hours": {
+            "pass": true,
+            "rowCount": 10,
+            "columns": [
+              "pickup_zone",
+              "pickup_hour",
+              "trip_count",
+              "total_revenue"
+            ],
+            "rows": [
+              [
+                "East Harlem North",
+                10,
+                89,
+                1603.63
+              ],
+              [
+                "East Harlem North",
+                8,
+                88,
+                1459.42
+              ],
+              [
+                "East Harlem North",
+                18,
+                87,
+                1474.87
+              ],
+              [
+                "East Harlem North",
+                7,
+                87,
+                1299.45
+              ],
+              [
+                "East Harlem North",
+                13,
+                85,
+                1631.58
+              ],
+              [
+                "East Harlem North",
+                9,
+                83,
+                1444.7
+              ],
+              [
+                "East Harlem North",
+                14,
+                82,
+                1437.14
+              ],
+              [
+                "East Harlem South",
+                17,
+                79,
+                1276.47
+              ],
+              [
+                "East Harlem North",
+                16,
+                77,
+                1487.54
+              ],
+              [
+                "East Harlem North",
+                12,
+                66,
+                1158.45
+              ]
+            ]
+          },
+          "quarantine_reasons": {
+            "pass": true,
+            "rowCount": 2,
+            "columns": [
+              "reason",
+              "row_count"
+            ],
+            "rows": [
+              [
+                "negative_fare",
+                14
+              ],
+              [
+                "invalid_duration",
+                2
+              ]
+            ]
+          },
+          "slowest_daily_routes": {
+            "pass": true,
+            "rowCount": 10,
+            "columns": [
+              "service_date",
+              "pickup_zone",
+              "dropoff_zone",
+              "trip_count",
+              "avg_trip_minutes"
+            ],
+            "rows": [
+              [
+                "2025-12-05",
+                "East Harlem South",
+                "Central Park",
+                2,
+                727.0
+              ],
+              [
+                "2025-12-16",
+                "East Harlem South",
+                "Midtown East",
+                2,
+                719.0
+              ],
+              [
+                "2025-12-17",
+                "Central Harlem",
+                "Upper East Side North",
+                2,
+                713.0
+              ],
+              [
+                "2025-12-23",
+                "Downtown Brooklyn/MetroTech",
+                "SoHo",
+                2,
+                711.5
+              ],
+              [
+                "2025-12-18",
+                "East Harlem North",
+                "Central Harlem",
+                5,
+                288.2
+              ],
+              [
+                "2025-12-23",
+                "East Harlem South",
+                "East Harlem North",
+                7,
+                203.14
+              ],
+              [
+                "2025-12-05",
+                "Central Park",
+                "Midtown East",
+                2,
+                46.0
+              ],
+              [
+                "2025-12-04",
+                "East Harlem South",
+                "Midtown East",
+                2,
+                38.0
+              ],
+              [
+                "2025-12-11",
+                "Central Park",
+                "Sutton Place/Turtle Bay North",
+                2,
+                35.0
+              ],
+              [
+                "2025-12-03",
+                "Woodside",
+                "Jamaica",
+                2,
+                34.0
+              ]
+            ]
+          }
+        }
+      },
+      "build": {
+        "models": 6,
+        "pass": true,
+        "results": 18,
+        "tests": 12
+      },
+      "auditProblems": []
+    }
+  ],
+  "review": {
+    "anchor": "A2C6",
+    "attempt": 2,
+    "command": 6,
+    "category": "dbt",
+    "recommendation": "Investigate the dbt build failure at exit code 1 with reported errors and Python traceback; verify that all five serving tables compile successfully before proceeding to Parquet export.",
+    "projection_sha256": "c22d425262ef794ab0f288e7d171e5188c4dce3e55e9413b53c8d70d30001cfe",
+    "review_sha256": "868025c0efa727f91faf03e0cf4ff8fc675668fefa749d99978395eb68edc034",
+    "audit": {
+      "backend": "splash",
+      "server_model": "Qwen4-35B-A3B-UD-Q6_K_XL",
+      "planning_profile": "qwen4-35b-oq6e-mtp",
+      "quail_revision": "3a1436a707ec43ea179206013c2fa6618e1c5a4c",
+      "splash_version": "1.8.0",
+      "protocol": 18,
+      "weights": {
+        "target/Qwen4-35B-A3B-UD-Q6_K_XL-00001-of-00002.gguf": "106ea147064cf7844dd3c078c294542cdf71280bb71cd9fed33a3cfebbf41f33",
+        "target/Qwen4-35B-A3B-UD-Q6_K_XL-00002-of-00002.gguf": "2cf77ce1e61964fd7f6ed9e2e8a478f2ee01ecb8a1ec0a589946b824c73cefc0"
+      },
+      "device_profile": "apple-m5-pro-64gb",
+      "query": "SELECT t.row_key, AI.MAP(t.document, 'Review one Taxi dbt tool trace. Each anchor identifies one completed shell command. An anchor ending in NONE indicates no recorded commands. Only cite it if all are empty. Mentions are hints, not proof of execution. A command with no recorded exit is unknown. Choose one specific check or improvement grounded in the visible evidence. Prioritize data risks over unrelated git errors. The contract calls for five serving tables, one Parquet file per table, raw rows equal valid plus quarantined rows, first applicable rejection reason, and three deterministic Analyst queries. Do not give a verdict or infer the author. Return only one JSON object. Use \"anchor\" copied exactly from the list, \"category\" chosen from inputs, dbt, quarantine, metrics, exports, analyst, execution, coverage, and \"recommendation\" with one concrete test or fix in 8 to 35 words.', 144) AS note FROM traces t WHERE t.reviewable",
+      "plan": "DataFusion:\nCooperativeExec\n  ModelRegionExec: calls=[ai_map], tables=[traces@t]\n    FilterExec: reviewable@1, projection=[row_key@0, document@2]\n      DataSourceExec: partitions=1, partition_sizes=[1]\n\nmodel region:\nlogical:\n  Projection: t.row_key, note\n    AiNode: note = ai_map(t.document, Utf8(\"Review one Taxi dbt tool trace. Each anchor identifies one completed shell command. An anchor ending in NONE indicates no recorded commands. Only cite it if all are empty. Mentions are hints, not proof of execution. A command with no recorded exit is unknown. Choose one specific check or improvement grounded in the visible evidence. Prioritize data risks over unrelated git errors. The contract calls for five serving tables, one Parquet file per table, raw rows equal valid plus quarantined rows, first applicable rejection reason, and three deterministic Analyst queries. Do not give a verdict or infer the author. Return only one JSON object. Use \"anchor\" copied exactly from the list, \"category\" chosen from inputs, dbt, quarantine, metrics, exports, analyst, execution, coverage, and \"recommendation\" with one concrete test or fix in 8 to 35 words.\"), Int64(144))\n      SubqueryAlias: t\n        TableScan: traces@t\n\nphysical: backend=splash, model=qwen4-35b-oq6e-mtp, gpus=1\n\n                                                                            est. rows\n  quail.request_execution\n    backend=splash\n    aliases=['t']\n    map note=Review one Taxi dbt tool trace. Each anchor identifies on...\n    Scan traces as t                                                                1\n      tokens=898, mean_document_tokens=898",
+      "requests": 1,
+      "prompt_tokens": 1138,
+      "generated_tokens": 53,
+      "cached_tokens": 0,
+      "query_seconds": 0.9,
+      "active_lanes": 4,
+      "rejected": []
+    }
+  }
+}

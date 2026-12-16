@@ -1,0 +1,25 @@
+{
+  "title": "August 2026 · Hosted Terra, monthly Taxi pipeline",
+  "source": {
+    "presentation": "Personal AI Project Report",
+    "slide": 4,
+    "pdfSha256": "f5788284415c196b18ae52fe855096d940872438cb13fc9efa38e46ace903467",
+    "otherEvidence": "August run summaries and token counts. Private logs are excluded."
+  },
+  "scope": "One accepted product in each condition. This is the earlier hosted comparison, separate from the local Qwen receipts and the December transfer experiment.",
+  "standard": {
+    "elapsedSeconds": 716,
+    "accepted": true,
+    "includedRepair": true,
+    "inputTokens": 2352127,
+    "cachedTokens": 2169088,
+    "outputTokens": 24967
+  },
+  "earlierTaxiSkill": {
+    "elapsedSeconds": 500,
+    "accepted": true,
+    "inputTokens": 1286715,
+    "cachedTokens": 1175552,
+    "outputTokens": 19371
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "packetSha256": "91f473a2f4e6b6355e7411873da889b991d02778471988384bf72c804638de1d",
+  "run": {
+    "runId": "20261215-195837.738-node-workflow-155d94f4873e8a66",
+    "state": "failed",
+    "startedAt": "2026-12-15T19:58:37.783861Z",
+    "endedAt": "2026-12-15T19:59:01.90663Z",
+    "durationMs": 24122,
+    "workflowName": "The Gravity Orchard · release review",
+    "runNumber": 1,
+    "runtime": "codex-sdk",
+    "workflow": "node-workflow",
+    "model": "gpt-6.3-astra",
+    "runtimeFingerprint": "4bb30dfa7d21bb4c6dd843488029b1e194384101d7d9a6436a78de3e5a876c4d",
+    "phase": "failed",
+    "passed": false,
+    "attempts": 2,
+    "definitionFingerprint": "e59eaaf9e40e29e38af37e0e20c4cfacd55ac5648db7c888fdff85bff67ca8b2",
+    "nodes": [
+      {
+        "id": "readout",
+        "title": "Read both playtests",
+        "phase": "passed",
+        "document": {
+          "path": "readout.md",
+          "bytes": 713,
+          "sha256": "da523852fa1e4dd79212130aa13f69450306219a589f6f6018b23cb7bfdb8c96"
+        },
+        "attempts": 1,
+        "conversation": "64b1c5f971bf1836414f8fc034ab1fabefbca9dfb85ee780a2a8ade51d0a7daa"
+      },
+      {
+        "id": "release",
+        "title": "Check approvals, flight time and reach",
+        "phase": "failed",
+        "verification": "failed",
+        "attempts": 1,
+        "conversation": "e056c3bdd6c804d3739ce4945b8d7567895a778a026c69f1f01d6eaea9d0d9ff"
+      }
+    ],
+    "conversation": "e056c3bdd6c804d3739ce4945b8d7567895a778a026c69f1f01d6eaea9d0d9ff"
+  },
+  "check": {
+    "exitCode": 1,
+    "durationMs": 67,
+    "stdout": "HOLD · v1 · evidence 91f473a2f4e6b6355e7411873da889b991d02778471988384bf72c804638de1d\nPASS · concept · Designer and gamer independently endorsed the concept.\nBLOCK · reviews · Changes requested by designer.\nBLOCK · duration · No complete timed browser campaign for this build.\nBLOCK · reach · No placement or title-specific acquisition study supports 20 million distinct players.\n"
+  },
+  "result": {
+    "passed": false,
+    "blocked": [
+      "reviews",
+      "duration",
+      "reach"
+    ],
+    "checks": {
+      "concept": {
+        "passed": true,
+        "reason": "Designer and gamer independently endorsed the concept."
+      },
+      "reviews": {
+        "passed": false,
+        "approved": [
+          "gamer"
+        ],
+        "reason": "Changes requested by designer."
+      },
+      "duration": {
+        "passed": false,
+        "reason": "No complete timed browser campaign for this build.",
+        "activeMs": 0,
+        "flights": 0
+      },
+      "reach": {
+        "passed": false,
+        "reason": "No placement or title-specific acquisition study supports 20 million distinct players."
+      }
+    }
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "runId": "20261215-214710.003-ticket-fbfc7d92cb7e1965",
+  "state": "passed",
+  "startedAt": "2026-12-15T21:47:10.045936Z",
+  "endedAt": "2026-12-15T21:51:54.68776Z",
+  "durationMs": 284641,
+  "workflowName": "Light the orchard and trace the flight path",
+  "runNumber": 1,
+  "runtime": "codex-sdk",
+  "ticketId": "20261215-213508.517-ticket",
+  "laneId": "20261215-213508.502-lane",
+  "workflow": "checked-task",
+  "model": "gpt-6.3-astra",
+  "runtimeFingerprint": "4bb30dfa7d21bb4c6dd843488029b1e194384101d7d9a6436a78de3e5a876c4d",
+  "phase": "passed",
+  "passed": true,
+  "attempts": 1,
+  "verification": "not_requested",
+  "conversation": "7bd613cfabaa5086491d7cf107f83d79490901704011f5afa79a6895c9f5ef92",
+  "key": "scene",
+  "ticket": {
+    "id": "20261215-213508.517-ticket",
+    "laneId": "20261215-213508.502-lane",
+    "title": "Light the orchard and trace the flight path",
+    "status": "review",
+    "deps": [
+      "20261215-213508.513-ticket"
+    ],
+    "sdkRunId": "20261215-214710.003-ticket-fbfc7d92cb7e1965",
+    "createdAt": "2026-12-15T21:35:08.517388Z",
+    "updatedAt": "2026-12-15T21:51:54.68776Z"
+  },
+  "workspaceSha256": "1c1180219c99b86cd8f30826ec4f639bb0ab0c3b83d2143be84a79d3ba00045a"
+}

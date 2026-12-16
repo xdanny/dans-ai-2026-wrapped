@@ -1,0 +1,43 @@
+{
+  "accepted": true,
+  "attempts": [
+    {
+      "accepted": true,
+      "attempt": 1,
+      "budget": 300,
+      "elapsed_seconds": 73.0303,
+      "events_file": "attempt-1.events.jsonl",
+      "exit_code": 0,
+      "findings": [],
+      "independent": true,
+      "promptSha256": "a9eb24d213bc073560230ef1d522c122336261e01e099873709bdf19a51b8081",
+      "receiptIntact": true,
+      "timeout": false,
+      "usage": {
+        "cached_input_tokens": 362432,
+        "input_tokens": 390046,
+        "output_tokens": 8111
+      },
+      "verification_file": "attempt-1.verification.json",
+      "workspace_snapshot": "attempt-1.workspace"
+    }
+  ],
+  "finished_at": "2026-12-15T20:06:33.396436+00:00",
+  "input_receipt_sha256": "992b8ae6b5ffb2a3950d66108160b2bedfe800f85c192786f9e6e199d5a16eb6",
+  "model": "Qwen4-35B-A3B-UD-Q6_K_XL",
+  "provider": "splash",
+  "run_id": "synthetic-smoke",
+  "scheduleSha256": "engineering-smoke-only",
+  "schema_version": 1,
+  "selected_skills": [
+    "dbt-data-product",
+    "duckdb-analysis"
+  ],
+  "slot": {
+    "condition": "standard",
+    "dataset": "original-synthetic",
+    "id": "synthetic-smoke",
+    "rep": 0
+  },
+  "started_at": "2026-12-15T20:05:16.753776+00:00"
+}

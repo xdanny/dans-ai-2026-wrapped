@@ -1,0 +1,45 @@
+{
+  "goal": 20000000,
+  "horizonMonths": 12,
+  "measure": "Distinct people who make their first launch in the first 12 months after a hypothetical public release",
+  "channel": "Poki, conditional on acceptance",
+  "monthlyPlatformPlayers": 100000000,
+  "sources": [
+    {
+      "label": "Poki for Developers",
+      "url": "https://developers.poki.com/",
+      "accessed": "2026-12-15",
+      "fact": "Poki reports 100 million monthly players platform-wide and over 5 million per month for a high-performing title.",
+      "limit": "Publisher marketing. No distribution of outcomes, selection rate, or promise of placement."
+    },
+    {
+      "label": "Poki · How testing works",
+      "url": "https://developers.poki.com/guide/how-testing-works",
+      "accessed": "2026-12-15",
+      "fact": "Poki describes a 500-player playtime test, a category-page test and a final review. It reports around 70% average conversion to play.",
+      "limit": "The benchmark covers games on the platform. Our first-launch event and unique-person denominator can differ from its metrics."
+    },
+    {
+      "label": "Poki · 2025 in review",
+      "url": "https://poki.com/blog/2025-at-poki-a-year-in-review",
+      "published": "2025-12-03",
+      "accessed": "2026-12-15",
+      "fact": "Poki reports 11.1 billion gameplays across the service in 2025 and 227 new releases.",
+      "limit": "One person can generate multiple plays. These totals cannot establish the audience of a new title."
+    }
+  ],
+  "scenarios": [
+    {"name":"No placement","exposure":0,"click":0,"launch":0,"newShare":0},
+    {"name":"Limited","exposure":0.005,"click":0.025,"launch":0.55,"newShare":0.35},
+    {"name":"Illustrative","exposure":0.035,"click":0.065,"launch":0.7,"newShare":0.5},
+    {"name":"Breakout","exposure":0.25,"click":0.16,"launch":0.8,"newShare":0.5}
+  ],
+  "assumptions": [
+    "Each month the same number of platform users see a listing at least once. Count each person once within that month.",
+    "Among those people, an assumed share opens the listing and an assumed share of visitors makes a launch.",
+    "All first-month pilots count as new. In each following month only the share who never launched in any earlier month counts. No external channels are added.",
+    "Placement, exposure, click-through and the share of first-time players are unmeasured. The launch rates are assumptions with one platform benchmark for scale.",
+    "The scenarios assume constant exposure and conversion. Promotion can decay. The breakout case describes what would have to go right, without assigning a probability."
+  ],
+  "titleEvidence": null
+}

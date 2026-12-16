@@ -1,0 +1,34 @@
+{
+  "runId": "20261215-202317.420-ticket-aad18b2932e4dd33",
+  "state": "passed",
+  "startedAt": "2026-12-15T20:23:17.537203Z",
+  "endedAt": "2026-12-15T20:26:31.324932Z",
+  "durationMs": 193787,
+  "workflowName": "Refine flight after v1 playtests",
+  "runNumber": 1,
+  "runtime": "codex-sdk",
+  "ticketId": "20261215-202317.321-ticket",
+  "laneId": "20261215-200330.107-lane",
+  "workflow": "checked-task",
+  "model": "gpt-6.3-astra",
+  "runtimeFingerprint": "4bb30dfa7d21bb4c6dd843488029b1e194384101d7d9a6436a78de3e5a876c4d",
+  "phase": "passed",
+  "passed": true,
+  "attempts": 1,
+  "verification": "not_requested",
+  "conversation": "dec06da002fc644fe54e75c9d05b12ec4c94d4daea087c45fd47d2e5dc4bc12e",
+  "key": "revision-v1",
+  "ticket": {
+    "id": "20261215-202317.321-ticket",
+    "laneId": "20261215-200330.107-lane",
+    "title": "Refine flight after v1 playtests",
+    "status": "review",
+    "deps": [
+      "20261215-200330.131-ticket"
+    ],
+    "sdkRunId": "20261215-202317.420-ticket-aad18b2932e4dd33",
+    "createdAt": "2026-12-15T20:23:17.321924Z",
+    "updatedAt": "2026-12-15T20:26:31.324932Z"
+  },
+  "workspaceSha256": "84eded32c5c8e237924bf4cb82f44bfa46c7fa5a549b3672a2c98421d165913d"
+}

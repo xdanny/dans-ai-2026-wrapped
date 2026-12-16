@@ -1,0 +1,1146 @@
+{
+  "version": "v2",
+  "sha256": "4a67a368e3933888c4658c79b85947471297db774dd0802cc59c87273cb4bc46",
+  "model": "gpt-6.3-astra",
+  "role": "gamer",
+  "session": "c9e078413ce53e72b51a153a3dc17066d6e9b647e221e96a9361d447a4ea377f",
+  "startedAt": "2026-12-15T20:28:06.701Z",
+  "endedAt": "2026-12-15T20:30:10.991Z",
+  "browser": {
+    "browser": "Chromium 160.0.8195.19",
+    "viewport": {
+      "width": 1024,
+      "height": 640
+    },
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+  },
+  "conversation": "f6e42e9f63a8cd51805a8c43c783a4d8337b5754b7af5e675130b825e23599dc",
+  "title": {
+    "path": "frames/gamer-title.jpg",
+    "sha256": "ea128aed0acdbdc85c16d428c9e50a314d718799bb0f1b93b329e089938c43e1",
+    "phase": "title",
+    "garden": "Seedbeds",
+    "title": "Plum Wake",
+    "course": 0,
+    "hop": 0,
+    "angle": 0,
+    "charge": 0,
+    "launchHint": "hold",
+    "lock": true,
+    "speed": 0,
+    "fuel": 1,
+    "t": 0,
+    "position": {
+      "x": 0,
+      "y": 0
+    },
+    "assists": 0,
+    "score": 0,
+    "branch": 0
+  },
+  "trials": [
+    {
+      "conversation": "9f8b6547752857b992de67edd9de28f78ef37e44ea918b56310997da2f551b42",
+      "steerConversation": "5c4864d9fdbe019dab69124906781b9b57e0dc39561c017f0ffef00c941ec37b",
+      "observation": "The spring and sweeping dotted path promise a fast launch. Space controls are clear, and 0° already shows Flower in reach. The dial markers overlap, so their movement is still untested.",
+      "intent": "Launch at full charge on the visible lock to feel the acceleration and test the opening without a manual.",
+      "inFlight": "The hold-to-launch prompt made the opening obvious, and the bright jet trail and planet rushing past sold the jump to 16.3 km/s.",
+      "focus": "See whether the locked launch carries me cleanly toward the flower without steering and whether the speed stays exciting.",
+      "controls": {
+        "aiming": "leave dial",
+        "angle": 0,
+        "charge": 1,
+        "steer": "coast",
+        "pollen": "ignore",
+        "tapped": false,
+        "ms": 0
+      },
+      "inputs": [
+        {
+          "type": "keydown",
+          "ms": 9459,
+          "trusted": true,
+          "key": "Space"
+        },
+        {
+          "type": "keyup",
+          "ms": 10184,
+          "trusted": true,
+          "key": "Space"
+        },
+        {
+          "type": "keydown",
+          "ms": 12991,
+          "trusted": true,
+          "key": "KeyP"
+        },
+        {
+          "type": "keyup",
+          "ms": 12996,
+          "trusted": true,
+          "key": "KeyP"
+        },
+        {
+          "type": "keydown",
+          "ms": 19498,
+          "trusted": true,
+          "key": "KeyP"
+        },
+        {
+          "type": "keyup",
+          "ms": 19579,
+          "trusted": true,
+          "key": "KeyP"
+        }
+      ],
+      "course": 0,
+      "hop": 0,
+      "frames": [
+        {
+          "path": "frames/gamer-1-aim.jpg",
+          "sha256": "718bee344cadffc13a732d44869defa678634f6a850b9f88d83948e65d88705a",
+          "phase": "aim",
+          "garden": "Seedbeds",
+          "title": "Plum Wake",
+          "course": 0,
+          "hop": 0,
+          "angle": 0,
+          "charge": 0,
+          "launchHint": "hold",
+          "lock": true,
+          "speed": 0,
+          "fuel": 1,
+          "t": 0,
+          "position": {
+            "x": 0,
+            "y": 0
+          },
+          "assists": 0,
+          "score": 0,
+          "branch": 0
+        },
+        {
+          "path": "frames/gamer-1-flight.jpg",
+          "sha256": "045be647fc0b3566889fc42eda1914616b95a19baabd9bd31992fc5d547d3b32",
+          "phase": "flying",
+          "garden": "Seedbeds",
+          "title": "Plum Wake",
+          "course": 0,
+          "hop": 0,
+          "angle": 0,
+          "charge": 1,
+          "launchHint": "hold",
+          "lock": true,
+          "speed": 15.483607966157525,
+          "fuel": 1,
+          "t": 2.216666666666667,
+          "position": {
+            "x": 29.454674979085326,
+            "y": 0.3890444692040198
+          },
+          "assists": 0,
+          "score": 0,
+          "branch": 0
+        },
+        {
+          "path": "frames/gamer-1-pass.jpg",
+          "sha256": "2760825cdd3659df28bae6fe261e85f20cc3a7dda25eba085c08b411ab5d47e1",
+          "phase": "flying",
+          "garden": "Seedbeds",
+          "title": "Plum Wake",
+          "course": 0,
+          "hop": 0,
+          "angle": 0,
+          "charge": 1,
+          "launchHint": "hold",
+          "lock": true,
+          "speed": 13.779837624227008,
+          "fuel": 1,
+          "t": 4.633333333333334,
+          "position": {
+            "x": 63.22727687960415,
+            "y": 14.278409672850653
+          },
+          "assists": 1,
+          "score": 0,
+          "branch": 0
+        },
+        {
+          "path": "frames/gamer-1-result.jpg",
+          "sha256": "ca251d5c01093741e154dbef0188d01d71565ae7d50e078a25d9696e67f043c9",
+          "phase": "bloom",
+          "garden": "Seedbeds",
+          "title": "Plum Wake",
+          "course": 0,
+          "hop": 0,
+          "angle": 0,
+          "charge": 1,
+          "launchHint": "hold",
+          "lock": true,
+          "speed": 11.832827610192247,
+          "fuel": 1,
+          "t": 9.091666666666667,
+          "position": {
+            "x": 112.22187133402446,
+            "y": 41.7416729629425
+          },
+          "assists": 1,
+          "score": 175,
+          "branch": 0
+        }
+      ],
+      "events": [
+        {
+          "type": "assist",
+          "t": 4.575,
+          "work": 22.900047984526363,
+          "moon": 0
+        },
+        {
+          "type": "bloom",
+          "t": 9.091666666666667
+        }
+      ],
+      "outcome": "bloom",
+      "flightSeconds": 9.091666666666667,
+      "peak": 16.09
+    },
+    {
+      "conversation": "426b11d03cc989d1ae638b759fb25884b94c9ecbec185b44d9f978c9985257cb",
+      "steerConversation": "724857f579fbe71e806c53fcfa88ce61fb0fd2547cb9230fec136ae31349b1d9",
+      "observation": "The prompt says Aim left, but the orange triangle sits right of the green diamond. The dial still feels backwards at first glance. My first hop bloomed, so I haven't seen a miss recap.",
+      "intent": "Follow the left prompt to lock, then try a risky 480 ms charge and see whether a jet correction can rescue the flight.",
+      "inFlight": "The bright jet trail makes 12.2 km/s feel fast, but my line looks set to skim beneath the pink planet.",
+      "focus": "See whether a short upward correction pulls me into the planet’s path without overshooting or burning too much fuel.",
+      "controls": {
+        "aiming": "follow visible hint",
+        "angle": 17,
+        "charge": 0.8735714282308306,
+        "steer": "ArrowLeft",
+        "pollen": "ignore",
+        "tapped": false,
+        "ms": 280
+      },
+      "inputs": [
+        {
+          "type": "keydown",
+          "ms": 34908,
+          "trusted": true,
+          "key": "ArrowLeft"
+        },
+        {
+          "type": "keyup",
+          "ms": 35006,
+          "trusted": true,
+          "key": "ArrowLeft"
+        },
+        {
+          "type": "keydown",
+          "ms": 35093,
+          "trusted": true,
+          "key": "ArrowLeft"
+        },
+        {
+          "type": "keyup",
+          "ms": 35095,
+          "trusted": true,
+          "key": "ArrowLeft"
+        },
+        {
+          "type": "keydown",
+          "ms": 35179,
+          "trusted": true,
+          "key": "ArrowLeft"
+        },
+        {
+          "type": "keyup",
+          "ms": 35275,
+          "trusted": true,
+          "key": "ArrowLeft"
+        },
+        {
+          "type": "keydown",
+          "ms": 35372,
+          "trusted": true,
+          "key": "ArrowLeft"
+        },
+        {
+          "type": "keyup",
+          "ms": 35373,
+          "trusted": true,
+          "key": "ArrowLeft"
+        },
+        {
+          "type": "keydown",
+          "ms": 35374,
+          "trusted": true,
+          "key": "ArrowLeft"
+        },
+        {
+          "type": "keyup",
+          "ms": 35375,
+          "trusted": true,
+          "key": "ArrowLeft"
+        },
+        {
+          "type": "keydown",
+          "ms": 35377,
+          "trusted": true,
+          "key": "ArrowLeft"
+        },
+        {
+          "type": "keyup",
+          "ms": 35378,
+          "trusted": true,
+          "key": "ArrowLeft"
+        },
+        {
+          "type": "keydown",
+          "ms": 35379,
+          "trusted": true,
+          "key": "ArrowLeft"
+        },
+        {
+          "type": "keyup",
+          "ms": 35380,
+          "trusted": true,
+          "key": "ArrowLeft"
+        },
+        {
+          "type": "keydown",
+          "ms": 35555,
+          "trusted": true,
+          "key": "ArrowLeft"
+        },
+        {
+          "type": "keyup",
+          "ms": 35641,
+          "trusted": true,
+          "key": "ArrowLeft"
+        },
+        {
+          "type": "keydown",
+          "ms": 35734,
+          "trusted": true,
+          "key": "ArrowLeft"
+        },
+        {
+          "type": "keyup",
+          "ms": 35737,
+          "trusted": true,
+          "key": "ArrowLeft"
+        },
+        {
+          "type": "keydown",
+          "ms": 35741,
+          "trusted": true,
+          "key": "ArrowLeft"
+        },
+        {
+          "type": "keyup",
+          "ms": 35743,
+          "trusted": true,
+          "key": "ArrowLeft"
+        },
+        {
+          "type": "keydown",
+          "ms": 35747,
+          "trusted": true,
+          "key": "ArrowLeft"
+        },
+        {
+          "type": "keyup",
+          "ms": 35844,
+          "trusted": true,
+          "key": "ArrowLeft"
+        },
+        {
+          "type": "keydown",
+          "ms": 35938,
+          "trusted": true,
+          "key": "ArrowLeft"
+        },
+        {
+          "type": "keyup",
+          "ms": 35945,
+          "trusted": true,
+          "key": "ArrowLeft"
+        },
+        {
+          "type": "keydown",
+          "ms": 36123,
+          "trusted": true,
+          "key": "ArrowLeft"
+        },
+        {
+          "type": "keyup",
+          "ms": 36198,
+          "trusted": true,
+          "key": "ArrowLeft"
+        },
+        {
+          "type": "keydown",
+          "ms": 36291,
+          "trusted": true,
+          "key": "ArrowLeft"
+        },
+        {
+          "type": "keyup",
+          "ms": 36292,
+          "trusted": true,
+          "key": "ArrowLeft"
+        },
+        {
+          "type": "keydown",
+          "ms": 36296,
+          "trusted": true,
+          "key": "ArrowLeft"
+        },
+        {
+          "type": "keyup",
+          "ms": 36375,
+          "trusted": true,
+          "key": "ArrowLeft"
+        },
+        {
+          "type": "keydown",
+          "ms": 36506,
+          "trusted": true,
+          "key": "ArrowLeft"
+        },
+        {
+          "type": "keyup",
+          "ms": 36570,
+          "trusted": true,
+          "key": "ArrowLeft"
+        },
+        {
+          "type": "keydown",
+          "ms": 36698,
+          "trusted": true,
+          "key": "ArrowLeft"
+        },
+        {
+          "type": "keyup",
+          "ms": 36752,
+          "trusted": true,
+          "key": "ArrowLeft"
+        },
+        {
+          "type": "keydown",
+          "ms": 36874,
+          "trusted": true,
+          "key": "Space"
+        },
+        {
+          "type": "keyup",
+          "ms": 37421,
+          "trusted": true,
+          "key": "Space"
+        },
+        {
+          "type": "keydown",
+          "ms": 39030,
+          "trusted": true,
+          "key": "KeyP"
+        },
+        {
+          "type": "keyup",
+          "ms": 39035,
+          "trusted": true,
+          "key": "KeyP"
+        },
+        {
+          "type": "keydown",
+          "ms": 46181,
+          "trusted": true,
+          "key": "KeyP"
+        },
+        {
+          "type": "keyup",
+          "ms": 46183,
+          "trusted": true,
+          "key": "KeyP"
+        },
+        {
+          "type": "keydown",
+          "ms": 46185,
+          "trusted": true,
+          "key": "ArrowLeft"
+        },
+        {
+          "type": "keyup",
+          "ms": 46471,
+          "trusted": true,
+          "key": "ArrowLeft"
+        }
+      ],
+      "course": 0,
+      "hop": 1,
+      "frames": [
+        {
+          "path": "frames/gamer-2-aim.jpg",
+          "sha256": "61e39d5bdb96ab534b1a86926d7521a19753b64b07a472534dffcba8e774901b",
+          "phase": "aim",
+          "garden": "Seedbeds",
+          "title": "Plum Wake",
+          "course": 0,
+          "hop": 1,
+          "angle": 0,
+          "charge": 0,
+          "launchHint": "left",
+          "lock": false,
+          "speed": 0,
+          "fuel": 1,
+          "t": 0,
+          "position": {
+            "x": 0,
+            "y": 0
+          },
+          "assists": 0,
+          "score": 0,
+          "branch": 0
+        },
+        {
+          "path": "frames/gamer-2-flight.jpg",
+          "sha256": "d1163b34bfda5328005001ff56ced09b70ef85502702a38fce7e5c5c4dcb1a42",
+          "phase": "flying",
+          "garden": "Seedbeds",
+          "title": "Plum Wake",
+          "course": 0,
+          "hop": 1,
+          "angle": 17,
+          "charge": 0.9771428568022592,
+          "launchHint": "hold",
+          "lock": true,
+          "speed": 12.07473631468117,
+          "fuel": 1,
+          "t": 1.175,
+          "position": {
+            "x": 13.401307444519725,
+            "y": 3.8721183522190055
+          },
+          "assists": 0,
+          "score": 0,
+          "branch": 0
+        },
+        {
+          "path": "frames/gamer-2-pass.jpg",
+          "sha256": "937faf5a1c6d8b01f39fcfea09e3d25b7a018f13a947920a78409b339a485b41",
+          "phase": "flying",
+          "garden": "Seedbeds",
+          "title": "Plum Wake",
+          "course": 0,
+          "hop": 1,
+          "angle": 17,
+          "charge": 0.9771428568022592,
+          "launchHint": "hold",
+          "lock": true,
+          "speed": 14.011448036537173,
+          "fuel": 0.8111111111111118,
+          "t": 4.633333333333334,
+          "position": {
+            "x": 54.55305751011385,
+            "y": 26.66260593459736
+          },
+          "assists": 0,
+          "score": 0,
+          "branch": 0
+        },
+        {
+          "path": "frames/gamer-2-result.jpg",
+          "sha256": "08ea921f08c26fe07fc95455502f58275bcb96243243b1a792c7ef2099c881c1",
+          "phase": "miss",
+          "garden": "Seedbeds",
+          "title": "Plum Wake",
+          "course": 0,
+          "hop": 1,
+          "angle": 17,
+          "charge": 0.9771428568022592,
+          "launchHint": "hold",
+          "lock": true,
+          "speed": 11.329449367661281,
+          "fuel": 0.8111111111111118,
+          "t": 12,
+          "position": {
+            "x": 122.69751967281344,
+            "y": 87.2296114859208
+          },
+          "assists": 1,
+          "score": 0,
+          "branch": 0
+        }
+      ],
+      "events": [
+        {
+          "type": "jet",
+          "t": 1.6083333333333334
+        },
+        {
+          "type": "pollen",
+          "t": 3.1333333333333333
+        },
+        {
+          "type": "assist",
+          "t": 4.825,
+          "work": 26.790262817296416,
+          "moon": 0
+        },
+        {
+          "type": "miss",
+          "t": 12,
+          "reason": "timeout"
+        }
+      ],
+      "outcome": "miss",
+      "flightSeconds": 12,
+      "peak": 15.11
+    },
+    {
+      "conversation": "60336608d0db00202e8c49f59bca0795f8bb736f0e6df72a00d80388a6d91779",
+      "steerConversation": "9dfeac2959bad3169e1b7692acc932515c69e3513ed539a1e7ac8006ff1e6b19",
+      "observation": "The orange triangle sits left of the green diamond, so “Aim right” makes sense if orange moves. Neither marker is labeled. The miss showed a downward arrow and 27 km, but no flight path past the flower.",
+      "intent": "Follow the right prompt to capture lock, then launch at full charge to test whether the dial feels instinctive and the speed makes another hop irresistible.",
+      "inFlight": "The bright speed trail and 14.5 km/s readout make the launch feel fast, but “Space for pollen” still shows after “Pollen collected!”",
+      "focus": "See whether the locked full-charge line carries me past the green planet into a flower capture without steering, and how quickly I can launch again.",
+      "controls": {
+        "aiming": "follow visible hint",
+        "angle": -7,
+        "charge": 1,
+        "steer": "coast",
+        "pollen": "ignore",
+        "tapped": false,
+        "ms": 0
+      },
+      "inputs": [
+        {
+          "type": "keydown",
+          "ms": 66239,
+          "trusted": true,
+          "key": "ArrowRight"
+        },
+        {
+          "type": "keyup",
+          "ms": 66327,
+          "trusted": true,
+          "key": "ArrowRight"
+        },
+        {
+          "type": "keydown",
+          "ms": 66516,
+          "trusted": true,
+          "key": "ArrowRight"
+        },
+        {
+          "type": "keyup",
+          "ms": 66603,
+          "trusted": true,
+          "key": "ArrowRight"
+        },
+        {
+          "type": "keydown",
+          "ms": 66699,
+          "trusted": true,
+          "key": "ArrowRight"
+        },
+        {
+          "type": "keyup",
+          "ms": 66701,
+          "trusted": true,
+          "key": "ArrowRight"
+        },
+        {
+          "type": "keydown",
+          "ms": 66709,
+          "trusted": true,
+          "key": "ArrowRight"
+        },
+        {
+          "type": "keyup",
+          "ms": 66710,
+          "trusted": true,
+          "key": "ArrowRight"
+        },
+        {
+          "type": "keydown",
+          "ms": 66807,
+          "trusted": true,
+          "key": "ArrowRight"
+        },
+        {
+          "type": "keyup",
+          "ms": 66890,
+          "trusted": true,
+          "key": "ArrowRight"
+        },
+        {
+          "type": "keydown",
+          "ms": 67067,
+          "trusted": true,
+          "key": "ArrowRight"
+        },
+        {
+          "type": "keyup",
+          "ms": 67158,
+          "trusted": true,
+          "key": "ArrowRight"
+        },
+        {
+          "type": "keydown",
+          "ms": 67291,
+          "trusted": true,
+          "key": "ArrowRight"
+        },
+        {
+          "type": "keyup",
+          "ms": 67351,
+          "trusted": true,
+          "key": "ArrowRight"
+        },
+        {
+          "type": "keydown",
+          "ms": 67483,
+          "trusted": true,
+          "key": "Space"
+        },
+        {
+          "type": "keyup",
+          "ms": 68225,
+          "trusted": true,
+          "key": "Space"
+        },
+        {
+          "type": "keydown",
+          "ms": 70905,
+          "trusted": true,
+          "key": "KeyP"
+        },
+        {
+          "type": "keyup",
+          "ms": 70911,
+          "trusted": true,
+          "key": "KeyP"
+        },
+        {
+          "type": "keydown",
+          "ms": 76953,
+          "trusted": true,
+          "key": "KeyP"
+        },
+        {
+          "type": "keyup",
+          "ms": 76956,
+          "trusted": true,
+          "key": "KeyP"
+        }
+      ],
+      "course": 12,
+      "hop": 0,
+      "frames": [
+        {
+          "path": "frames/gamer-3-aim.jpg",
+          "sha256": "5ae1568b4b090bb8a1eb788a178e5cf27e65ec6adc112cbc04f66e10eccf1830",
+          "phase": "aim",
+          "garden": "Nectar Seas",
+          "title": "Honeydew Mist",
+          "course": 12,
+          "hop": 0,
+          "angle": 0,
+          "charge": 0,
+          "launchHint": "right",
+          "lock": false,
+          "speed": 0,
+          "fuel": 1,
+          "t": 0,
+          "position": {
+            "x": 0,
+            "y": 0
+          },
+          "assists": 0,
+          "score": 0,
+          "branch": 0
+        },
+        {
+          "path": "frames/gamer-3-flight.jpg",
+          "sha256": "698fc1e7d9e00ea581e1d52107d0defff2631277db8e45ebfb79121d72671b54",
+          "phase": "flying",
+          "garden": "Nectar Seas",
+          "title": "Honeydew Mist",
+          "course": 12,
+          "hop": 0,
+          "angle": -7,
+          "charge": 1,
+          "launchHint": "hold",
+          "lock": true,
+          "speed": 14.56831855125362,
+          "fuel": 1,
+          "t": 2.1666666666666665,
+          "position": {
+            "x": 27.728936285369688,
+            "y": -5.0592753350650135
+          },
+          "assists": 0,
+          "score": 0,
+          "branch": 0
+        },
+        {
+          "path": "frames/gamer-3-pass.jpg",
+          "sha256": "03aefd74f5207c818ac39005d9df8b2c306e6fa7dab5e271dd3fbff797ae4e82",
+          "phase": "flying",
+          "garden": "Nectar Seas",
+          "title": "Honeydew Mist",
+          "course": 12,
+          "hop": 0,
+          "angle": -7,
+          "charge": 1,
+          "launchHint": "hold",
+          "lock": true,
+          "speed": 13.862911645394002,
+          "fuel": 1,
+          "t": 4.608333333333333,
+          "position": {
+            "x": 58.11530817827508,
+            "y": -21.544699310115718
+          },
+          "assists": 1,
+          "score": 0,
+          "branch": 0
+        },
+        {
+          "path": "frames/gamer-3-result.jpg",
+          "sha256": "854bf2c1841c05ee2552c5582e4740d8f91cfe9c2729069d2f639b7aebd3a606",
+          "phase": "bloom",
+          "garden": "Nectar Seas",
+          "title": "Honeydew Mist",
+          "course": 12,
+          "hop": 0,
+          "angle": -7,
+          "charge": 1,
+          "launchHint": "hold",
+          "lock": true,
+          "speed": 13.547070457553792,
+          "fuel": 1,
+          "t": 9.191666666666666,
+          "position": {
+            "x": 110.26070560268397,
+            "y": -55.240186336999514
+          },
+          "assists": 1,
+          "score": 225,
+          "branch": 0
+        }
+      ],
+      "events": [
+        {
+          "type": "drag",
+          "t": 1.9166666666666667,
+          "moon": 0
+        },
+        {
+          "type": "pollen",
+          "t": 2.316666666666667
+        },
+        {
+          "type": "assist",
+          "t": 4.083333333333333,
+          "work": 17.073480768213276,
+          "moon": 0
+        },
+        {
+          "type": "bloom",
+          "t": 9.191666666666666
+        }
+      ],
+      "outcome": "bloom",
+      "flightSeconds": 9.191666666666666,
+      "peak": 14.57
+    },
+    {
+      "conversation": "423b1e6f8898a61f4de747159968639474cee1908ff4c24790309455bf22402e",
+      "steerConversation": "829397c2d3480a0e423a6565ea03104d4814a7bf1636fa6e593e3e01d783b914",
+      "observation": "At −37°, the orange triangle sits left of the green diamond, matching “Aim right.” The red trajectory warns of a collision, but neither dial marker is labeled.",
+      "intent": "Tap right manually to check which marker moves, then launch at full power to test the low route and its collision risk.",
+      "inFlight": "The bright launch trail makes 16.3 km/s feel fast, but the first planet is already alarmingly close to my right shoulder.",
+      "focus": "Check whether a quick left correction clears the first planet underneath and leaves enough speed to reach the next bloom.",
+      "controls": {
+        "aiming": "manual keys",
+        "angle": -47,
+        "charge": 1,
+        "steer": "ArrowLeft",
+        "pollen": "ignore",
+        "tapped": false,
+        "ms": 280
+      },
+      "inputs": [
+        {
+          "type": "keydown",
+          "ms": 93651,
+          "trusted": true,
+          "key": "ArrowRight"
+        },
+        {
+          "type": "keyup",
+          "ms": 93743,
+          "trusted": true,
+          "key": "ArrowRight"
+        },
+        {
+          "type": "keydown",
+          "ms": 93835,
+          "trusted": true,
+          "key": "ArrowRight"
+        },
+        {
+          "type": "keyup",
+          "ms": 93837,
+          "trusted": true,
+          "key": "ArrowRight"
+        },
+        {
+          "type": "keydown",
+          "ms": 93838,
+          "trusted": true,
+          "key": "ArrowRight"
+        },
+        {
+          "type": "keyup",
+          "ms": 93838,
+          "trusted": true,
+          "key": "ArrowRight"
+        },
+        {
+          "type": "keydown",
+          "ms": 93839,
+          "trusted": true,
+          "key": "ArrowRight"
+        },
+        {
+          "type": "keyup",
+          "ms": 93840,
+          "trusted": true,
+          "key": "ArrowRight"
+        },
+        {
+          "type": "keydown",
+          "ms": 93840,
+          "trusted": true,
+          "key": "ArrowRight"
+        },
+        {
+          "type": "keyup",
+          "ms": 93841,
+          "trusted": true,
+          "key": "ArrowRight"
+        },
+        {
+          "type": "keydown",
+          "ms": 93841,
+          "trusted": true,
+          "key": "ArrowRight"
+        },
+        {
+          "type": "keyup",
+          "ms": 93841,
+          "trusted": true,
+          "key": "ArrowRight"
+        },
+        {
+          "type": "keydown",
+          "ms": 93842,
+          "trusted": true,
+          "key": "ArrowRight"
+        },
+        {
+          "type": "keyup",
+          "ms": 93843,
+          "trusted": true,
+          "key": "ArrowRight"
+        },
+        {
+          "type": "keydown",
+          "ms": 93843,
+          "trusted": true,
+          "key": "ArrowRight"
+        },
+        {
+          "type": "keyup",
+          "ms": 93844,
+          "trusted": true,
+          "key": "ArrowRight"
+        },
+        {
+          "type": "keydown",
+          "ms": 93939,
+          "trusted": true,
+          "key": "ArrowRight"
+        },
+        {
+          "type": "keyup",
+          "ms": 94019,
+          "trusted": true,
+          "key": "ArrowRight"
+        },
+        {
+          "type": "keydown",
+          "ms": 94091,
+          "trusted": true,
+          "key": "ArrowRight"
+        },
+        {
+          "type": "keyup",
+          "ms": 94177,
+          "trusted": true,
+          "key": "ArrowRight"
+        },
+        {
+          "type": "keydown",
+          "ms": 94257,
+          "trusted": true,
+          "key": "Space"
+        },
+        {
+          "type": "keyup",
+          "ms": 94964,
+          "trusted": true,
+          "key": "Space"
+        },
+        {
+          "type": "keydown",
+          "ms": 96640,
+          "trusted": true,
+          "key": "KeyP"
+        },
+        {
+          "type": "keyup",
+          "ms": 96644,
+          "trusted": true,
+          "key": "KeyP"
+        },
+        {
+          "type": "keydown",
+          "ms": 103285,
+          "trusted": true,
+          "key": "KeyP"
+        },
+        {
+          "type": "keyup",
+          "ms": 103286,
+          "trusted": true,
+          "key": "KeyP"
+        },
+        {
+          "type": "keydown",
+          "ms": 103291,
+          "trusted": true,
+          "key": "ArrowLeft"
+        },
+        {
+          "type": "keyup",
+          "ms": 103616,
+          "trusted": true,
+          "key": "ArrowLeft"
+        }
+      ],
+      "course": 19,
+      "hop": 0,
+      "frames": [
+        {
+          "path": "frames/gamer-4-aim.jpg",
+          "sha256": "ce32e4a7e3340141d97bbe9110fb98965bdb80687e3c7e46c6c13debc0a70d32",
+          "phase": "aim",
+          "garden": "Split Blooms",
+          "title": "Pluot Pass",
+          "course": 19,
+          "hop": 0,
+          "angle": -37,
+          "charge": 0,
+          "launchHint": "right",
+          "lock": false,
+          "speed": 0,
+          "fuel": 1,
+          "t": 0,
+          "position": {
+            "x": 0,
+            "y": 0
+          },
+          "assists": 0,
+          "score": 0,
+          "branch": 0
+        },
+        {
+          "path": "frames/gamer-4-flight.jpg",
+          "sha256": "db272e792ae7c56e5bcee569bb26bffa283f39755a8d27a42deab93af0eda066",
+          "phase": "flying",
+          "garden": "Split Blooms",
+          "title": "Pluot Pass",
+          "course": 19,
+          "hop": 0,
+          "angle": -47,
+          "charge": 1,
+          "launchHint": "right",
+          "lock": false,
+          "speed": 14.58806552450966,
+          "fuel": 1,
+          "t": 1.175,
+          "position": {
+            "x": 10.672826536703436,
+            "y": -11.042780137125423
+          },
+          "assists": 0,
+          "score": 0,
+          "branch": 0
+        },
+        {
+          "path": "frames/gamer-4-result.jpg",
+          "sha256": "00774ce2cc346202217b8e18cf4ce34a395474be6d93fcbad0890467b63c2d7c",
+          "phase": "miss",
+          "garden": "Split Blooms",
+          "title": "Pluot Pass",
+          "course": 19,
+          "hop": 0,
+          "angle": -47,
+          "charge": 1,
+          "launchHint": "right",
+          "lock": false,
+          "speed": 18.415176740000966,
+          "fuel": 0.9777777777777779,
+          "t": 1.7,
+          "position": {
+            "x": 17.001556816360644,
+            "y": -16.664987730598657
+          },
+          "assists": 0,
+          "score": 0,
+          "branch": 0
+        }
+      ],
+      "events": [
+        {
+          "type": "jet",
+          "t": 1.675
+        },
+        {
+          "type": "miss",
+          "t": 1.7,
+          "reason": "crash",
+          "moon": 0
+        }
+      ],
+      "outcome": "miss",
+      "flightSeconds": 1.7,
+      "peak": 14.59
+    }
+  ],
+  "verdict": "revise",
+  "summary": "The launch is instantly fun. Bright trails, rushing planets and gravity assists make speed tangible, and I wanted another hop. The dial moves correctly now, but I still had to experiment to understand it. That first adjustment remains a material onboarding issue.",
+  "visualEvidence": "On Pluot Pass, pressing right moved the orange triangle toward the fixed green diamond as the angle changed from −37° to −47°. Neither marker is labeled. On Hop 2, I initially read the triangle as a target opposite the “Aim left” prompt. My timeout showed ↓ 27 km without a flight trace.",
+  "telemetryEvidence": "I coasted to two blooms in 9.09 and 9.19 seconds. My first flight peaked at 16.09 km/s. The risky 87% charge and left jet ended in a timeout at 12 seconds. I deliberately challenged the red trajectory warning and crashed at 1.70 seconds. Both misses felt earned.",
+  "changes": [
+    "Label the orange triangle “Your aim” and the green diamond “Target.” Animate the orange marker toward the diamond on the first arrow input so the control relationship is immediately clear."
+  ],
+  "suggestions": [
+    "Briefly show the missed trajectory relative to the flower, with a directional correction for the retry.",
+    "Clear “Space for pollen” immediately after collection. I saw it persist after the collection message on Honeydew Mist."
+  ],
+  "limits": "Four flights across three courses, including two Practice flights. The operator paused while I chose steering, so I couldn't judge uninterrupted reaction pressure. Pluot Pass displayed 16.3 km/s despite a recorded peak of 14.59 km/s, which limits confidence in the speed readout."
+}

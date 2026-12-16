@@ -1,0 +1,48 @@
+{
+  "at": "2026-12-15T20:03:30.136Z",
+  "lane": "20261215-200330.107-lane",
+  "tickets": [
+    {
+      "id": "20261215-200330.117-ticket",
+      "laneId": "20261215-200330.107-lane",
+      "title": "Shape 30 courses with moving gravity wells",
+      "status": "todo",
+      "deps": [],
+      "createdAt": "2026-12-15T20:03:30.117911Z",
+      "updatedAt": "2026-12-15T20:03:30.117911Z"
+    },
+    {
+      "id": "20261215-200330.123-ticket",
+      "laneId": "20261215-200330.107-lane",
+      "title": "Rig Pippa and her bubble helmet",
+      "status": "todo",
+      "deps": [
+        "20261215-200330.117-ticket"
+      ],
+      "createdAt": "2026-12-15T20:03:30.123271Z",
+      "updatedAt": "2026-12-15T20:03:30.123271Z"
+    },
+    {
+      "id": "20261215-200330.127-ticket",
+      "laneId": "20261215-200330.107-lane",
+      "title": "Light the orchard and trace the flight path",
+      "status": "todo",
+      "deps": [
+        "20261215-200330.123-ticket"
+      ],
+      "createdAt": "2026-12-15T20:03:30.127321Z",
+      "updatedAt": "2026-12-15T20:03:30.127321Z"
+    },
+    {
+      "id": "20261215-200330.131-ticket",
+      "laneId": "20261215-200330.107-lane",
+      "title": "Wire up touch, keyboard and campaign progress",
+      "status": "todo",
+      "deps": [
+        "20261215-200330.127-ticket"
+      ],
+      "createdAt": "2026-12-15T20:03:30.131405Z",
+      "updatedAt": "2026-12-15T20:03:30.131405Z"
+    }
+  ]
+}

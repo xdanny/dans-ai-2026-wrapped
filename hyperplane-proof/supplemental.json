@@ -1,0 +1,525 @@
+{
+  "scope": "Supplemental offline checks on the sealed build. No reviewer vote or duration credit. Four selected JPEGs and reduced browser observations.",
+  "frames": [
+    {
+      "type": "touch",
+      "tag": "aim",
+      "path": "supplemental/touch-aim.jpg",
+      "sha256": "20e5220b350ed85229ef7e10163a6fb78cc3cf3115c1351af50d8bd37d0d3718"
+    },
+    {
+      "type": "touch",
+      "tag": "landscape",
+      "path": "supplemental/touch-landscape.jpg",
+      "sha256": "efbff89d1172a4f08d3880ecd1e390d795bed4b48f93069acbf608ee5296c2e6"
+    },
+    {
+      "type": "retry",
+      "tag": "retry",
+      "path": "supplemental/retry-retry.jpg",
+      "sha256": "a27c87ceb3e5982174c68cc43d6aa6a426628b661edf778cc1410c939afa6259"
+    },
+    {
+      "type": "retry",
+      "tag": "result",
+      "path": "supplemental/retry-result.jpg",
+      "sha256": "ab174474cf4ce5e649497153d5ae4984f578fd8b782809f7a297efe89d59c7e4"
+    }
+  ],
+  "touch": {
+    "sha256": "dc1e41659bdb5ba7fb2aaf132da6f3ccbb050043f526785a944538243ba96d82",
+    "mode": "Chromium emulated touch",
+    "browser": "160.0.8195.19",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "checks": [
+      "Touch arrows adjusted and restored the launch angle",
+      "Holding the charge button and releasing launched Pippa",
+      "A sky tap earned 50 bonus points and the flight reached a blossom",
+      "The next hop persisted across reload",
+      "Pause, reduced motion and practice picker responded to touch",
+      "Both flowers could be selected on the first Split Blooms practice hop",
+      "Landscape left, power and right buttons fit on screen and receive touches"
+    ],
+    "errors": [],
+    "startedAt": "2026-12-15T23:28:44.754Z",
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "eventsBeforeReload": [
+      {
+        "type": "pointerdown",
+        "ms": 519,
+        "input": "touch",
+        "trusted": true
+      },
+      {
+        "type": "pointerup",
+        "ms": 544,
+        "input": "touch",
+        "trusted": true
+      },
+      {
+        "type": "pointerdown",
+        "ms": 1831,
+        "input": "touch",
+        "trusted": true
+      },
+      {
+        "type": "pointerup",
+        "ms": 1833,
+        "input": "touch",
+        "trusted": true
+      },
+      {
+        "type": "pointerdown",
+        "ms": 2389,
+        "input": "touch",
+        "trusted": true
+      },
+      {
+        "type": "pointerup",
+        "ms": 2390,
+        "input": "touch",
+        "trusted": true
+      },
+      {
+        "type": "pointerdown",
+        "ms": 3460,
+        "input": "touch",
+        "trusted": true
+      },
+      {
+        "type": "pointerup",
+        "ms": 4140,
+        "input": "touch",
+        "trusted": true
+      },
+      {
+        "type": "pointerdown",
+        "ms": 6734,
+        "input": "touch",
+        "trusted": true
+      },
+      {
+        "type": "pointerup",
+        "ms": 6736,
+        "input": "touch",
+        "trusted": true
+      },
+      {
+        "type": "pointerdown",
+        "ms": 13979,
+        "input": "touch",
+        "trusted": true
+      },
+      {
+        "type": "pointerup",
+        "ms": 13980,
+        "input": "touch",
+        "trusted": true
+      }
+    ],
+    "bonus": 50,
+    "score": 175,
+    "eventsAfterReload": [
+      {
+        "type": "pointerdown",
+        "ms": 238,
+        "input": "touch",
+        "trusted": true
+      },
+      {
+        "type": "pointerup",
+        "ms": 239,
+        "input": "touch",
+        "trusted": true
+      },
+      {
+        "type": "pointerdown",
+        "ms": 1093,
+        "input": "touch",
+        "trusted": true
+      },
+      {
+        "type": "pointerup",
+        "ms": 1093,
+        "input": "touch",
+        "trusted": true
+      },
+      {
+        "type": "pointerdown",
+        "ms": 1220,
+        "input": "touch",
+        "trusted": true
+      },
+      {
+        "type": "pointerup",
+        "ms": 1220,
+        "input": "touch",
+        "trusted": true
+      },
+      {
+        "type": "pointerdown",
+        "ms": 1306,
+        "input": "touch",
+        "trusted": true
+      },
+      {
+        "type": "pointerup",
+        "ms": 1307,
+        "input": "touch",
+        "trusted": true
+      },
+      {
+        "type": "pointerdown",
+        "ms": 1385,
+        "input": "touch",
+        "trusted": true
+      },
+      {
+        "type": "pointerup",
+        "ms": 1386,
+        "input": "touch",
+        "trusted": true
+      },
+      {
+        "type": "pointerdown",
+        "ms": 1725,
+        "input": "touch",
+        "trusted": true
+      },
+      {
+        "type": "pointerup",
+        "ms": 1725,
+        "input": "touch",
+        "trusted": true
+      },
+      {
+        "type": "pointerdown",
+        "ms": 2037,
+        "input": "touch",
+        "trusted": true
+      },
+      {
+        "type": "pointerup",
+        "ms": 2038,
+        "input": "touch",
+        "trusted": true
+      },
+      {
+        "type": "pointerdown",
+        "ms": 3091,
+        "input": "touch",
+        "trusted": true
+      },
+      {
+        "type": "pointerup",
+        "ms": 3091,
+        "input": "touch",
+        "trusted": true
+      },
+      {
+        "type": "pointerdown",
+        "ms": 3193,
+        "input": "touch",
+        "trusted": true
+      },
+      {
+        "type": "pointerup",
+        "ms": 3193,
+        "input": "touch",
+        "trusted": true
+      },
+      {
+        "type": "pointerdown",
+        "ms": 3753,
+        "input": "touch",
+        "trusted": true
+      },
+      {
+        "type": "pointerup",
+        "ms": 3753,
+        "input": "touch",
+        "trusted": true
+      },
+      {
+        "type": "pointerdown",
+        "ms": 4891,
+        "input": "touch",
+        "trusted": true
+      },
+      {
+        "type": "pointerup",
+        "ms": 4891,
+        "input": "touch",
+        "trusted": true
+      }
+    ],
+    "endedAt": "2026-12-15T23:29:05.663Z"
+  },
+  "retry": {
+    "scope": "Independent uncredited test. Repeated a risky right jet on the second hop, then followed the displayed recovery advice without steering.",
+    "startedAt": "2026-12-15T23:28:23.149Z",
+    "endedAt": "2026-12-15T23:29:04.633Z",
+    "persistedMs": 3256,
+    "target": 7,
+    "sha256": "dc1e41659bdb5ba7fb2aaf132da6f3ccbb050043f526785a944538243ba96d82",
+    "frames": [
+      {
+        "tag": "miss",
+        "ms": 25483,
+        "phase": "miss",
+        "course": 0,
+        "hop": 1,
+        "angle": 17,
+        "notice": "Miss · Aim lower to 7° · Full charge · No jets"
+      },
+      {
+        "tag": "retry",
+        "ms": 25898,
+        "phase": "aim",
+        "course": 0,
+        "hop": 1,
+        "angle": 17,
+        "notice": "Aim lower to 7° · Full charge · No jets"
+      },
+      {
+        "tag": "corrected",
+        "ms": 30985,
+        "phase": "aim",
+        "course": 0,
+        "hop": 1,
+        "angle": 7,
+        "notice": "7° · Full charge · No jets"
+      },
+      {
+        "tag": "result",
+        "ms": 41415,
+        "phase": "bloom",
+        "course": 0,
+        "hop": 1,
+        "angle": 7,
+        "notice": ""
+      }
+    ],
+    "events": [
+      {
+        "type": "keydown",
+        "ms": 583,
+        "trusted": true,
+        "key": "Enter"
+      },
+      {
+        "type": "keyup",
+        "ms": 1052,
+        "trusted": true,
+        "key": "Enter"
+      },
+      {
+        "type": "keydown",
+        "ms": 1185,
+        "trusted": true,
+        "key": "Space"
+      },
+      {
+        "type": "keyup",
+        "ms": 1823,
+        "trusted": true,
+        "key": "Space"
+      },
+      {
+        "type": "keydown",
+        "ms": 10594,
+        "trusted": true,
+        "key": "Enter"
+      },
+      {
+        "type": "keyup",
+        "ms": 10639,
+        "trusted": true,
+        "key": "Enter"
+      },
+      {
+        "type": "keydown",
+        "ms": 10791,
+        "trusted": true,
+        "key": "Space"
+      },
+      {
+        "type": "keyup",
+        "ms": 11457,
+        "trusted": true,
+        "key": "Space"
+      },
+      {
+        "type": "keydown",
+        "ms": 12652,
+        "trusted": true,
+        "key": "KeyP"
+      },
+      {
+        "type": "keyup",
+        "ms": 12654,
+        "trusted": true,
+        "key": "KeyP"
+      },
+      {
+        "type": "keydown",
+        "ms": 12656,
+        "trusted": true,
+        "key": "KeyP"
+      },
+      {
+        "type": "keyup",
+        "ms": 12657,
+        "trusted": true,
+        "key": "KeyP"
+      },
+      {
+        "type": "keydown",
+        "ms": 12658,
+        "trusted": true,
+        "key": "ArrowRight"
+      },
+      {
+        "type": "keyup",
+        "ms": 12967,
+        "trusted": true,
+        "key": "ArrowRight"
+      },
+      {
+        "type": "keydown",
+        "ms": 29850,
+        "trusted": true,
+        "key": "ArrowRight"
+      },
+      {
+        "type": "keyup",
+        "ms": 29915,
+        "trusted": true,
+        "key": "ArrowRight"
+      },
+      {
+        "type": "keydown",
+        "ms": 29975,
+        "trusted": true,
+        "key": "ArrowRight"
+      },
+      {
+        "type": "keyup",
+        "ms": 30040,
+        "trusted": true,
+        "key": "ArrowRight"
+      },
+      {
+        "type": "keydown",
+        "ms": 30105,
+        "trusted": true,
+        "key": "ArrowRight"
+      },
+      {
+        "type": "keyup",
+        "ms": 30166,
+        "trusted": true,
+        "key": "ArrowRight"
+      },
+      {
+        "type": "keydown",
+        "ms": 30221,
+        "trusted": true,
+        "key": "ArrowRight"
+      },
+      {
+        "type": "keyup",
+        "ms": 30282,
+        "trusted": true,
+        "key": "ArrowRight"
+      },
+      {
+        "type": "keydown",
+        "ms": 30342,
+        "trusted": true,
+        "key": "ArrowRight"
+      },
+      {
+        "type": "keyup",
+        "ms": 30404,
+        "trusted": true,
+        "key": "ArrowRight"
+      },
+      {
+        "type": "keydown",
+        "ms": 30470,
+        "trusted": true,
+        "key": "ArrowRight"
+      },
+      {
+        "type": "keyup",
+        "ms": 30523,
+        "trusted": true,
+        "key": "ArrowRight"
+      },
+      {
+        "type": "keydown",
+        "ms": 30570,
+        "trusted": true,
+        "key": "ArrowRight"
+      },
+      {
+        "type": "keyup",
+        "ms": 30631,
+        "trusted": true,
+        "key": "ArrowRight"
+      },
+      {
+        "type": "keydown",
+        "ms": 30689,
+        "trusted": true,
+        "key": "ArrowRight"
+      },
+      {
+        "type": "keyup",
+        "ms": 30749,
+        "trusted": true,
+        "key": "ArrowRight"
+      },
+      {
+        "type": "keydown",
+        "ms": 30813,
+        "trusted": true,
+        "key": "ArrowRight"
+      },
+      {
+        "type": "keyup",
+        "ms": 30882,
+        "trusted": true,
+        "key": "ArrowRight"
+      },
+      {
+        "type": "keydown",
+        "ms": 30947,
+        "trusted": true,
+        "key": "ArrowRight"
+      },
+      {
+        "type": "keyup",
+        "ms": 31012,
+        "trusted": true,
+        "key": "ArrowRight"
+      },
+      {
+        "type": "keydown",
+        "ms": 31621,
+        "trusted": true,
+        "key": "Space"
+      },
+      {
+        "type": "keyup",
+        "ms": 32305,
+        "trusted": true,
+        "key": "Space"
+      }
+    ]
+  }
+}

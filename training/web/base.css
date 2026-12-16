@@ -1,0 +1,90 @@
+@font-face{font-family:DM;src:__dm-sans__ format("woff2");font-weight:100 1000;font-display:swap}
+@font-face{font-family:DM;src:__dm-sans-ext__ format("woff2");font-weight:100 1000;font-display:swap;unicode-range:U+0100-024F,U+1E00-1EFF}
+@font-face{font-family:News;src:__newsreader__ format("woff2");font-weight:200 800;font-display:swap}
+:root {
+  --ink:#142e31;
+  --muted:#4e6565;
+  --paper:#f8f8f3;
+  --white:#fff;
+  --line:#ccd7d3;
+  --faint:#e7ede8;
+  --wash:#dbeee5;
+  --teal:#006b57;
+  --jade:#038469;
+  --orange:#a94320;
+  --sky:#225b8a;
+  --serif:News,Georgia,serif;
+  --sans:DM,"Avenir Next","Segoe UI",sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;
+  color-scheme:light;
+  font:17px/1.5 var(--sans);
+  color:var(--ink);
+  background:var(--paper);
+  -webkit-font-smoothing:antialiased;
+  text-size-adjust:100%;
+}
+* {box-sizing:border-box}
+body, h1, h2, h3, h4, p, pre, figure, dl, dd, ul, ol {margin:0}
+a, button, input, select, summary, textarea {color:inherit;font:inherit}
+:focus-visible {outline:3px solid #046aa9;outline-offset:5px;border-radius:4px}
+a {color:var(--teal);text-underline-offset:.2em;text-decoration-thickness:1px}
+a:hover {text-decoration-thickness:2px}
+button, summary, select {cursor:pointer}
+button {border:0;background:none;padding:0;text-align:inherit}
+button:disabled {cursor:default;opacity:.38}
+button, a, select {touch-action:manipulation}
+button:hover:not(:disabled), a:hover {color:var(--teal)}
+.skip {position:fixed;top:-200px;left:1rem;background:white;padding:1rem;z-index:10}
+.skip:focus {top:1rem}
+.masthead, .brand, .masthead nav, .transport, .transport-buttons, .actions, .inline {
+  display:flex;align-items:center;
+}
+.masthead, .transport {justify-content:space-between}
+.masthead {border-bottom:1px solid var(--line);min-height:84px;gap:12px}
+.brand {gap:12px;font-weight:650;font-size:1.04rem;letter-spacing:-.03em;color:var(--ink);text-decoration:none}
+.brand svg {color:var(--teal);flex-shrink:0}
+.brand b {font-weight:450}
+.masthead nav {gap:clamp(16px,3vw,34px)}
+.text-btn {font-weight:570;font-size:.94rem;text-decoration:none;padding:.6rem 0;color:var(--ink)}
+.text-btn:hover, .link:hover {text-decoration:underline;text-underline-offset:.25em}
+.link {display:inline-flex;align-items:center;gap:.45rem;color:var(--teal);font-weight:650;font-size:.98rem;
+       padding:.45rem 0;text-decoration:none}
+h1,h2,h3 {text-wrap:balance;font-weight:500;line-height:1.08;letter-spacing:-.035em}
+h1,h2 {font-family:var(--serif)}
+h1 {font-size:clamp(2.4rem,5.25vw,4.55rem);line-height:1.01}
+h1 em {color:var(--teal);font-style:normal}
+.eyebrow {color:var(--teal);font-size:.78rem;line-height:1.4;font-weight:720;letter-spacing:.105em;text-transform:uppercase}
+.muted, small {color:var(--muted)}
+small, .small {font-size:.88rem}
+.mono, code, pre, textarea {font-family:var(--mono)}
+code {font-size:.87em;overflow-wrap:anywhere}
+pre {font-size:.83rem;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.6}
+.nums, td, th, output {font-variant-numeric:tabular-nums}
+table {border-collapse:collapse;width:100%;font-size:.95rem;text-align:left}
+th,td {padding:.58rem .8rem;border-bottom:1px solid var(--line);vertical-align:top}
+th {font-weight:650;color:var(--muted);background:#edf2ed}
+th[scope=row] {color:var(--ink);background:transparent}
+.scroll {max-width:100%;overflow:auto}
+summary {font-weight:650;color:var(--teal);padding:.7rem 0}
+details[open] > summary {margin-bottom:.4rem}
+.primary {background:var(--ink);color:#fff;border-radius:100px;padding:.82rem 1.47rem;font-size:1rem;
+          display:inline-flex;align-items:center;justify-content:center;gap:1.15rem;font-weight:580;line-height:1.3}
+.primary:hover:not(:disabled) {background:var(--teal);color:white}
+.primary span {font-size:1.2em;line-height:1}
+@media (max-width:680px){
+  :root {font-size:16px}
+  .masthead {min-height:68px;gap:10px}
+  .brand {font-size:.92rem;gap:7px;line-height:1.18}
+  .brand svg {width:27px}
+  .masthead nav {gap:.85rem}
+  .text-btn {font-size:.85rem}
+  .text-btn span {display:none}
+  .primary {padding:.8rem 1.15rem;gap:.75rem}
+  .eyebrow {font-size:.72rem}
+}
+@media(max-width:415px){
+  .brand span {max-width:103px}
+}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after {animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}

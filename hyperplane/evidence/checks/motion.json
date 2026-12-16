@@ -1,0 +1,13 @@
+{
+  "section": "motion",
+  "workspaceSha256": "142fac47896ab9a7b80b150f2ff10f6fcea94d920a1af071e011ed0023d6adc9",
+  "checks": [
+    "physics.test.mjs · 7 passed"
+  ],
+  "runId": "20261215-193335.412-ticket-45c7fcd9f314d976",
+  "decision": "advance",
+  "actor": "Supervisor via Board UI",
+  "at": "2026-12-15T19:38:27.251233Z",
+  "tapSha256": "e62e91cc39d913f2c7ecfa8fe804025961804953ddbb40be90f0e00bafa9fddb",
+  "source": "Retrospective index of the actual TAP output, Board click and next Board snapshot. The automated inspector handled subsequent tickets."
+}

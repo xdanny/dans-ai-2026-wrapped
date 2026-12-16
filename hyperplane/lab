@@ -1,0 +1,29 @@
+#!/usr/bin/env bash
+# The default shows the recorded run and game. "run" and "auto" use Codex.
+set -euo pipefail
+cd "$(dirname "$0")"
+umask 077
+export PATH="$PWD/.lab/go/bin:$PWD/.lab/bin:$PATH"
+mode="${1:-replay}"
+if [[ $# -gt 0 ]]; then shift; fi
+if ! command -v node > /dev/null || ! node -e 'process.exit(+process.versions.node.split(".")[0] < 22 ? 1 : 0)'; then
+  echo 'Install Node.js 22 or later.' >&2
+  exit 1
+fi
+case "$mode" in
+  replay) exec node scripts/serve.mjs "$@" ;;
+  test) exec node --test tests/*.test.mjs ;;
+  smoke) exec node scripts/smoke.mjs ;;
+  verify) exec node scripts/verify.mjs "$@" ;;
+  setup) exec bash scripts/setup.sh ;;
+  live) exec node scripts/runtime.mjs ;;
+  run|monitor) exec node scripts/session.mjs "$mode" "$@" ;;
+  archive) exec node scripts/archive.mjs ;;
+  auto) exec node scripts/autonomy.mjs "$@" ;;
+  reset) exec node scripts/runtime.mjs reset ;;
+  status) exec node scripts/status.mjs ;;
+  *)
+    echo 'Usage: ./lab [replay [second] [vN] | verify | test | setup | smoke | run [--fresh-pitch] | live | monitor | auto [--fresh-pitch] | status | archive | reset]' >&2
+    exit 2
+    ;;
+esac

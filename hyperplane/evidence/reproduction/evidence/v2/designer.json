@@ -1,0 +1,948 @@
+{
+  "version": "v2",
+  "sha256": "4a67a368e3933888c4658c79b85947471297db774dd0802cc59c87273cb4bc46",
+  "model": "gpt-6.3-astra",
+  "role": "designer",
+  "session": "79e23cff259d8b19d7742634c6a6eb2c63cdde5cca43a7c6b0b0bcf4daebc100",
+  "startedAt": "2026-12-15T20:28:06.721Z",
+  "endedAt": "2026-12-15T20:30:16.613Z",
+  "browser": {
+    "browser": "Chromium 160.0.8195.19",
+    "viewport": {
+      "width": 1152,
+      "height": 648
+    },
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+  },
+  "conversation": "313b338e4d85166569994f318b503d53cd821f2e09c22f4a1357762cf1e56d53",
+  "title": {
+    "path": "frames/designer-title.jpg",
+    "sha256": "7113b389e237d08c873afdfa5c7cb233ed5d6707be30c3683b50ea0be121b0c3",
+    "phase": "title",
+    "garden": "Seedbeds",
+    "title": "Plum Wake",
+    "course": 0,
+    "hop": 0,
+    "angle": 0,
+    "charge": 0,
+    "launchHint": "hold",
+    "lock": true,
+    "speed": 0,
+    "fuel": 1,
+    "t": 0,
+    "position": {
+      "x": 0,
+      "y": 0
+    },
+    "assists": 0,
+    "score": 0,
+    "branch": 0
+  },
+  "trials": [
+    {
+      "conversation": "435308a7a748569e7cbe2df22bd07773a4e2f8720eb291dba5cb271e7b848a8d",
+      "steerConversation": "43aacf1dfcbbb3151b90347a02762978f0842b013c213a3fe17c9efc396e8e67",
+      "observation": "At 0°, both dial markers align and the hint reads “Hold · Flower in reach.” The dashed path bends upward near the pink planet toward an offscreen destination marked 126 km away. Directional guidance and recovery remain untested.",
+      "intent": "Launch at full charge without adjusting the locked aim. Compare actual motion with the predicted curve and watch for steering cues if the flight drifts.",
+      "inFlight": "The astronaut is passing beneath the pink planet as predicted, with a nearly horizontal trail and the destination marker pointing up-right at 93 km.",
+      "focus": "Watch for gravity to bend the flight upward along the predicted curve and for any steering cue if it drifts.",
+      "controls": {
+        "aiming": "leave dial",
+        "angle": 0,
+        "charge": 1,
+        "steer": "coast",
+        "pollen": "ignore",
+        "tapped": false,
+        "ms": 0
+      },
+      "inputs": [
+        {
+          "type": "keydown",
+          "ms": 9287,
+          "trusted": true,
+          "key": "Space"
+        },
+        {
+          "type": "keyup",
+          "ms": 10042,
+          "trusted": true,
+          "key": "Space"
+        },
+        {
+          "type": "keydown",
+          "ms": 12876,
+          "trusted": true,
+          "key": "KeyP"
+        },
+        {
+          "type": "keyup",
+          "ms": 12889,
+          "trusted": true,
+          "key": "KeyP"
+        },
+        {
+          "type": "keydown",
+          "ms": 18416,
+          "trusted": true,
+          "key": "KeyP"
+        },
+        {
+          "type": "keyup",
+          "ms": 18417,
+          "trusted": true,
+          "key": "KeyP"
+        }
+      ],
+      "course": 0,
+      "hop": 0,
+      "frames": [
+        {
+          "path": "frames/designer-1-aim.jpg",
+          "sha256": "ba62fbbac6c2590e9f3f2fad2fe5db7a7b0ae8eca1843c0c66470f9aa0582089",
+          "phase": "aim",
+          "garden": "Seedbeds",
+          "title": "Plum Wake",
+          "course": 0,
+          "hop": 0,
+          "angle": 0,
+          "charge": 0,
+          "launchHint": "hold",
+          "lock": true,
+          "speed": 0,
+          "fuel": 1,
+          "t": 0,
+          "position": {
+            "x": 0,
+            "y": 0
+          },
+          "assists": 0,
+          "score": 0,
+          "branch": 0
+        },
+        {
+          "path": "frames/designer-1-flight.jpg",
+          "sha256": "b30cbe6d9506f435486c6b878f5bb7444c6c19b8d3d013bee18fa274183f5c78",
+          "phase": "flying",
+          "garden": "Seedbeds",
+          "title": "Plum Wake",
+          "course": 0,
+          "hop": 0,
+          "angle": 0,
+          "charge": 1,
+          "launchHint": "hold",
+          "lock": true,
+          "speed": 15.414593154388097,
+          "fuel": 1,
+          "t": 2.191666666666667,
+          "position": {
+            "x": 29.070181328634856,
+            "y": 0.3495586193552163
+          },
+          "assists": 0,
+          "score": 0,
+          "branch": 0
+        },
+        {
+          "path": "frames/designer-1-pass.jpg",
+          "sha256": "d1ef096281510ca142b1653f69d0f27198847190ce44cd35885636af7e1a0f31",
+          "phase": "flying",
+          "garden": "Seedbeds",
+          "title": "Plum Wake",
+          "course": 0,
+          "hop": 0,
+          "angle": 0,
+          "charge": 1,
+          "launchHint": "hold",
+          "lock": true,
+          "speed": 13.78732841708082,
+          "fuel": 1,
+          "t": 4.625,
+          "position": {
+            "x": 63.127863280761844,
+            "y": 14.220935156390672
+          },
+          "assists": 1,
+          "score": 0,
+          "branch": 0
+        },
+        {
+          "path": "frames/designer-1-result.jpg",
+          "sha256": "e913cefc09d63ff1d7ec4437aff7e889972ae937323e95229641d4b055e56092",
+          "phase": "bloom",
+          "garden": "Seedbeds",
+          "title": "Plum Wake",
+          "course": 0,
+          "hop": 0,
+          "angle": 0,
+          "charge": 1,
+          "launchHint": "hold",
+          "lock": true,
+          "speed": 11.832827610192247,
+          "fuel": 1,
+          "t": 9.091666666666667,
+          "position": {
+            "x": 112.22187133402446,
+            "y": 41.7416729629425
+          },
+          "assists": 1,
+          "score": 175,
+          "branch": 0
+        }
+      ],
+      "events": [
+        {
+          "type": "assist",
+          "t": 4.575,
+          "work": 22.900047984526363,
+          "moon": 0
+        },
+        {
+          "type": "bloom",
+          "t": 9.091666666666667
+        }
+      ],
+      "outcome": "bloom",
+      "flightSeconds": 9.091666666666667,
+      "peak": 16.31
+    },
+    {
+      "conversation": "43e5484e31715d50ca24c1ee92e1f5927ea653522a9ed36cfb242ffde8c57240",
+      "steerConversation": "402beaf5fd830990f5c162aaa71c180da9d131f2e622fd193062abb887931148",
+      "observation": "At 0°, the projected path turns red below the planet. The hint says “Aim left,” but the orange marker sits right of center. The directional mismatch persists.",
+      "intent": "Launch along the unlocked low line at full charge, then try steering toward the planet to change the energy exchange and check for recovery guidance.",
+      "inFlight": "The astronaut is flying almost horizontally below the pink planet, and the HUD says “Watch for gold.”",
+      "focus": "Watch for an upward bend toward the planet, a change in speed, and any guidance for recovering from the low approach.",
+      "controls": {
+        "aiming": "leave dial",
+        "angle": 0,
+        "charge": 1,
+        "steer": "ArrowLeft",
+        "pollen": "ignore",
+        "tapped": false,
+        "ms": 500
+      },
+      "inputs": [
+        {
+          "type": "keydown",
+          "ms": 33597,
+          "trusted": true,
+          "key": "Space"
+        },
+        {
+          "type": "keyup",
+          "ms": 34395,
+          "trusted": true,
+          "key": "Space"
+        },
+        {
+          "type": "keydown",
+          "ms": 36286,
+          "trusted": true,
+          "key": "KeyP"
+        },
+        {
+          "type": "keyup",
+          "ms": 36291,
+          "trusted": true,
+          "key": "KeyP"
+        },
+        {
+          "type": "keydown",
+          "ms": 42127,
+          "trusted": true,
+          "key": "KeyP"
+        },
+        {
+          "type": "keyup",
+          "ms": 42190,
+          "trusted": true,
+          "key": "KeyP"
+        },
+        {
+          "type": "keydown",
+          "ms": 42305,
+          "trusted": true,
+          "key": "ArrowLeft"
+        },
+        {
+          "type": "keyup",
+          "ms": 42851,
+          "trusted": true,
+          "key": "ArrowLeft"
+        }
+      ],
+      "course": 0,
+      "hop": 1,
+      "frames": [
+        {
+          "path": "frames/designer-2-aim.jpg",
+          "sha256": "df4f90885c529cb737194863cbb7e101306bd513c61b83dee2be192c2d6cca2c",
+          "phase": "aim",
+          "garden": "Seedbeds",
+          "title": "Plum Wake",
+          "course": 0,
+          "hop": 1,
+          "angle": 0,
+          "charge": 0,
+          "launchHint": "left",
+          "lock": false,
+          "speed": 0,
+          "fuel": 1,
+          "t": 0,
+          "position": {
+            "x": 0,
+            "y": 0
+          },
+          "assists": 0,
+          "score": 0,
+          "branch": 0
+        },
+        {
+          "path": "frames/designer-2-flight.jpg",
+          "sha256": "7b05b906e76c6c31a890ab527fff6e937dcb06dcc0ca95d5fb06859c3e48bd3b",
+          "phase": "flying",
+          "garden": "Seedbeds",
+          "title": "Plum Wake",
+          "course": 0,
+          "hop": 1,
+          "angle": 0,
+          "charge": 1,
+          "launchHint": "left",
+          "lock": false,
+          "speed": 12.441822119027034,
+          "fuel": 1,
+          "t": 1.2333333333333334,
+          "position": {
+            "x": 15.045453716924163,
+            "y": -0.1606723321056573
+          },
+          "assists": 0,
+          "score": 0,
+          "branch": 0
+        },
+        {
+          "path": "frames/designer-2-pass.jpg",
+          "sha256": "57c80d73aedfb12a959452fe166e1cd89e3c443fb92523d5181363a3898695be",
+          "phase": "flying",
+          "garden": "Seedbeds",
+          "title": "Plum Wake",
+          "course": 0,
+          "hop": 1,
+          "angle": 0,
+          "charge": 1,
+          "launchHint": "left",
+          "lock": false,
+          "speed": 12.97729319411695,
+          "fuel": 0.6388888888888902,
+          "t": 4.6,
+          "position": {
+            "x": 57.58338715894569,
+            "y": 8.920887341434712
+          },
+          "assists": 1,
+          "score": 0,
+          "branch": 0
+        },
+        {
+          "path": "frames/designer-2-result.jpg",
+          "sha256": "d312bd392db143801998f5bc9ff1a84ad2612791f13cdebe45d6ead204fc37ab",
+          "phase": "miss",
+          "garden": "Seedbeds",
+          "title": "Plum Wake",
+          "course": 0,
+          "hop": 1,
+          "angle": 0,
+          "charge": 1,
+          "launchHint": "left",
+          "lock": false,
+          "speed": 11.555810789036496,
+          "fuel": 0.6388888888888902,
+          "t": 12,
+          "position": {
+            "x": 142.89852065623148,
+            "y": 35.760547662638885
+          },
+          "assists": 1,
+          "score": 0,
+          "branch": 0
+        }
+      ],
+      "events": [
+        {
+          "type": "jet",
+          "t": 2.066666666666667
+        },
+        {
+          "type": "assist",
+          "t": 3.9166666666666665,
+          "work": 7.356661324808744,
+          "moon": 0
+        },
+        {
+          "type": "miss",
+          "t": 12,
+          "reason": "timeout"
+        }
+      ],
+      "outcome": "miss",
+      "flightSeconds": 12,
+      "peak": 13.36
+    },
+    {
+      "conversation": "b5648a2beebc4e59ea1146038682947739bfcca040e54a95426b34d4b3764f53",
+      "steerConversation": "eeed67021759b9e864b7c4ab5425d2f5a64598cdb6549eb274740c3eb31d545c",
+      "observation": "At 0°, the hint says “Aim right,” but the orange dial marker sits left of center. The mismatch persists. The red projection passes above the gold pollen.",
+      "intent": "Follow the visible hint to capture lock and launch at full charge. Check whether flight cues make steering, braking and pollen collection understandable on this new route.",
+      "inFlight": "The flight trail passes just below the orange fruit, and the HUD shows steering arrows and “Space for pollen” but no braking cue.",
+      "focus": "Check whether the locked launch naturally clears the second fruit and whether capture, braking and pollen timing become readable without intervention.",
+      "controls": {
+        "aiming": "follow visible hint",
+        "angle": -7,
+        "charge": 1,
+        "steer": "coast",
+        "pollen": "ignore",
+        "tapped": false,
+        "ms": 0
+      },
+      "inputs": [
+        {
+          "type": "keydown",
+          "ms": 62729,
+          "trusted": true,
+          "key": "ArrowRight"
+        },
+        {
+          "type": "keyup",
+          "ms": 62833,
+          "trusted": true,
+          "key": "ArrowRight"
+        },
+        {
+          "type": "keydown",
+          "ms": 62940,
+          "trusted": true,
+          "key": "ArrowRight"
+        },
+        {
+          "type": "keyup",
+          "ms": 62942,
+          "trusted": true,
+          "key": "ArrowRight"
+        },
+        {
+          "type": "keydown",
+          "ms": 62943,
+          "trusted": true,
+          "key": "ArrowRight"
+        },
+        {
+          "type": "keyup",
+          "ms": 63045,
+          "trusted": true,
+          "key": "ArrowRight"
+        },
+        {
+          "type": "keydown",
+          "ms": 63213,
+          "trusted": true,
+          "key": "ArrowRight"
+        },
+        {
+          "type": "keyup",
+          "ms": 63304,
+          "trusted": true,
+          "key": "ArrowRight"
+        },
+        {
+          "type": "keydown",
+          "ms": 63400,
+          "trusted": true,
+          "key": "ArrowRight"
+        },
+        {
+          "type": "keyup",
+          "ms": 63401,
+          "trusted": true,
+          "key": "ArrowRight"
+        },
+        {
+          "type": "keydown",
+          "ms": 63404,
+          "trusted": true,
+          "key": "ArrowRight"
+        },
+        {
+          "type": "keyup",
+          "ms": 63405,
+          "trusted": true,
+          "key": "ArrowRight"
+        },
+        {
+          "type": "keydown",
+          "ms": 63407,
+          "trusted": true,
+          "key": "ArrowRight"
+        },
+        {
+          "type": "keyup",
+          "ms": 63408,
+          "trusted": true,
+          "key": "ArrowRight"
+        },
+        {
+          "type": "keydown",
+          "ms": 63410,
+          "trusted": true,
+          "key": "Space"
+        },
+        {
+          "type": "keyup",
+          "ms": 64206,
+          "trusted": true,
+          "key": "Space"
+        },
+        {
+          "type": "keydown",
+          "ms": 67142,
+          "trusted": true,
+          "key": "KeyP"
+        },
+        {
+          "type": "keyup",
+          "ms": 67150,
+          "trusted": true,
+          "key": "KeyP"
+        },
+        {
+          "type": "keydown",
+          "ms": 73885,
+          "trusted": true,
+          "key": "KeyP"
+        },
+        {
+          "type": "keyup",
+          "ms": 73886,
+          "trusted": true,
+          "key": "KeyP"
+        }
+      ],
+      "course": 6,
+      "hop": 0,
+      "frames": [
+        {
+          "path": "frames/designer-3-aim.jpg",
+          "sha256": "b165fa5384611d5dcef577751bbde21a3f257c27574b21ceccce5cea38f1f8f5",
+          "phase": "aim",
+          "garden": "Twinfruit",
+          "title": "Cherry Twins",
+          "course": 6,
+          "hop": 0,
+          "angle": 0,
+          "charge": 0,
+          "launchHint": "right",
+          "lock": false,
+          "speed": 0,
+          "fuel": 1,
+          "t": 0,
+          "position": {
+            "x": 0,
+            "y": 0
+          },
+          "assists": 0,
+          "score": 0,
+          "branch": 0
+        },
+        {
+          "path": "frames/designer-3-flight.jpg",
+          "sha256": "90de3f646bab973708bf00d0209b437be6d593f6fd601c0148ca217125cd7aa9",
+          "phase": "flying",
+          "garden": "Twinfruit",
+          "title": "Cherry Twins",
+          "course": 6,
+          "hop": 0,
+          "angle": -7,
+          "charge": 1,
+          "launchHint": "hold",
+          "lock": true,
+          "speed": 15.874795744435609,
+          "fuel": 1,
+          "t": 2.225,
+          "position": {
+            "x": 29.690261749727206,
+            "y": -3.6487544682049164
+          },
+          "assists": 0,
+          "score": 0,
+          "branch": 0
+        },
+        {
+          "path": "frames/designer-3-pass.jpg",
+          "sha256": "8662e6495f30ff62f44b2a0e320479d8ad40592692d73158a2a365782ef128dc",
+          "phase": "flying",
+          "garden": "Twinfruit",
+          "title": "Cherry Twins",
+          "course": 6,
+          "hop": 0,
+          "angle": -7,
+          "charge": 1,
+          "launchHint": "hold",
+          "lock": true,
+          "speed": 16.487327365434187,
+          "fuel": 1,
+          "t": 4.675,
+          "position": {
+            "x": 70.42960203422706,
+            "y": 3.224059295676093
+          },
+          "assists": 1,
+          "score": 0,
+          "branch": 0
+        },
+        {
+          "path": "frames/designer-3-result.jpg",
+          "sha256": "ac7a700f54b086a906522e94b79bba1942c8c399b4547365c729ac26b6a28b98",
+          "phase": "bloom",
+          "garden": "Twinfruit",
+          "title": "Cherry Twins",
+          "course": 6,
+          "hop": 0,
+          "angle": -7,
+          "charge": 1,
+          "launchHint": "hold",
+          "lock": true,
+          "speed": 14.611689450697515,
+          "fuel": 1,
+          "t": 10.175,
+          "position": {
+            "x": 153.6291189212631,
+            "y": 10.359490105368465
+          },
+          "assists": 2,
+          "score": 300,
+          "branch": 0
+        }
+      ],
+      "events": [
+        {
+          "type": "pollen",
+          "t": 2.683333333333333
+        },
+        {
+          "type": "assist",
+          "t": 4.583333333333333,
+          "work": 36.191059557563776,
+          "moon": 0
+        },
+        {
+          "type": "assist",
+          "t": 5.241666666666666,
+          "work": 10.176204437162653,
+          "moon": 1
+        },
+        {
+          "type": "needle",
+          "t": 5.241666666666666
+        },
+        {
+          "type": "bloom",
+          "t": 10.175
+        }
+      ],
+      "outcome": "bloom",
+      "flightSeconds": 10.175,
+      "peak": 17.47
+    },
+    {
+      "conversation": "076c776b5e4e6ac0663cfdb62b2d60605d776110ef5c6a2a484055a3e4e7dde4",
+      "steerConversation": "f973e961efd9ce51a45c9ea685c4258385c9d0c05b0e6a9781de162e9a05d3d6",
+      "observation": "At 0°, “Aim right” agrees with the cyan target sitting right of the orange pointer. The red projection grazes the blue fruit below its overhead ring.",
+      "intent": "Follow the hint to capture lock and launch at full charge. Check how the moving fruit affects clearance and whether a directional recovery cue appears if the flight drifts off course.",
+      "inFlight": "The pilot is approaching the blue fig’s lower-left gravity boundary, with the smaller pink fig and glowing pollen farther ahead.",
+      "focus": "Test whether a short right correction preserves clearance as the fruit moves and whether a directional recovery cue appears if the trajectory drifts. Unreadable clearance or unavoidable collisions after a locked launch would block a demo recommendation.",
+      "controls": {
+        "aiming": "follow visible hint",
+        "angle": -7,
+        "charge": 1,
+        "steer": "ArrowRight",
+        "pollen": "ignore",
+        "tapped": false,
+        "ms": 280
+      },
+      "inputs": [
+        {
+          "type": "keydown",
+          "ms": 90342,
+          "trusted": true,
+          "key": "ArrowRight"
+        },
+        {
+          "type": "keyup",
+          "ms": 90445,
+          "trusted": true,
+          "key": "ArrowRight"
+        },
+        {
+          "type": "keydown",
+          "ms": 90540,
+          "trusted": true,
+          "key": "ArrowRight"
+        },
+        {
+          "type": "keyup",
+          "ms": 90542,
+          "trusted": true,
+          "key": "ArrowRight"
+        },
+        {
+          "type": "keydown",
+          "ms": 90643,
+          "trusted": true,
+          "key": "ArrowRight"
+        },
+        {
+          "type": "keyup",
+          "ms": 90739,
+          "trusted": true,
+          "key": "ArrowRight"
+        },
+        {
+          "type": "keydown",
+          "ms": 90835,
+          "trusted": true,
+          "key": "ArrowRight"
+        },
+        {
+          "type": "keyup",
+          "ms": 90837,
+          "trusted": true,
+          "key": "ArrowRight"
+        },
+        {
+          "type": "keydown",
+          "ms": 90842,
+          "trusted": true,
+          "key": "ArrowRight"
+        },
+        {
+          "type": "keyup",
+          "ms": 90923,
+          "trusted": true,
+          "key": "ArrowRight"
+        },
+        {
+          "type": "keydown",
+          "ms": 91014,
+          "trusted": true,
+          "key": "ArrowRight"
+        },
+        {
+          "type": "keyup",
+          "ms": 91016,
+          "trusted": true,
+          "key": "ArrowRight"
+        },
+        {
+          "type": "keydown",
+          "ms": 91019,
+          "trusted": true,
+          "key": "ArrowRight"
+        },
+        {
+          "type": "keyup",
+          "ms": 91020,
+          "trusted": true,
+          "key": "ArrowRight"
+        },
+        {
+          "type": "keydown",
+          "ms": 91022,
+          "trusted": true,
+          "key": "Space"
+        },
+        {
+          "type": "keyup",
+          "ms": 91847,
+          "trusted": true,
+          "key": "Space"
+        },
+        {
+          "type": "keydown",
+          "ms": 93926,
+          "trusted": true,
+          "key": "KeyP"
+        },
+        {
+          "type": "keyup",
+          "ms": 93929,
+          "trusted": true,
+          "key": "KeyP"
+        },
+        {
+          "type": "keydown",
+          "ms": 100170,
+          "trusted": true,
+          "key": "KeyP"
+        },
+        {
+          "type": "keyup",
+          "ms": 100172,
+          "trusted": true,
+          "key": "KeyP"
+        },
+        {
+          "type": "keydown",
+          "ms": 100175,
+          "trusted": true,
+          "key": "ArrowRight"
+        },
+        {
+          "type": "keyup",
+          "ms": 100464,
+          "trusted": true,
+          "key": "ArrowRight"
+        }
+      ],
+      "course": 24,
+      "hop": 0,
+      "frames": [
+        {
+          "path": "frames/designer-4-aim.jpg",
+          "sha256": "db653dafe5580fbdf9aa5ca589f6dab8a91510b7f89a361962f52eaf8ec261fe",
+          "phase": "aim",
+          "garden": "Starfall",
+          "title": "Falling Figs",
+          "course": 24,
+          "hop": 0,
+          "angle": 0,
+          "charge": 0,
+          "launchHint": "right",
+          "lock": false,
+          "speed": 0,
+          "fuel": 1,
+          "t": 0,
+          "position": {
+            "x": 0,
+            "y": 0
+          },
+          "assists": 0,
+          "score": 0,
+          "branch": 0
+        },
+        {
+          "path": "frames/designer-4-flight.jpg",
+          "sha256": "251a6db6401045f3f45b3aac9bd4b9bbaef3ac3d13a4dd36e43cb9e8f8be1e3b",
+          "phase": "flying",
+          "garden": "Starfall",
+          "title": "Falling Figs",
+          "course": 24,
+          "hop": 0,
+          "angle": -7,
+          "charge": 1,
+          "launchHint": "hold",
+          "lock": true,
+          "speed": 13.248687570549968,
+          "fuel": 1,
+          "t": 1.3,
+          "position": {
+            "x": 16.153011201556758,
+            "y": -2.1582183562934545
+          },
+          "assists": 0,
+          "score": 0,
+          "branch": 0
+        },
+        {
+          "path": "frames/designer-4-pass.jpg",
+          "sha256": "d9a615955125d01b4e09f5184e8dc4be4649557f30440f2e07b54ee21bf369af",
+          "phase": "flying",
+          "garden": "Starfall",
+          "title": "Falling Figs",
+          "course": 24,
+          "hop": 0,
+          "angle": -7,
+          "charge": 1,
+          "launchHint": "hold",
+          "lock": true,
+          "speed": 16.21408961976056,
+          "fuel": 0.8055555555555562,
+          "t": 4.583333333333333,
+          "position": {
+            "x": 67.07288194602023,
+            "y": -4.484493041373903
+          },
+          "assists": 1,
+          "score": 0,
+          "branch": 0
+        },
+        {
+          "path": "frames/designer-4-result.jpg",
+          "sha256": "e796f8b8b3ccfeb41dba84c29b69be2bf8ef501ee5339527db1c929bbad9af55",
+          "phase": "miss",
+          "garden": "Starfall",
+          "title": "Falling Figs",
+          "course": 24,
+          "hop": 0,
+          "angle": -7,
+          "charge": 1,
+          "launchHint": "hold",
+          "lock": true,
+          "speed": 11.746233927482564,
+          "fuel": 0.8055555555555562,
+          "t": 12,
+          "position": {
+            "x": 159.20844034552684,
+            "y": -0.7831863726992909
+          },
+          "assists": 2,
+          "score": 0,
+          "branch": 0
+        }
+      ],
+      "events": [
+        {
+          "type": "jet",
+          "t": 2.075
+        },
+        {
+          "type": "assist",
+          "t": 3.5416666666666665,
+          "work": 19.226711042824583,
+          "moon": 0
+        },
+        {
+          "type": "rebound",
+          "t": 4.3,
+          "moon": 1
+        },
+        {
+          "type": "pollen",
+          "t": 4.333333333333333
+        },
+        {
+          "type": "assist",
+          "t": 5.691666666666666,
+          "work": 31.87745864162697,
+          "moon": 1
+        },
+        {
+          "type": "miss",
+          "t": 12,
+          "reason": "timeout"
+        }
+      ],
+      "outcome": "miss",
+      "flightSeconds": 12,
+      "peak": 21.21
+    }
+  ],
+  "verdict": "approve",
+  "summary": "I’m satisfied with v2 for a supervised demonstration. The gravity assists feel rewarding, the flight paths are readable, and both successful landings felt earned. My two misses followed risky choices and do not establish a fairness problem. Both previous refinements remain worthwhile.",
+  "visualEvidence": "The curved preview, luminous flight trails and blooming flowers communicate motion and reward clearly. The dial still confused me on hops 2 and 3. On Falling Figs I understood that the orange pointer moves toward the cyan target. I saw no directional recovery cue in either missed flight.",
+  "telemetryEvidence": "I reached two blossoms in four flights. Cherry Twins peaked at 17.47 km/s, registered two assists and a Needle Weave, and bloomed at 10.175 seconds without jets. Falling Figs registered a rebound at 4.3 seconds after my steering input and timed out at 12 seconds.",
+  "changes": [],
+  "suggestions": [
+    "Distinguish the moving orange pointer from the cyan target with a small directional chevron connecting them.",
+    "Show a brief corrective steering arrow when a projected miss is still recoverable. I could see the flower bearing but could not tell which steering input would help."
+  ],
+  "limits": "Four flights across three courses, with keyboard pauses for steering decisions, cannot establish real-time recovery difficulty. I did not repeat either miss with alternative steering or verify the recovery cue across its possible trigger conditions."
+}

@@ -1,0 +1,3 @@
+[submodule "vendor/quail-mlx"]
+	path = vendor/quail-mlx
+	url = https://github.com/xdanny/quail-mlx.git

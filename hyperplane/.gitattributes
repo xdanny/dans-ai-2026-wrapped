@@ -1,0 +1,7 @@
+# The recorded builds and receipts depend on byte-for-byte checksums.
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.woff2 binary
+*.mp4 binary
+*.gz binary

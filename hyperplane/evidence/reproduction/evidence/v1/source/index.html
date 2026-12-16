@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Gravity Orchard</title>
+<link rel="stylesheet" href="./style.css">
+<script type="importmap">{"imports":{"three":"./lib/three.module.js"}}</script>
+<script type="module" src="./game.mjs"></script>
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<canvas id="world" hidden aria-label="Flight path"></canvas>
+<main id="title">
+  <div id="hero">
+    <div class="orbit"></div><div class="orbit outer"></div>
+    <img src="./assets/pilot.png" alt="Pippa Thrum" draggable="false">
+    <i>✦</i><i>✦</i><i>✦</i>
+  </div>
+  <div id="logo">
+    <h1><small>The</small>Gravity<br><span>Orchard</span></h1>
+    <button class="primary" id="start"><b id="startText">Play</b> <span>→</span></button>
+    <div class="keyboard">or press <kbd>Enter</kbd></div>
+  </div>
+</main>
+<nav>
+<button id="courses" aria-label="Courses"><svg viewBox="0 0 24 24"><circle cx="5" cy="17" r="3"/><circle cx="19" cy="6" r="3"/><path d="M8 17h8a2.8 2.8 0 0 0 0-5.6H8A2.7 2.7 0 0 1 8 6h8"/></svg><span>Courses</span></button>
+<button id="menu" aria-label="Menu"><svg viewBox="0 0 24 24"><path id="icon" d="M4 8h16M4 16h16"/></svg></button>
+</nav>
+<section id="hud" hidden>
+<header><small id="progress"></small><strong id="courseName"></strong>
+<button id="switch" hidden></button></header>
+<div id="gauge"><img src="./assets/pilot.png" alt=""><div><b id="speed"></b> km/s<div id="tank"><div id="fuel"></div></div><small id="percent"></small></div></div>
+<div id="marker"><span>➤</span> <b></b></div>
+<div id="feedback" role="status"></div>
+<footer id="controls">
+<div id="aim">
+<div id="dial"><i></i><b></b></div>
+<strong id="angle"></strong> &nbsp; <span id="hint"></span>
+</div>
+<div id="buttons">
+<button id="left" aria-label="Left">←</button>
+<button id="power" class="primary"></button>
+<div id="coast" hidden>Coasting</div>
+<button id="right" aria-label="Right">→</button>
+</div>
+<small id="guide"></small>
+</footer>
+<div id="result" hidden><h2 id="blossom"></h2><p id="rewards"></p><button class="primary" id="next"></button></div>
+</section>
+<dialog id="panel" aria-labelledby="heading">
+<button id="close" aria-label="Close">×</button>
+<h2 id="heading"></h2>
+<div id="picker" hidden></div>
+<div id="options">
+<p id="record"></p>
+<button id="resume" class="primary">Resume</button>
+<button id="retry">Retry hop · R</button>
+<button id="home">Title screen</button>
+<button id="audio"></button><button id="motion"></button>
+<details><summary>How to fly</summary>
+<p>Carry Pippa’s pollen to the glowing flower. Tap ← or → to aim one degree at a time. ↑ raises the angle and ↓ lowers it. Follow the mint mark until you see a check.</p>
+<p>Hold Space or press the flight area and drag sideways to aim. Release at full power. The preview assumes you coast. Hold an arrow or swipe to steer for up to 1.5 seconds. P pauses and R retries.</p>
+<p>Skim behind a moon to gain speed. Pass ahead or dip into mist to brake. In Split Blooms, deliver to both flowers in either order.</p>
+<p>Earn medals for saving all fuel, collecting pollen or chaining two assists without jets for a Needle Weave. Each bloom earns 100 points, plus 25 per assist and 50 per medal. Best scores count once per flower.</p>
+</details></div>
+</dialog>
+</body></html>

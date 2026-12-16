@@ -1,0 +1,538 @@
+{
+  "datasets": [
+    {
+      "files": {
+        "taxi_trips.parquet": {
+          "rows": 4096,
+          "sha256": "cf6a7c54ecf5770e88e5fa1bbd9116f06f70b6b185ced2d47ce321b501500144"
+        },
+        "taxi_zones.csv": {
+          "rows": 265,
+          "sha256": "f48ff226d318db1cc1dc6908a05232d7645e291aeea4ff84cf279efcdcd77d04"
+        }
+      },
+      "id": "green-2025-01",
+      "month": 1,
+      "service": "green",
+      "source": "https://d37ci6vzurychx.cloudfront.net/trip-data/green_tripdata_2025-01.parquet",
+      "sourceFlags": {
+        "negativeDistance": 0,
+        "negativeFare": 13,
+        "nonpositiveDuration": 5
+      },
+      "sourceSha256": "84f3a121667157efcbf012c3566a6065df6f8e0312c678cb2f29cd72cc9c0f10"
+    },
+    {
+      "files": {
+        "taxi_trips.parquet": {
+          "rows": 4096,
+          "sha256": "9cf4d313e0c593e558b82db2390bb06bbd19829fdf33bab07827828551399070"
+        },
+        "taxi_zones.csv": {
+          "rows": 265,
+          "sha256": "f48ff226d318db1cc1dc6908a05232d7645e291aeea4ff84cf279efcdcd77d04"
+        }
+      },
+      "id": "yellow-2025-01",
+      "month": 1,
+      "service": "yellow",
+      "source": "https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2025-01.parquet",
+      "sourceFlags": {
+        "negativeDistance": 0,
+        "negativeFare": 74,
+        "nonpositiveDuration": 3
+      },
+      "sourceSha256": "9af277e4c0d3f9deb30644da822981e1e7df6af58313170fd3aa8a474485488a"
+    },
+    {
+      "files": {
+        "taxi_trips.parquet": {
+          "rows": 4096,
+          "sha256": "2ccfbf9e88a75e9f3564f8bdffc8f61e6daabda4f29fbc9dfaa492189b7507c3"
+        },
+        "taxi_zones.csv": {
+          "rows": 265,
+          "sha256": "f48ff226d318db1cc1dc6908a05232d7645e291aeea4ff84cf279efcdcd77d04"
+        }
+      },
+      "id": "green-2025-02",
+      "month": 2,
+      "service": "green",
+      "source": "https://d37ci6vzurychx.cloudfront.net/trip-data/green_tripdata_2025-02.parquet",
+      "sourceFlags": {
+        "negativeDistance": 0,
+        "negativeFare": 13,
+        "nonpositiveDuration": 6
+      },
+      "sourceSha256": "b3ffe16a96ba0c68c8a8f8b10f049294ae6eb8d21f2e13b3fdbd452fa2e3498e"
+    },
+    {
+      "files": {
+        "taxi_trips.parquet": {
+          "rows": 4096,
+          "sha256": "9874cfc3f29772f7d1213162340500bcbd7223fdbeacc5e1f54077d1fdcf417b"
+        },
+        "taxi_zones.csv": {
+          "rows": 265,
+          "sha256": "f48ff226d318db1cc1dc6908a05232d7645e291aeea4ff84cf279efcdcd77d04"
+        }
+      },
+      "id": "yellow-2025-02",
+      "month": 2,
+      "service": "yellow",
+      "source": "https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2025-02.parquet",
+      "sourceFlags": {
+        "negativeDistance": 0,
+        "negativeFare": 67,
+        "nonpositiveDuration": 10
+      },
+      "sourceSha256": "037cba555a73663f3a51a2c27816e40e3feb364769942bdf122b9da31e377bd3"
+    },
+    {
+      "files": {
+        "taxi_trips.parquet": {
+          "rows": 4096,
+          "sha256": "315b3a72c3badbabfd4b6962939e4b1d9dfa88e5af35045205ccd5655ffb21e2"
+        },
+        "taxi_zones.csv": {
+          "rows": 265,
+          "sha256": "f48ff226d318db1cc1dc6908a05232d7645e291aeea4ff84cf279efcdcd77d04"
+        }
+      },
+      "id": "green-2025-03",
+      "month": 3,
+      "service": "green",
+      "source": "https://d37ci6vzurychx.cloudfront.net/trip-data/green_tripdata_2025-03.parquet",
+      "sourceFlags": {
+        "negativeDistance": 0,
+        "negativeFare": 16,
+        "nonpositiveDuration": 4
+      },
+      "sourceSha256": "d58e8d08e5e8a34c12f0d3f5ea049ae25c7c8215218a6af7bf6b8124ecde1c79"
+    },
+    {
+      "files": {
+        "taxi_trips.parquet": {
+          "rows": 4096,
+          "sha256": "0a0c6b4062ffef3bd7b2ed6d5d4114dc421964ee69598e7f1a9954b492713574"
+        },
+        "taxi_zones.csv": {
+          "rows": 265,
+          "sha256": "f48ff226d318db1cc1dc6908a05232d7645e291aeea4ff84cf279efcdcd77d04"
+        }
+      },
+      "id": "yellow-2025-03",
+      "month": 3,
+      "service": "yellow",
+      "source": "https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2025-03.parquet",
+      "sourceFlags": {
+        "negativeDistance": 0,
+        "negativeFare": 84,
+        "nonpositiveDuration": 28
+      },
+      "sourceSha256": "20c4b77cce457b7cfdae77c5069ca7dc91c167f876a41467f4502ab69487a186"
+    },
+    {
+      "files": {
+        "taxi_trips.parquet": {
+          "rows": 4096,
+          "sha256": "62e8a03087d6a148599268318b5b070a847419226415e4a317331acb3597dd50"
+        },
+        "taxi_zones.csv": {
+          "rows": 265,
+          "sha256": "f48ff226d318db1cc1dc6908a05232d7645e291aeea4ff84cf279efcdcd77d04"
+        }
+      },
+      "id": "green-2025-04",
+      "month": 4,
+      "service": "green",
+      "source": "https://d37ci6vzurychx.cloudfront.net/trip-data/green_tripdata_2025-04.parquet",
+      "sourceFlags": {
+        "negativeDistance": 0,
+        "negativeFare": 11,
+        "nonpositiveDuration": 1
+      },
+      "sourceSha256": "6cf7ca2a4dd8907437e2e4b4728f62b353712ff09b322223a61e01aecee02411"
+    },
+    {
+      "files": {
+        "taxi_trips.parquet": {
+          "rows": 4096,
+          "sha256": "98c55c14d7da65753fa4a23216647d35b111b427ebe332b2c24cc320629d808e"
+        },
+        "taxi_zones.csv": {
+          "rows": 265,
+          "sha256": "f48ff226d318db1cc1dc6908a05232d7645e291aeea4ff84cf279efcdcd77d04"
+        }
+      },
+      "id": "yellow-2025-04",
+      "month": 4,
+      "service": "yellow",
+      "source": "https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2025-04.parquet",
+      "sourceFlags": {
+        "negativeDistance": 0,
+        "negativeFare": 71,
+        "nonpositiveDuration": 32
+      },
+      "sourceSha256": "6f98938de9380a3f85600533816f0dc0e6d9b5b210e485d623952bac599bbe28"
+    },
+    {
+      "files": {
+        "taxi_trips.parquet": {
+          "rows": 4096,
+          "sha256": "bb97f618235f9b0e8440d6a35a1160b7fb9074d8d682f12922a5d64e7a7d67b6"
+        },
+        "taxi_zones.csv": {
+          "rows": 265,
+          "sha256": "f48ff226d318db1cc1dc6908a05232d7645e291aeea4ff84cf279efcdcd77d04"
+        }
+      },
+      "id": "green-2025-05",
+      "month": 5,
+      "service": "green",
+      "source": "https://d37ci6vzurychx.cloudfront.net/trip-data/green_tripdata_2025-05.parquet",
+      "sourceFlags": {
+        "negativeDistance": 0,
+        "negativeFare": 13,
+        "nonpositiveDuration": 3
+      },
+      "sourceSha256": "dcbf4afce26d1adc544a89ee1bdac88089b1bbaa300685144d31eee646da58bb"
+    },
+    {
+      "files": {
+        "taxi_trips.parquet": {
+          "rows": 4096,
+          "sha256": "18b42c5bca162dd61598b8fdd4f25777068a0a7ee433f93e831416df3fcaaa97"
+        },
+        "taxi_zones.csv": {
+          "rows": 265,
+          "sha256": "f48ff226d318db1cc1dc6908a05232d7645e291aeea4ff84cf279efcdcd77d04"
+        }
+      },
+      "id": "yellow-2025-05",
+      "month": 5,
+      "service": "yellow",
+      "source": "https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2025-05.parquet",
+      "sourceFlags": {
+        "negativeDistance": 0,
+        "negativeFare": 90,
+        "nonpositiveDuration": 84
+      },
+      "sourceSha256": "7ef46bcd0fceee7f8c0bb38a532be05bceefabb512d4bb0b32a7727dd862b15c"
+    },
+    {
+      "files": {
+        "taxi_trips.parquet": {
+          "rows": 4096,
+          "sha256": "f717bb8b4b33af6154143e0f5dce8040827bb946f5bc9315cb1943a33775193e"
+        },
+        "taxi_zones.csv": {
+          "rows": 265,
+          "sha256": "f48ff226d318db1cc1dc6908a05232d7645e291aeea4ff84cf279efcdcd77d04"
+        }
+      },
+      "id": "green-2025-06",
+      "month": 6,
+      "service": "green",
+      "source": "https://d37ci6vzurychx.cloudfront.net/trip-data/green_tripdata_2025-06.parquet",
+      "sourceFlags": {
+        "negativeDistance": 0,
+        "negativeFare": 15,
+        "nonpositiveDuration": 6
+      },
+      "sourceSha256": "451bc9f29382cca5dc33db05ff399cb137735d19c7449bbaa8b3348b0824f8e3"
+    },
+    {
+      "files": {
+        "taxi_trips.parquet": {
+          "rows": 4096,
+          "sha256": "4d0f531ad03cc0496f2a5f22c2ce2cab5c81e7ecfb5e863d7799478d878a5a72"
+        },
+        "taxi_zones.csv": {
+          "rows": 265,
+          "sha256": "f48ff226d318db1cc1dc6908a05232d7645e291aeea4ff84cf279efcdcd77d04"
+        }
+      },
+      "id": "yellow-2025-06",
+      "month": 6,
+      "service": "yellow",
+      "source": "https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2025-06.parquet",
+      "sourceFlags": {
+        "negativeDistance": 0,
+        "negativeFare": 117,
+        "nonpositiveDuration": 94
+      },
+      "sourceSha256": "1bea7f5b09c744414451fa7fef09fbc5a393ffb1621c859be6ba0df23a14e1b6"
+    },
+    {
+      "files": {
+        "taxi_trips.parquet": {
+          "rows": 4096,
+          "sha256": "d321259248175e1572146df8ecd6db9256683394d7fa6ad291b1cf1ae3b326f4"
+        },
+        "taxi_zones.csv": {
+          "rows": 265,
+          "sha256": "f48ff226d318db1cc1dc6908a05232d7645e291aeea4ff84cf279efcdcd77d04"
+        }
+      },
+      "id": "green-2025-07",
+      "month": 7,
+      "service": "green",
+      "source": "https://d37ci6vzurychx.cloudfront.net/trip-data/green_tripdata_2025-07.parquet",
+      "sourceFlags": {
+        "negativeDistance": 0,
+        "negativeFare": 9,
+        "nonpositiveDuration": 3
+      },
+      "sourceSha256": "bbd6f9e5955570521df5c6dd40c1a75b37cccd730fcaff4fb50bcd32d2d35f69"
+    },
+    {
+      "files": {
+        "taxi_trips.parquet": {
+          "rows": 4096,
+          "sha256": "c6a10817e81a324b7698d81964a1f8023d37c1cdf5dc18ffa46f75aff3b9c533"
+        },
+        "taxi_zones.csv": {
+          "rows": 265,
+          "sha256": "f48ff226d318db1cc1dc6908a05232d7645e291aeea4ff84cf279efcdcd77d04"
+        }
+      },
+      "id": "yellow-2025-07",
+      "month": 7,
+      "service": "yellow",
+      "source": "https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2025-07.parquet",
+      "sourceFlags": {
+        "negativeDistance": 0,
+        "negativeFare": 124,
+        "nonpositiveDuration": 68
+      },
+      "sourceSha256": "1efa6a0458dc60341f7f81dcbb5015af731f42d1a109f4e0d594dd46970fd4ef"
+    },
+    {
+      "files": {
+        "taxi_trips.parquet": {
+          "rows": 4096,
+          "sha256": "7826e8ddde53554480bb6bb02406a68283e876d8746de5ee3b772addc4fe3be5"
+        },
+        "taxi_zones.csv": {
+          "rows": 265,
+          "sha256": "f48ff226d318db1cc1dc6908a05232d7645e291aeea4ff84cf279efcdcd77d04"
+        }
+      },
+      "id": "green-2025-08",
+      "month": 8,
+      "service": "green",
+      "source": "https://d37ci6vzurychx.cloudfront.net/trip-data/green_tripdata_2025-08.parquet",
+      "sourceFlags": {
+        "negativeDistance": 0,
+        "negativeFare": 12,
+        "nonpositiveDuration": 6
+      },
+      "sourceSha256": "ebaab192c199b850b0244e10c90622e472c1d4f2851168f950c9f75fe8db18d1"
+    },
+    {
+      "files": {
+        "taxi_trips.parquet": {
+          "rows": 4096,
+          "sha256": "5a558b1900f7dd5499c5ce8733dc7b1859554cc0c400579a753b8e1e4e5f4399"
+        },
+        "taxi_zones.csv": {
+          "rows": 265,
+          "sha256": "f48ff226d318db1cc1dc6908a05232d7645e291aeea4ff84cf279efcdcd77d04"
+        }
+      },
+      "id": "yellow-2025-08",
+      "month": 8,
+      "service": "yellow",
+      "source": "https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2025-08.parquet",
+      "sourceFlags": {
+        "negativeDistance": 0,
+        "negativeFare": 119,
+        "nonpositiveDuration": 79
+      },
+      "sourceSha256": "b982ace703e3564d92e94edae5ec93515f4f1fb07a5b95e7404c32464c1a6a89"
+    },
+    {
+      "files": {
+        "taxi_trips.parquet": {
+          "rows": 4096,
+          "sha256": "ef60184536687389434f497a10a77fd9880f082e59d852e93b060491c88c2b51"
+        },
+        "taxi_zones.csv": {
+          "rows": 265,
+          "sha256": "f48ff226d318db1cc1dc6908a05232d7645e291aeea4ff84cf279efcdcd77d04"
+        }
+      },
+      "id": "green-2025-09",
+      "month": 9,
+      "service": "green",
+      "source": "https://d37ci6vzurychx.cloudfront.net/trip-data/green_tripdata_2025-09.parquet",
+      "sourceFlags": {
+        "negativeDistance": 0,
+        "negativeFare": 9,
+        "nonpositiveDuration": 3
+      },
+      "sourceSha256": "932ea2cb6a56f83c4389148ce73427b07a63106375b607a361cd107cf7a32042"
+    },
+    {
+      "files": {
+        "taxi_trips.parquet": {
+          "rows": 4096,
+          "sha256": "76055b2a1da7b71807b4484dfdcfa2ab8dd0a30943091aa4d18f52a250a1f02e"
+        },
+        "taxi_zones.csv": {
+          "rows": 265,
+          "sha256": "f48ff226d318db1cc1dc6908a05232d7645e291aeea4ff84cf279efcdcd77d04"
+        }
+      },
+      "id": "yellow-2025-09",
+      "month": 9,
+      "service": "yellow",
+      "source": "https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2025-09.parquet",
+      "sourceFlags": {
+        "negativeDistance": 0,
+        "negativeFare": 84,
+        "nonpositiveDuration": 76
+      },
+      "sourceSha256": "cd39b9901f01d1fd752d45cbaec91ee5f68c4dddf9e261e938c1dbab404644c7"
+    },
+    {
+      "files": {
+        "taxi_trips.parquet": {
+          "rows": 4096,
+          "sha256": "3175ad59e1ad8e1d61f81d9bea36fbdb50a10c3755613d5bcdac7d69b420cbea"
+        },
+        "taxi_zones.csv": {
+          "rows": 265,
+          "sha256": "f48ff226d318db1cc1dc6908a05232d7645e291aeea4ff84cf279efcdcd77d04"
+        }
+      },
+      "id": "green-2025-10",
+      "month": 10,
+      "service": "green",
+      "source": "https://d37ci6vzurychx.cloudfront.net/trip-data/green_tripdata_2025-10.parquet",
+      "sourceFlags": {
+        "negativeDistance": 0,
+        "negativeFare": 18,
+        "nonpositiveDuration": 1
+      },
+      "sourceSha256": "b124d57fb63fe610d085ce9ebef1528c082932313d86133a33d9c7a000883fe6"
+    },
+    {
+      "files": {
+        "taxi_trips.parquet": {
+          "rows": 4096,
+          "sha256": "b21d67d93a3dbb5a6f6e6773a99df783cc7509ddc268fc5379a08fa8a82d4c04"
+        },
+        "taxi_zones.csv": {
+          "rows": 265,
+          "sha256": "f48ff226d318db1cc1dc6908a05232d7645e291aeea4ff84cf279efcdcd77d04"
+        }
+      },
+      "id": "yellow-2025-10",
+      "month": 10,
+      "service": "yellow",
+      "source": "https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2025-10.parquet",
+      "sourceFlags": {
+        "negativeDistance": 0,
+        "negativeFare": 88,
+        "nonpositiveDuration": 97
+      },
+      "sourceSha256": "e1f63caf331bc6230d9c6f757cb88e55fdc2bddde185fb414d2c947abdc773c3"
+    },
+    {
+      "files": {
+        "taxi_trips.parquet": {
+          "rows": 4096,
+          "sha256": "7c8b424ba42849252b9ce1a87e8fbc20dfe83018ebe8d64ef2067c0aaf88716e"
+        },
+        "taxi_zones.csv": {
+          "rows": 265,
+          "sha256": "f48ff226d318db1cc1dc6908a05232d7645e291aeea4ff84cf279efcdcd77d04"
+        }
+      },
+      "id": "green-2025-11",
+      "month": 11,
+      "service": "green",
+      "source": "https://d37ci6vzurychx.cloudfront.net/trip-data/green_tripdata_2025-11.parquet",
+      "sourceFlags": {
+        "negativeDistance": 0,
+        "negativeFare": 13,
+        "nonpositiveDuration": 3
+      },
+      "sourceSha256": "efcd45635c7982aa7ac832e5922c2e5495ebb5ce44e35491fea58d63fa7eba05"
+    },
+    {
+      "files": {
+        "taxi_trips.parquet": {
+          "rows": 4096,
+          "sha256": "b6891d676d9df4914db9bc1a1543f2b88714fb598683a8fdb31300d0a604e55d"
+        },
+        "taxi_zones.csv": {
+          "rows": 265,
+          "sha256": "f48ff226d318db1cc1dc6908a05232d7645e291aeea4ff84cf279efcdcd77d04"
+        }
+      },
+      "id": "yellow-2025-11",
+      "month": 11,
+      "service": "yellow",
+      "source": "https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2025-11.parquet",
+      "sourceFlags": {
+        "negativeDistance": 0,
+        "negativeFare": 47,
+        "nonpositiveDuration": 75
+      },
+      "sourceSha256": "2cf2f3127f96d4d5dea30f8afe05119cf8e4ba57bd9e60b789d3f296fc8459ab"
+    },
+    {
+      "files": {
+        "taxi_trips.parquet": {
+          "rows": 4096,
+          "sha256": "9607d7671950c258045e09da9b789d415a7af597f0bd269afb721b97beaa2131"
+        },
+        "taxi_zones.csv": {
+          "rows": 265,
+          "sha256": "f48ff226d318db1cc1dc6908a05232d7645e291aeea4ff84cf279efcdcd77d04"
+        }
+      },
+      "id": "green-2025-12",
+      "month": 12,
+      "service": "green",
+      "source": "https://d37ci6vzurychx.cloudfront.net/trip-data/green_tripdata_2025-12.parquet",
+      "sourceFlags": {
+        "negativeDistance": 0,
+        "negativeFare": 14,
+        "nonpositiveDuration": 2
+      },
+      "sourceSha256": "d1e9def5085c3be62dc8f827c9bbb6d32455b8ba69921d3e823d95435ab155fc"
+    },
+    {
+      "files": {
+        "taxi_trips.parquet": {
+          "rows": 4096,
+          "sha256": "9e5b9bd0473d20d3e96e412a2d702b3e8fd747320cc4d121bd9664d396857a12"
+        },
+        "taxi_zones.csv": {
+          "rows": 265,
+          "sha256": "f48ff226d318db1cc1dc6908a05232d7645e291aeea4ff84cf279efcdcd77d04"
+        }
+      },
+      "id": "yellow-2025-12",
+      "month": 12,
+      "service": "yellow",
+      "source": "https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2025-12.parquet",
+      "sourceFlags": {
+        "negativeDistance": 0,
+        "negativeFare": 73,
+        "nonpositiveDuration": 89
+      },
+      "sourceSha256": "eaba7ff61ebb6453fc6f673fda43d621380307f869b768b124992e8486c785e1"
+    }
+  ],
+  "duckdb": "1.5.5",
+  "n": 4096,
+  "schemaVersion": 1,
+  "seed": 26001215,
+  "zones": "https://d37ci6vzurychx.cloudfront.net/misc/taxi_zone_lookup.csv",
+  "zonesSha256": "1a99e105092230f8620f301edcca7f80d3080642ff404d28ed957d3fa222c8ed"
+}
