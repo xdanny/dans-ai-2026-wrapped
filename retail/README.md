@@ -8,7 +8,13 @@ The [single-file study](runtime/long_plan.json) and the [incremental study](incr
 
 Ten fresh headless GPT-6.2 Sol agents at `high` built a Taxi data product concurrently. [The extraction script](runtime/extract.py) sent their [146 completed commands, exit codes and output excerpts](runtime/teachers.json) to a separate Sol session at `high`. It returned [five steps with source citations](runtime/derived.json). The retail assignment already existed. The prompt omitted it, and Sol used no tools during extraction. [Quail on Splash](runtime/review.py) sent only command tags and exit codes to Qwen4 at `xhigh`. Its [review notes](runtime/reviews.json) stayed outside extraction and scoring.
 
-The [new assignment](brief/assignment.md) asks for a retail ledger, exceptions, a daily cashbook and product rankings. The inputs come from [UCI Online Retail](https://doi.org/10.24432/C5BW33), Daqing Chen, 2015, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The [manifest](data/manifest.json) records the aliases, omitted columns, rounding and file hashes.
+All ten agents read the same two files, [dbt-data-product](../pipeline/.codex/skills/dbt-data-product/SKILL.md) and [duckdb-analysis](../pipeline/.codex/skills/duckdb-analysis/SKILL.md). The extraction prompt included the opening lines of the dbt skill ten times. The [command excerpts](runtime/teachers.json) for Sol 07 and Sol 09, both at line 5, also contained all five numbered DuckDB instructions. For instance, the original skill required running the supplied SQL. The teachers used DuckDB’s `extract_statements` parser, which the new skill names explicitly.
+
+The excerpts also contained text from the Taxi rubric and contract. The projection skipped file edits, including the dbt models and export scripts. The extracted skill recommends `CASE WHEN` and `COPY … FORMAT PARQUET`. Neither expression appears in the 146 commands. Sol supplied those details when it wrote the skill.
+
+The [source check](runtime/lineage.py) reconstructs the teacher workspace receipt and the extraction input. It verifies the quoted fragments and the rendered skill. A citation identifies an example in a command. It cannot establish where every instruction came from. Neither retail study assigns the two original skills as a comparison condition. The general control is a separate checklist.
+
+The [single-file assignment](brief/assignment.md) asks for a retail ledger, exceptions, a daily cashbook and product rankings. The inputs come from [UCI Online Retail](https://doi.org/10.24432/C5BW33), Daqing Chen, 2015, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The [manifest](data/manifest.json) records the aliases, omitted columns, rounding and file hashes.
 
 I excluded the prompt-only runs and a pilot that used low reasoning effort for Qwen4. The [registered comparison](runtime/long_plan.json) reuses the two files selected by the original random order, covering 39,980 lines in March and August 2011. Each gets two fresh attempts per condition, reversing the order on the repeat. All 16 attempts count, including timeouts.
 
@@ -28,6 +34,7 @@ Run from the root of this revision. The offline checks use Python 3.12 and the l
 ```sh
 (cd pipeline && uv sync --frozen --all-groups)
 pipeline/.venv/bin/python -B -m retail.runtime.extract check
+pipeline/.venv/bin/python -B -m retail.runtime.lineage .local/teacher-sources
 pipeline/.venv/bin/python -B -m retail.runtime.long_trial
 pipeline/.venv/bin/python -B -m retail.runtime.browser_sql .local/retail-sql
 pipeline/.venv/bin/python -B -m retail.runtime.august --check
