@@ -276,7 +276,11 @@ function renderChecks(){
     section.append(el("h3","Independent audit"));
     if(a.auditProblems.length){
         const issues=el("details");
-        issues.id="diagnostic-list";issues.append(el("summary","Open "+a.auditProblems.length+" audit findings"),el("pre",a.auditProblems.join("\n\n")));
+        const diagnostics=el("pre",a.auditProblems.join("\n\n"));
+        diagnostics.tabIndex=0;
+        diagnostics.setAttribute("role","region");
+        diagnostics.setAttribute("aria-label","Audit findings");
+        issues.id="diagnostic-list";issues.append(el("summary","Open "+a.auditProblems.length+" audit findings"),diagnostics);
         section.append(issues);
     }
     if(v?.raw!=null&&v?.accepted!=null){

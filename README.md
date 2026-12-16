@@ -26,6 +26,8 @@ The team once watched an agent build a dbt pipeline for about ten minutes. [Run 
 
 The skill experiment starts separately. Ten GPT-6.2 Sol agents built complete projects in parallel on a synthetic fixture. A separate Sol call turned their commands and checks into a guide. We gave local Qwen4 a clean start for every project and changed the data to [NYC Green and Yellow taxi trips](https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page). Qwen’s weights stayed fixed.
 
+**Qwen4 passed 34 of 48 first attempts with standard skills, 41 with a general checklist and 42 with the trace guide.** The guide led the checklist by three on the first repetition and fell two behind on the second. Its most visible effect was on how the model worked. All 48 guided submissions included a successful command mentioning the suggested SQL parser and the question file. Only one standard submission did. The [full results](pipeline/study/FINDINGS.md) include all failures, uncertainty by month and 19 accepted projects that failed the clean rebuild.
+
 * [Predict which trips count](pipeline/lesson/index.html#predict). A valid 56-second trip can take zero clock minutes.
 * [Compare 48 matched sets](pipeline/studio/index.html#results). Two fresh repetitions of 24 files under three conditions give 144 builds. The general checklist controls for most of the extra reading.
 * [Inspect a command](pipeline/studio/traces.html). Follow the procedure back to its teacher evidence, compare student projects and attach annotations. Notes stay in your browser unless you export them.

@@ -65,7 +65,7 @@ function showPair(group,summary,runs){
     const baseline=group==="standard"?"standard skills alone":"the general checklist";
     $("#paired").textContent="Compared with "+baseline+", the change was "+sign(p.deltaPp)+" percentage points across "+p.pairs+" matched pairs. Both projects passed in "+p.bothAccepted+" pairs. Both failed in "+p.bothRejected+".";
     const crosses=u.ci95Pp[0]<=0&&u.ci95Pp[1]>=0;
-    $("#interval").textContent="The 95% interval across months runs from "+sign(u.ci95Pp[0])+" to "+sign(u.ci95Pp[1])+" percentage points. "+(crosses?"It includes zero, so the data leave room for no change.":"The interval excludes zero under this resampling method. Other tasks could behave differently.");
+    $("#interval").textContent="The 95% interval across months runs from "+sign(u.ci95Pp[0])+" to "+sign(u.ci95Pp[1])+" percentage points. The month sign-flip test gives p = "+u.signFlipP.toFixed(3)+". "+(crosses?"The interval includes zero, so the data leave room for no change.":"The two checks make different assumptions. With only twelve months, the size of the benefit remains uncertain.");
     const slot=firstDifferent(runs,group);
     $("#investigate").href=traceLink({dataset:slot.dataset,rep:slot.rep,against:group,condition:"trace"});
     const monthly=p.months.map((m,i)=>{
@@ -108,10 +108,18 @@ async function results(){
     }
     const [summary,receipts,execution]=await Promise.all([json(bundle+"summary.json"),json(bundle+"runs.json"),json(root+"execution.json")]);
     if(!execution.complete||execution.scheduleSha256!==summary.scheduleSha256||!summary.complete||summary.scheduleSha256!==receipts.scheduleSha256||receipts.runs.length!==summary.coverage.planned||summary.coverage.completeBlocks!==48)throw Error("Incomplete comparison");
-    const c=summary.conditions,p=summary.comparisons["trace-standard"].first;
-    const dif=c.trace.first.accepted-c.standard.first.accepted;
-    const title=dif===0?"Qwen passed the same number of first submissions with the learned guide and with standard skills alone.":"With the learned guide, Qwen passed "+Math.abs(dif)+(dif>0?" more":" fewer")+" first "+(Math.abs(dif)===1?"submission":"submissions")+" out of "+p.pairs+" than it did with standard skills alone.";
-    $("#answer").textContent=title;
+    const c=summary.conditions,control=summary.comparisons["trace-general"].first;
+    const gap=key=>{
+        const n=c.trace.first.accepted-c[key].first.accepted;
+        if(!n)return "tied with";
+        return Math.abs(n)+(Math.abs(n)===1?" pass":" passes")+(n>0?" ahead of":" behind");
+    };
+    $("#answer").textContent="Sol’s guide finished "+gap("standard")+" standard skills and "+gap("general")+" the general checklist.";
+    const lead=[1,2].map(n=>control.byRep[n].gains-control.byRep[n].losses);
+    if(lead[0]*lead[1]<0){
+        $("#reading").textContent=(lead[0]>0?"The guide":"The checklist")+" led by "+Math.abs(lead[0])+" on the first run. "+(lead[1]>0?"The guide":"The checklist")+" led by "+Math.abs(lead[1])+" on the second. We can’t tell yet whether learning from traces helps more than a checklist.";
+        $("#reading").hidden=false;
+    }
     $("#rate-bars").replaceChildren(...conditions.map(g=>rateRow(g,c[g].first)));
     const switches=$$("#comparison button");
     for(const b of switches)b.onclick=()=>{pressed(switches,b);showPair(b.dataset.condition,summary,receipts.runs)};

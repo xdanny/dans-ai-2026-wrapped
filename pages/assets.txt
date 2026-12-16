@@ -46,6 +46,12 @@ pipeline/timing/engine/worker.js
 pipeline/timing/engine/notices.txt
 pipeline/timing/engine/v1.4.3/wasm_eh/parquet.duckdb_extension.wasm
 pipeline/study/PROTOCOL.md
+pipeline/study/FINDINGS.md
+pipeline/study/findings.html
+pipeline/study/protocol.html
+pipeline/study/analysis.html
+pipeline/study/reading.css
+pipeline/ANALYSIS.md
 pipeline/study/execution.json
 pipeline/study/schedule.json
 pipeline/study/input-check.json

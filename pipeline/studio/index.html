@@ -42,14 +42,14 @@
 </section>
 <section class="spread" id="results">
 <div><p class="kicker">First submissions</p><h2>Did the skill help?</h2>
-<p class="copy">Every version got the same local Qwen4 weights, dbt and DuckDB skills, and up to five minutes. We changed only the extra guidance.</p>
-<p class="fine minor">At submission or timeout, the original checker ran dbt again and graded the product. A project could pass even at the time limit. We count repairs separately.</p>
+<p class="copy">We gave the same local Qwen4 model five minutes for each fresh build. It always had the dbt and DuckDB skills. Only the extra instructions changed.</p>
+<p class="copy" id="reading" hidden></p>
 </div>
 <div id="result-panel" aria-live="polite">
 <p id="progress" class="copy">Reading the registered comparison…</p>
 <div id="outcomes" hidden>
 <p id="answer" class="copy"></p>
-<figure id="rates"><div id="rate-bars"></div><figcaption>First submissions accepted out of 48 for each condition. Each comparison uses the same service, month and repetition.</figcaption></figure>
+<figure id="rates"><div id="rate-bars"></div><figcaption>The original checker graded each project at submission or timeout. All three groups used the same files and repetitions. Repairs count separately.</figcaption></figure>
 <div id="pairing">
 <span class="cap">Compare the learned skill with</span>
 <div class="choices" id="comparison"><button class="choice" type="button" aria-pressed="true" data-condition="standard">Standard skills</button><button class="choice" type="button" aria-pressed="false" data-condition="general">General checklist</button></div>
@@ -60,7 +60,7 @@
 <details id="months"><summary>Open the twelve monthly results</summary><div id="month-table"></div>
 <p class="fine">Each calendar month groups both services and both repetitions. We resampled these 12 groups 20,000 times for the interval. The sign test flips the direction of each month’s difference in every possible combination. Both calculations assume more independence between months than we can guarantee.</p></details>
 <details><summary>Repairs, timeouts and repeatability</summary><div id="diagnostics"></div></details>
-<p class="fine minor"><a href="pairs.html">Explore all 48 pairs</a> and see what changes if a teammate has to rebuild the project.</p>
+<p class="fine minor"><a href="pairs.html">Explore all 48 pairs</a> and see what changes if a teammate has to rebuild the project. <a href="../study/findings.html">Read the full findings</a>.</p>
 </div></div>
 </div></section>
 <section class="spread" id="timings" hidden>
@@ -96,15 +96,16 @@
 <div><p class="kicker">Study design</p><h2>What makes a run fresh?</h2></div>
 <div>
 <p class="copy">The teaching data were synthetic. The test data came from <a href="https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page">NYC’s Taxi and Limousine Commission</a>. We sampled Green and Yellow records for every month of 2025, keeping bad fares and invalid durations. The 24 inputs contain 98,304 distinct source rows.</p>
-<p class="copy">Each build starts a new headless Codex process with an empty conversation, its own client home and a clean project directory. Qwen4 gets no teacher code and no previous answer. The written skill is the only thing carried over from Sol.</p>
+<p class="copy">Each build starts a new headless Codex process with an empty conversation, its own client home and a clean project directory. We supplied no teacher code or previous answer. Only the written guide carried advice from Sol.</p>
 <p class="copy">Longer prompts can help by themselves. I included a general engineering checklist of about the same length. Each extra guide was available as a skill and printed in the prompt. That lets us test whether the written advice helps. It leaves open whether an agent would find the skill unaided.</p>
 <details><summary>What can still affect the result?</summary>
+<p class="copy">All runs shared a Mac. Some agents searched for DuckDB extensions or dbt settings outside their working folder. A new workspace separates the inputs and prior conversation. It cannot guarantee that an agent reads only those files.</p>
 <p class="copy">We rotate the three conditions and reverse their order on the second run. One Mac serves the same local model throughout. The server can reuse prompt prefixes. Generations vary, and the 12 months may be correlated. The guidance is specific to one engineering contract. The checklist controls for length only approximately. These data say little about new jobs, other models or training the weights.</p>
 <p class="copy">The 98,304 sampled trips include 778 invalid durations and 1,194 negative fares. All 24 files contain valid trips that cross zero minute boundaries. No trip has an unknown zone, a negative distance or more than one violation. A project could pass without handling those cases correctly.</p><p class="copy">Before evaluation we changed two minute-count tests in a disposable reference project to check that the assignment was possible. The original grader stayed fixed. Projects run on a shared computer, so we can only verify what was staged and what the tools recorded. Quail reviews the commands after scoring. Its suggestions never enter a repair prompt.</p>
 </details>
 <details><summary>Protocol, source data and reproduction</summary>
 <ul class="sources">
-<li><a href="../study/PROTOCOL.md">Study protocol</a> and <a href="../study/schedule.json">frozen run order and hashes</a></li>
+<li><a href="../study/protocol.html">Study protocol</a> and <a href="../study/schedule.json">frozen run order and hashes</a></li>
 <li><a href="../study/heldout/manifest.json">Public source files, sampling and checksums</a></li>
 <li><a href="../study/input-check.json">Feasibility checks for 24 inputs</a></li>
 <li><a href="../study/teaching/traces/index.json">Teacher evidence and reviews</a></li>

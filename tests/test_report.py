@@ -18,7 +18,7 @@ class PairedReport(unittest.TestCase):
                     "losses": losses,
                     "ties": 48 - gains - losses,
                     "deltaPp": (gains - losses) * 100 / 48,
-                    "uncertainty": {"ci95Pp": [-6.25, 12.5]},
+                    "uncertainty": {"ci95Pp": [-6.25, 12.5], "signFlipP": 0.875},
                 }
             }
 
@@ -54,6 +54,7 @@ class PairedReport(unittest.TestCase):
         self.assertIn("1 fewer pass", report)
         self.assertIn("1 gain, 2 losses and 45 ties", report)
         self.assertIn("−2.1 percentage points", report)
+        self.assertIn("sign-flip p = 0.875", report)
         self.assertIn("4 gains, 4 losses and 40 ties", report)
         self.assertIn("12 first attempts that hit the limit, 4 left", report)
         self.assertIn("71 repair attempts", report)

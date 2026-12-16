@@ -3,7 +3,7 @@
 .journey svg{height:auto;max-height:115px;width:100%;margin-bottom:14px;display:block}
 .journey h3{margin:0 0 6px;font-size:21px}
 .journey p{font-size:15px;line-height:1.48;color:#38564a;max-width:38ch}
-.essay .copy+.minor,.essay .minor,#pairing .action-list{margin-top:22px}
+.essay .copy+.minor,.essay .minor,#pairing .action-list,#uptake .action-list{margin-top:22px}
 #progress{background:#e2ece4;padding:24px;border-radius:8px}
 #result-panel #answer{font:400 clamp(23px,2.4vw,31px)/1.26 var(--serif);color:var(--ink);letter-spacing:-.03em}
 #rate-bars{margin:30px 0 18px}

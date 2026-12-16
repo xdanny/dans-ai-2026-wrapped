@@ -81,21 +81,35 @@
 <article id="outcome" data-chapter="Taxi / First submissions" data-demo="../pipeline/studio/#results" data-label="Compare paired results">
 <header><img alt="" src="../assets/mark.svg">01 &nbsp; / &nbsp; Skill distillation<span>First attempt · 300 seconds</span></header>
 <div class="body"><!--outcome-start-->
-<h2>What would count as a win?</h2>
-<div class="split"><div><p class="big">48 <em>pairs</em></p><p>Match the same trip file and repetition. Compare the trace guide with standard skills first, then with the general checklist.</p></div><div class="answer"><p>The registered study is running. The picture will include every first attempt and any product left at the time limit.</p></div></div>
+<h2>The guide had 8 more passes than standard.</h2>
+<div class="split"><div class="bar-list">
+<div><b>Standard</b><div class="meter"><i style="width:53.125%"></i>34 / 48</div></div>
+<div><b>General</b><div class="meter"><i style="width:64.062%"></i>41 / 48</div></div>
+<div><b>From traces</b><div class="meter learned"><i style="width:65.625%"></i>42 / 48</div></div>
+</div><div class="answer">
+<p><strong>Against standard skills</strong><br>13 gains, 5 losses, 30 ties</p>
+<p><strong>Against the checklist</strong><br>6 gains, 5 losses, 37 ties</p>
+</div></div>
+<p class="after">Guide vs. standard skills &nbsp; · &nbsp; +16.7 percentage points &nbsp; · &nbsp; 95% interval &nbsp; +4.2 to +29.2 &nbsp; · &nbsp; Month sign-flip p = 0.078</p>
 <!--outcome-end--></div>
 <footer>The original verifier reran dbt before grading. Repairs count separately.</footer>
-<aside>Compare both baselines and ask how often the guide lost, too. The monthly uncertainty interval groups both services and repetitions by calendar month. Neighboring months can still be correlated.</aside>
+<aside>With standard skills Qwen passed 34. With a general checklist it passed 41. The guide reached 42. On the first repetition the guide beat the checklist 22 to 19. On the second it lost 20 to 22. We can’t tell whether the traces add a benefit beyond the checklist. The interval groups both services and repetitions by calendar month. A second check that flips the sign of each month’s result gives p = 0.078 against standard.</aside>
 </article>
 
 <article id="uptake" data-chapter="Taxi / Inside a submission" data-demo="../pipeline/studio/#uptake" data-label="Trace a student example">
 <header><img alt="" src="../assets/mark.svg">01 &nbsp; / &nbsp; Skill distillation<span>Exploratory text searches</span></header>
 <div class="body"><!--uptake-start-->
-<h2>Did the advice reach the work?</h2><p class="lead">Look for three techniques in each first submission.</p>
-<div class="columns"><div><span>01</span><h3>Parse SQL</h3><p>Read the analyst’s original statements with DuckDB.</p></div><div><span>02</span><h3>Check IDs</h3><p>Compare trips in both directions, including duplicates.</p></div><div><span>03</span><h3>Hash inputs</h3><p>Compare file digests against the input receipt.</p></div></div>
+<h2>Did the advice reach the work?</h2>
+<table aria-label="First submissions matching each text search">
+<thead><tr><th scope="col">Technique</th><th scope="col">Standard</th><th scope="col">General</th><th scope="col">From traces</th></tr></thead><tbody>
+<tr><td>Parse the SQL file</td><td>1 / 48</td><td>0 / 48</td><td>48 / 48</td></tr>
+<tr><td>Check for missing or extra IDs</td><td>0 / 48</td><td>0 / 48</td><td>46 / 48</td></tr>
+<tr><td>Hash the input files</td><td>38 / 48</td><td>40 / 48</td><td>48 / 48</td></tr>
+</tbody></table>
+<p class="after">Open a match. Does the command do what its name suggests?</p>
 <!--uptake-end--></div>
 <footer>I chose these searches after seeing early runs. Text can match comments and miss equivalent code.</footer>
-<aside>Open a match. Does the command actually use the technique? A text match can reveal where to look. It cannot establish why the model wrote it or whether it implemented the idea correctly.</aside>
+<aside>All 48 guided projects showed the parser call. Six still failed the first check. Open the match and look at the commands. A text match can show where to look, but it can miss other ways of doing the same job. Of the 117 projects accepted by the original checker, 19 failed a clean rebuild. Ask what a teammate needs in order to start again.</aside>
 </article>
 
 <article id="there" class="sand" data-chapter="SFT / A follow-up question" data-demo="../training/story/#sql-exercise" data-label="Change the history">

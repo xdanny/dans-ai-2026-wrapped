@@ -61,6 +61,7 @@ dialog h2{font-size:37px}dialog>.fine{margin:16px 0;color:var(--neutral);font-si
 .replay .action{margin:15px 0}.replay>p.fine{margin:4px 0 5px}
 #checks .replay h3{margin-top:0}.replay .status{color:#1c5e50;font-weight:580;font-size:15px;margin-bottom:12px}
 #diagnostic-list pre{max-height:22rem}
+pre[tabindex]:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
 #filters{display:contents}#filters>div{flex:1;min-width:0}
 #match-link{margin:0 0 15px;color:var(--neutral)}
 #contents mark{background:#f3c683;color:var(--ink)}#toggle-filters{margin-top:-4px}

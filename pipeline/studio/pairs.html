@@ -50,6 +50,7 @@
 <div class="pair-notes">
 <h2>A stricter handover</h2>
 <div>
+<p class="copy"><strong>19 of the 117 first submissions that passed failed on a clean rebuild.</strong> In 16 projects dbt could no longer build the tables. In three others it put them in a different schema, so the analyst’s queries could no longer find them.</p>
 <p class="copy">The original check decides the study’s score. The independent audit also checks the delivered data, copies the project without the serving database or cached dbt output, and builds it again. It checks every exported value and every row of the three query answers.</p>
 <p class="copy">Try the first <button id="sample" class="text" type="button">August Yellow pair</button> with standard skills. Both projects passed the original check. One expected a zone table to exist before dbt ran. Open its checks to see exactly what failed.</p>
 <p class="fine">This comparison uses the same submissions under both rules. It cannot tell us why an agent chose a particular design. Repairs never enter this chart.</p>

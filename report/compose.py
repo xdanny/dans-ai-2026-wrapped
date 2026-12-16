@@ -56,6 +56,11 @@ def interval(comparison):
     return f"{sign(low)} to {sign(high)}"
 
 
+def probability(comparison):
+    p = comparison["uncertainty"]["signFlipP"]
+    return f"{p:.3f}"
+
+
 def plural(count, word):
     return (
         f"{count} {word}"
@@ -68,9 +73,8 @@ def net_title(comparison):
     diff = comparison["gains"] - comparison["losses"]
     if not diff:
         return "The guide and standard skills tied."
-    return f"The guide yielded {abs(diff)} {'more' if diff > 0 else 'fewer'} " + (
-        "pass." if abs(diff) == 1 else "passes."
-    )
+    noun = "pass" if abs(diff) == 1 else "passes"
+    return f"The guide had {abs(diff)} {'more' if diff > 0 else 'fewer'} {noun} than standard."
 
 
 def slide_results(summary):
@@ -107,7 +111,8 @@ def slide_results(summary):
             (
                 '<p class="after">Guide vs. standard skills &nbsp; · &nbsp; '
                 f"{sign(primary['deltaPp'])} percentage points &nbsp; · &nbsp; "
-                f"95% interval by month &nbsp; {interval(primary)} points</p>"
+                f"95% interval &nbsp; {interval(primary)} &nbsp; · &nbsp; "
+                f"Month sign-flip p = {probability(primary)}</p>"
             ),
         ]
     )
@@ -157,10 +162,18 @@ def report(summary):
         )
     timed = sum(row["first"]["timeouts"] for row in scores.values())
     counted = sum(row["first"]["timeoutAccepted"] for row in scores.values())
-    time_note = (
-        f"Of the {timed} first attempts that hit the limit, {counted} left a passing product."
-        if timed
-        else "All first attempts finished within the limit."
+    time_note = "All first attempts finished within the limit."
+    if timed == 1:
+        time_note = "One first attempt hit the limit and " + (
+            "left a passing product." if counted else "failed the check."
+        )
+    elif timed:
+        time_note = f"Of the {timed} first attempts that hit the limit, {counted} left a passing product."
+    includes_zero = secondary["uncertainty"]["ci95Pp"][0] <= 0 <= secondary["uncertainty"]["ci95Pp"][1]
+    reading = (
+        "We can’t tell whether learning from the traces helped more than a general checklist."
+        if includes_zero else
+        "This interval covers variation across the months in one year of one task."
     )
     return "\n".join(
         [
@@ -171,23 +184,25 @@ def report(summary):
             f"<figcaption>Each row covers the same 24 files, twice. {time_note}</figcaption>",
             "</figure>",
             (
-                "<p>I matched the file and repetition in each comparison. Against the standard skills, "
+                "<p>Against the standard skills, "
                 f"the guide recorded {plural(primary['gains'], 'gain')}, {plural(primary['losses'], 'loss')} "
                 f"and {plural(primary['ties'], 'tie')}. A gain means only the build with the guide passed. "
                 f"The difference was <strong>{sign(primary['deltaPp'])} percentage points</strong>. "
-                f"The 95% interval ran from {interval(primary)} points.</p>"
+                f"The 95% interval ran from {interval(primary)} points "
+                f"(month sign-flip p = {probability(primary)}).</p>"
             ),
             (
                 f"<p>Against the general checklist, the guide recorded {plural(secondary['gains'], 'gain')}, "
                 f"{plural(secondary['losses'], 'loss')} and {plural(secondary['ties'], 'tie')}. "
                 f"The difference was {sign(secondary['deltaPp'])} percentage points "
-                f"(95% interval from {interval(secondary)} points).</p>"
+                f"(95% interval from {interval(secondary)} points, p = {probability(secondary)}). "
+                f"<strong>{reading}</strong></p>"
             ),
             "<details><summary>How much could the month or the grading rule matter?</summary>",
             (
-                "<p>I kept both taxi services and both runs together when I resampled the twelve months "
-                "20,000 times. Nearby months can still be similar. These intervals describe variation "
-                "across the months we tested. We used one model, one brief and one year of trips.</p>"
+                "<p>For the intervals I resampled the twelve months 20,000 times. The p-values ask how often "
+                "we’d see a gap at least this large if we flipped the direction of each month’s result. "
+                "The methods make different assumptions. Nearby months may be related.</p>"
             ),
             '<figure class="stages"><table><caption>Three other ways to read the outcome</caption>',
             (
@@ -205,7 +220,7 @@ def report(summary):
             ),
             (
                 '<p>See <a href="../pipeline/studio/#results">each paired result</a>, '
-                'the <a href="../pipeline/study/PROTOCOL.md">protocol</a> and '
+                'the <a href="../pipeline/study/protocol.html">protocol</a> and '
                 '<a href="../pipeline/study/schedule.json">the order fixed before evaluation</a>.</p>'
             ),
             "</details>",

@@ -28,6 +28,10 @@ Both extra skills also appear in full in the prompt. This tests the effect of su
 
 All 24 new samples contain the clock-minute edge case. The samples have bad durations and negative fares but no unknown zones, negative distances or rows breaking more than one rule. Results cover the same engineering contract on those samples. [TLC source records](https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page) and the [sample manifest](study/heldout/manifest.json) identify the original files and checksums.
 
+## What happened
+
+The original verifier accepted **34/48** first projects with standard skills, **41/48** with the checklist and **42/48** with the trace guide. The guide led standard skills in both repetitions. Its margin over the checklist changed from three more passes to two fewer. A clean rebuild from empty storage passed for **29**, **33** and **36** projects respectively. [Read the full findings](study/FINDINGS.md), including the exact comparisons, uncertainty, timeouts, an example of a missing input and a check of the techniques Qwen used.
+
 ## Check the records offline
 
 From the repository root, use a standard Python interpreter for the clocks, citations and published scores. The last two commands write a new summary to a scratch directory and compare it with the one the browser uses.
@@ -46,6 +50,7 @@ cd pipeline
 uv sync --frozen --all-groups --python 3.12
 .venv/bin/python -B transfer.py verify
 .venv/bin/python -B lesson/check_evidence.py
+.venv/bin/python -B reading.py --check
 .venv/bin/python -B release_checks.py
 .venv/bin/python -B closeout.py
 .venv/bin/python -B rebuild.py 1-green-2025-02-standard

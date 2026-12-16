@@ -44,7 +44,27 @@ for statement in statements:
 <p>The study used 4,096 sampled trips per month from each of two <a href="https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page">NYC taxi services</a> throughout 2025. I ran each file twice under each of three conditions. Standard had the original two skills. General added a 624-token engineering checklist. From traces added the guide from Sol. Each extra skill appeared in the prompt as well as in a file.</p>
 <div id="evidence">
 <!--results-start-->
-<p class="aside">The study is running. The <a href="../pipeline/study/PROTOCOL.md">protocol</a> and <a href="../pipeline/study/schedule.json">144-slot schedule</a> were fixed before scoring began.</p>
+<h3>The guide had 8 more passes than standard.</h3>
+<figure class="aside summary-card">
+<span class="flag">First submissions accepted &nbsp; / &nbsp; 5-minute limit</span>
+<div class="score"><span>Standard</span><i aria-hidden="true" style="--width:70.833%"></i><b>34/48</b></div>
+<div class="score"><span>General</span><i aria-hidden="true" style="--width:85.417%"></i><b>41/48</b></div>
+<div class="score"><span>From traces</span><i aria-hidden="true" style="--width:87.500%"></i><b>42/48</b></div>
+<figcaption>Each row covers the same 24 files, twice. One first attempt hit the limit and left a passing product.</figcaption>
+</figure>
+<p>Against the standard skills, the guide recorded 13 gains, 5 losses and 30 ties. A gain means only the build with the guide passed. The difference was <strong>+16.7 percentage points</strong>. The 95% interval ran from +4.2 to +29.2 points (month sign-flip p = 0.078).</p>
+<p>Against the general checklist, the guide recorded 6 gains, 5 losses and 37 ties. The difference was +2.1 percentage points (95% interval from −6.2 to +10.4 points, p = 1.000). <strong>We can’t tell whether learning from the traces helped more than a general checklist.</strong></p>
+<details><summary>How much could the month or the grading rule matter?</summary>
+<p>For the intervals I resampled the twelve months 20,000 times. The p-values ask how often we’d see a gap at least this large if we flipped the direction of each month’s result. The methods make different assumptions. Nearby months may be related.</p>
+<figure class="stages"><table><caption>Three other ways to read the outcome</caption>
+<thead><tr><th scope="col">Skills</th><th scope="col">Clean exit</th><th scope="col">Empty database</th><th scope="col">After repair</th></tr></thead><tbody>
+<tr><th scope="row">Standard</th><td>33/48</td><td>29/48</td><td>45/48</td></tr>
+<tr><th scope="row">General</th><td>41/48</td><td>33/48</td><td>45/48</td></tr>
+<tr><th scope="row">From traces</th><td>42/48</td><td>36/48</td><td>47/48</td></tr>
+</tbody></table>
+<figcaption>Clean exit requires a first pass and normal termination. The next column counts first attempts that passed an independent rebuild from scratch. The last uses the original checker after up to one 120-second repair. Across 144 projects, Qwen made 27 repair attempts.</figcaption></figure>
+<p>See <a href="../pipeline/studio/#results">each paired result</a>, the <a href="../pipeline/study/protocol.html">protocol</a> and <a href="../pipeline/study/schedule.json">the order fixed before evaluation</a>.</p>
+</details>
 <!--results-end-->
 </div>
 <h3 id="handover">A project that passed until I moved it</h3>
@@ -75,7 +95,7 @@ does not exist!</code></pre>
 <details id="sqlite"><summary>Where did the smaller SQL exercise go?</summary>
 <p>The earlier <a href="../distill/bench/">SQLite lab</a> compares answers to forty questions. It is useful for practicing <a href="../distill/viewer/">trace annotation</a>. It asks for a query. This experiment asks the agent to build, test and deliver the whole project. I keep the scores separate.</p>
 </details>
-<div class="chapter-link"><a href="../pipeline/studio/#results">Inspect the study <span aria-hidden="true">→</span></a><a href="../pipeline/study/PROTOCOL.md">Read the protocol</a></div>
+<div class="chapter-link"><a href="../pipeline/studio/#results">Inspect the study <span aria-hidden="true">→</span></a><a href="../pipeline/study/protocol.html">Read the protocol</a></div>
 </section>
 <section id="training">
 <p class="kicker">02 &nbsp; / &nbsp; Supervised fine-tuning</p>
