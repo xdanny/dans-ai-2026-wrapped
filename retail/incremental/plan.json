@@ -1,0 +1,205 @@
+{
+  "autoCompact": 425000,
+  "bodyTokens": 519,
+  "budgetSeconds": 900,
+  "context": 500000,
+  "deliveryOrder": [
+    "initial",
+    "update",
+    "repeat",
+    "correction"
+  ],
+  "effort": {
+    "base": "xhigh",
+    "general": "xhigh",
+    "skill": "xhigh",
+    "sol": "high"
+  },
+  "extractionInputSha256": "794aa45170e0e95d611b6db5cc09e714fa588589e390efead8ff239d626f7869",
+  "files": {
+    "brief/assignment.md": "a3101bfadc95a223369ad51e2f26f2cb4b7aa6eb84112076771bfdaba6683c50",
+    "brief/questions.sql": "a7445f299f6ff6d9d48e9e79adffc71d326b3e73b7d1b1cac18e0e76ab1ccf72",
+    "brief/request.txt": "883ead7de3f1a07e6181a57229cc1b9cd0dc0529c20c7a18d760d776fbf75de0",
+    "brief/tables.json": "20de5d7402c28f682215148d712f5e9372a259cc5a92741e686fb9613cfc860b",
+    "data/2011-06-b/correction.parquet": "00e31eb34b69a4cb7a8c57727de22cb4bc96028fa73f5c2824032858aee142e5",
+    "data/2011-06-b/initial.parquet": "a2b9f5ee6cb3f3c7b872235307b2ffb81b2e9f3045c0ae0235edf51ac6248754",
+    "data/2011-06-b/period.csv": "f47ac11d3f8d3b0b89e31df3a199e6a251d105793b556a419d63776bd4a5967d",
+    "data/2011-06-b/update.parquet": "936c2749a04c05591ee5dbff2ea834fd9a845b84a20fc7bc3f2f666efa6e6dde",
+    "data/2011-07-b/correction.parquet": "40816ca29a325b325614962e8f0d9342a9b736d3e7ca2c5fb7044388316131fe",
+    "data/2011-07-b/initial.parquet": "a2efe3935bcdfdf4e51dda16fd4572b506e1a228fb75d730f1c7c3dbf7d7a30b",
+    "data/2011-07-b/period.csv": "7f8eeef71e10feeceb312b6c6d048c4326f8a3febc45f62146da95cf17b177da",
+    "data/2011-07-b/update.parquet": "ffdefa2e68b9b9a7ef7e536a02a8ead9dc30667d14f00fb901b4488dbf0c1d7a",
+    "grader.py": "775e55a78c89875418b633abc63e8d487396252c7b841092f2c064c6f2b553d7",
+    "inputs.py": "fc77828e092ce2012d9e87274b6e160961156f3b13fb694f60396b09dae217be",
+    "oracle.py": "dafcfb050743aa5098912b602708eb47d43cc4f70fdba2918c6733d850921925",
+    "preflight.json": "9271f016fcb422778f28f70be40120a87a836669c2d683c469ec92cc4a7a271e",
+    "preflight.py": "ba616cc420ec38a40282b8124f1a8e2e82a1d7dfee0b812c6ed77e9ae1416259",
+    "protocol.md": "5119ac742515541a59631b2f47b99cdf1686d075a619d11f4770013501ee5d8b",
+    "solution/dbt_project.yml": "d7a76c56c5246388f8e8d68bf8cf18f35fd9b6135e473f7f327a83c59d505556",
+    "solution/models/cashbook.sql": "3d925755d459b3c21da6a92fedad9a3eafe89dda29afd28b06ccfb13bdce184f",
+    "solution/models/events.sql": "e9802764d9fd6ddcf2da64447ac89762e5ed786d37c7193e76c620dfe4bc60df",
+    "solution/models/exceptions.sql": "1f6881d32c747efafe6cd95d6c089a36b80adaac00c2a3d64f7447cac81a24dc",
+    "solution/models/ledger.sql": "6fadba319e7ca4ca417425a4ab9fb78d5e07d5a05f7238448b0da2843c9df341",
+    "solution/models/prep/classified.sql": "5151d2b1b43732d4f57f05f15524a5ac6f1df204ab9d029aa5f3918adff6007d",
+    "solution/profiles.yml": "5a9ba94040aa603623e5b4488863db330340759d23dacc8d5043eb087040b024",
+    "solution/tests/accounted.sql": "e41af7d131e6d18425399a64a408e447684a5c1f855b96df99ae224130bfe979",
+    "solution/tests/balances.sql": "333005b68bde927d200706fec1e6d521fb5bd168c775607a3231527d4cf4e2c9",
+    "solution/tests/current_versions.sql": "b798b40bcb12d24fe081d487e54cf2d5e7440bffe4f2ee7c4ea1daf6a29124ab",
+    "solution/tests/refunds.sql": "1134db9d197bdf37f087c1f83234b7af5b4130312c51497085ddab1b1ea3f089",
+    "test_oracle.py": "8c9344a8621308b0c87eace3b1c551282c5adc2052d7b607926abf4168cb02b2",
+    "test_trial.py": "92a63e6d3758e5ff48024c94248dd68703222fb32d20fba75fe35eddab78767b",
+    "trial.py": "6ba8c7c95b20a49f6e7478394aa6de4e455f2f08cc068009a682166a004e6d8d"
+  },
+  "models": {
+    "base": "Qwen4-35B-A3B-UD-Q6_K_XL",
+    "general": "Qwen4-35B-A3B-UD-Q6_K_XL",
+    "skill": "Qwen4-35B-A3B-UD-Q6_K_XL",
+    "sol": "gpt-6.2-sol"
+  },
+  "mount": ".agents/skills/dbt-duckdb/SKILL.md",
+  "primary": "intact inputs, submitted database and exports, four dbt builds, all tables and queries, unchanged repeat",
+  "rebuildSeconds": 60,
+  "requestHashes": {
+    "base": "883ead7de3f1a07e6181a57229cc1b9cd0dc0529c20c7a18d760d776fbf75de0",
+    "general": "9c048a4dc44fe40331bddb1f98d24e4ad3fc315dc58ae43eae0202cd4dc36c2a",
+    "skill": "9c048a4dc44fe40331bddb1f98d24e4ad3fc315dc58ae43eae0202cd4dc36c2a",
+    "sol": "883ead7de3f1a07e6181a57229cc1b9cd0dc0529c20c7a18d760d776fbf75de0"
+  },
+  "skillSha256": {
+    "general": "e199eb683cf9501bb46eb57dbdddb0b76dbcd086ff932e12a979348939e9b217",
+    "skill": "405f057aca7494cdd16cc4993ec0ac94c8ae2f29337b4f6f1c4f81b0d5f1dc44"
+  },
+  "skillTokens": 554,
+  "slots": [
+    {
+      "arm": "sol",
+      "id": "1-2011-06-b-sol",
+      "panel": "2011-06-b",
+      "position": 1,
+      "rep": 1,
+      "sequence": 1
+    },
+    {
+      "arm": "skill",
+      "id": "1-2011-06-b-skill",
+      "panel": "2011-06-b",
+      "position": 2,
+      "rep": 1,
+      "sequence": 2
+    },
+    {
+      "arm": "general",
+      "id": "1-2011-06-b-general",
+      "panel": "2011-06-b",
+      "position": 3,
+      "rep": 1,
+      "sequence": 3
+    },
+    {
+      "arm": "base",
+      "id": "1-2011-06-b-base",
+      "panel": "2011-06-b",
+      "position": 4,
+      "rep": 1,
+      "sequence": 4
+    },
+    {
+      "arm": "general",
+      "id": "1-2011-07-b-general",
+      "panel": "2011-07-b",
+      "position": 1,
+      "rep": 1,
+      "sequence": 5
+    },
+    {
+      "arm": "sol",
+      "id": "1-2011-07-b-sol",
+      "panel": "2011-07-b",
+      "position": 2,
+      "rep": 1,
+      "sequence": 6
+    },
+    {
+      "arm": "base",
+      "id": "1-2011-07-b-base",
+      "panel": "2011-07-b",
+      "position": 3,
+      "rep": 1,
+      "sequence": 7
+    },
+    {
+      "arm": "skill",
+      "id": "1-2011-07-b-skill",
+      "panel": "2011-07-b",
+      "position": 4,
+      "rep": 1,
+      "sequence": 8
+    },
+    {
+      "arm": "skill",
+      "id": "2-2011-07-b-skill",
+      "panel": "2011-07-b",
+      "position": 1,
+      "rep": 2,
+      "sequence": 9
+    },
+    {
+      "arm": "base",
+      "id": "2-2011-07-b-base",
+      "panel": "2011-07-b",
+      "position": 2,
+      "rep": 2,
+      "sequence": 10
+    },
+    {
+      "arm": "sol",
+      "id": "2-2011-07-b-sol",
+      "panel": "2011-07-b",
+      "position": 3,
+      "rep": 2,
+      "sequence": 11
+    },
+    {
+      "arm": "general",
+      "id": "2-2011-07-b-general",
+      "panel": "2011-07-b",
+      "position": 4,
+      "rep": 2,
+      "sequence": 12
+    },
+    {
+      "arm": "base",
+      "id": "2-2011-06-b-base",
+      "panel": "2011-06-b",
+      "position": 1,
+      "rep": 2,
+      "sequence": 13
+    },
+    {
+      "arm": "general",
+      "id": "2-2011-06-b-general",
+      "panel": "2011-06-b",
+      "position": 2,
+      "rep": 2,
+      "sequence": 14
+    },
+    {
+      "arm": "skill",
+      "id": "2-2011-06-b-skill",
+      "panel": "2011-06-b",
+      "position": 3,
+      "rep": 2,
+      "sequence": 15
+    },
+    {
+      "arm": "sol",
+      "id": "2-2011-06-b-sol",
+      "panel": "2011-06-b",
+      "position": 4,
+      "rep": 2,
+      "sequence": 16
+    }
+  ],
+  "sourcePlanSha256": "52da600300dce207f87d34ed24b3214f3f144b66f158c6464d0436035becfd60",
+  "teacherEffort": "high"
+}
