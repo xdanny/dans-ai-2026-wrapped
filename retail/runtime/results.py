@@ -7,7 +7,7 @@ import math
 import re
 import statistics
 import tempfile
-from datetime import datetime
+from datetime import datetime, time
 from pathlib import Path
 
 from retail import analyze, experiment, export, plan
@@ -152,20 +152,47 @@ def verify_launch(folder, slot, design, record, used):
     return None
 
 
-def prompts(logs):
-    """Keep local prompt lengths only. Logs and generated text stay outside the site."""
+def requests(logs):
+    """Keep token counts, elapsed whole seconds and local cancellation status.
+
+    Link the two records by request ID. A cancelled request can finish logging
+    after the client exits and the next workspace opens.
+    """
+
+    def seconds(line):
+        clock = time.fromisoformat(line[:8])
+        return 3600 * clock.hour + 60 * clock.minute + clock.second
+
     result = {}
     for path in logs:
         key = None
+        pending = {}
         for line in path.read_text(errors="replace").splitlines():
             match = re.search(r" (Start|Recorded) [0-9]+/16 ([^ ]+)", line)
             if match:
                 key = match[2] if match[1] == "Start" else None
                 if key:
                     result.setdefault(key, [])
-            n = re.search(r"Started · request [0-9]+ · input ([0-9,]+)", line)
+            n = re.search(r"Started · request ([0-9]+) · input ([0-9,]+)", line)
             if n and key is not None:
-                result[key].append(int(n[1].replace(",", "")))
+                if n[1] in pending:
+                    raise ValueError("Duplicate local request")
+                info = {"input": int(n[2].replace(",", "")), "output": None, "cancelled": None}
+                pending[n[1]] = (info, seconds(line))
+                result[key].append(info)
+            end = re.search(
+                r"(Done|Cancelled) · request ([0-9]+) · input ([0-9,]+) .*?output ([0-9,]+)",
+                line,
+            )
+            if end and end[2] in pending:
+                info, start = pending.pop(end[2])
+                if info["input"] != int(end[3].replace(",", "")):
+                    raise ValueError("Input size changed within a request")
+                info.update(
+                    output=int(end[4].replace(",", "")),
+                    cancelled=end[1] == "Cancelled",
+                    seconds=(seconds(line) - start) % 86400,
+                )
     return result
 
 
@@ -188,7 +215,7 @@ def prepare(root, destination, logs=(), august=None):
     rows = [read(folder / "run.json") for folder in folders]
     scores = summarize(rows)
     attempts, commands, used = [], {}, set()
-    sizes = prompts(logs)
+    sizes = requests(logs)
     for folder, slot, row in zip(folders, slots, rows, strict=True):
         trial.verify(folder, slot, sig)
         activation = verify_launch(folder, slot, design, row, used)
@@ -199,7 +226,7 @@ def prepare(root, destination, logs=(), august=None):
             lengths = sizes[slot["id"]]
             if bool(lengths) != (slot["arm"] != "sol"):
                 raise ValueError("Cannot attribute local prompt sizes")
-            attempt["localPromptTokens"] = lengths or None
+            attempt["localRequests"] = lengths or None
         attempts.append(attempt)
         commands[slot["id"]] = actions
     data = study()

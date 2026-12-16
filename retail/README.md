@@ -58,7 +58,7 @@ pipeline/.venv/bin/python -B -m retail.runtime.results .local/pilot .local/revie
   --log .local/pilot.log --august .local/august
 ```
 
-The exporter requires the complete study. It verifies prompts, file receipts, tool wrappers, activation records and grade consistency before computing paired results. Supply `--log` once per segment in time order. Review the exported JSON for private details before sharing. New model runs can differ from the recording.
+The exporter requires the complete study. It verifies prompts, file receipts, tool wrappers, activation records and grade consistency before computing paired results. Supply `--log` once per segment in time order. The browser shows Splash input and output token counts and approximate request times from whole-second timestamps. These are descriptive diagnostics. They have no effect on a grade. Review the exported JSON for private details before sharing. New model runs can differ from the recording.
 
 ## Source records for the other demos
 
