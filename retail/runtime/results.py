@@ -30,7 +30,13 @@ def study():
             raise ValueError("Quail review points to a different command")
         teacher["review"] = {
             k: r[k]
-            for k in ("line", "category", "recommendation", "projectionSha256", "reviewSha256")
+            for k in (
+                "line",
+                "category",
+                "recommendation",
+                "projectionSha256",
+                "reviewSha256",
+            )
         }
     data.update(
         plan=sig,
@@ -41,7 +47,9 @@ def study():
         models=trial.MODELS,
         prefix=trial.PREFIX,
         mount=trial.MOUNT,
-        skills={k: {"sha256": h, "tokens": 550} for k, h in design["skillSha256"].items()},
+        skills={
+            k: {"sha256": h, "tokens": 550} for k, h in design["skillSha256"].items()
+        },
         procedure=trial.SKILLS["skill"].read_text(),
         checklist=trial.SKILLS["general"].read_text(),
     )
@@ -96,7 +104,11 @@ def summarize(rows):
         }
     comparisons = {
         arm: analyze.paired(
-            [(index[p, rep, "skill"], index[p, rep, arm]) for p in panels for rep in (1, 2)]
+            [
+                (index[p, rep, "skill"], index[p, rep, arm])
+                for p in panels
+                for rep in (1, 2)
+            ]
         )
         for arm in ("base", "general", "sol")
     }
@@ -121,7 +133,7 @@ def verify_launch(folder, slot, design, record, used):
     for key, value in (
         ("model_context_window", design["context"]),
         ("model_auto_compact_token_limit", design["autoCompact"]),
-        ("model_reasoning_effort", '"' + design["effort"] + '"'),
+        ("model_reasoning_effort", '"' + design["effort"][slot["arm"]] + '"'),
     ):
         if [x for x in args if x.startswith(key + "=")] != [f"{key}={value}"]:
             raise ValueError(f"Different {key}")
@@ -177,7 +189,14 @@ def requests(logs):
             if n and key is not None:
                 if n[1] in pending:
                     raise ValueError("Duplicate local request")
-                info = {"input": int(n[2].replace(",", "")), "output": None, "cancelled": None}
+                if not re.search(r"· effort xhigh · thinking on(?:\s|$)", line):
+                    raise ValueError("Splash did not confirm xhigh reasoning")
+                info = {
+                    "input": int(n[2].replace(",", "")),
+                    "output": None,
+                    "cancelled": None,
+                    "effort": "xhigh",
+                }
                 pending[n[1]] = (info, seconds(line))
                 result[key].append(info)
             end = re.search(
@@ -204,13 +223,16 @@ def prepare(root, destination, logs=(), august=None):
         setup["planSha256"] != sig
         or setup["tokens"] != [550, 550]
         or setup["bodyTokens"] != [515, 515]
-        or any(setup[k] != design[k] for k in ("models", "context", "autoCompact", "effort"))
+        or any(
+            setup[k] != design[k]
+            for k in ("models", "context", "autoCompact", "effort")
+        )
     ):
         raise ValueError("Different model, context or skill sizes")
     folders = [root / "runs" / s["id"] for s in slots]
-    if not all((folder / "run.json").is_file() for folder in folders) or set(folders) != set(
-        (root / "runs").iterdir()
-    ):
+    if not all((folder / "run.json").is_file() for folder in folders) or set(
+        folders
+    ) != set((root / "runs").iterdir()):
         raise ValueError("Pilot incomplete or unknown launches. No scores exported.")
     rows = [read(folder / "run.json") for folder in folders]
     scores = summarize(rows)
@@ -220,6 +242,7 @@ def prepare(root, destination, logs=(), august=None):
         trial.verify(folder, slot, sig)
         activation = verify_launch(folder, slot, design, row, used)
         attempt, actions = export.extract(folder, row)
+        attempt["effort"] = design["effort"][slot["arm"]]
         attempt["activation"] = activation
         attempt["promptSha256"] = row["promptSha256"]
         if logs:
@@ -235,7 +258,11 @@ def prepare(root, destination, logs=(), august=None):
 
         data["taxi"]["replay"] = public_record(august)
     export.write(destination, "study.json", data)
-    export.write(destination, "results.json", {"setup": setup, "scores": scores, "runs": attempts})
+    export.write(
+        destination,
+        "results.json",
+        {"setup": setup, "scores": scores, "runs": attempts},
+    )
     export.write(destination, "traces.json", commands)
 
 

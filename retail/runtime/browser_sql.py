@@ -9,8 +9,9 @@ from tempfile import TemporaryDirectory
 import duckdb
 
 from retail import oracle
+from retail.runtime.trial import PANELS
 
-PERIODS = ("2011-01-b", "2011-04-b")
+PERIODS = tuple(sorted(PANELS))
 PLAN_SHA256 = "17d6ef54de7b27745ebc959620e0f50fda7b7ac394722837a6f9881b7a642b4d"
 
 
@@ -23,7 +24,10 @@ def verified_receipts():
     for period in PERIODS:
         files.extend([f"data/{period}/period.csv", f"data/{period}/lines.parquet"])
     for name in files:
-        if sha256((oracle.ROOT / name).read_bytes()).hexdigest() != hashes["retail/" + name]:
+        if (
+            sha256((oracle.ROOT / name).read_bytes()).hexdigest()
+            != hashes["retail/" + name]
+        ):
             raise ValueError(f"{name} differs from the frozen input")
     return json.loads((oracle.ROOT / "preflight.json").read_bytes())
 
@@ -42,7 +46,9 @@ def build(destination: Path):
         periods = []
         # A schema per period keeps the input columns intact. Small blocks
         # reduce padding for the short daily tables and exception lists.
-        with duckdb.connect(str(file), config={"threads": 1, "default_block_size": 65536}) as db:
+        with duckdb.connect(
+            str(file), config={"threads": 1, "default_block_size": 65536}
+        ) as db:
             # FSST samples strings randomly when choosing a compression method.
             db.execute("SET disabled_compression_methods='fsst'")
             for period in PERIODS:
@@ -50,7 +56,10 @@ def build(destination: Path):
                 rows, first, last = oracle.load(src)
                 ref = oracle.build_reference(src, work)
                 receipt = receipts[period]
-                if len(rows) != receipt["inputs"] or oracle.fingerprints(ref) != receipt["tables"]:
+                if (
+                    len(rows) != receipt["inputs"]
+                    or oracle.fingerprints(ref) != receipt["tables"]
+                ):
                     raise ValueError(f"{period} differs from the verified reference")
                 db.execute(f'CREATE SCHEMA "{period}"')
                 db.execute("SET schema = ?", [period])
@@ -61,9 +70,16 @@ def build(destination: Path):
                         [str(work / f"{name}.parquet")],
                     )
                     order = "line_id" if name == "lines" else oracle.ORDERS[name]
-                    if db.execute(f"FROM {name} ORDER BY {order}").fetchall() != expected:
-                        raise ValueError(f"{period} {name} differs from the original rows")
-                answers = [oracle.row_hash(db.execute(sql).fetchall()) for sql in questions]
+                    if (
+                        db.execute(f"FROM {name} ORDER BY {order}").fetchall()
+                        != expected
+                    ):
+                        raise ValueError(
+                            f"{period} {name} differs from the original rows"
+                        )
+                answers = [
+                    oracle.row_hash(db.execute(sql).fetchall()) for sql in questions
+                ]
                 if answers != receipt["queries"]:
                     raise ValueError(f"{period} failed the three frozen queries")
                 periods.append(
@@ -71,7 +87,9 @@ def build(destination: Path):
                         "id": period,
                         "start": first.isoformat(),
                         "end": last.isoformat(),
-                        "counts": {name: len(values) for name, values in tables.items()},
+                        "counts": {
+                            name: len(values) for name, values in tables.items()
+                        },
                     }
                 )
         metadata = {

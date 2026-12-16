@@ -2,11 +2,16 @@
   "autoCompact": 425000,
   "budgetSeconds": 300,
   "context": 500000,
-  "effort": "low",
+  "effort": {
+    "base": "xhigh",
+    "general": "xhigh",
+    "skill": "xhigh",
+    "sol": "low"
+  },
   "files": {
-    "harness.py": "e817bb55f1863d2982d93d810e3cb43e121501d148dfae8444361db11b4a4b10",
-    "protocol.md": "37df1ff68785eff42c6faade2680dbf9b2695258428968212a79e4cac73f2dbd",
-    "trial.py": "115960197a3de5f02400073b6d0ed74b3d805b954b3ec3ac46140e7908ca390b"
+    "harness.py": "52a5bdf168589435270ce32b5873e7f7bd3994b61c94930798af77d84d5d229f",
+    "protocol.md": "1983a64a02842aaf7f3f9f9bf275298f76d12e3aa32271f8a20ad5452d477735",
+    "trial.py": "6bc156057520527caceb99fbde108101fa7a7273f5ced6b010b143723d07268e"
   },
   "models": {
     "base": "Qwen4-35B-A3B-UD-Q6_K_XL",
@@ -29,128 +34,128 @@
   "slots": [
     {
       "arm": "sol",
-      "id": "1-2011-04-b-sol",
-      "panel": "2011-04-b",
+      "id": "1-2011-03-b-sol",
+      "panel": "2011-03-b",
       "position": 1,
       "rep": 1,
       "sequence": 1
     },
     {
       "arm": "skill",
-      "id": "1-2011-04-b-skill",
-      "panel": "2011-04-b",
+      "id": "1-2011-03-b-skill",
+      "panel": "2011-03-b",
       "position": 2,
       "rep": 1,
       "sequence": 2
     },
     {
-      "arm": "base",
-      "id": "1-2011-04-b-base",
-      "panel": "2011-04-b",
+      "arm": "general",
+      "id": "1-2011-03-b-general",
+      "panel": "2011-03-b",
       "position": 3,
       "rep": 1,
       "sequence": 3
     },
     {
-      "arm": "general",
-      "id": "1-2011-04-b-general",
-      "panel": "2011-04-b",
+      "arm": "base",
+      "id": "1-2011-03-b-base",
+      "panel": "2011-03-b",
       "position": 4,
       "rep": 1,
       "sequence": 4
     },
     {
-      "arm": "base",
-      "id": "1-2011-01-b-base",
-      "panel": "2011-01-b",
+      "arm": "sol",
+      "id": "1-2011-08-b-sol",
+      "panel": "2011-08-b",
       "position": 1,
       "rep": 1,
       "sequence": 5
     },
     {
-      "arm": "general",
-      "id": "1-2011-01-b-general",
-      "panel": "2011-01-b",
+      "arm": "base",
+      "id": "1-2011-08-b-base",
+      "panel": "2011-08-b",
       "position": 2,
       "rep": 1,
       "sequence": 6
     },
     {
-      "arm": "sol",
-      "id": "1-2011-01-b-sol",
-      "panel": "2011-01-b",
+      "arm": "skill",
+      "id": "1-2011-08-b-skill",
+      "panel": "2011-08-b",
       "position": 3,
       "rep": 1,
       "sequence": 7
     },
     {
-      "arm": "skill",
-      "id": "1-2011-01-b-skill",
-      "panel": "2011-01-b",
+      "arm": "general",
+      "id": "1-2011-08-b-general",
+      "panel": "2011-08-b",
       "position": 4,
       "rep": 1,
       "sequence": 8
     },
     {
-      "arm": "skill",
-      "id": "2-2011-01-b-skill",
-      "panel": "2011-01-b",
+      "arm": "general",
+      "id": "2-2011-08-b-general",
+      "panel": "2011-08-b",
       "position": 1,
       "rep": 2,
       "sequence": 9
     },
     {
-      "arm": "sol",
-      "id": "2-2011-01-b-sol",
-      "panel": "2011-01-b",
+      "arm": "skill",
+      "id": "2-2011-08-b-skill",
+      "panel": "2011-08-b",
       "position": 2,
       "rep": 2,
       "sequence": 10
     },
     {
-      "arm": "general",
-      "id": "2-2011-01-b-general",
-      "panel": "2011-01-b",
+      "arm": "base",
+      "id": "2-2011-08-b-base",
+      "panel": "2011-08-b",
       "position": 3,
       "rep": 2,
       "sequence": 11
     },
     {
-      "arm": "base",
-      "id": "2-2011-01-b-base",
-      "panel": "2011-01-b",
+      "arm": "sol",
+      "id": "2-2011-08-b-sol",
+      "panel": "2011-08-b",
       "position": 4,
       "rep": 2,
       "sequence": 12
     },
     {
-      "arm": "general",
-      "id": "2-2011-04-b-general",
-      "panel": "2011-04-b",
+      "arm": "base",
+      "id": "2-2011-03-b-base",
+      "panel": "2011-03-b",
       "position": 1,
       "rep": 2,
       "sequence": 13
     },
     {
-      "arm": "base",
-      "id": "2-2011-04-b-base",
-      "panel": "2011-04-b",
+      "arm": "general",
+      "id": "2-2011-03-b-general",
+      "panel": "2011-03-b",
       "position": 2,
       "rep": 2,
       "sequence": 14
     },
     {
       "arm": "skill",
-      "id": "2-2011-04-b-skill",
-      "panel": "2011-04-b",
+      "id": "2-2011-03-b-skill",
+      "panel": "2011-03-b",
       "position": 3,
       "rep": 2,
       "sequence": 15
     },
     {
       "arm": "sol",
-      "id": "2-2011-04-b-sol",
-      "panel": "2011-04-b",
+      "id": "2-2011-03-b-sol",
+      "panel": "2011-03-b",
       "position": 4,
       "rep": 2,
       "sequence": 16

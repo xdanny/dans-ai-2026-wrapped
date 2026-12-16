@@ -6,7 +6,7 @@ Does explicitly loading a skill distilled from Sol’s taxi traces change whethe
 
 ## Selection
 
-We retired the earlier prompt-only experiment because it inserted instructions directly and used different context settings. We exclude every launch from that experiment. We selected the next two unused input files from its original shuffled order, starting at position 37. They cover April 16–30 and January 16–31, 2011. Both files together contain 32,703 invoice lines. The December example is outside this sample.
+We excluded every launch from the earlier prompt-only experiment because it inserted instructions directly and used different context settings. We also discarded the first runtime experiment when we corrected Qwen4’s reasoning effort from `low` to `xhigh`. That experiment had eight recorded submissions and one interrupted launch. We selected the next two unused files in the original shuffled order before inspecting the grades. They start at positions 45 and 49 and cover March 16–31 and August 16–31, 2011. Together they contain 39,980 invoice lines. The December example is outside this sample.
 
 Each file gets four conditions and two repetitions, for 16 builds. Preserve the relative order of these files and conditions from the original schedule. Reverse the four conditions for each file on the second repetition. Start each build in a new workspace and ephemeral Codex process. Use a fresh home per launch. Sol retains the existing sign-in. Do not supply prior workspaces or feedback. Cached prompts may persist. The workspace sandbox limits writes but can allow some reads outside the working directory.
 
@@ -16,7 +16,7 @@ Both skill conditions use the same explicit invocation, name, description and fi
 
 For each local run the launcher inspects the first request before sending it unchanged to Splash. Require an exact match between the skill bytes in Codex's skill message and the staged file. Reject unexpected skills, missing skills and mismatched prompts before inference. Retain the SHA-256 digest and response status. No HTTP body or credential is saved. The receipt demonstrates delivery to the model. Examine the execution trace for evidence of application. Hosted Sol uses its normal transport and has no project-local skill.
 
-Set the same Codex window of 500,000 tokens, auto-compaction threshold of 425,000 and low reasoning effort for both models. Check that the local server advertises the same context. Local and hosted inference differ in hardware, tokenization, model behavior and service latency. Measure agent wall time with models ready, excluding independent verification.
+Configure both models with a 500,000-token Codex window and automatic compaction at 425,000 tokens. Check that the local server advertises the same window. Require `xhigh` reasoning on every Qwen4 request in all three local conditions. Reject any other setting before forwarding it. Check the effort and thinking status in the Splash request log. Run headless Sol at `low`. The Sol reference differs in reasoning effort, hardware, tokenizer, model and service latency. Compare the three Qwen4 conditions to study the skill. Measure agent wall time with models ready, excluding independent verification.
 
 ## Grading and analysis
 

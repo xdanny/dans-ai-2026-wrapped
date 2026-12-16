@@ -3,12 +3,14 @@
 from __future__ import annotations
 
 import argparse
+import errno
 import fcntl
-import json
-from pathlib import Path
 import shutil
 import subprocess
 import tempfile
+import time
+from contextlib import contextmanager
+from pathlib import Path
 
 from native import runtime
 from retail import experiment, grade, plan, probe
@@ -17,24 +19,28 @@ from retail.runtime import harness
 HERE = Path(__file__).parent.resolve()
 ARMS = ("base", "skill", "general", "sol")
 MODELS = {a: plan.SOL if a == "sol" else plan.QWEN for a in ARMS}
-SKILLS = {a: HERE / kind / "dbt-duckdb/SKILL.md"
-          for a, kind in (("skill", "distilled"), ("general", "general"))}
+SKILLS = {
+    a: HERE / kind / "dbt-duckdb/SKILL.md"
+    for a, kind in (("skill", "distilled"), ("general", "general"))
+}
 MOUNT = ".agents/skills/dbt-duckdb/SKILL.md"
 PREFIX = "Invoke $dbt-duckdb.\n\n"
-PANELS = ("2011-04-b", "2011-01-b")
+PANELS = ("2011-03-b", "2011-08-b")
 
 
 def prompt(arm):
     if arm not in ARMS:
         raise ValueError(arm)
-    return (PREFIX if arm in SKILLS else "") + (plan.HERE / "brief/request.txt").read_text()
+    return (PREFIX if arm in SKILLS else "") + (
+        plan.HERE / "brief/request.txt"
+    ).read_text()
 
 
 def registration():
     original, source = plan.checked()
     if source != "17d6ef54de7b27745ebc959620e0f50fda7b7ac394722837a6f9881b7a642b4d":
         raise ValueError("Unexpected original data or scorer")
-    if tuple(s["panel"] for s in original["slots"][36:44:4]) != PANELS:
+    if tuple(s["panel"] for s in original["slots"][44:52:4]) != PANELS:
         raise ValueError("Expected the two next unused input files")
     slots = []
     for old in original["slots"]:
@@ -50,7 +56,10 @@ def registration():
             raise ValueError("Unbalanced condition order")
     for arm, file in SKILLS.items():
         name = "procedure.md" if arm == "skill" else "general.md"
-        if file.read_text().split("---\n", 2)[2] != "\n" + (plan.HERE / "skill" / name).read_text():
+        if (
+            file.read_text().split("---\n", 2)[2]
+            != "\n" + (plan.HERE / "skill" / name).read_text()
+        ):
             raise ValueError("Skill body changed")
     if len({file.read_text().split("---\n", 2)[1] for file in SKILLS.values()}) != 1:
         raise ValueError("Skill names or metadata differ")
@@ -60,9 +69,13 @@ def registration():
         "files": {p.name: grade.digest(p) for p in pins},
         "skillSha256": {a: grade.digest(f) for a, f in SKILLS.items()},
         "requestHashes": {a: plan.sha(prompt(a).encode()) for a in ARMS},
-        "mount": MOUNT, "models": MODELS, "context": harness.CONTEXT,
-        "autoCompact": harness.COMPACT, "effort": harness.EFFORT,
-        "budgetSeconds": plan.BUDGET, "slots": slots,
+        "mount": MOUNT,
+        "models": MODELS,
+        "context": harness.CONTEXT,
+        "autoCompact": harness.COMPACT,
+        "effort": {a: harness.effort_for(model) for a, model in MODELS.items()},
+        "budgetSeconds": plan.BUDGET,
+        "slots": slots,
     }
 
 
@@ -76,28 +89,59 @@ def checked():
 
 def setup(local):
     from tokenizers import Tokenizer
+
     tok = Tokenizer.from_file(str(runtime.assembly() / "tokenizer/tokenizer.json"))
-    counts = [len(tok.encode(f.read_text(), add_special_tokens=False).ids) for f in SKILLS.values()]
+    counts = [
+        len(tok.encode(f.read_text(), add_special_tokens=False).ids)
+        for f in SKILLS.values()
+    ]
     if counts != [550, 550] or experiment.check_tokens() != [515, 515]:
         raise ValueError("Unexpected skill token counts")
     models = runtime.get("/v1/models", local["TAXI_API_KEY"])["data"]
-    if not any(m["id"] == plan.QWEN and m.get("context_length") == harness.CONTEXT
-               for m in models):
+    if not any(
+        m["id"] == plan.QWEN and m.get("context_length") == harness.CONTEXT
+        for m in models
+    ):
         raise ValueError("Local model or context does not match the trial")
     design, sig = checked()
     return {
-        "planSha256": sig, "tokens": counts, "bodyTokens": [515, 515],
-        "models": MODELS, "context": design["context"], "autoCompact": design["autoCompact"],
-        "effort": design["effort"], "splash": runtime.LOCK["version"],
+        "planSha256": sig,
+        "tokens": counts,
+        "bodyTokens": [515, 515],
+        "models": MODELS,
+        "context": design["context"],
+        "autoCompact": design["autoCompact"],
+        "effort": design["effort"],
+        "splash": runtime.LOCK["version"],
         "codex": subprocess.check_output(
             [experiment.cli.resolve_codex_executable(), "--version"], text=True
         ).strip(),
     }
 
 
+@contextmanager
+def temporary_build():
+    directory = tempfile.TemporaryDirectory(prefix="taxi-build-")
+    try:
+        yield directory.name
+    finally:
+        # A stopped dbt child can still close target files during cleanup.
+        # Only retry deletion of the disposable copy, never the submission.
+        for attempt in range(5):
+            try:
+                directory.cleanup()
+                break
+            except OSError as exc:
+                if exc.errno != errno.ENOTEMPTY or attempt == 4:
+                    raise
+                time.sleep(0.25)
+
+
 def launch(folder, slot, digest, local):
-    with (tempfile.TemporaryDirectory(prefix="taxi-build-") as tmp,
-          tempfile.TemporaryDirectory(prefix="taxi-client-") as client):
+    with (
+        temporary_build() as tmp,
+        tempfile.TemporaryDirectory(prefix="taxi-client-") as client,
+    ):
         workspace = Path(tmp) / "workspace"
         staged = experiment.stage(workspace, slot["panel"])
         arm = slot["arm"]
@@ -109,25 +153,48 @@ def launch(folder, slot, digest, local):
             staged[MOUNT] = grade.digest(file)
             mounted["dbt-duckdb"] = MOUNT
         experiment.write(folder / "receipt.json", staged)
-        info = harness.invoke(folder, workspace, Path(client), MODELS[arm],
-                              prompt(arm), mounted, plan.BUDGET, local)
-        shutil.copytree(
-            workspace, folder / "project", symlinks=True,
-            ignore=shutil.ignore_patterns(".git", ".venv", "__pycache__", "logs", "*.log"),
+        info = harness.invoke(
+            folder,
+            workspace,
+            Path(client),
+            MODELS[arm],
+            prompt(arm),
+            mounted,
+            plan.BUDGET,
+            local,
         )
-        experiment.write(folder / "submission.json", {
-            "slot": slot, "planSha256": digest, "receiptSha256": grade.digest(folder / "receipt.json"),
-            **info,
-        })
+        shutil.copytree(
+            workspace,
+            folder / "project",
+            symlinks=True,
+            ignore=shutil.ignore_patterns(
+                ".git", ".venv", "__pycache__", "logs", "*.log"
+            ),
+        )
+        experiment.write(
+            folder / "submission.json",
+            {
+                "slot": slot,
+                "planSha256": digest,
+                "receiptSha256": grade.digest(folder / "receipt.json"),
+                **info,
+            },
+        )
 
 
 def verify(folder, slot, digest):
     record = plan.read(folder / "submission.json")
-    if (record["slot"] != slot or record["planSha256"] != digest or
-            record["promptSha256"] != plan.sha(prompt(slot["arm"]).encode())):
+    if (
+        record["slot"] != slot
+        or record["planSha256"] != digest
+        or record["promptSha256"] != plan.sha(prompt(slot["arm"]).encode())
+    ):
         raise ValueError("Wrong launch or prompt")
-    for key, name in (("events", "events.jsonl"), ("receipt", "receipt.json"),
-                      ("activation", "activation.json")):
+    for key, name in (
+        ("events", "events.jsonl"),
+        ("receipt", "receipt.json"),
+        ("activation", "activation.json"),
+    ):
         if record[key + "Sha256"] != grade.digest(folder / name):
             raise ValueError("Changed " + name)
     seen = plan.read(folder / "activation.json")
@@ -138,8 +205,13 @@ def verify(folder, slot, digest):
         expected = {}
         if slot["arm"] in SKILLS:
             expected["dbt-duckdb"] = grade.digest(SKILLS[slot["arm"]])
-        if seen != {"model": plan.QWEN, "promptSha256": record["promptSha256"],
-                    "reasoning": harness.EFFORT, "skills": expected, "httpStatus": 200}:
+        if seen != {
+            "model": plan.QWEN,
+            "promptSha256": record["promptSha256"],
+            "reasoning": harness.EFFORT,
+            "skills": expected,
+            "httpStatus": 200,
+        }:
             raise ValueError("Unverified skill delivery")
     return record
 
@@ -174,12 +246,23 @@ def execute(root):
                     launch(folder, slot, sig, local)
                 record = verify(folder, slot, sig)
                 verdict = grade.grade(
-                    folder / "project", plan.HERE / "data" / slot["panel"],
-                    plan.read(folder / "receipt.json"), folder, challenge,
+                    folder / "project",
+                    plan.HERE / "data" / slot["panel"],
+                    plan.read(folder / "receipt.json"),
+                    folder,
+                    challenge,
                 )
                 experiment.write(folder / "run.json", {**record, "verdict": verdict})
-                print(experiment.timestamp(), "Recorded", tag, record["elapsed"], "s",
-                      record["commands"], "commands", flush=True)
+                print(
+                    experiment.timestamp(),
+                    "Recorded",
+                    tag,
+                    record["elapsed"],
+                    "s",
+                    record["commands"],
+                    "commands",
+                    flush=True,
+                )
             print(experiment.timestamp(), "Complete", sig, flush=True)
 
 
