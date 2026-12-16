@@ -1,0 +1,222 @@
+"""Verify all runtime activations and prepare compact browser records. Never inspect partial scores."""
+
+from __future__ import annotations
+
+import argparse
+import math
+import re
+import statistics
+import tempfile
+from datetime import datetime
+from pathlib import Path
+
+from retail import analyze, experiment, export, plan
+from retail.plan import read
+from retail.runtime import trial
+from retail.runtime.trial import ARMS, checked
+
+
+def study():
+    data = export.study()
+    design, sig = checked()
+    # These separate Quail notes were never an input to Sol's extraction.
+    traces = read(plan.PROJECT / "pipeline/study/teaching/traces/index.json")
+    reviews = {r["id"]: r["review"] for r in traces["runs"]}
+    if traces["reviewModel"] != plan.QWEN or len(reviews) != len(data["teachers"]):
+        raise ValueError("Unexpected Quail model or trace count")
+    for teacher in data["teachers"]:
+        r = reviews[teacher["run"]]
+        if r["attempt"] != 1 or teacher["events"][r["command"]]["line"] != r["line"]:
+            raise ValueError("Quail review points to a different command")
+        teacher["review"] = {
+            k: r[k]
+            for k in ("line", "category", "recommendation", "projectionSha256", "reviewSha256")
+        }
+    data.update(
+        plan=sig,
+        inputsAndGrader=design["originalInputsAndGrader"],
+        order=[s["id"] for s in design["slots"]],
+        prompts=design["requestHashes"],
+        panels={k: data["panels"][k] for k in trial.PANELS},
+        models=trial.MODELS,
+        prefix=trial.PREFIX,
+        mount=trial.MOUNT,
+        skills={k: {"sha256": h, "tokens": 550} for k, h in design["skillSha256"].items()},
+        procedure=trial.SKILLS["skill"].read_text(),
+        checklist=trial.SKILLS["general"].read_text(),
+    )
+    return data
+
+
+def summarize(rows):
+    design, sig = checked()
+    if len(rows) != len(design["slots"]):
+        raise ValueError("Missing or extra pilot rows")
+    previous, index = None, {}
+    for slot, r in zip(design["slots"], rows, strict=True):
+        arm = slot["arm"]
+        if (
+            r["slot"] != slot
+            or r["planSha256"] != sig
+            or r["promptSha256"] != design["requestHashes"][arm]
+        ):
+            raise ValueError("Unexpected launch, input or order")
+        start, finish = (datetime.fromisoformat(r[k]) for k in ("start", "finish"))
+        if (
+            start >= finish
+            or (previous and previous > start)
+            or type(r["exit"]) is not int
+            or not math.isfinite(r["elapsed"])
+            or r["elapsed"] <= 0
+        ):
+            raise ValueError("Invalid run timing")
+        previous = finish
+        v = r["verdict"]
+        if (
+            v["pass"] is not analyze.expected_pass(v)
+            or (v.get("portability") is not None) != v["pass"]
+        ):
+            raise ValueError("Inconsistent grade")
+        index[slot["panel"], slot["rep"], arm] = v["pass"]
+    panels = sorted({p for p, _, _ in index})
+    groups = {}
+    for arm in ARMS:
+        sub = [r for r in rows if r["slot"]["arm"] == arm]
+        passed = [r for r in sub if r["verdict"]["pass"]]
+        groups[arm] = {
+            "n": len(sub),
+            "passed": len(passed),
+            "byRep": [sum(index[p, rep, arm] for p in panels) for rep in (1, 2)],
+            "flips": sum(index[p, 1, arm] != index[p, 2, arm] for p in panels),
+            "portable": sum(r["verdict"]["portability"]["pass"] for r in passed),
+            "timeouts": sum(r["exit"] == 124 for r in sub),
+            "normalPasses": sum(r["exit"] == 0 for r in passed),
+            "medianSeconds": statistics.median(r["elapsed"] for r in sub),
+            "commands": sum(r["commands"] for r in sub),
+        }
+    comparisons = {
+        arm: analyze.paired(
+            [(index[p, rep, "skill"], index[p, rep, arm]) for p in panels for rep in (1, 2)]
+        )
+        for arm in ("base", "general", "sol")
+    }
+    return {"planSha256": sig, "groups": groups, "skillVersus": comparisons}
+
+
+def verify_launch(folder, slot, design, record, used):
+    req = read(folder / "request.json")
+    if req["start"] != record["start"] or req["promptSha256"] != record["promptSha256"]:
+        raise ValueError("Launch and submission differ")
+    for field in ("client", "directory"):
+        if req[field] in used:
+            raise ValueError("Reused launch directory")
+        used.add(req[field])
+    args = req["command"]
+    required = (
+        "--ephemeral",
+        "--ignore-user-config",
+        'web_search="disabled"',
+        "features.multi_agent=false",
+    )
+    for key, value in (
+        ("model_context_window", design["context"]),
+        ("model_auto_compact_token_limit", design["autoCompact"]),
+        ("model_reasoning_effort", '"' + design["effort"] + '"'),
+    ):
+        if [x for x in args if x.startswith(key + "=")] != [f"{key}={value}"]:
+            raise ValueError(f"Different {key}")
+    if (
+        not all(value in args for value in required)
+        or args[args.index("--model") + 1] != design["models"][slot["arm"]]
+        or args[args.index("--sandbox") + 1] != "workspace-write"
+        or args[args.index("--cd") + 1] != req["directory"]
+    ):
+        raise ValueError("Unexpected agent settings")
+
+    arm = slot["arm"]
+    with tempfile.TemporaryDirectory() as tmp:
+        expected = experiment.stage(Path(tmp) / "workspace", slot["panel"])
+    if arm in trial.SKILLS:
+        expected[trial.MOUNT] = design["skillSha256"][arm]
+    if expected != read(folder / "receipt.json"):
+        raise ValueError("Different staged brief, data, toolchain or skill")
+    if arm in trial.SKILLS:
+        observed = read(folder / "activation.json")
+        return {
+            "name": "dbt-duckdb",
+            "loaded": True,
+            "tokens": 550,
+            "sha256": observed["skills"]["dbt-duckdb"],
+            "httpStatus": observed["httpStatus"],
+        }
+    return None
+
+
+def prompts(logs):
+    """Keep local prompt lengths only. Logs and generated text stay outside the site."""
+    result = {}
+    for path in logs:
+        key = None
+        for line in path.read_text(errors="replace").splitlines():
+            match = re.search(r" (Start|Recorded) [0-9]+/16 ([^ ]+)", line)
+            if match:
+                key = match[2] if match[1] == "Start" else None
+                if key:
+                    result.setdefault(key, [])
+            n = re.search(r"Started · request [0-9]+ · input ([0-9,]+)", line)
+            if n and key is not None:
+                result[key].append(int(n[1].replace(",", "")))
+    return result
+
+
+def prepare(root, destination, logs=(), august=None):
+    design, sig = checked()
+    slots = design["slots"]
+    setup = read(root / "setup.json")
+    if (
+        setup["planSha256"] != sig
+        or setup["tokens"] != [550, 550]
+        or setup["bodyTokens"] != [515, 515]
+        or any(setup[k] != design[k] for k in ("models", "context", "autoCompact", "effort"))
+    ):
+        raise ValueError("Different model, context or skill sizes")
+    folders = [root / "runs" / s["id"] for s in slots]
+    if not all((folder / "run.json").is_file() for folder in folders) or set(folders) != set(
+        (root / "runs").iterdir()
+    ):
+        raise ValueError("Pilot incomplete or unknown launches. No scores exported.")
+    rows = [read(folder / "run.json") for folder in folders]
+    scores = summarize(rows)
+    attempts, commands, used = [], {}, set()
+    sizes = prompts(logs)
+    for folder, slot, row in zip(folders, slots, rows, strict=True):
+        trial.verify(folder, slot, sig)
+        activation = verify_launch(folder, slot, design, row, used)
+        attempt, actions = export.extract(folder, row)
+        attempt["activation"] = activation
+        attempt["promptSha256"] = row["promptSha256"]
+        if logs:
+            lengths = sizes[slot["id"]]
+            if bool(lengths) != (slot["arm"] != "sol"):
+                raise ValueError("Cannot attribute local prompt sizes")
+            attempt["localPromptTokens"] = lengths or None
+        attempts.append(attempt)
+        commands[slot["id"]] = actions
+    data = study()
+    if august:
+        from retail.runtime.august import public_record
+
+        data["taxi"]["replay"] = public_record(august)
+    export.write(destination, "study.json", data)
+    export.write(destination, "results.json", {"setup": setup, "scores": scores, "runs": attempts})
+    export.write(destination, "traces.json", commands)
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("source", type=Path)
+    parser.add_argument("destination", type=Path)
+    parser.add_argument("--august", type=Path)
+    parser.add_argument("--log", action="append", type=Path, default=[])
+    args = parser.parse_args()
+    prepare(args.source, args.destination, args.log, args.august)

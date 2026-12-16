@@ -1,38 +1,42 @@
-# Reproducing the dbt transfer pilot
+# Reproducing the skill distillation pilot
 
-This revision keeps the research code together. The default branch carries the three browser demos. No model is needed to inspect the recorded decisions.
+This revision keeps the research code together. The default branch serves the three browser demos. You only need these tools to generate new runs or audit the original inputs.
 
-## Design and inputs
+## What changed between the two tasks
 
-[Sol’s five-step guide](skill/procedure.md) came from [ten taxi builds](../pipeline/study/teaching/traces/). A separate Sol session saw their 60 completed commands and outputs. The [extraction record](skill/derived.json) identifies the source lines. I saved the guide in [10888dc](https://github.com/xdanny/dans-ai-2026-wrapped/commit/10888dcd39df8438aa2fb91deb9967b09f6f582c) before writing the [retail assignment](brief/assignment.md).
+Ten headless Sol agents built a Taxi data product. [The extraction script](distill.py) sent their 60 commands and captured output to a separate Sol session. It returned [five steps with source citations](skill/derived.json). The [extraction commit](https://github.com/xdanny/dans-ai-2026-wrapped/commit/10888dcd39df8438aa2fb91deb9967b09f6f582c) predates the retail task. Qwen4 also reviewed command tags through [Quail on Splash](../pipeline/TRACE_REVIEW.md). Those comments stayed outside extraction and scoring.
 
-The [protocol](protocol.md) and [original schedule](plan.json) were frozen in [d774894](https://github.com/xdanny/dans-ai-2026-wrapped/commit/d7748947eb3301e97ae474275d7d27558ca04adb). Compare local Qwen4 with and without the guide on the same file and repetition. The general checklist controls for length. Headless Sol runs the same task with the original prompt.
+The [new assignment](brief/assignment.md) asks for a retail ledger, exceptions, a daily cashbook and product rankings. The inputs come from [UCI Online Retail](https://doi.org/10.24432/C5BW33), Daqing Chen, 2015, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The [manifest](data/manifest.json) records the aliases, omitted columns, rounding and file hashes.
 
-## Why the pilot has 64 builds
+I retired the prompt-only runs and their unequal context settings. The [frozen pilot](runtime/plan.json) uses the next two unused files in the original shuffled order, covering 32,703 lines. Each gets two fresh attempts per condition, reversing the order on the repeat. All 16 attempts count, including timeouts.
 
-I reduced the scope to eight files for the team demo after 32 builds, before inspecting any scores. I selected the first eight complete groups in the original shuffled order. The first run of the ninth file was in progress when I stopped. I set it aside because its file is outside this sample. I kept all eight files for a second run in the order already assigned by the original plan. Each file has four conditions, with their order reversed on the second run. [The selection rule](pilot.py) reads only the original plan.
+| Condition | Project skill | Request |
+| --- | --- | --- |
+| Qwen4 alone | None | Retail assignment |
+| Qwen4 with distilled skill | [Taxi procedures](runtime/distilled/dbt-duckdb/SKILL.md) | `Invoke $dbt-duckdb.` then the assignment |
+| Qwen4 with control skill | [General dbt practice](runtime/general/dbt-duckdb/SKILL.md) | Same invocation and assignment |
+| Headless Sol | None | Retail assignment |
 
-That gives 16 builds per condition on 178,151 distinct invoice lines. The prompts, input files, grader, tools and time limits stay fixed. Report paired passes, losses, ties, changes between runs and rebuild checks. Also show the comparison without the interrupted pair described below. These are descriptive results for eight files. The planned confidence interval and sign test for the full year do not apply.
+The [relay](runtime/harness.py) checks the first local request before forwarding it to Splash. The complete skill message must match the name, path and bytes of the staged file. The two skills have the same metadata and token count. The baseline must send no skill. Sol goes directly to its hosted service. The [protocol](runtime/protocol.md) explains the grading rules and limits of a two-file sample.
 
-[Online Retail](https://doi.org/10.24432/C5BW33) by Daqing Chen, UCI, 2015, is licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The [input manifest](data/manifest.json) records every transformation and checksum. The 24 files omit customer IDs, product descriptions and times of day. The original workbook is unnecessary.
+## Verify the inputs
 
-## Verify the frozen source
-
-Run these commands from the root of this revision with Python 3.12. They check the evidence and file hashes without making a model call.
+Run from the root of this revision. The offline checks use Python 3.12 and the locked dependencies. The last two commands check the 300-trip reconstruction and rebuild the original Qwen3.8 dbt project on macOS with the toolchain described below.
 
 ```sh
-python3 -B -m retail.distill
-python3 -B -m retail.plan
-python3 -B -m retail.pilot
+(cd pipeline && uv sync --frozen --all-groups)
+pipeline/.venv/bin/python -B -m retail.distill
+pipeline/.venv/bin/python -B -m retail.runtime.trial
+pipeline/.venv/bin/python -B -m retail.runtime.browser_sql .local/retail-sql
+pipeline/.venv/bin/python -B -m retail.runtime.august --check
+pipeline/.venv/bin/python -B -m retail.runtime.taxi_sql .local/august-sql
 ```
 
-The original plan digest is `17d6ef54de7b27745ebc959620e0f50fda7b7ac394722837a6f9881b7a642b4d`. The pilot selection digest is `626c85cac640ddad57721cc8611526ec6f6fba1a4cddfde92943404167d3abb9`.
+The 16-build plan has SHA-256 `cd06a1dbc3b8b4c0a530df6611b7f32e0ea4d8f12b6abb30bf6a22edee32dbbe`. Keep the original line endings and use a new output directory for each database.
 
-## Repeat the experiment on an Apple Silicon Mac
+## Run on an Apple Silicon Mac
 
-Use a separate development account with no unrelated private files or production credentials. The agents execute commands and the grader runs submitted dbt projects. The launcher uses the macOS sandbox, the pinned Splash build, a local Qwen4 Q6 assembly with DFlash2 and a signed-in Codex CLI with access to Sol. The original client was `codex-cli 0.177.4`. The 16 hosted reference calls consume account quota.
-
-Follow the [weight instructions](../native/weights/README.md) to set `QWEN_DIR` and `DRAFT_DIR`. The [Mac setup](../native/README.md) pins the Quail submodule and prepares the Python tools. Free the machine for one local model before starting. The preflight compares a Python calculation with a dbt project on each file and the separate 18-line challenge.
+Use a development account without unrelated credentials. The agents execute commands and the verifier runs their dbt projects. The recorded client was `codex-cli 0.177.4`. Four hosted builds require Sol access and account quota. The [native setup](../native/README.md) uses [local weights](../native/weights/README.md), Splash 1.8.0 and the pinned Quail submodule. Set `QWEN_DIR` and `DRAFT_DIR` first. Leave room for one active model.
 
 ```sh
 git submodule update --init vendor/quail-mlx
@@ -40,26 +44,25 @@ bash native/setup.sh
 python3 -B native/runtime.py check
 pipeline/.venv/bin/python -B -m retail.preflight .local/reference.json
 cmp retail/preflight.json .local/reference.json
-caffeinate -i python3 -B native/runtime.py agent pipeline/.venv/bin/python -B -u -m retail.pilot --run .local/retail-runs
+caffeinate -i pipeline/.venv/bin/python -Bu -m retail.runtime.trial --run .local/pilot > .local/pilot.log 2>&1
 ```
 
-The runner uses fresh workspaces and launches one agent at a time. It grades the files remaining after five minutes, even if the agent timed out. Running the same command skips finished builds and resumes grading saved submissions. Preserve any interrupted run separately. Repeat a launch only for a documented infrastructure failure before the model returned output or usage.
+The launcher starts Splash itself. Rerunning the command skips completed builds and resumes grading saved submissions. Preserve any interrupted launches and log segments. Only repeat a client failure with no model output or usage. Keep workspaces, credentials and raw logs private.
 
-## Interruption in the recorded study
-
-I paused the study during build 22, the first unguided Qwen4 attempt on January 1–15. The agent had completed 36 commands. I kept its workspace and graded those files once when I resumed. I estimated 115.7 seconds from the launch and stop times. The recorded `-15` identifies the SIGTERM I sent. I could not collect the process exit code.
-
-The export marks this submission with `manual_pause`. The pilot keeps all 16 pairs. The browser also reports both pass counts after excluding this build and its matched guided build. A fresh experiment should let each agent finish or reach the five-minute limit.
-
-## Check the results
+The [August replay](runtime/august.py) is a separate attempt. It checks the original prompt hash, the workspace receipt for 19 files and the original verifier. It uses Qwen4 on Splash in place of Qwen3.8 on LM Studio. The 73-second December build used 1,000 trips and only the two base skills.
 
 ```sh
-pipeline/.venv/bin/python -B -m retail.pilot_results .local/retail-runs .local/review
+caffeinate -i pipeline/.venv/bin/python -Bu -m retail.runtime.august --run .local/august
+pipeline/.venv/bin/python -B -m retail.runtime.august --verify .local/august
+pipeline/.venv/bin/python -B -m retail.runtime.results .local/pilot .local/review \
+  --log .local/pilot.log --august .local/august
 ```
 
-The pilot analysis requires all 64 submissions in order. The export verifies each command log and input receipt against its recorded hash. Keep raw workspaces and sessions private. Inspect the exported JSON and rescan it before sharing. New runs can produce different answers.
+The exporter requires the complete study. It verifies prompts, file receipts, tool wrappers, activation records and grade consistency before computing paired results. Supply `--log` once per segment in time order. Review the exported JSON for private details before sharing. New model runs can differ from the recording.
 
-The same revision includes the [SQL and RLVR records](../training/data/), [RTX 5090 reconstruction plan](../training/reproduction/README.md) and [Hyperplane workflow](../hyperplane/docs/WORKFLOW.md). To rebuild the compact records used by the browser, run the following from the root of this revision.
+## Source records for the other demos
+
+The [post-training results](../training/data/), [RTX 5090 reconstruction plan](../training/reproduction/README.md) and [Hyperplane workflow](../hyperplane/docs/WORKFLOW.md) also live in this revision.
 
 ```sh
 python3 -B site/training/_checks/derive.py
