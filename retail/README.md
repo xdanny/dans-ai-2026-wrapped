@@ -19,7 +19,7 @@ I excluded the prompt-only runs and a pilot that used low reasoning effort for Q
 | Qwen4 with control skill | [General dbt practice](runtime/general/dbt-duckdb/SKILL.md) | Same invocation and assignment |
 | Headless Sol | None | Retail assignment |
 
-I set Qwen4 to `xhigh` and headless Sol to `high`. Both use a 500,000-token context window. The [relay](runtime/harness.py) checks the reasoning effort before forwarding each local request to Splash. On the first request it also checks skill delivery. The complete skill message must match the name, path and bytes of the staged file. The two skills have the same metadata and token count. The baseline must send no skill. Sol goes directly to its hosted service. The [protocol](runtime/protocol.md) explains the grading rules and limits of a two-file sample.
+I set Qwen4 to `xhigh` and headless Sol to `high`. Both use a 500,000-token context window. The [relay](runtime/harness.py) checks the reasoning effort before forwarding each local request to Splash. On the first request it also checks skill delivery. The complete skill message must match the name, path and bytes of the staged file. The two skills have the same metadata and token count. The baseline must send no skill. Sol goes directly to its hosted service. The [15-minute registration](runtime/long_plan.json) supersedes the earlier time limit. The [grader](grade.py) checks every output against the [reference calculation](oracle.py).
 
 ## Verify the inputs
 

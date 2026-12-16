@@ -386,6 +386,14 @@ def prepare(root, destination, logs=(), august=None, registry=long_trial, teache
         record = registry.verify(folder, slot, sig)
         activation = verify_launch(folder, slot, design, row, used)
         attempt, actions = export.extract(folder, row)
+        # Retain only public, fixed error categories. Never publish raw dbt logs.
+        if not attempt["verdict"].get("clean", {}).get("pass"):
+            log = folder / "fresh.log"
+            raw = log.read_text(errors="replace") if log.is_file() else ""
+            if re.search(r'Cannot open file "exports/\w+\.parquet": No such file or directory', raw):
+                attempt["rebuildIssue"] = "missing_export_directory"
+            elif 'syntax error at or near "!"' in raw and "!mkdir -p exports" in raw:
+                attempt["rebuildIssue"] = "shell_in_sql"
         if registry.verify_grades(folder, record) != read(folder / "grades.json"):
             raise ValueError("The archived grades changed")
         # Bind every row to the final submission. Earlier observations stay private.
