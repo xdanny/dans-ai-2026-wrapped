@@ -168,7 +168,7 @@ def extract(folder, r):
     actions, parser = project(raw, r["exit"] == 124)
     if len(actions) != r["commands"]:
         raise ValueError("Missing or repeated commands")
-    return {
+    result = {
         **r["slot"],
         "pass": r["verdict"]["pass"],
         "elapsed": r["elapsed"],
@@ -177,7 +177,15 @@ def extract(folder, r):
         "verdict": report(r["verdict"]),
         "parser": parser,
         "reconcile": reconciles(folder / "project"),
-    }, actions
+    }
+    if "interruption" in r:
+        # Never pass free-text incident notes through to a public page.
+        if (result["id"], result["sequence"], result["exit"], len(actions)) != (
+            "1-2011-01-a-base", 22, -15, 36
+        ) or not r["interruption"].startswith("User pause."):
+            raise ValueError("Unreviewed interruption in this submission")
+        result["interruption"] = "manual_pause"
+    return result, actions
 
 
 def outcomes(source):

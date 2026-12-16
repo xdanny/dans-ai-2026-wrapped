@@ -38,6 +38,12 @@ caffeinate -i python3 -B native/runtime.py agent pipeline/.venv/bin/python -B -u
 
 The runner uses fresh workspaces and launches one agent at a time. It grades the files remaining after five minutes, even if the agent timed out. Running the same command skips finished builds and resumes grading saved submissions. Preserve any interrupted run separately. Repeat a launch only for a documented infrastructure failure before the model returned output or usage.
 
+## Interruption in the recorded study
+
+I paused the study during build 22, the first unguided Qwen4 attempt on January 1–15. The agent had completed 36 commands. I kept its workspace and graded those files once when I resumed. I estimated 115.7 seconds from the launch and stop times. The recorded `-15` identifies the SIGTERM I sent. I could not collect the process exit code.
+
+The export marks this submission with `manual_pause`. The registered comparison keeps all 48 pairs. The browser also reports both pass counts after excluding this build and its matched guided build. A fresh experiment should let each agent finish or reach the five-minute limit.
+
 ## Check the results
 
 ```sh
