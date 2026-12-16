@@ -1,10 +1,10 @@
-# Reproducing the skill distillation pilot
+# Reproducing the two dbt skill studies
 
 This revision keeps the research code together. The default branch serves the three browser demos. You only need these tools to generate new runs or audit the original inputs.
 
-The site compares only the 16 final submissions from the [15-minute study](runtime/long_plan.json). Each model had 900 seconds for commands and responses. The grader then had a separate 60 seconds for each clean dbt rebuild.
+The [single-file study](runtime/long_plan.json) and the [incremental study](incremental/plan.json) each have 16 final submissions. Each model had 900 seconds for commands and responses. The grader then had a separate 60 seconds for each dbt build. Both studies use the same models, skills and reasoning settings. They have separate results.
 
-## What changed between the two tasks
+## From Taxi traces to retail invoices
 
 Ten fresh headless GPT-6.2 Sol agents at `high` built a Taxi data product concurrently. [The extraction script](runtime/extract.py) sent their [146 completed commands, exit codes and output excerpts](runtime/teachers.json) to a separate Sol session at `high`. It returned [five steps with source citations](runtime/derived.json). The retail assignment already existed. The prompt omitted it, and Sol used no tools during extraction. [Quail on Splash](runtime/review.py) sent only command tags and exit codes to Qwen4 at `xhigh`. Its [review notes](runtime/reviews.json) stayed outside extraction and scoring.
 
@@ -92,7 +92,26 @@ Match runs by invoice file and repetition. Each of the four conditions has four 
 
 The [timing protocol](runtime/time_budget.md) also registered an observation of work in progress. This took place outside the agent’s workspace. The launcher never interrupted a run or gave it feedback at that point. The exporter checks those files for integrity and omits the intermediate grades from the browser data. The earlier cohort has a different registration and cannot be exported with this command. You do not need to run it.
 
-## Replaying individual dbt models in DuckDB
+## Incremental updates to an existing database
+
+Qwen4 passed all four single-file attempts without a skill. I designed the [follow-up](incremental/protocol.md) after seeing that result and froze it before the next 16 attempts. I kept the original Taxi skill, the control skill and their activation method. I changed the [assignment](incremental/brief/assignment.md), the months and the delivery format. These [June and July fixtures](incremental/data) use sales from the same public source with simulated refunds, late arrivals, corrections, duplicates and voids.
+
+Each agent saw only its first delivery. After all 16 agents stopped, the grader checked the initial database and exports. It ran dbt on a clean copy, supplied changes, repeated those changes and supplied corrections. The database persisted between builds. Each step had to match the [independent calculation](incremental/oracle.py). All four steps count toward one grade per attempt.
+
+Use the Mac setup above. The first three commands verify the registration, generated inputs, unit tests and reference project. The run command uses fresh workspaces and writes private records. Keep the log for verifying local effort and token counts.
+
+```sh
+pipeline/.venv/bin/python -B -m retail.incremental.trial
+pipeline/.venv/bin/python -B -m retail.incremental.inputs
+pipeline/.venv/bin/python -B -m retail.incremental.preflight
+caffeinate -i pipeline/.venv/bin/python -Bu -m retail.incremental.trial --run .local/incremental > .local/incremental.log 2>&1
+pipeline/.venv/bin/python -Bu -m retail.incremental.trial --grade .local/incremental
+pipeline/.venv/bin/python -Bu -m retail.incremental.report .local/incremental .local/incremental-web --log .local/incremental.log --recheck
+```
+
+The [exporter](incremental/report.py) checks submission hashes, skill receipts and usage. With `--recheck` it repeats all delivery steps and compares the new grades to the saved grades. Review the exported command excerpts for private material before sharing them.
+
+## Run a dbt model in DuckDB
 
 The browser reads a single SQL query for each available table. The original build grade still covers the whole project. A query can reproduce an incorrect result exactly.
 
