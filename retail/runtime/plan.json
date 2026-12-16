@@ -1,0 +1,159 @@
+{
+  "autoCompact": 425000,
+  "budgetSeconds": 300,
+  "context": 500000,
+  "effort": "low",
+  "files": {
+    "harness.py": "e817bb55f1863d2982d93d810e3cb43e121501d148dfae8444361db11b4a4b10",
+    "protocol.md": "37df1ff68785eff42c6faade2680dbf9b2695258428968212a79e4cac73f2dbd",
+    "trial.py": "115960197a3de5f02400073b6d0ed74b3d805b954b3ec3ac46140e7908ca390b"
+  },
+  "models": {
+    "base": "Qwen4-35B-A3B-UD-Q6_K_XL",
+    "general": "Qwen4-35B-A3B-UD-Q6_K_XL",
+    "skill": "Qwen4-35B-A3B-UD-Q6_K_XL",
+    "sol": "gpt-6.2-sol"
+  },
+  "mount": ".agents/skills/dbt-duckdb/SKILL.md",
+  "originalInputsAndGrader": "17d6ef54de7b27745ebc959620e0f50fda7b7ac394722837a6f9881b7a642b4d",
+  "requestHashes": {
+    "base": "64fff86526b6936921bd5bd5cd19d7c8019e0805edb1d20defcd808ae933b02c",
+    "general": "656a73c0e596ecbb2cf68ad92f2e970efd24fee7c03f0646a76a540d7a247750",
+    "skill": "656a73c0e596ecbb2cf68ad92f2e970efd24fee7c03f0646a76a540d7a247750",
+    "sol": "64fff86526b6936921bd5bd5cd19d7c8019e0805edb1d20defcd808ae933b02c"
+  },
+  "skillSha256": {
+    "general": "32acc76bd38bd7a61f0fef8540c13c8708761b37aface59843bd4775da2c36fb",
+    "skill": "6e4f6637e550b422ed0e40699a0bc8155c43bb7830c1846e45b307588a07eab0"
+  },
+  "slots": [
+    {
+      "arm": "sol",
+      "id": "1-2011-04-b-sol",
+      "panel": "2011-04-b",
+      "position": 1,
+      "rep": 1,
+      "sequence": 1
+    },
+    {
+      "arm": "skill",
+      "id": "1-2011-04-b-skill",
+      "panel": "2011-04-b",
+      "position": 2,
+      "rep": 1,
+      "sequence": 2
+    },
+    {
+      "arm": "base",
+      "id": "1-2011-04-b-base",
+      "panel": "2011-04-b",
+      "position": 3,
+      "rep": 1,
+      "sequence": 3
+    },
+    {
+      "arm": "general",
+      "id": "1-2011-04-b-general",
+      "panel": "2011-04-b",
+      "position": 4,
+      "rep": 1,
+      "sequence": 4
+    },
+    {
+      "arm": "base",
+      "id": "1-2011-01-b-base",
+      "panel": "2011-01-b",
+      "position": 1,
+      "rep": 1,
+      "sequence": 5
+    },
+    {
+      "arm": "general",
+      "id": "1-2011-01-b-general",
+      "panel": "2011-01-b",
+      "position": 2,
+      "rep": 1,
+      "sequence": 6
+    },
+    {
+      "arm": "sol",
+      "id": "1-2011-01-b-sol",
+      "panel": "2011-01-b",
+      "position": 3,
+      "rep": 1,
+      "sequence": 7
+    },
+    {
+      "arm": "skill",
+      "id": "1-2011-01-b-skill",
+      "panel": "2011-01-b",
+      "position": 4,
+      "rep": 1,
+      "sequence": 8
+    },
+    {
+      "arm": "skill",
+      "id": "2-2011-01-b-skill",
+      "panel": "2011-01-b",
+      "position": 1,
+      "rep": 2,
+      "sequence": 9
+    },
+    {
+      "arm": "sol",
+      "id": "2-2011-01-b-sol",
+      "panel": "2011-01-b",
+      "position": 2,
+      "rep": 2,
+      "sequence": 10
+    },
+    {
+      "arm": "general",
+      "id": "2-2011-01-b-general",
+      "panel": "2011-01-b",
+      "position": 3,
+      "rep": 2,
+      "sequence": 11
+    },
+    {
+      "arm": "base",
+      "id": "2-2011-01-b-base",
+      "panel": "2011-01-b",
+      "position": 4,
+      "rep": 2,
+      "sequence": 12
+    },
+    {
+      "arm": "general",
+      "id": "2-2011-04-b-general",
+      "panel": "2011-04-b",
+      "position": 1,
+      "rep": 2,
+      "sequence": 13
+    },
+    {
+      "arm": "base",
+      "id": "2-2011-04-b-base",
+      "panel": "2011-04-b",
+      "position": 2,
+      "rep": 2,
+      "sequence": 14
+    },
+    {
+      "arm": "skill",
+      "id": "2-2011-04-b-skill",
+      "panel": "2011-04-b",
+      "position": 3,
+      "rep": 2,
+      "sequence": 15
+    },
+    {
+      "arm": "sol",
+      "id": "2-2011-04-b-sol",
+      "panel": "2011-04-b",
+      "position": 4,
+      "rep": 2,
+      "sequence": 16
+    }
+  ]
+}
