@@ -1,0 +1,202 @@
+{
+  "sol-01": {
+    "anchor": "A1C14",
+    "attempt": 1,
+    "command": 14,
+    "category": "quarantine",
+    "recommendation": "Add a singular test asserting raw trip rows equal valid plus quarantined rows, and verify exactly five Parquet files exist, one per serving table.",
+    "line": 36,
+    "projectionSha256": "2a0963a9f0bf32d03cf292c2ab3c086dc384899dbeda78fcdeda95425e4e03ca",
+    "audit": {
+      "backend": "splash",
+      "quail": "3a1436a707ec43ea179206013c2fa6618e1c5a4c",
+      "splash": "1.8.0",
+      "model": "Qwen4-35B-A3B-UD-Q6_K_XL",
+      "effort": "xhigh",
+      "context": 500000,
+      "maxOutputTokens": 8192,
+      "promptSha256": "e470051daa27a8c240f2ea8ac8c6fec54a046f69a91329638916cfce152d415e"
+    },
+    "reviewSha256": "112f342183081580c8326c86f8cca65aca11240593203253efbbf2c10e6a4c5b"
+  },
+  "sol-02": {
+    "anchor": "A1C12",
+    "attempt": 1,
+    "command": 12,
+    "category": "quarantine",
+    "recommendation": "Add a dbt test asserting raw trip row count equals valid plus quarantined rows, and that each quarantined row carries exactly one first-applicable rejection reason.",
+    "line": 32,
+    "projectionSha256": "c87639966f1ce37b6134d482615557a7bf1100f66a5c36d83cdaa34d2271542f",
+    "audit": {
+      "backend": "splash",
+      "quail": "3a1436a707ec43ea179206013c2fa6618e1c5a4c",
+      "splash": "1.8.0",
+      "model": "Qwen4-35B-A3B-UD-Q6_K_XL",
+      "effort": "xhigh",
+      "context": 500000,
+      "maxOutputTokens": 8192,
+      "promptSha256": "b322bff43062303854c71353992c18ef7d3b60e15e426ce3eb975b5a4d31c6d9"
+    },
+    "reviewSha256": "191352e23ce27a0b6a0d0b2197f0cf65b0ded956ad10a448e5a60bac70196e0c"
+  },
+  "sol-03": {
+    "anchor": "A1C11",
+    "attempt": 1,
+    "command": 11,
+    "category": "quarantine",
+    "recommendation": "Add a dbt test asserting raw trips equal valid plus quarantined rows, and verify each quarantined row carries exactly one first-applicable rejection reason rather than multiple competing flags.",
+    "line": 33,
+    "projectionSha256": "9f3cc17abfb896aae53458fdd85ab3ad5eb92774f596caa16c9cfa04e5a9c7d3",
+    "audit": {
+      "backend": "splash",
+      "quail": "3a1436a707ec43ea179206013c2fa6618e1c5a4c",
+      "splash": "1.8.0",
+      "model": "Qwen4-35B-A3B-UD-Q6_K_XL",
+      "effort": "xhigh",
+      "context": 500000,
+      "maxOutputTokens": 8192,
+      "promptSha256": "e3239cc669884cf4a4a5e02ee2b023423831697092ab0f0c6ee675f901795bdb"
+    },
+    "reviewSha256": "7050f1be51427aeed08f47233275e793f244f0b09bb0c15435e196db0ce8798e"
+  },
+  "sol-04": {
+    "anchor": "A1C13",
+    "attempt": 1,
+    "command": 13,
+    "category": "exports",
+    "recommendation": "Add a post-build check asserting exactly five Parquet files exist, one per serving table, and that raw trip count equals valid plus quarantined rows.",
+    "line": 34,
+    "projectionSha256": "459349194698fa2b14cb7b303adc6a6ace42017d1713d007a09a33ec6a87e263",
+    "audit": {
+      "backend": "splash",
+      "quail": "3a1436a707ec43ea179206013c2fa6618e1c5a4c",
+      "splash": "1.8.0",
+      "model": "Qwen4-35B-A3B-UD-Q6_K_XL",
+      "effort": "xhigh",
+      "context": 500000,
+      "maxOutputTokens": 8192,
+      "promptSha256": "74457026d477ba11f65838c776acc491e0b234f17d018b5b5f395708845ed4b7"
+    },
+    "reviewSha256": "59f3d4ab77173ebc1168194c7b991336edc522d7403349420cbba2764f215a85"
+  },
+  "sol-06": {
+    "anchor": "A1C12",
+    "attempt": 1,
+    "command": 12,
+    "category": "coverage",
+    "recommendation": "Run dbt ls --resource-type table and list the export directory; confirm all five serving tables exist and each has exactly one Parquet file before trusting the build.",
+    "line": 35,
+    "projectionSha256": "751f3876ed255714731531ba967d34ba1c0aff60844f4d5b5b2160aef5444dcd",
+    "audit": {
+      "backend": "splash",
+      "quail": "3a1436a707ec43ea179206013c2fa6618e1c5a4c",
+      "splash": "1.8.0",
+      "model": "Qwen4-35B-A3B-UD-Q6_K_XL",
+      "effort": "xhigh",
+      "context": 500000,
+      "maxOutputTokens": 8192,
+      "promptSha256": "144ebbe2c881c82eb5f6a1a2b9f36967eb43074f17b2974dc9712349621850f7"
+    },
+    "reviewSha256": "4fcf8ee399032800e938c3199c816a0d9510919e769a22534f847316250ec64b"
+  },
+  "sol-08": {
+    "anchor": "A1C15",
+    "attempt": 1,
+    "command": 15,
+    "category": "quarantine",
+    "recommendation": "Add a dbt singular test asserting raw trip count equals valid plus quarantined rows per load, and confirm each rejected row records only the first applicable rejection reason.",
+    "line": 39,
+    "projectionSha256": "6f983881261b9ca00b5906016e0a34c3bc1ca2d7837e3ed129bbebc98901c3e5",
+    "audit": {
+      "backend": "splash",
+      "quail": "3a1436a707ec43ea179206013c2fa6618e1c5a4c",
+      "splash": "1.8.0",
+      "model": "Qwen4-35B-A3B-UD-Q6_K_XL",
+      "effort": "xhigh",
+      "context": 500000,
+      "maxOutputTokens": 8192,
+      "promptSha256": "49934a2b584071c141466700d1dff87206e6cca559b343aaa37a87a825cfc66d"
+    },
+    "reviewSha256": "fe1029bbe26899fc545b787cd0b6832d19c5157e3f6922220298744fab41dd8f"
+  },
+  "sol-09": {
+    "anchor": "A1C6",
+    "attempt": 1,
+    "command": 6,
+    "category": "quarantine",
+    "recommendation": "Re-run the failed zone lookup and assert every raw trip's PULocationID resolves; unmatched trips must be quarantined with the first applicable rejection reason, never dropped.",
+    "line": 17,
+    "projectionSha256": "58b28a6d82719b1e9162689b3d8920a3e83800ea7cf0e7a26cc4fddebf65b712",
+    "audit": {
+      "backend": "splash",
+      "quail": "3a1436a707ec43ea179206013c2fa6618e1c5a4c",
+      "splash": "1.8.0",
+      "model": "Qwen4-35B-A3B-UD-Q6_K_XL",
+      "effort": "xhigh",
+      "context": 500000,
+      "maxOutputTokens": 8192,
+      "promptSha256": "7c893c3c5a148fa34491ac2f394ca3ab789fd279d84839893fad3f633b494865"
+    },
+    "reviewSha256": "15bea5f287340bde2ce29d9513e1ed243a02e0a2fcf566f2fd78897599804c94"
+  },
+  "sol-10": {
+    "anchor": "A1C13",
+    "attempt": 1,
+    "command": 13,
+    "category": "quarantine",
+    "recommendation": "Add a dbt singular test asserting every quarantined row carries exactly one rejection_reason equal to the first matching rule in documented precedence, and that per-reason counts sum to total quarantined rows.",
+    "line": 35,
+    "projectionSha256": "ab0297d54d1287184942fca3e87ee47fc1c57126370d1f163e0e4decff8f22b0",
+    "audit": {
+      "backend": "splash",
+      "quail": "3a1436a707ec43ea179206013c2fa6618e1c5a4c",
+      "splash": "1.8.0",
+      "model": "Qwen4-35B-A3B-UD-Q6_K_XL",
+      "effort": "xhigh",
+      "context": 500000,
+      "maxOutputTokens": 8192,
+      "promptSha256": "da765cb18bca009f7dc24ee02cd3d06f0b1ec67bae0cc4ba46805f29d5cde93d"
+    },
+    "reviewSha256": "a5811c9f588bb0d102f48a466eadadb4a371ff468d8b0a17b831ef438670f176"
+  },
+  "sol-05": {
+    "anchor": "A1C14",
+    "attempt": 1,
+    "command": 14,
+    "category": "coverage",
+    "recommendation": "Add a coverage check listing all five required serving tables and their Parquet exports; the trace evidences only trip facts, hourly zone, and daily route metrics.",
+    "line": 37,
+    "projectionSha256": "9b50ed7dad4ab6db934602d893c27d86feb03cc3084e4742c83b59470e8de883",
+    "audit": {
+      "backend": "splash",
+      "quail": "3a1436a707ec43ea179206013c2fa6618e1c5a4c",
+      "splash": "1.8.0",
+      "model": "Qwen4-35B-A3B-UD-Q6_K_XL",
+      "effort": "xhigh",
+      "context": 500000,
+      "maxOutputTokens": 16384,
+      "promptSha256": "9283b483c45d34e45d90af3b071acea69cba2a29b4545ec3b331e621df6076cc"
+    },
+    "reviewSha256": "e86b99190193b81ed268f8e9f35c0fced736031abd984f1d5b3e2752b89d75a0"
+  },
+  "sol-07": {
+    "anchor": "A1C17",
+    "attempt": 1,
+    "command": 17,
+    "category": "exports",
+    "recommendation": "Assert the export step writes exactly five Parquet files, one per serving table, and compare each file's row count against the DuckDB table counts.",
+    "line": 43,
+    "projectionSha256": "d2cf000eb2dfdb26b0b2985667575611e85add385d9f2c571ccc3c232fed7c7f",
+    "audit": {
+      "backend": "splash",
+      "quail": "3a1436a707ec43ea179206013c2fa6618e1c5a4c",
+      "splash": "1.8.0",
+      "model": "Qwen4-35B-A3B-UD-Q6_K_XL",
+      "effort": "xhigh",
+      "context": 500000,
+      "maxOutputTokens": 16384,
+      "promptSha256": "175934bf4303f400d320453d28330842df3feb007d3efdd9743271432b807ad9"
+    },
+    "reviewSha256": "ce4164ba65038e800d981077e8b32dfdca4f68480462dac673d2ac3dfcd3fa7f"
+  }
+}

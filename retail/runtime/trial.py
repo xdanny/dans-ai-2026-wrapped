@@ -14,7 +14,7 @@ from pathlib import Path
 
 from native import runtime
 from retail import experiment, grade, plan, probe
-from retail.runtime import harness
+from retail.runtime import extract, harness
 
 HERE = Path(__file__).parent.resolve()
 ARMS = ("base", "skill", "general", "sol")
@@ -26,6 +26,7 @@ SKILLS = {
 MOUNT = ".agents/skills/dbt-duckdb/SKILL.md"
 PREFIX = "Invoke $dbt-duckdb.\n\n"
 PANELS = ("2011-03-b", "2011-08-b")
+FILE_TOKENS, BODY_TOKENS = 554, 519
 
 
 def prompt(arm):
@@ -54,20 +55,33 @@ def registration():
         subset = [s["arm"] for s in slots if s["panel"] == panel]
         if set(subset[:4]) != set(ARMS) or subset[:4] != subset[:3:-1]:
             raise ValueError("Unbalanced condition order")
-    for arm, file in SKILLS.items():
-        name = "procedure.md" if arm == "skill" else "general.md"
-        if (
-            file.read_text().split("---\n", 2)[2]
-            != "\n" + (plan.HERE / "skill" / name).read_text()
-        ):
-            raise ValueError("Skill body changed")
-    if len({file.read_text().split("---\n", 2)[1] for file in SKILLS.values()}) != 1:
+    learned = plan.read(extract.DERIVED)
+    if extract.render(extract.BUNDLE, learned) != SKILLS["skill"].read_text():
+        raise ValueError("The distilled skill differs from the high-effort extraction")
+    if not all(file.read_text().startswith(extract.HEAD) for file in SKILLS.values()):
         raise ValueError("Skill names or metadata differ")
-    pins = [HERE / name for name in ("trial.py", "harness.py", "protocol.md")]
+    pins = [
+        HERE / name
+        for name in (
+            "trial.py",
+            "harness.py",
+            "protocol.md",
+            "teachers.py",
+            "extract.py",
+            "teachers.json",
+            "derived.json",
+            "review.py",
+            "reviews.json",
+        )
+    ]
     return {
         "originalInputsAndGrader": source,
         "files": {p.name: grade.digest(p) for p in pins},
         "skillSha256": {a: grade.digest(f) for a, f in SKILLS.items()},
+        "skillTokens": FILE_TOKENS,
+        "bodyTokens": BODY_TOKENS,
+        "teacherEffort": learned["effort"],
+        "extractionInputSha256": learned["inputSha256"],
         "requestHashes": {a: plan.sha(prompt(a).encode()) for a in ARMS},
         "mount": MOUNT,
         "models": MODELS,
@@ -95,7 +109,15 @@ def setup(local):
         len(tok.encode(f.read_text(), add_special_tokens=False).ids)
         for f in SKILLS.values()
     ]
-    if counts != [550, 550] or experiment.check_tokens() != [515, 515]:
+    bodies = [
+        len(
+            tok.encode(
+                f.read_text().removeprefix(extract.HEAD), add_special_tokens=False
+            ).ids
+        )
+        for f in SKILLS.values()
+    ]
+    if counts != [FILE_TOKENS] * 2 or bodies != [BODY_TOKENS] * 2:
         raise ValueError("Unexpected skill token counts")
     models = runtime.get("/v1/models", local["TAXI_API_KEY"])["data"]
     if not any(
@@ -107,7 +129,7 @@ def setup(local):
     return {
         "planSha256": sig,
         "tokens": counts,
-        "bodyTokens": [515, 515],
+        "bodyTokens": bodies,
         "models": MODELS,
         "context": design["context"],
         "autoCompact": design["autoCompact"],

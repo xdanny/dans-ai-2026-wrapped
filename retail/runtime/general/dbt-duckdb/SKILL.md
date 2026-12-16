@@ -3,7 +3,7 @@ name: dbt-duckdb
 description: Build and verify a dbt pipeline that transforms source files into DuckDB tables and Parquet exports.
 ---
 
-1. **Start from the request** Read the complete business brief carefully and note what the people asking for the work need to see in the final report. Identify every file that came with the project. Make a short list of the items you must deliver, including supporting files, before you begin development. Identify the source files, the intended reader and the question each output must answer. Note the exact field names and naming conventions the business requested. A clear list makes it easier to spot an unfinished requirement.
+1. **Start from the request** Read the full text of the original business brief carefully and note what the people asking for the work need to see in the final report. Identify every file that came with the project. Make a short list of the items you must deliver, including supporting files, before you begin development. Identify the source files, the intended reader and the question each output must answer. Note the exact field names and naming conventions the business requested. A clear list makes it easier to spot an unfinished requirement.
 
 2. **Organize the project** Choose a simple structure for your dbt work. Keep project settings in the project configuration file and connection settings in the profiles file. Give each transformation a descriptive name. Keep related files together and name their dependencies with dbt's standard conventions. Prefer straightforward code with meaningful names over a complicated sequence of short tricks. Group related definitions so readers can find them later. Clear names let another developer see how the work fits together.
 

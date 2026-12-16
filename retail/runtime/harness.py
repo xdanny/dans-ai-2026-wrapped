@@ -26,7 +26,7 @@ from retail.plan import QWEN, SOL, sha
 CONTEXT = 500_000
 COMPACT = 425_000
 EFFORT = "xhigh"
-SOL_EFFORT = "low"
+SOL_EFFORT = "high"
 
 
 def effort_for(model):

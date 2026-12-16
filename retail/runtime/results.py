@@ -10,23 +10,49 @@ import tempfile
 from datetime import datetime, time
 from pathlib import Path
 
-from retail import analyze, experiment, export, plan
+from retail import analyze, experiment, export, oracle, plan
 from retail.plan import read
-from retail.runtime import trial
+from retail.runtime import extract, trial
 from retail.runtime.trial import ARMS, checked
 
 
 def study():
-    data = export.study()
     design, sig = checked()
-    # These separate Quail notes were never an input to Sol's extraction.
-    traces = read(plan.PROJECT / "pipeline/study/teaching/traces/index.json")
-    reviews = {r["id"]: r["review"] for r in traces["runs"]}
-    if traces["reviewModel"] != plan.QWEN or len(reviews) != len(data["teachers"]):
-        raise ValueError("Unexpected Quail model or trace count")
+    sources = read(extract.BUNDLE)
+    skill = read(extract.DERIVED)
+    manifest = read(plan.HERE / "data/manifest.json")["panels"]
+    cashbook = oracle.expected(*oracle.load(plan.HERE / "data/2010-12-a"))["cashbook"]
+    data = {
+        "panels": {
+            k: {col: v[col] for col in ("start", "end", "rows")}
+            for k, v in manifest.items()
+        },
+        "request": (plan.HERE / "brief/request.txt").read_text(),
+        "assignment": (plan.HERE / "brief/assignment.md").read_text(),
+        "questions": oracle.QUERIES,
+        "schema": read(plan.HERE / "brief/tables.json"),
+        "cashbook": [[d.isoformat(), *s] for d, *s in cashbook],
+        "taxi": export.history(),
+        "teachers": sources["runs"],
+        "teacherPrompt": sources["prompt"],
+        "teacherEffort": sources["effort"],
+        "steps": skill["steps"],
+        "extraction": extract.INSTRUCTION.strip(),
+        "extractionEffort": skill["effort"],
+        "extractionInputSha256": skill["inputSha256"],
+    }
+    # Blind Quail comments are never part of Sol's input.
+    reviews = read(trial.HERE / "reviews.json")
+    if len(reviews) != len(data["teachers"]):
+        raise ValueError("Unexpected Quail trace count")
     for teacher in data["teachers"]:
         r = reviews[teacher["run"]]
-        if r["attempt"] != 1 or teacher["events"][r["command"]]["line"] != r["line"]:
+        if (
+            r["attempt"] != 1
+            or teacher["events"][r["command"]]["line"] != r["line"]
+            or r["audit"]["effort"] != "xhigh"
+            or r["audit"]["backend"] != "splash"
+        ):
             raise ValueError("Quail review points to a different command")
         teacher["review"] = {
             k: r[k]
@@ -36,6 +62,7 @@ def study():
                 "recommendation",
                 "projectionSha256",
                 "reviewSha256",
+                "audit",
             )
         }
     data.update(
@@ -48,7 +75,12 @@ def study():
         prefix=trial.PREFIX,
         mount=trial.MOUNT,
         skills={
-            k: {"sha256": h, "tokens": 550} for k, h in design["skillSha256"].items()
+            k: {
+                "sha256": h,
+                "tokens": design["skillTokens"],
+                "bodyTokens": design["bodyTokens"],
+            }
+            for k, h in design["skillSha256"].items()
         },
         procedure=trial.SKILLS["skill"].read_text(),
         checklist=trial.SKILLS["general"].read_text(),
@@ -157,7 +189,7 @@ def verify_launch(folder, slot, design, record, used):
         return {
             "name": "dbt-duckdb",
             "loaded": True,
-            "tokens": 550,
+            "tokens": design["skillTokens"],
             "sha256": observed["skills"]["dbt-duckdb"],
             "httpStatus": observed["httpStatus"],
         }
@@ -221,8 +253,8 @@ def prepare(root, destination, logs=(), august=None):
     setup = read(root / "setup.json")
     if (
         setup["planSha256"] != sig
-        or setup["tokens"] != [550, 550]
-        or setup["bodyTokens"] != [515, 515]
+        or setup["tokens"] != [design["skillTokens"]] * 2
+        or setup["bodyTokens"] != [design["bodyTokens"]] * 2
         or any(
             setup[k] != design[k]
             for k in ("models", "context", "autoCompact", "effort")
@@ -242,6 +274,11 @@ def prepare(root, destination, logs=(), august=None):
         trial.verify(folder, slot, sig)
         activation = verify_launch(folder, slot, design, row, used)
         attempt, actions = export.extract(folder, row)
+        attempt["buildChain"] = any(
+            action["exit"] == 0
+            and re.search(r"\bdbt\s+build\b[^\n]*?&&", action["command"])
+            for action in actions
+        )
         attempt["effort"] = design["effort"][slot["arm"]]
         attempt["activation"] = activation
         attempt["promptSha256"] = row["promptSha256"]

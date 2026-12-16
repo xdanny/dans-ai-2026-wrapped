@@ -171,6 +171,13 @@ def verify(folder):
         }
     ):
         raise ValueError("Unverified replay")
+    return verify_project(folder)
+
+
+def verify_project(folder):
+    """Run the pinned Taxi verifier against a copy of one agent's submission."""
+    if grade.digest(VERIFIER) != VERIFY_SHA:
+        raise ValueError("Unexpected Taxi verifier")
     if any(p.is_symlink() for p in (folder / "project").rglob("*")):
         raise ValueError("Symbolic link in submission")
     with tempfile.TemporaryDirectory(prefix="taxi-vfy-") as tmp:
