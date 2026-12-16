@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import json
 import math
 import re
 import statistics
@@ -12,16 +13,20 @@ from pathlib import Path
 
 from retail import analyze, experiment, export, oracle, plan
 from retail.plan import read
-from retail.runtime import extract, trial
+from retail.runtime import extract, trial, long_trial
 from retail.runtime.trial import ARMS
 
 
-def study(registry=trial):
+def study(registry=long_trial):
     design, sig = registry.checked()
     sources = read(extract.BUNDLE)
     skill = read(extract.DERIVED)
     manifest = read(plan.HERE / "data/manifest.json")["panels"]
     cashbook = oracle.expected(*oracle.load(plan.HERE / "data/2010-12-a"))["cashbook"]
+    taxi = read(plan.HERE.parent / "pipeline/study/pilot/builds.json")
+    attempt = taxi["pilot"]["attempts"][0]
+    if not (attempt["accepted"] and attempt["receiptIntact"] and not attempt["timeout"]):
+        raise ValueError("Unverified December Taxi example")
     data = {
         "panels": {
             k: {col: v[col] for col in ("start", "end", "rows")}
@@ -32,7 +37,10 @@ def study(registry=trial):
         "questions": oracle.QUERIES,
         "schema": read(plan.HERE / "brief/tables.json"),
         "cashbook": [[d.isoformat(), *s] for d, *s in cashbook],
-        "taxi": export.history(),
+        "taxi": {"december": {
+            "elapsedSeconds": attempt["elapsed_seconds"],
+            "includingSetup": taxi["slotSeconds"],
+        }},
         "teachers": sources["runs"],
         "teacherPrompt": sources["prompt"],
         "teacherEffort": sources["effort"],
@@ -97,7 +105,7 @@ def validate_verdict(v):
         raise ValueError("Inconsistent grade")
 
 
-def summarize(rows, registry=trial):
+def summarize(rows, registry=long_trial):
     design, sig = registry.checked()
     if len(rows) != len(design["slots"]):
         raise ValueError("Missing or extra pilot rows")
@@ -230,6 +238,7 @@ def requests(logs):
                     raise ValueError("Splash did not confirm xhigh reasoning")
                 info = {
                     "input": int(n[2].replace(",", "")),
+                    "cached": None,
                     "output": None,
                     "cancelled": None,
                     "effort": "xhigh",
@@ -244,6 +253,11 @@ def requests(logs):
                 info, start = pending.pop(end[2])
                 if info["input"] != int(end[3].replace(",", "")):
                     raise ValueError("Input size changed within a request")
+                cache = re.search(r"· cached ([0-9,]+)", line)
+                if cache:
+                    info["cached"] = int(cache[1].replace(",", ""))
+                    if info["cached"] > info["input"]:
+                        raise ValueError("Cached tokens exceed input tokens")
                 info.update(
                     output=int(end[4].replace(",", "")),
                     cancelled=end[1] == "Cancelled",
@@ -252,8 +266,96 @@ def requests(logs):
     return result
 
 
-def prepare(root, destination, logs=(), august=None, registry=trial):
+def usage(folder, record, local):
+    """Audit the totals separately from scoring. Never export private events."""
+    events = (folder / "events.jsonl").read_bytes()
+    if plan.sha(events) != record["eventsSha256"]:
+        raise ValueError("Usage event digest changed")
+    turns = []
+    for line in events.split(b"\n"):
+        if not line:
+            continue
+        try:
+            event = json.loads(line)
+        except ValueError:
+            if record["exit"] == 124:
+                continue  # Codex may have been stopped mid-line.
+            raise
+        if event.get("type") == "turn.completed" and event.get("usage"):
+            turns.append(event["usage"])
+
+    def total(rows, field):
+        counts = [row.get(field) for row in rows]
+        if not counts or None in counts:
+            return None
+        if any(type(n) is not int or n < 0 for n in counts):
+            raise ValueError("Invalid token count")
+        return sum(counts)
+
+    reported = {
+        "input": total(turns, "input_tokens"),
+        "cached": total(turns, "cached_input_tokens"),
+        "output": total(turns, "output_tokens"),
+        "reasoning": total(turns, "reasoning_output_tokens"),
+    }
+    if (
+        reported["input"] != record["inputTokens"]
+        or reported["output"] != record["outputTokens"]
+    ):
+        raise ValueError("Codex usage differs from the submission")
+    if local:
+        observed = {k: total(local, k) for k in ("input", "cached", "output")}
+        if any(v is None for v in observed.values()):
+            raise ValueError("Incomplete Splash token counts")
+        if any(reported[k] != v for k, v in observed.items() if turns):
+            raise ValueError("Codex and Splash usage disagree")
+        reported.update(observed)
+    if not local and not turns:
+        return None
+    for part, whole in (("cached", "input"), ("reasoning", "output")):
+        if reported[whole] is None or (
+            reported[part] is not None and reported[part] > reported[whole]
+        ):
+            raise ValueError("Inconsistent token counts")
+    reported["source"] = (
+        "codex+splash" if turns and local else "splash" if local else "codex"
+    )
+    return reported
+
+
+def startup_usage(root, teachers):
+    """Meter the ten hosted Taxi jobs and the separate distillation once."""
+    jobs = {}
+    for teacher in teachers:
+        folder = root / teacher["run"]
+        record = read(folder / "submission.json")
+        if (
+            record["eventsSha256"] != teacher["eventsSha256"]
+            or record["outputTokens"] != teacher["outputTokens"]
+            or record["exit"] != 0
+        ):
+            raise ValueError("Unexpected teacher receipt")
+        counts = usage(folder, record, None)
+        if not counts or counts["cached"] is None:
+            raise ValueError("Missing teacher usage")
+        jobs[teacher["run"]] = counts
+    distill = read(extract.DERIVED)["usage"]
+    return {
+        "teachers": jobs,
+        "distillation": {
+            "input": distill["input_tokens"],
+            "cached": distill["cached_input_tokens"],
+            "output": distill["output_tokens"],
+            "reasoning": distill["reasoning_output_tokens"],
+            "source": "codex",
+        },
+    }
+
+
+def prepare(root, destination, logs=(), august=None, registry=long_trial, teachers=None):
     design, sig = registry.checked()
+    if sig != long_trial.checked()[1] or design["budgetSeconds"] != 900:
+        raise ValueError("The browser export requires the registered 15-minute study")
     slots = design["slots"]
     setup = read(root / "setup.json")
     if (
@@ -266,8 +368,7 @@ def prepare(root, destination, logs=(), august=None, registry=trial):
         )
     ):
         raise ValueError("Different model, context or skill sizes")
-    extended = "checkpointSeconds" in design
-    if extended and any(
+    if any(
         setup[k] != design[k]
         for k in ("parentPlanSha256", "budgetSeconds", "checkpointSeconds")
     ):
@@ -285,18 +386,13 @@ def prepare(root, destination, logs=(), august=None, registry=trial):
         record = registry.verify(folder, slot, sig)
         activation = verify_launch(folder, slot, design, row, used)
         attempt, actions = export.extract(folder, row)
-        if extended:
-            if registry.verify_grades(folder, record) != read(folder / "grades.json"):
-                raise ValueError("The archived grades changed")
-            observation = read(folder / "five.json")
-            earlier = observation["verdict"]
-            if earlier is not None:
-                validate_verdict(earlier)
-            attempt["checkpoint"] = {
-                **observation["checkpoint"],
-                "verdict": export.report(earlier),
-            }
-            attempt["projectSha256"] = record["projectSha256"]
+        if registry.verify_grades(folder, record) != read(folder / "grades.json"):
+            raise ValueError("The archived grades changed")
+        # Bind every row to the final submission. Earlier observations stay private.
+        if record["planSha256"] != sig:
+            raise ValueError("Unexpected final submission plan")
+        for key in ("projectSha256", "eventsSha256", "planSha256"):
+            attempt[key] = record[key]
         attempt["buildChain"] = any(
             action["exit"] == 0
             and re.search(r"\bdbt\s+build\b[^\n]*?&&", action["command"])
@@ -310,22 +406,29 @@ def prepare(root, destination, logs=(), august=None, registry=trial):
             if bool(lengths) != (slot["arm"] != "sol"):
                 raise ValueError("Cannot attribute local prompt sizes")
             attempt["localRequests"] = lengths or None
+        attempt["usage"] = usage(folder, record, attempt.get("localRequests"))
         attempts.append(attempt)
         commands[slot["id"]] = actions
     data = study(registry)
-    if extended:
-        data["parentPlan"] = design["parentPlanSha256"]
+    if teachers:
+        data["setupUsage"] = startup_usage(teachers, data["teachers"])
+    setup = {key: value for key, value in setup.items()
+             if key not in {"checkpointSeconds", "parentPlanSha256"}}
     if august:
         from retail.runtime.august import public_record
 
         data["taxi"]["replay"] = public_record(august)
-    export.write(destination, "study.json", data)
     export.write(
         destination,
         "results.json",
         {"setup": setup, "scores": scores, "runs": attempts},
     )
     export.write(destination, "traces.json", commands)
+    data["evidenceSha256"] = {
+        name: plan.sha((destination / (name + ".json")).read_bytes())
+        for name in ("results", "traces")
+    }
+    export.write(destination, "study.json", data)
 
 
 if __name__ == "__main__":
@@ -333,16 +436,7 @@ if __name__ == "__main__":
     parser.add_argument("source", type=Path)
     parser.add_argument("destination", type=Path)
     parser.add_argument("--august", type=Path)
+    parser.add_argument("--teachers", type=Path, help="Ten teacher workspaces for the one-time token totals")
     parser.add_argument("--log", action="append", type=Path, default=[])
-    parser.add_argument(
-        "--extended",
-        action="store_true",
-        help="Use the 15-minute registration and verify the saved five-minute observations",
-    )
     args = parser.parse_args()
-    selected = trial
-    if args.extended:
-        from retail.runtime import long_trial
-
-        selected = long_trial
-    prepare(args.source, args.destination, args.log, args.august, selected)
+    prepare(args.source, args.destination, args.log, args.august, teachers=args.teachers)
