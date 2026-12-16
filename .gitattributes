@@ -1,23 +1,16 @@
-*.parquet binary
+* text=auto eol=lf
 *.duckdb binary
-*.mp4 binary
-*.webm binary
-*.png binary
-*.jpg binary
-*.woff2 binary
-*.pdf binary
-*.zip binary
-pipeline/study/heldout/*/*.csv text eol=lf
+*.parquet binary
 *.wasm binary
-*.webp binary
-*.glb binary
-*.pptx binary
+*.jpg binary
+*.png binary
+*.mp4 binary
+*.woff2 binary
 
-# Preserve original receipt bytes and the verified upstream WASM distribution.
-pipeline/study/pilot/product/input/taxi_zones.csv -text whitespace=cr-at-eol
-pipeline/timing/engine/*.js -text -whitespace linguist-generated=true
-pipeline/timing/engine/notices.txt -text -whitespace linguist-generated=true
-
-# These frames of the game retain the exact bytes hashed by both reviewers.
-hyperplane-proof/evidence/v2/source/stage.mjs -text whitespace=-blank-at-eol
-hyperplane-proof/game/stage.mjs -text whitespace=-blank-at-eol
+# Preserve third-party bytes and keep generated data out of source diffs.
+01-skill-distillation/engine/** -text -whitespace linguist-vendored=true
+02-fine-tuning/sqlite.js -text -whitespace linguist-vendored=true
+03-hyperplane/play/lib/** -text -whitespace linguist-vendored=true
+01-skill-distillation/*.json linguist-generated=true
+02-fine-tuning/results.json linguist-generated=true
+03-hyperplane/data.js linguist-generated=true

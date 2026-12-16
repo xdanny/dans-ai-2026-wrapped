@@ -1,0 +1,4 @@
+interface:
+  display_name: "Trace Extraction"
+  short_description: "Extract or augment skills from screened traces"
+  default_prompt: "Use $trace-extraction to audit the base skills and agent traces, challenge proposed changes, and produce a reusable skill with evidence."

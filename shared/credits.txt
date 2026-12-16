@@ -1,0 +1,95 @@
+Dan's AI 2026 wrapped — Data, code, media and license credits
+
+Dan Suman created this browser-only demo, its experiments and its original
+media. No model weights are distributed. Original site content, game files
+and recordings make no separate public license grant beyond the linked source
+repositories. Third-party notices stay with the files they cover.
+
+The same repository preserves the study files, graders and browser data
+builders at the following revision.
+https://github.com/xdanny/dans-ai-2026-wrapped/tree/7618d5be274d02a123a5ca53091857f72c8ef0c9/retail
+
+01-skill-distillation/ (Retail, Taxi & DuckDB-Wasm)
+- Online Retail dataset: Adapted from Daqing Chen, Online Retail (2015), UCI
+  Machine Learning Repository, https://doi.org/10.24432/C5BW33 (CC BY 4.0:
+  https://creativecommons.org/licenses/by/4.0/). We kept 1–9 December 2011,
+  assigned each whole invoice to one of four samples and replaced invoice and
+  stock codes with aliases. We kept dates, grouped countries into UK and
+  Overseas, converted prices to whole pence and removed clock times, customer
+  IDs and item descriptions. The incremental project uses the positive sales
+  from samples C and D. We simulated refunds, duplicate and late deliveries,
+  corrections and changes to previously supplied events.
+- Synthetic Taxi demo: original 300-trip input, extended 1,000-trip fixture
+  and dbt assignment (MIT,
+  Copyright 2026 Dan Suman), adapted from:
+  https://github.com/xdanny/codex-taxi-distillation-demo/tree/0af5c11670349f7697a338d148dc0d00247abcb7
+- Trace review: Quail sent 146 command records as tags and exit codes to Qwen4
+  at xhigh on native Splash. The ten notes did not affect grading.
+  https://github.com/xdanny/quail-mlx/tree/3a1436a707ec43ea179206013c2fa6618e1c5a4c
+  https://github.com/incoai/splash/releases/tag/1.8.0
+- DuckDB-Wasm: @duckdb/duckdb-wasm 1.32.0 (DuckDB v1.4.3, MIT, Copyright
+  2018-2025 Stichting DuckDB Foundation) and its signed Parquet extension,
+  https://duckdb.org/docs/stable/clients/wasm/instantiation. Full DuckDB,
+  Apache Arrow (Apache 2.0 + NOTICE), FlatBuffers, js-sha256 (MIT) and tslib
+  notices remain in the bundled engine notices.txt.
+
+02-fine-tuning/ (CoSQL, Qwen4, SWE-rebench, DeepSWE & SQLite)
+- CoSQL: Adapted from Tao Yu et al. (2019), https://yale-lily.github.io/cosql
+  (CC BY-SA 4.0: https://creativecommons.org/licenses/by-sa/4.0/). The reduced
+  swimming database, shortened questions and extra query variants remain under
+  CC BY-SA 4.0.
+- SWE-rebench V2.1: Aggregated scores from ibragim-bad and contributors,
+  https://huggingface.co/datasets/ibragim-bad/SWE-rebench-V2.1 (CC BY 4.0).
+- DeepSWE: Project names, issue IDs and test outcomes only (Apache 2.0); no
+  patches, benchmark tasks or third-party code are shipped:
+  https://github.com/datacurve-ai/deep-swe/tree/0b9fabbb63b9104d678fe965e1632f2dd9eaa2ea
+- Qwen4 experiments & browser SQLite: Results come from
+  https://github.com/xdanny/multiturn-sql-finetuning (MIT) and
+  https://github.com/xdanny/qwen4-looped-pi (MIT), building on Jason Titus's
+  loopedqwen (https://github.com/jasontitus/loopedqwen, MIT). Base Qwen4
+  releases use Apache 2.0 upstream; no weights are included. Browser SQL replay
+  uses sql.js 1.17.0 (https://github.com/sql-js/sql.js, MIT) and SQLite (public
+  domain, https://www.sqlite.org/copyright.html). Full runtime MIT notices ship
+  separately with 02-fine-tuning/.
+
+03-hyperplane/ & Shared assets (Game, film, Three.js & fonts)
+- The Gravity Orchard & walkthrough film: Pippa Thrum, game design and code,
+  procedural 3D pilot, synthesized game audio and the 96-second film (score and
+  captions) are original to this workshop. Pippa's portrait was created with
+  OpenAI ImageGen. The recorded reviews came from two Codex personas. The
+  browser replays their decisions with a small port of the workflow rules:
+  https://github.com/xdanny/hyperplane-workflows/tree/2eb7bd2ef5d8c20262e569e897ef3d2c4227db57
+- Three.js: v0.180.0 (MIT, Copyright 2010-2025 three.js authors). Full MIT
+  text ships in lib/LICENSE next to the library:
+  https://github.com/mrdoob/three.js/tree/0af9729d0c143a86a1d725d6e2c3ad83301f3f34
+- Fonts: Bricolage Grotesque (Copyright 2022 The Bricolage Grotesque Project
+  Authors, https://github.com/ateliertriay/bricolage) and Space Grotesk
+  (Copyright 2020 The Space Grotesk Project Authors,
+  https://github.com/floriankarsten/space-grotesk), both under SIL Open Font
+  License 1.1 (http://scripts.sil.org/OFL). Full OFL texts ship alongside the
+  font files (bricolage-grotesque-OFL.txt and space-grotesk-OFL.txt).
+
+License for the portions adapted from codex-taxi-distillation-demo and
+hyperplane-workflows
+
+MIT License
+
+Copyright (c) 2026 Dan Suman
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

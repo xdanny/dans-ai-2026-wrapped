@@ -1,6 +1,0 @@
-{
-  "at": "2026-12-15T20:30:42.457Z",
-  "name": "v2",
-  "action": "revise",
-  "reason": "designer · Distinguish the moving orange pointer from the cyan target with a small directional chevron connecting them. Show a brief corrective steering arrow when a projected miss is still recoverable. I could see the flower bearing but could not tell which steering input would help.\ngamer · Label the orange triangle “Your aim” and the green diamond “Target.” Animate the orange marker toward the diamond on the first arrow input so the control relationship is immediately clear."
-}

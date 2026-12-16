@@ -1,0 +1,63 @@
+.opening{padding:clamp(38px,5vh,76px) 0 clamp(38px,4.4vh,68px)}
+h1{font-size:min(8.68vw,117px);font-weight:750;line-height:.96;letter-spacing:-.061em;margin-left:-.04em}
+h1 em{display:inline-block;position:relative;letter-spacing:-.058em;font-style:normal;color:var(--blue);transform:rotate(-4deg) skew(-7deg);margin-left:.02em;transition:transform .28s}
+h1 svg{position:absolute;width:99%;left:.06em;top:97%;pointer-events:none}
+.opening p{margin-top:min(3.82vw,51px);max-width:56ch;color:#393d44;font-size:clamp(17px,1.52vw,22px);line-height:1.41;letter-spacing:-.023em;text-wrap:pretty}
+.chapters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,1.8vw,28px)}
+.chapter{display:flex;flex-direction:column;align-items:stretch;text-decoration:none;border-radius:20px;position:relative}
+.art{width:100%;aspect-ratio:420/330;overflow:hidden;border-radius:4.53%/5.76%;transform-origin:50% 90%;transition:transform .3s cubic-bezier(.14,.66,.29,1.6)}
+.art img{display:block;width:308.5714285714%;height:100%;max-width:none;transform:translateX(var(--crop,0));pointer-events:none}
+.chapter:nth-child(2){--crop:-33.7962962963%;--tilt:1deg}
+.chapter:nth-child(3){--crop:-67.5925925926%;--tilt:2deg}
+.caption{display:flex;align-items:center;margin:clamp(16px,1.7vw,25px) 0 12px;gap:12px}
+.caption span{font:650 13px/1 var(--mono);letter-spacing:-.01em;border:1px solid currentColor;border-radius:22px;padding:5px 8px;display:inline-flex}
+.caption h2{font-size:clamp(23px,2.36vw,34px);line-height:1.13;font-weight:730;letter-spacing:-.05em}
+
+.chapter p{font-size:clamp(16px,1.27vw,18px);line-height:1.45;letter-spacing:-.015em;color:#3d424b;max-width:38ch;text-wrap:pretty;padding-right:2%;margin-bottom:18px}
+.chapter strong{margin-top:auto;color:var(--blue);font:670 clamp(15px,1.22vw,17px)/1.2 var(--display);letter-spacing:-.018em}
+.chapter b{display:inline-block;margin-left:4px;transition:transform .25s}
+.chapter:is(:hover,:focus-visible) .caption{color:var(--blue)}
+
+.chapter:is(:hover,:focus-visible) b{transform:translateX(6px)}
+footer{margin-top:clamp(38px,6.7vh,88px);border-top:1px solid var(--line);display:flex;gap:16px 28px;justify-content:space-between;color:var(--muted);font:530 14px/1.3 var(--space);padding:24px 0 29px;flex-wrap:wrap}
+footer nav{display:flex;gap:24px}
+footer a{text-decoration:none}
+footer a:hover{text-decoration:underline;color:var(--blue)}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ .chapter:is(:hover,:focus-visible) .art{transform:translateY(-5px) rotate(var(--tilt,-2deg)) scale(1.015)}
+ .opening h1:hover em{transform:rotate(-2deg) skew(-7deg)}
+}
+@media(min-width:751px) and (max-width:1030px){
+ .caption{gap:8px}.caption span{font-size:11px;padding:4px 6px}
+ .opening p{max-width:54ch}
+}
+@media(max-height:820px) and (min-width:1000px){
+ .opening{padding-block:31px 36px}
+ .opening p{margin-top:min(3.66vw,48px)}
+ h1{font-size:min(8.55vw,115px)}
+ .caption{margin:18px 0 9px}
+}
+@media(max-width:750px){
+ .opening{padding:34px 0 30px}
+ h1{font-size:14vw;line-height:.96}
+ h1 em{margin-top:1px}
+ .opening p{margin-top:max(25px,6.1vw);max-width:50ch}
+ .chapters{grid-template-columns:auto;gap:0}
+ .chapter{display:grid;grid-template-columns: minmax(140px,38%) 1fr;grid-template-rows:min-content auto min-content;gap:8px 20px;align-items:start;border-top:1px solid var(--line);border-radius:0;padding:24px 0}
+ .art{grid-row:1/4;align-self:center}
+ .caption,.chapter p{margin:0}.caption{gap:8px}
+ .chapter p{padding:0;line-height:1.35}
+ .caption span{font-size:11px;padding:4px 6px}
+ footer{margin-top:8px}
+}
+@media(max-width:520px){
+ .wrap{width:89vw}
+ .chapter{grid-template-columns:auto;gap:10px;padding-block:0 36px;border:0}
+ .caption{margin-top:5px;gap:10px}.caption span{font-size:12px;padding:5px 9px}
+ .caption h2{font-size:clamp(26px,7vw,33px)}
+ .chapter p{font-size:17px;line-height:1.42;max-width:42ch}
+ .chapter strong{font-size:16px}
+ .art{grid-row:auto}
+ footer{margin-top:0;font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){.chapter *,.opening h1 em{transition:none}}

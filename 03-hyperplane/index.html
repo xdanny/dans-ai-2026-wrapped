@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Game development with Hyperplane · Dan’s AI 2026 wrapped</title>
+  <meta name="description" content="Three recorded Hyperplane workflows for The Gravity Orchard, including concept reviews, development tickets, browser playtests and release decisions.">
+  <link rel="icon" href="../shared/mark.svg">
+  <link rel="stylesheet" href="../shared/field.css">
+  <link rel="stylesheet" href="./loop.css">
+  <script type="module" src="../shared/nav.js"></script>
+  <script type="module" src="./loop.js"></script>
+</head>
+<body>
+<header data-nav="workflows"></header>
+<main class="wrap">
+  <section class="intro" aria-labelledby="headline">
+    <div>
+      <p class="eyebrow"><span class="stamp">03</span> Hyperplane <b aria-hidden="true">/</b> Agent workflows</p>
+      <h1 id="headline">Game development <em>with Hyperplane</em></h1>
+    </div>
+    <div class="brief">
+      <p>Two Codex agents reviewed Astra’s pitch and played each Three.js build in separate browsers. The designer checked the steering cues. The arcade gamer looked for reasons to play again. Hyperplane turned their feedback into tickets. Both approved the third build in all three runs.</p>
+      <div class="actions">
+        <a class="primary" href="./play/">Play The Gravity Orchard <span aria-hidden="true">↗</span></a>
+        <button id="film" class="watch" type="button"><svg aria-hidden="true" viewBox="0 0 16 18"><path fill="currentColor" d="M2 1 15 9 2 17Z"/></svg>Film <span>1:36</span></button>
+      </div>
+    </div>
+  </section>
+  <noscript><p>Enable JavaScript for the interactive replay or <a href="./media/hyperplane.mp4">watch the recorded walkthrough</a>.</p></noscript>
+  <section id="replay" class="machine" aria-label="Recorded Hyperplane workflow">
+    <div class="controls">
+      <div class="run-chooser">
+        <select id="run" aria-label="Choose a workflow run">
+          <option value="0">Run 1 · Original game</option>
+          <option value="1">Run 2 · Same pitch</option>
+          <option value="2">Run 3 · New pitch</option>
+        </select>
+        <span aria-hidden="true"></span>
+      </div>
+      <div class="transport">
+        <button type="button" class="replay-button" id="start"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M3 9a7 7 0 1 1 2.2 6M3 3v6h6" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Replay from start</span></button>
+        <div class="step-arrows"><button type="button" id="prev" aria-label="Previous step">←</button><span id="counter"></span><button type="button" id="next" aria-label="Next step">→</button></div>
+      </div>
+    </div>
+    <div id="timeline" class="timeline" role="group" aria-label="Recorded workflow from pitch to release decision"></div>
+    <div class="desk">
+      <div class="map">
+        <div class="nodes">
+          <button type="button" class="hub" id="board" aria-haspopup="dialog">
+            <svg viewBox="0 0 26 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="1" y="2" width="24" height="20" rx="3"/><path d="M9 2v20M17 2v20M5 6v5m8-5v10m8-10v2" stroke-linecap="round"/></svg>
+            <span>Orchestrator</span><strong id="board-count">Ticket board</strong><span aria-hidden="true">↗</span>
+          </button>
+          <svg class="paths" viewBox="0 0 400 28" preserveAspectRatio="none" aria-hidden="true">
+            <path id="pipe-designer" d="M200 0v5q0 8-9 8h-84q-9 0-9 8v7"/>
+            <path id="pipe-gamer" d="M200 0v5q0 8 9 8h84q9 0 9 8v7"/>
+          </svg>
+          <div class="roles">
+            <button type="button" data-role="designer" aria-haspopup="dialog"><img src="designer.svg" alt="" width="58" height="58"><span>Designer</span><b>Controls</b><i aria-hidden="true">↗</i></button>
+            <button type="button" data-role="gamer" aria-haspopup="dialog"><img src="gamer.svg" alt="" width="58" height="58"><span>Gamer</span><b>Replay value</b><i aria-hidden="true">↗</i></button>
+          </div>
+        </div>
+        <div class="story" aria-live="polite" aria-atomic="true">
+          <h2 id="story-title">Incorrect aim indicator</h2>
+          <p id="story-copy">On course 25 the instructions said to aim left, but the game highlighted the right arrow. The designer requested a correction.</p>
+        </div>
+        <div class="next-step">
+          <button type="button" class="forward" id="forward">Open ticket 6 →</button>
+          <a class="forward" id="practice" hidden></a>
+        </div>
+      </div>
+      <div id="screen" class="screen"></div>
+    </div>
+    <p class="helper">The orchestrator attached both reviews to each revision ticket. Select a reviewer to inspect their flights. Both approved v3 for a demo. Release stayed on hold because we lacked audience evidence.</p>
+  </section>
+
+  <section class="compare" aria-labelledby="compare-title">
+    <div class="rule">
+      <p class="eyebrow">Three runs <b aria-hidden="true">/</b> Nine builds</p>
+      <h2 id="compare-title">Approvals by reviewer</h2>
+      <p>The designer and gamer disagreed on five builds. Select either role to count the builds that reviewer approved.</p>
+      <div class="switch" id="rules" role="group" aria-label="Whose approval counts">
+        <button type="button" data-rule="both" aria-pressed="true">Both</button>
+        <button type="button" data-rule="designer" aria-pressed="false">Designer only</button>
+        <button type="button" data-rule="gamer" aria-pressed="false">Gamer only</button>
+      </div>
+    </div>
+    <div>
+      <div id="matrix"></div>
+      <div class="tally" aria-live="polite" aria-atomic="true"><strong id="score"></strong><p id="insight"></p></div>
+      <p class="caption">Select a build to inspect the recorded votes. Changing this filter only recounts them. The workflow required at least one revision and both approvals before timing a build.</p>
+    </div>
+  </section>
+
+  <section class="takeaways" aria-labelledby="take-title">
+    <div><p class="eyebrow">Method</p><h2 id="take-title">Independent browser playtests</h2></div>
+    <div>
+      <p>Each reviewer had a role, a separate browser profile and four flights per build. The orchestrator attached both reviews to the next ticket. Each reviewer then played the revision and checked its own earlier requests.</p>
+      <p>Both played the opening course twice. I assigned courses 7 and 25 to the designer and 13 and 20 to the gamer. The prompts and courses both varied, so we can’t isolate the effect of personality on their votes.</p>
+      <details>
+        <summary>Model, browser controls and supervision</summary>
+        <p>Hyperplane used GPT‑6.3 Astra for the pitch, reviews and implementation. The first run began with a new idea. The second started from the same approved idea in a clean project. The third used a new pitch with the same title and character.</p>
+        <p>Hyperplane started a fresh Codex thread for each launch, steering decision and verdict. For each of the 72 flights, the reviewer saw the screen and flight data, chose a launch, then saw a paused flight and chose a steering action. A browser controller pressed the keys. Some misses were deliberate. Neither reviewer saw the other’s vote.</p>
+        <p>A supervisor handled interrupted jobs, corrected the controls used for testing and supplied a bonus challenge. In the first run the supervisor also accepted the first ticket after seven physics tests. In the second, the controller missed the bonus signal. The final run needed a ticket restart and two timing restarts. Discarded attempts earned no flight time.</p>
+      </details>
+      <details>
+        <summary>Playtime and release criteria</summary>
+        <p>Each reviewer had to land at least once and approve the build with no outstanding changes. Both approved version three in each run. A separate automated pilot then flew all 30 courses at normal speed. Each run exceeded 33 minutes of successful flight, excluding menus, pauses, charging and retries.</p>
+        <p>To estimate first-year reach I assumed a platform with 100 million monthly players. If 25% saw the listing each month, 16% clicked and 80% of those started playing, that would give 3.2 million players in month one. If half of each later month’s players were new, the annual total would be 20.8 million. Reducing exposure to 20% lowers that estimate to 16.64 million.</p>
+        <p>Those rates are assumptions. We haven’t measured audience growth or how long people would play. Hyperplane kept all three releases on hold.</p>
+      </details>
+    </div>
+  </section>
+  <footer><a href="../">← Back to Dan’s AI 2026</a><a href="./play/">Play the first run’s final game ↗</a></footer>
+</main>
+<dialog id="detail" aria-labelledby="detail-title">
+  <div class="modal-head"><h2 id="detail-title"></h2><button type="button" aria-label="Close" id="close">×</button></div>
+  <div id="content"></div>
+</dialog>
+</body></html>

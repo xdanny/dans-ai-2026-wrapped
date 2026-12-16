@@ -1,0 +1,2147 @@
+{
+  "sql": {
+    "reference": [
+      {
+        "turns": 148,
+        "dialogs": 1
+      },
+      {
+        "turns": 237,
+        "dialogs": 6
+      },
+      {
+        "turns": 392,
+        "dialogs": 40
+      }
+    ],
+    "generated": [
+      {
+        "turns": 33,
+        "dialogs": 0
+      },
+      {
+        "turns": 61,
+        "dialogs": 5
+      }
+    ],
+    "repair": {
+      "turns": 43,
+      "scores": [
+        24,
+        23,
+        24
+      ]
+    },
+    "turns": 680,
+    "dialogs": 193
+  },
+  "swimming": {
+    "seed": "-- CoSQL 1.0, Yu et al., CC BY-SA 4.0. Reduced to columns used in this dialogue.\nCREATE TABLE swimmer (ID INT, name TEXT);\nINSERT INTO swimmer VALUES\n    (7, 'Przemysław Stańczyk'),\n    (4, 'Craig Stevens'),\n    (5, 'Federico Colbertaldo'),\n    (8, 'Sébastien Rouault'),\n    (1, 'Sergiy Fesenko'),\n    (2, 'Grant Hackett'),\n    (6, 'Ryan Cochrane'),\n    (3, 'Oussama Mellouli');\n\nCREATE TABLE record (ID INT, Swimmer_ID INT);\nINSERT INTO record VALUES\n    (1, 1),\n    (2, 1),\n    (3, 3),\n    (4, 4),\n    (5, 1),\n    (6, 6),\n    (7, 5),\n    (8, 2),\n    (9, 3),\n    (10, 4),\n    (11, 4),\n    (12, 3),\n    (13, 4);\n",
+    "queries": {
+      "without": "SELECT name FROM swimmer WHERE id NOT IN (SELECT swimmer_id FROM record)",
+      "with": "SELECT name FROM swimmer WHERE id IN (SELECT swimmer_id FROM record)",
+      "all": "SELECT name FROM swimmer"
+    }
+  },
+  "coding": {
+    "scores": {
+      "selection": {
+        "valid": 24,
+        "stock": 10,
+        "loop": 12,
+        "stockOnly": 3,
+        "loopOnly": 5,
+        "both": 7,
+        "neither": 9
+      },
+      "gate": {
+        "valid": 16,
+        "stock": 6,
+        "loop": 6,
+        "stockOnly": 2,
+        "loopOnly": 2,
+        "both": 4,
+        "neither": 8
+      },
+      "deep": {
+        "valid": 107,
+        "stock": 3,
+        "loop": 3,
+        "stockOnly": 3,
+        "loopOnly": 3,
+        "both": 0,
+        "neither": 101
+      }
+    },
+    "tasks": [
+      {
+        "id": "abs-module-cache-flags",
+        "repo": "abs-lang/abs",
+        "stock": {
+          "reward": 0,
+          "classification": "turn_cap",
+          "turns": 64,
+          "primitive_ops": 64,
+          "output_tokens": 13502
+        },
+        "loop": {
+          "reward": 0,
+          "classification": "turn_cap",
+          "turns": 64,
+          "primitive_ops": 64,
+          "output_tokens": 11273
+        },
+        "reused": false
+      },
+      {
+        "id": "abs-stepped-slices",
+        "repo": "abs-lang/abs",
+        "stock": {
+          "reward": 0,
+          "classification": "turn_cap",
+          "turns": 53,
+          "primitive_ops": 64,
+          "output_tokens": 4066
+        },
+        "loop": {
+          "reward": 0,
+          "classification": "turn_cap",
+          "turns": 57,
+          "primitive_ops": 64,
+          "output_tokens": 20092
+        },
+        "reused": false
+      },
+      {
+        "id": "actionlint-action-pinning-lint",
+        "repo": "rhysd/actionlint",
+        "stock": {
+          "reward": 0,
+          "classification": "turn_cap",
+          "turns": 49,
+          "primitive_ops": 64,
+          "output_tokens": 15503
+        },
+        "loop": {
+          "reward": 0,
+          "classification": "turn_cap",
+          "turns": 47,
+          "primitive_ops": 64,
+          "output_tokens": 14106
+        },
+        "reused": false
+      },
+      {
+        "id": "adaptix-name-mapping-aliases",
+        "repo": "reagento/adaptix",
+        "stock": {
+          "reward": 0,
+          "classification": "turn_cap",
+          "turns": 60,
+          "primitive_ops": 64,
+          "output_tokens": 4825
+        },
+        "loop": {
+          "reward": 0,
+          "classification": "turn_cap",
+          "turns": 64,
+          "primitive_ops": 64,
+          "output_tokens": 4086
+        },
+        "reused": false
+      },
+      {
+        "id": "aiomonitor-task-snapshots-diff",
+        "repo": "aio-libs/aiomonitor",
+        "stock": {
+          "reward": 0,
+          "classification": "turn_cap",
+          "turns": 58,
+          "primitive_ops": 64,
+          "output_tokens": 23305
+        },
+        "loop": {
+          "reward": 0,
+          "classification": "turn_cap",
+          "turns": 64,
+          "primitive_ops": 64,
+          "output_tokens": 8703
+        },
+        "reused": true
+      },
+      {
+        "id": "anko-default-function-arguments",
+        "repo": "mattn/anko",
+        "stock": {
+          "reward": 0,
+          "classification": "turn_cap",
+          "turns": 64,
+          "primitive_ops": 64,
+          "output_tokens": 4549
+        },
+        "loop": {
+          "reward": 0,
+          "classification": "turn_cap",
+          "turns": 64,
+          "primitive_ops": 64,
+          "output_tokens": 4767
+        },
+        "reused": false
+      },
+      {
+        "id": "anko-typed-variable-bindings",
+        "repo": "mattn/anko",
+        "stock": {
+          "reward": 0,
+          "classification": "turn_cap",
+          "turns": 62,
+          "primitive_ops": 64,
+          "output_tokens": 3919
+        },
+        "loop": {
+          "reward": 0,
+          "classification": "turn_cap",
+          "turns": 57,
+          "primitive_ops": 64,
+          "output_tokens": 14297
+        },
+        "reused": false
+      },
+      {
+        "id": "arcane-drift-detection-baselines",
+        "repo": "getarcaneapp/arcane",
+        "stock": {
+          "reward": 0,
+          "classification": "turn_cap",
+          "turns": 64,
+          "primitive_ops": 64,
+          "output_tokens": 4582
+        },
+        "loop": {
+          "reward": 0,
+          "classification": "turn_cap",
+          "turns": 49,
+          "primitive_ops": 64,
+          "output_tokens": 3911
+        },
+        "reused": false
+      },
+      {
+        "id": "arktype-json-schema-refs-dependencies",
+        "repo": "arktypeio/arktype",
+        "stock": {
+          "reward": 0,
+          "classification": "turn_cap",
+          "turns": 57,
+          "primitive_ops": 64,
+          "output_tokens": 11524
+        },
+        "loop": {
+          "reward": 0,
+          "classification": "turn_cap",
+          "turns": 59,
+          "primitive_ops": 64,
+          "output_tokens": 3813
+        },
+        "reused": true
+      },
+      {
+        "id": "awilix-async-container-initialization",
+        "repo": "jeffijoe/awilix",
+        "stock": {
+          "reward": 0,
+          "classification": "turn_cap",
+          "turns": 64,
+          "primitive_ops": 64,
+          "output_tokens": 23797
+        },
+        "loop": {
+          "reward": 0,
+          "classification": "turn_cap",
+          "turns": 59,
+          "primitive_ops": 64,
+          "output_tokens": 18212
+        },
+        "reused": true
+      },
+      {
+        "id": "bandit-incremental-cache-control",
+        "repo": "pycqa/bandit",
+        "stock": {
+          "reward": 0,
+          "classification": "turn_cap",
+          "turns": 64,
+          "primitive_ops": 64,
+          "output_tokens": 3040
+        },
+        "loop": {
+          "reward": 0,
+          "classification": "token_cap",
+          "turns": 58,
+          "primitive_ops": 60,
+          "output_tokens": 23006
+        },
+        "reused": false
+      },
+      {
+        "id": "bandit-interprocedural-taint-checks",
+        "repo": "pycqa/bandit",
+        "stock": {
+          "reward": 0,
+          "classification": "turn_cap",
+          "turns": 62,
+          "primitive_ops": 64,
+          "output_tokens": 16867
+        },
+        "loop": {
+          "reward": 0,
+          "classification": "turn_cap",
+          "turns": 64,
+          "primitive_ops": 64,
+          "output_tokens": 16187
+        },
+        "reused": false
+      },
+      {
+        "id": "bandit-structured-nosec-directives",
+        "repo": "pycqa/bandit",
+        "stock": {
+          "reward": 0,
+          "classification": "turn_cap",
+          "turns": 58,
+          "primitive_ops": 64,
+          "output_tokens": 17932
+        },
+        "loop": {
+          "reward": 0,
+          "classification": "turn_cap",
+          "turns": 62,
+          "primitive_ops": 64,
+          "output_tokens": 20557
+        },
+        "reused": false
+      },
+      {
+        "id": "boa-hierarchical-evaluation-cancellation",
+        "repo": "boa-dev/boa",
+        "stock": {
+          "reward": 0,
+          "classification": "turn_cap",
+          "turns": 64,
+          "primitive_ops": 64,
+          "output_tokens": 4314
+        },
+        "loop": {
+          "reward": 0,
+          "classification": "token_cap",
+          "turns": 46,
+          "primitive_ops": 46,
+          "output_tokens": 3014
+        },
+        "reused": false
+      },
+      {
+        "id": "cattrs-partial-structuring-recovery",
+        "repo": "python-attrs/cattrs",
+        "stock": {
+          "reward": 0,
+          "classification": "turn_cap",
+          "turns": 64,
+          "primitive_ops": 64,
+          "output_tokens": 21699
+        },
+        "loop": {
+          "reward": 0,
+          "classification": "turn_cap",
+          "turns": 64,
+          "primitive_ops": 64,
+          "output_tokens": 17951
+        },
+        "reused": false
+      },
+      {
+        "id": "clack-async-autocomplete-options",
+        "repo": "bombshell-dev/clack",
+        "stock": {
+          "reward": 0,
+          "classification": "token_cap",
+          "turns": 57,
+          "primitive_ops": 62,
+          "output_tokens": 21196
+        },
+        "loop": {
+          "reward": 0,
+          "classification": "turn_cap",
+          "turns": 57,
+          "primitive_ops": 64,
+          "output_tokens": 23564
+        },
+        "reused": true
+      },
+      {
+        "id": "claude-code-by-agents-recursive-delegation",
+        "repo": "baryhuang/claude-code-by-agents",
+        "stock": {
+          "reward": 1,
+          "classification": "turn_cap",
+          "turns": 64,
+          "primitive_ops": 64,
+          "output_tokens": 15601
+        },
+        "loop": {
+          "reward": 0,
+          "classification": "turn_cap",
+          "turns": 50,
+          "primitive_ops": 64,
+          "output_tokens": 16954
+        },
+        "reused": false
+      },
+      {
+        "id": "cliffy-config-file-parsing",
+        "repo": "c4spar/cliffy",
+        "stock": {
+          "reward": 0,
+          "classification": "turn_cap",
+          "turns": 56,
+          "primitive_ops": 64,
+          "output_tokens": 11876
+        },
+        "loop": {
+          "reward": 0,
+          "classification": "turn_cap",
+          "turns": 57,
+          "primitive_ops": 64,
+          "output_tokens": 12839
+        },
+        "reused": true
+      },
+      {
+        "id": "csstree-shorthand-expansion-compression",
+        "repo": "csstree/csstree",
+        "stock": {
+          "reward": 0,
+          "classification": "turn_cap",
+          "turns": 64,
+          "primitive_ops": 64,
+          "output_tokens": 9203
+        },
+        "loop": {
+          "reward": 0,
+          "classification": "turn_cap",
+          "turns": 63,
+          "primitive_ops": 64,
+          "output_tokens": 11808
+        },
+        "reused": false
+      },
+      {
+        "id": "dasel-html-document-format",
+        "repo": "tomwright/dasel",
+        "stock": {
+          "reward": 0,
+          "classification": "timeout",
+          "turns": 42,
+          "primitive_ops": 42,
+          "output_tokens": 13831
+        },
+        "loop": {
+          "reward": 0,
+          "classification": "turn_cap",
+          "turns": 56,
+          "primitive_ops": 64,
+          "output_tokens": 23380
+        },
+        "reused": false
+      },
+      {
+        "id": "dateutil-rfc5545-timezone-interop",
+        "repo": "dateutil/dateutil",
+        "stock": {
+          "reward": 0,
+          "classification": "token_cap",
+          "turns": 49,
+          "primitive_ops": 49,
+          "output_tokens": 21160
+        },
+        "loop": {
+          "reward": 0,
+          "classification": "token_cap",
+          "turns": 37,
+          "primitive_ops": 38,
+          "output_tokens": 24576
+        },
+        "reused": false
+      },
+      {
+        "id": "drizzle-orm-window-function-builders",
+        "repo": "drizzle-team/drizzle-orm",
+        "stock": {
+          "reward": 0,
+          "classification": "turn_cap",
+          "turns": 64,
+          "primitive_ops": 64,
+          "output_tokens": 4540
+        },
+        "loop": {
+          "reward": 0,
+          "classification": "turn_cap",
+          "turns": 37,
+          "primitive_ops": 64,
+          "output_tokens": 4041
+        },
+        "reused": true
+      },
+      {
+        "id": "dynamodb-toolbox-conditional-attribute-requirements",
+        "repo": "dynamodb-toolbox/dynamodb-toolbox",
+        "stock": {
+          "reward": 0,
+          "classification": "turn_cap",
+          "turns": 41,
+          "primitive_ops": 64,
+          "output_tokens": 4191
+        },
+        "loop": {
+          "reward": 0,
+          "classification": "turn_cap",
+          "turns": 62,
+          "primitive_ops": 64,
+          "output_tokens": 3592
+        },
+        "reused": false
+      },
+      {
+        "id": "dynamodb-toolbox-lazy-recursive-schemas",
+        "repo": "dynamodb-toolbox/dynamodb-toolbox",
+        "stock": {
+          "reward": 0,
+          "classification": "turn_cap",
+          "turns": 64,
+          "primitive_ops": 64,
+          "output_tokens": 3614
+        },
+        "loop": {
+          "reward": 0,
+          "classification": "turn_cap",
+          "turns": 45,
+          "primitive_ops": 64,
+          "output_tokens": 2667
+        },
+        "reused": false
+      },
+      {
+        "id": "effect-sse-httpapi-streaming",
+        "repo": "effect-ts/effect",
+        "stock": {
+          "reward": 0,
+          "classification": "token_cap",
+          "turns": 60,
+          "primitive_ops": 60,
+          "output_tokens": 3895
+        },
+        "loop": {
+          "reward": 0,
+          "classification": "token_cap",
+          "turns": 49,
+          "primitive_ops": 48,
+          "output_tokens": 2916
+        },
+        "reused": false
+      },
+      {
+        "id": "etree-xml-diff-patch",
+        "repo": "beevik/etree",
+        "stock": {
+          "reward": 0,
+          "classification": "token_cap",
+          "turns": 56,
+          "primitive_ops": 56,
+          "output_tokens": 24576
+        },
+        "loop": {
+          "reward": 0,
+          "classification": "token_cap",
+          "turns": 43,
+          "primitive_ops": 43,
+          "output_tokens": 24576
+        },
+        "reused": false
+      },
+      {
+        "id": "expr-try-catch-errors",
+        "repo": "expr-lang/expr",
+        "stock": {
+          "reward": 0,
+          "classification": "turn_cap",
+          "turns": 64,
+          "primitive_ops": 64,
+          "output_tokens": 10879
+        },
+        "loop": {
+          "reward": 0,
+          "classification": "token_cap",
+          "turns": 49,
+          "primitive_ops": 49,
+          "output_tokens": 2738
+        },
+        "reused": false
+      },
+      {
+        "id": "fastapi-deprecation-response-headers",
+        "repo": "fastapi/fastapi",
+        "stock": {
+          "reward": 0,
+          "classification": "turn_cap",
+          "turns": 56,
+          "primitive_ops": 64,
+          "output_tokens": 7651
+        },
+        "loop": {
+          "reward": 0,
+          "classification": "turn_cap",
+          "turns": 64,
+          "primitive_ops": 64,
+          "output_tokens": 9027
+        },
+        "reused": false
+      },
+      {
+        "id": "fastapi-implicit-head-options",
+        "repo": "fastapi/fastapi",
+        "stock": {
+          "reward": 0,
+          "classification": "turn_cap",
+          "turns": 64,
+          "primitive_ops": 64,
+          "output_tokens": 4798
+        },
+        "loop": {
+          "reward": 0,
+          "classification": "turn_cap",
+          "turns": 63,
+          "primitive_ops": 64,
+          "output_tokens": 4341
+        },
+        "reused": false
+      },
+      {
+        "id": "fd-deterministic-multi-key-sorting",
+        "repo": "sharkdp/fd",
+        "stock": {
+          "reward": 0,
+          "classification": "token_cap",
+          "turns": 53,
+          "primitive_ops": 56,
+          "output_tokens": 20033
+        },
+        "loop": {
+          "reward": 0,
+          "classification": "turn_cap",
+          "turns": 57,
+          "primitive_ops": 64,
+          "output_tokens": 14564
+        },
+        "reused": true
+      },
+      {
+        "id": "geo-shapeindex-serialization",
+        "repo": "golang/geo",
+        "stock": {
+          "reward": 0,
+          "classification": "token_cap",
+          "turns": 46,
+          "primitive_ops": 46,
+          "output_tokens": 19880
+        },
+        "loop": {
+          "reward": 0,
+          "classification": "turn_cap",
+          "turns": 64,
+          "primitive_ops": 64,
+          "output_tokens": 4946
+        },
+        "reused": false
+      },
+      {
+        "id": "go-critic-doc-link-checker",
+        "repo": "go-critic/go-critic",
+        "stock": {
+          "reward": 0,
+          "classification": "turn_cap",
+          "turns": 50,
+          "primitive_ops": 64,
+          "output_tokens": 4373
+        },
+        "loop": {
+          "reward": 0,
+          "classification": "turn_cap",
+          "turns": 57,
+          "primitive_ops": 64,
+          "output_tokens": 12470
+        },
+        "reused": true
+      },
+      {
+        "id": "go-genai-streamed-function-args",
+        "repo": "googleapis/go-genai",
+        "stock": {
+          "reward": 0,
+          "classification": "turn_cap",
+          "turns": 57,
+          "primitive_ops": 64,
+          "output_tokens": 3742
+        },
+        "loop": {
+          "reward": 0,
+          "classification": "test_fail",
+          "turns": 28,
+          "primitive_ops": 38,
+          "output_tokens": 19920
+        },
+        "reused": true
+      },
+      {
+        "id": "go-git-worktree-merge-conflicts",
+        "repo": "go-git/go-git",
+        "stock": {
+          "reward": 0,
+          "classification": "turn_cap",
+          "turns": 34,
+          "primitive_ops": 63,
+          "output_tokens": 4061
+        },
+        "loop": {
+          "reward": 0,
+          "classification": "turn_cap",
+          "turns": 53,
+          "primitive_ops": 64,
+          "output_tokens": 4747
+        },
+        "reused": false
+      },
+      {
+        "id": "goreleaser-retry-publish-auditing",
+        "repo": "goreleaser/goreleaser",
+        "stock": {
+          "reward": 0,
+          "classification": "turn_cap",
+          "turns": 53,
+          "primitive_ops": 64,
+          "output_tokens": 4091
+        },
+        "loop": {
+          "reward": 0,
+          "classification": "turn_cap",
+          "turns": 52,
+          "primitive_ops": 64,
+          "output_tokens": 3843
+        },
+        "reused": false
+      },
+      {
+        "id": "gql-incremental-graphql-delivery",
+        "repo": "graphql-python/gql",
+        "stock": {
+          "reward": 0,
+          "classification": "token_cap",
+          "turns": 55,
+          "primitive_ops": 61,
+          "output_tokens": 3686
+        },
+        "loop": {
+          "reward": 0,
+          "classification": "token_cap",
+          "turns": 13,
+          "primitive_ops": 18,
+          "output_tokens": 689
+        },
+        "reused": false
+      },
+      {
+        "id": "happy-dom-abort-pending-body-reads",
+        "repo": "capricorn86/happy-dom",
+        "stock": {
+          "reward": 0,
+          "classification": "turn_cap",
+          "turns": 64,
+          "primitive_ops": 64,
+          "output_tokens": 4247
+        },
+        "loop": {
+          "reward": 0,
+          "classification": "turn_cap",
+          "turns": 64,
+          "primitive_ops": 64,
+          "output_tokens": 4145
+        },
+        "reused": false
+      },
+      {
+        "id": "happy-dom-deterministic-intersectionobserver",
+        "repo": "capricorn86/happy-dom",
+        "stock": {
+          "reward": 0,
+          "classification": "turn_cap",
+          "turns": 35,
+          "primitive_ops": 64,
+          "output_tokens": 3884
+        },
+        "loop": {
+          "reward": 0,
+          "classification": "turn_cap",
+          "turns": 33,
+          "primitive_ops": 64,
+          "output_tokens": 4747
+        },
+        "reused": false
+      },
+      {
+        "id": "helm-array-merge-strategies",
+        "repo": "helm/helm",
+        "stock": {
+          "reward": 0,
+          "classification": "turn_cap",
+          "turns": 55,
+          "primitive_ops": 64,
+          "output_tokens": 4446
+        },
+        "loop": {
+          "reward": 0,
+          "classification": "turn_cap",
+          "turns": 49,
+          "primitive_ops": 64,
+          "output_tokens": 3834
+        },
+        "reused": false
+      },
+      {
+        "id": "helm-unified-manifest-stream",
+        "repo": "helm/helm",
+        "stock": {
+          "reward": 0,
+          "classification": "turn_cap",
+          "turns": 57,
+          "primitive_ops": 64,
+          "output_tokens": 3463
+        },
+        "loop": {
+          "reward": 0,
+          "classification": "turn_cap",
+          "turns": 44,
+          "primitive_ops": 64,
+          "output_tokens": 3738
+        },
+        "reused": false
+      },
+      {
+        "id": "httpx-deterministic-cookie-store",
+        "repo": "encode/httpx",
+        "stock": {
+          "reward": 0,
+          "classification": "token_cap",
+          "turns": 50,
+          "primitive_ops": 59,
+          "output_tokens": 24576
+        },
+        "loop": {
+          "reward": 1,
+          "classification": "turn_cap",
+          "turns": 64,
+          "primitive_ops": 64,
+          "output_tokens": 18317
+        },
+        "reused": false
+      },
+      {
+        "id": "httpx-multipart-response-parsing",
+        "repo": "encode/httpx",
+        "stock": {
+          "reward": 0,
+          "classification": "turn_cap",
+          "turns": 64,
+          "primitive_ops": 64,
+          "output_tokens": 21916
+        },
+        "loop": {
+          "reward": 0,
+          "classification": "turn_cap",
+          "turns": 64,
+          "primitive_ops": 64,
+          "output_tokens": 22677
+        },
+        "reused": false
+      },
+      {
+        "id": "igel-persist-feature-schema",
+        "repo": "nidhaloff/igel",
+        "stock": {
+          "reward": 0,
+          "classification": "turn_cap",
+          "turns": 64,
+          "primitive_ops": 64,
+          "output_tokens": 21187
+        },
+        "loop": {
+          "reward": 0,
+          "classification": "turn_cap",
+          "turns": 58,
+          "primitive_ops": 64,
+          "output_tokens": 19946
+        },
+        "reused": true
+      },
+      {
+        "id": "ink-grid-box-layout",
+        "repo": "vadimdemedes/ink",
+        "stock": {
+          "reward": 0,
+          "classification": "turn_cap",
+          "turns": 57,
+          "primitive_ops": 64,
+          "output_tokens": 17960
+        },
+        "loop": {
+          "reward": 0,
+          "classification": "turn_cap",
+          "turns": 64,
+          "primitive_ops": 64,
+          "output_tokens": 17751
+        },
+        "reused": false
+      },
+      {
+        "id": "ipython-session-bundle-replay",
+        "repo": "ipython/ipython",
+        "stock": {
+          "reward": 0,
+          "classification": "turn_cap",
+          "turns": 58,
+          "primitive_ops": 64,
+          "output_tokens": 4694
+        },
+        "loop": {
+          "reward": 0,
+          "classification": "turn_cap",
+          "turns": 44,
+          "primitive_ops": 64,
+          "output_tokens": 6115
+        },
+        "reused": true
+      },
+      {
+        "id": "katex-multicolumn-array-spans",
+        "repo": "katex/katex",
+        "stock": {
+          "reward": 0,
+          "classification": "turn_cap",
+          "turns": 64,
+          "primitive_ops": 64,
+          "output_tokens": 13456
+        },
+        "loop": {
+          "reward": 0,
+          "classification": "turn_cap",
+          "turns": 55,
+          "primitive_ops": 64,
+          "output_tokens": 5411
+        },
+        "reused": true
+      },
+      {
+        "id": "kcp-go-multiplexed-kcp-streams",
+        "repo": "xtaci/kcp-go",
+        "stock": {
+          "reward": 0,
+          "classification": "token_cap",
+          "turns": 20,
+          "primitive_ops": 23,
+          "output_tokens": 24576
+        },
+        "loop": {
+          "reward": 0,
+          "classification": "token_cap",
+          "turns": 35,
+          "primitive_ops": 37,
+          "output_tokens": 24576
+        },
+        "reused": false
+      },
+      {
+        "id": "kea-atomic-signal-selectors",
+        "repo": "keajs/kea",
+        "stock": {
+          "reward": 0,
+          "classification": "token_cap",
+          "turns": 48,
+          "primitive_ops": 48,
+          "output_tokens": 23993
+        },
+        "loop": {
+          "reward": 0,
+          "classification": "token_cap",
+          "turns": 37,
+          "primitive_ops": 42,
+          "output_tokens": 24576
+        },
+        "reused": false
+      },
+      {
+        "id": "kgateway-consistent-hash-policy",
+        "repo": "kgateway-dev/kgateway",
+        "stock": {
+          "reward": 0,
+          "classification": "token_cap",
+          "turns": 56,
+          "primitive_ops": 56,
+          "output_tokens": 15227
+        },
+        "loop": {
+          "reward": 0,
+          "classification": "token_cap",
+          "turns": 50,
+          "primitive_ops": 54,
+          "output_tokens": 7280
+        },
+        "reused": true
+      },
+      {
+        "id": "kombu-single-active-consumer-priority",
+        "repo": "celery/kombu",
+        "stock": {
+          "reward": 0,
+          "classification": "turn_cap",
+          "turns": 64,
+          "primitive_ops": 64,
+          "output_tokens": 13395
+        },
+        "loop": {
+          "reward": 0,
+          "classification": "turn_cap",
+          "turns": 64,
+          "primitive_ops": 64,
+          "output_tokens": 14260
+        },
+        "reused": false
+      },
+      {
+        "id": "kombu-virtual-queue-dead-lettering",
+        "repo": "celery/kombu",
+        "stock": {
+          "reward": 0,
+          "classification": "turn_cap",
+          "turns": 54,
+          "primitive_ops": 64,
+          "output_tokens": 5476
+        },
+        "loop": {
+          "reward": 0,
+          "classification": "turn_cap",
+          "turns": 54,
+          "primitive_ops": 64,
+          "output_tokens": 12662
+        },
+        "reused": false
+      },
+      {
+        "id": "koota-composite-trait-aspects",
+        "repo": "pmndrs/koota",
+        "stock": {
+          "reward": 0,
+          "classification": "turn_cap",
+          "turns": 64,
+          "primitive_ops": 64,
+          "output_tokens": 3679
+        },
+        "loop": {
+          "reward": 0,
+          "classification": "turn_cap",
+          "turns": 63,
+          "primitive_ops": 64,
+          "output_tokens": 3491
+        },
+        "reused": false
+      },
+      {
+        "id": "koota-deferred-mutation-buffer",
+        "repo": "pmndrs/koota",
+        "stock": {
+          "reward": 0,
+          "classification": "token_cap",
+          "turns": 43,
+          "primitive_ops": 54,
+          "output_tokens": 23810
+        },
+        "loop": {
+          "reward": 0,
+          "classification": "token_cap",
+          "turns": 50,
+          "primitive_ops": 50,
+          "output_tokens": 24576
+        },
+        "reused": false
+      },
+      {
+        "id": "koota-pair-relation-tracking",
+        "repo": "pmndrs/koota",
+        "stock": {
+          "reward": 0,
+          "classification": "turn_cap",
+          "turns": 64,
+          "primitive_ops": 64,
+          "output_tokens": 3403
+        },
+        "loop": {
+          "reward": 0,
+          "classification": "turn_cap",
+          "turns": 57,
+          "primitive_ops": 64,
+          "output_tokens": 3489
+        },
+        "reused": false
+      },
+      {
+        "id": "koota-query-predicates",
+        "repo": "pmndrs/koota",
+        "stock": {
+          "reward": 0,
+          "classification": "token_cap",
+          "turns": 61,
+          "primitive_ops": 61,
+          "output_tokens": 9179
+        },
+        "loop": {
+          "reward": 0,
+          "classification": "turn_cap",
+          "turns": 64,
+          "primitive_ops": 64,
+          "output_tokens": 3907
+        },
+        "reused": false
+      },
+      {
+        "id": "kysely-window-grouping-helpers",
+        "repo": "kysely-org/kysely",
+        "stock": {
+          "reward": 0,
+          "classification": "turn_cap",
+          "turns": 64,
+          "primitive_ops": 64,
+          "output_tokens": 4234
+        },
+        "loop": {
+          "reward": 0,
+          "classification": "turn_cap",
+          "turns": 48,
+          "primitive_ops": 64,
+          "output_tokens": 4040
+        },
+        "reused": false
+      },
+      {
+        "id": "mashumaro-flattened-dataclass-fields",
+        "repo": "fatal1ty/mashumaro",
+        "stock": {
+          "reward": 0,
+          "classification": "turn_cap",
+          "turns": 64,
+          "primitive_ops": 64,
+          "output_tokens": 4110
+        },
+        "loop": {
+          "reward": 0,
+          "classification": "token_cap",
+          "turns": 57,
+          "primitive_ops": 58,
+          "output_tokens": 5991
+        },
+        "reused": false
+      },
+      {
+        "id": "meriyah-explicit-resource-declarations",
+        "repo": "meriyah/meriyah",
+        "stock": {
+          "reward": 0,
+          "classification": "turn_cap",
+          "turns": 64,
+          "primitive_ops": 64,
+          "output_tokens": 3551
+        },
+        "loop": {
+          "reward": 0,
+          "classification": "turn_cap",
+          "turns": 64,
+          "primitive_ops": 64,
+          "output_tokens": 4393
+        },
+        "reused": false
+      },
+      {
+        "id": "mnamer-daemon-watch-lifecycle",
+        "repo": "jkwill87/mnamer",
+        "stock": {
+          "reward": 0,
+          "classification": "turn_cap",
+          "turns": 64,
+          "primitive_ops": 64,
+          "output_tokens": 16777
+        },
+        "loop": {
+          "reward": 0,
+          "classification": "turn_cap",
+          "turns": 64,
+          "primitive_ops": 64,
+          "output_tokens": 12987
+        },
+        "reused": true
+      },
+      {
+        "id": "narwhals-rolling-window-suite",
+        "repo": "narwhals-dev/narwhals",
+        "stock": {
+          "reward": 0,
+          "classification": "turn_cap",
+          "turns": 37,
+          "primitive_ops": 64,
+          "output_tokens": 4110
+        },
+        "loop": {
+          "reward": 0,
+          "classification": "turn_cap",
+          "turns": 64,
+          "primitive_ops": 64,
+          "output_tokens": 4312
+        },
+        "reused": true
+      },
+      {
+        "id": "numba-stencil-boundary-modes",
+        "repo": "numba/numba",
+        "stock": {
+          "reward": 0,
+          "classification": "turn_cap",
+          "turns": 61,
+          "primitive_ops": 64,
+          "output_tokens": 4750
+        },
+        "loop": {
+          "reward": 0,
+          "classification": "turn_cap",
+          "turns": 61,
+          "primitive_ops": 64,
+          "output_tokens": 5019
+        },
+        "reused": false
+      },
+      {
+        "id": "obsidian-linter-auto-table-of-contents",
+        "repo": "platers/obsidian-linter",
+        "stock": {
+          "reward": 0,
+          "classification": "token_cap",
+          "turns": 62,
+          "primitive_ops": 62,
+          "output_tokens": 3731
+        },
+        "loop": {
+          "reward": 0,
+          "classification": "turn_cap",
+          "turns": 45,
+          "primitive_ops": 64,
+          "output_tokens": 5341
+        },
+        "reused": false
+      },
+      {
+        "id": "obsidian-linter-link-format-conversion",
+        "repo": "platers/obsidian-linter",
+        "stock": {
+          "reward": 0,
+          "classification": "turn_cap",
+          "turns": 43,
+          "primitive_ops": 64,
+          "output_tokens": 5484
+        },
+        "loop": {
+          "reward": 0,
+          "classification": "turn_cap",
+          "turns": 56,
+          "primitive_ops": 64,
+          "output_tokens": 4493
+        },
+        "reused": false
+      },
+      {
+        "id": "obsidian-linter-scoped-ignore-markers",
+        "repo": "platers/obsidian-linter",
+        "stock": {
+          "reward": 0,
+          "classification": "token_cap",
+          "turns": 44,
+          "primitive_ops": 44,
+          "output_tokens": 13078
+        },
+        "loop": {
+          "reward": 0,
+          "classification": "turn_cap",
+          "turns": 64,
+          "primitive_ops": 64,
+          "output_tokens": 4070
+        },
+        "reused": false
+      },
+      {
+        "id": "ofetch-per-origin-circuit-breaker",
+        "repo": "unjs/ofetch",
+        "stock": {
+          "reward": 1,
+          "classification": "token_cap",
+          "turns": 26,
+          "primitive_ops": 31,
+          "output_tokens": 24576
+        },
+        "loop": {
+          "reward": 0,
+          "classification": "token_cap",
+          "turns": 55,
+          "primitive_ops": 62,
+          "output_tokens": 24576
+        },
+        "reused": false
+      },
+      {
+        "id": "onedump-dump-encryption-pipeline",
+        "repo": "liweiyi88/onedump",
+        "stock": {
+          "reward": 0,
+          "classification": "turn_cap",
+          "turns": 62,
+          "primitive_ops": 64,
+          "output_tokens": 4684
+        },
+        "loop": {
+          "reward": 0,
+          "classification": "turn_cap",
+          "turns": 56,
+          "primitive_ops": 64,
+          "output_tokens": 24576
+        },
+        "reused": false
+      },
+      {
+        "id": "opa-rego-rule-profiling",
+        "repo": "open-policy-agent/opa",
+        "stock": {
+          "reward": 0,
+          "classification": "turn_cap",
+          "turns": 62,
+          "primitive_ops": 64,
+          "output_tokens": 4225
+        },
+        "loop": {
+          "reward": 0,
+          "classification": "turn_cap",
+          "turns": 51,
+          "primitive_ops": 64,
+          "output_tokens": 4510
+        },
+        "reused": false
+      },
+      {
+        "id": "opa-template-string-reconstruction",
+        "repo": "open-policy-agent/opa",
+        "stock": {
+          "reward": 0,
+          "classification": "turn_cap",
+          "turns": 64,
+          "primitive_ops": 64,
+          "output_tokens": 4969
+        },
+        "loop": {
+          "reward": 0,
+          "classification": "turn_cap",
+          "turns": 57,
+          "primitive_ops": 64,
+          "output_tokens": 6090
+        },
+        "reused": false
+      },
+      {
+        "id": "optique-conditional-option-dependencies",
+        "repo": "dahlia/optique",
+        "stock": {
+          "reward": 0,
+          "classification": "token_cap",
+          "turns": 56,
+          "primitive_ops": 64,
+          "output_tokens": 3969
+        },
+        "loop": {
+          "reward": 0,
+          "classification": "token_cap",
+          "turns": 34,
+          "primitive_ops": 43,
+          "output_tokens": 2333
+        },
+        "reused": false
+      },
+      {
+        "id": "oxvg-structural-selector-preservation",
+        "repo": "noahbald/oxvg",
+        "stock": {
+          "reward": 0,
+          "classification": "turn_cap",
+          "turns": 64,
+          "primitive_ops": 64,
+          "output_tokens": 4739
+        },
+        "loop": {
+          "reward": 0,
+          "classification": "token_cap",
+          "turns": 60,
+          "primitive_ops": 61,
+          "output_tokens": 4499
+        },
+        "reused": false
+      },
+      {
+        "id": "participle-grammar-conflict-analysis",
+        "repo": "alecthomas/participle",
+        "stock": {
+          "reward": 0,
+          "classification": "turn_cap",
+          "turns": 55,
+          "primitive_ops": 64,
+          "output_tokens": 21359
+        },
+        "loop": {
+          "reward": 0,
+          "classification": "turn_cap",
+          "turns": 64,
+          "primitive_ops": 64,
+          "output_tokens": 20875
+        },
+        "reused": true
+      },
+      {
+        "id": "pebble-durability-wait-apis",
+        "repo": "cockroachdb/pebble",
+        "stock": {
+          "reward": 0,
+          "classification": "turn_cap",
+          "turns": 61,
+          "primitive_ops": 64,
+          "output_tokens": 4324
+        },
+        "loop": {
+          "reward": 0,
+          "classification": "turn_cap",
+          "turns": 61,
+          "primitive_ops": 64,
+          "output_tokens": 4137
+        },
+        "reused": true
+      },
+      {
+        "id": "pest-character-class-coalescing",
+        "repo": "pest-parser/pest",
+        "stock": {
+          "reward": 0,
+          "classification": "turn_cap",
+          "turns": 63,
+          "primitive_ops": 64,
+          "output_tokens": 4130
+        },
+        "loop": {
+          "reward": 0,
+          "classification": "turn_cap",
+          "turns": 64,
+          "primitive_ops": 64,
+          "output_tokens": 4963
+        },
+        "reused": true
+      },
+      {
+        "id": "prometheus-transactional-reload-status",
+        "repo": "prometheus/prometheus",
+        "stock": {
+          "reward": 0,
+          "classification": "turn_cap",
+          "turns": 48,
+          "primitive_ops": 64,
+          "output_tokens": 3572
+        },
+        "loop": {
+          "reward": 0,
+          "classification": "turn_cap",
+          "turns": 56,
+          "primitive_ops": 64,
+          "output_tokens": 3658
+        },
+        "reused": false
+      },
+      {
+        "id": "prometheus-typed-label-sorting",
+        "repo": "prometheus/prometheus",
+        "stock": {
+          "reward": 0,
+          "classification": "turn_cap",
+          "turns": 64,
+          "primitive_ops": 64,
+          "output_tokens": 4697
+        },
+        "loop": {
+          "reward": 0,
+          "classification": "turn_cap",
+          "turns": 64,
+          "primitive_ops": 64,
+          "output_tokens": 4593
+        },
+        "reused": false
+      },
+      {
+        "id": "psd-tools-blend-range-api",
+        "repo": "psd-tools/psd-tools",
+        "stock": {
+          "reward": 1,
+          "classification": "token_cap",
+          "turns": 58,
+          "primitive_ops": 64,
+          "output_tokens": 21252
+        },
+        "loop": {
+          "reward": 0,
+          "classification": "turn_cap",
+          "turns": 55,
+          "primitive_ops": 64,
+          "output_tokens": 14810
+        },
+        "reused": false
+      },
+      {
+        "id": "python-statemachine-state-data-scoping",
+        "repo": "fgmacedo/python-statemachine",
+        "stock": {
+          "reward": 0,
+          "classification": "token_cap",
+          "turns": 44,
+          "primitive_ops": 51,
+          "output_tokens": 7618
+        },
+        "loop": {
+          "reward": 0,
+          "classification": "token_cap",
+          "turns": 44,
+          "primitive_ops": 55,
+          "output_tokens": 3193
+        },
+        "reused": false
+      },
+      {
+        "id": "query-persist-restored-query-state",
+        "repo": "tanstack/query",
+        "stock": {
+          "reward": 0,
+          "classification": "turn_cap",
+          "turns": 51,
+          "primitive_ops": 64,
+          "output_tokens": 8399
+        },
+        "loop": {
+          "reward": 0,
+          "classification": "turn_cap",
+          "turns": 60,
+          "primitive_ops": 64,
+          "output_tokens": 7852
+        },
+        "reused": true
+      },
+      {
+        "id": "quill-shared-toolbar-focus",
+        "repo": "slab/quill",
+        "stock": {
+          "reward": 0,
+          "classification": "turn_cap",
+          "turns": 54,
+          "primitive_ops": 64,
+          "output_tokens": 4006
+        },
+        "loop": {
+          "reward": 0,
+          "classification": "turn_cap",
+          "turns": 57,
+          "primitive_ops": 64,
+          "output_tokens": 3741
+        },
+        "reused": false
+      },
+      {
+        "id": "returns-validated-error-accumulation",
+        "repo": "dry-python/returns",
+        "stock": {
+          "reward": 0,
+          "classification": "turn_cap",
+          "turns": 58,
+          "primitive_ops": 64,
+          "output_tokens": 4493
+        },
+        "loop": {
+          "reward": 1,
+          "classification": "turn_cap",
+          "turns": 46,
+          "primitive_ops": 64,
+          "output_tokens": 11917
+        },
+        "reused": false
+      },
+      {
+        "id": "scc-bounded-memory-spilling",
+        "repo": "boyter/scc",
+        "stock": {
+          "reward": 0,
+          "classification": "token_cap",
+          "turns": 36,
+          "primitive_ops": 36,
+          "output_tokens": 5185
+        },
+        "loop": {
+          "reward": 0,
+          "classification": "turn_cap",
+          "turns": 63,
+          "primitive_ops": 64,
+          "output_tokens": 11766
+        },
+        "reused": false
+      },
+      {
+        "id": "scriggo-method-declarations",
+        "repo": "open2b/scriggo",
+        "stock": {
+          "reward": 0,
+          "classification": "token_cap",
+          "turns": 56,
+          "primitive_ops": 56,
+          "output_tokens": 2834
+        },
+        "loop": {
+          "reward": 0,
+          "classification": "token_cap",
+          "turns": 56,
+          "primitive_ops": 62,
+          "output_tokens": 3150
+        },
+        "reused": false
+      },
+      {
+        "id": "skrub-duration-encoding",
+        "repo": "skrub-data/skrub",
+        "stock": {
+          "reward": 0,
+          "classification": "turn_cap",
+          "turns": 48,
+          "primitive_ops": 64,
+          "output_tokens": 5331
+        },
+        "loop": {
+          "reward": 0,
+          "classification": "token_cap",
+          "turns": 33,
+          "primitive_ops": 57,
+          "output_tokens": 3327
+        },
+        "reused": false
+      },
+      {
+        "id": "sql-formatter-bigquery-pipe-formatting",
+        "repo": "sql-formatter-org/sql-formatter",
+        "stock": {
+          "reward": 0,
+          "classification": "turn_cap",
+          "turns": 56,
+          "primitive_ops": 64,
+          "output_tokens": 13196
+        },
+        "loop": {
+          "reward": 0,
+          "classification": "turn_cap",
+          "turns": 64,
+          "primitive_ops": 64,
+          "output_tokens": 6142
+        },
+        "reused": false
+      },
+      {
+        "id": "sqlfmt-create-table-ddl-formatting",
+        "repo": "tconbeer/sqlfmt",
+        "stock": {
+          "reward": 0,
+          "classification": "turn_cap",
+          "turns": 51,
+          "primitive_ops": 64,
+          "output_tokens": 7480
+        },
+        "loop": {
+          "reward": 0,
+          "classification": "turn_cap",
+          "turns": 62,
+          "primitive_ops": 64,
+          "output_tokens": 3529
+        },
+        "reused": false
+      },
+      {
+        "id": "sqlite-utils-safe-import-checkpoints",
+        "repo": "simonw/sqlite-utils",
+        "stock": {
+          "reward": 0,
+          "classification": "token_cap",
+          "turns": 51,
+          "primitive_ops": 52,
+          "output_tokens": 3015
+        },
+        "loop": {
+          "reward": 0,
+          "classification": "turn_cap",
+          "turns": 58,
+          "primitive_ops": 64,
+          "output_tokens": 4190
+        },
+        "reused": false
+      },
+      {
+        "id": "superjson-error-stack-serialization",
+        "repo": "flightcontrolhq/superjson",
+        "stock": {
+          "reward": 0,
+          "classification": "turn_cap",
+          "turns": 64,
+          "primitive_ops": 64,
+          "output_tokens": 15918
+        },
+        "loop": {
+          "reward": 0,
+          "classification": "turn_cap",
+          "turns": 59,
+          "primitive_ops": 64,
+          "output_tokens": 19422
+        },
+        "reused": true
+      },
+      {
+        "id": "task-task-graph-export",
+        "repo": "go-task/task",
+        "stock": {
+          "reward": 0,
+          "classification": "token_cap",
+          "turns": 43,
+          "primitive_ops": 53,
+          "output_tokens": 11054
+        },
+        "loop": {
+          "reward": 0,
+          "classification": "turn_cap",
+          "turns": 62,
+          "primitive_ops": 64,
+          "output_tokens": 3665
+        },
+        "reused": false
+      },
+      {
+        "id": "tengo-callable-instance-isolation",
+        "repo": "d5/tengo",
+        "stock": {
+          "reward": 0,
+          "classification": "turn_cap",
+          "turns": 64,
+          "primitive_ops": 64,
+          "output_tokens": 17363
+        },
+        "loop": {
+          "reward": 0,
+          "classification": "turn_cap",
+          "turns": 64,
+          "primitive_ops": 64,
+          "output_tokens": 3158
+        },
+        "reused": false
+      },
+      {
+        "id": "tengo-destructuring-bindings",
+        "repo": "d5/tengo",
+        "stock": {
+          "reward": 0,
+          "classification": "token_cap",
+          "turns": 57,
+          "primitive_ops": 58,
+          "output_tokens": 16408
+        },
+        "loop": {
+          "reward": 0,
+          "classification": "token_cap",
+          "turns": 23,
+          "primitive_ops": 25,
+          "output_tokens": 9976
+        },
+        "reused": false
+      },
+      {
+        "id": "termenv-preserve-ansi-resets",
+        "repo": "muesli/termenv",
+        "stock": {
+          "reward": 0,
+          "classification": "turn_cap",
+          "turns": 63,
+          "primitive_ops": 64,
+          "output_tokens": 19046
+        },
+        "loop": {
+          "reward": 0,
+          "classification": "turn_cap",
+          "turns": 57,
+          "primitive_ops": 64,
+          "output_tokens": 12416
+        },
+        "reused": true
+      },
+      {
+        "id": "testem-bail-on-test-failure",
+        "repo": "testem/testem",
+        "stock": {
+          "reward": 0,
+          "classification": "turn_cap",
+          "turns": 55,
+          "primitive_ops": 64,
+          "output_tokens": 3683
+        },
+        "loop": {
+          "reward": 0,
+          "classification": "turn_cap",
+          "turns": 64,
+          "primitive_ops": 64,
+          "output_tokens": 11865
+        },
+        "reused": false
+      },
+      {
+        "id": "testem-per-launcher-reports",
+        "repo": "testem/testem",
+        "stock": {
+          "reward": 0,
+          "classification": "turn_cap",
+          "turns": 64,
+          "primitive_ops": 64,
+          "output_tokens": 11937
+        },
+        "loop": {
+          "reward": 0,
+          "classification": "turn_cap",
+          "turns": 53,
+          "primitive_ops": 64,
+          "output_tokens": 9473
+        },
+        "reused": false
+      },
+      {
+        "id": "textual-kitty-key-phases",
+        "repo": "textualize/textual",
+        "stock": {
+          "reward": 0,
+          "classification": "turn_cap",
+          "turns": 64,
+          "primitive_ops": 64,
+          "output_tokens": 4114
+        },
+        "loop": {
+          "reward": 0,
+          "classification": "turn_cap",
+          "turns": 56,
+          "primitive_ops": 64,
+          "output_tokens": 4935
+        },
+        "reused": false
+      },
+      {
+        "id": "textual-richlog-follow-state",
+        "repo": "textualize/textual",
+        "stock": {
+          "reward": 0,
+          "classification": "turn_cap",
+          "turns": 59,
+          "primitive_ops": 64,
+          "output_tokens": 5515
+        },
+        "loop": {
+          "reward": 0,
+          "classification": "turn_cap",
+          "turns": 64,
+          "primitive_ops": 64,
+          "output_tokens": 4504
+        },
+        "reused": false
+      },
+      {
+        "id": "tomlkit-toml-table-converters",
+        "repo": "python-poetry/tomlkit",
+        "stock": {
+          "reward": 0,
+          "classification": "turn_cap",
+          "turns": 61,
+          "primitive_ops": 64,
+          "output_tokens": 9785
+        },
+        "loop": {
+          "reward": 0,
+          "classification": "turn_cap",
+          "turns": 64,
+          "primitive_ops": 64,
+          "output_tokens": 13574
+        },
+        "reused": false
+      },
+      {
+        "id": "true-myth-iterable-collection-combinators",
+        "repo": "true-myth/true-myth",
+        "stock": {
+          "reward": 0,
+          "classification": "token_cap",
+          "turns": 29,
+          "primitive_ops": 29,
+          "output_tokens": 1562
+        },
+        "loop": {
+          "reward": 0,
+          "classification": "token_cap",
+          "turns": 8,
+          "primitive_ops": 9,
+          "output_tokens": 362
+        },
+        "reused": false
+      },
+      {
+        "id": "ts-pattern-match-each",
+        "repo": "gvergnaud/ts-pattern",
+        "stock": {
+          "reward": 0,
+          "classification": "turn_cap",
+          "turns": 64,
+          "primitive_ops": 64,
+          "output_tokens": 14597
+        },
+        "loop": {
+          "reward": 1,
+          "classification": "turn_cap",
+          "turns": 53,
+          "primitive_ops": 64,
+          "output_tokens": 14889
+        },
+        "reused": false
+      },
+      {
+        "id": "updo-policy-alerting",
+        "repo": "owloops/updo",
+        "stock": {
+          "reward": 0,
+          "classification": "token_cap",
+          "turns": 56,
+          "primitive_ops": 64,
+          "output_tokens": 24576
+        },
+        "loop": {
+          "reward": 0,
+          "classification": "turn_cap",
+          "turns": 57,
+          "primitive_ops": 64,
+          "output_tokens": 14498
+        },
+        "reused": false
+      },
+      {
+        "id": "valibot-recursive-schema-composition",
+        "repo": "open-circle/valibot",
+        "stock": {
+          "reward": 0,
+          "classification": "turn_cap",
+          "turns": 39,
+          "primitive_ops": 64,
+          "output_tokens": 4184
+        },
+        "loop": {
+          "reward": 0,
+          "classification": "turn_cap",
+          "turns": 58,
+          "primitive_ops": 64,
+          "output_tokens": 4763
+        },
+        "reused": false
+      },
+      {
+        "id": "vitest-duration-sharding",
+        "repo": "vitest-dev/vitest",
+        "stock": {
+          "reward": 0,
+          "classification": "turn_cap",
+          "turns": 50,
+          "primitive_ops": 64,
+          "output_tokens": 4067
+        },
+        "loop": {
+          "reward": 0,
+          "classification": "turn_cap",
+          "turns": 40,
+          "primitive_ops": 64,
+          "output_tokens": 4016
+        },
+        "reused": false
+      },
+      {
+        "id": "vulture-persistent-analysis-cache",
+        "repo": "jendrikseipp/vulture",
+        "stock": {
+          "reward": 0,
+          "classification": "turn_cap",
+          "turns": 64,
+          "primitive_ops": 64,
+          "output_tokens": 16823
+        },
+        "loop": {
+          "reward": 0,
+          "classification": "turn_cap",
+          "turns": 63,
+          "primitive_ops": 64,
+          "output_tokens": 14426
+        },
+        "reused": false
+      },
+      {
+        "id": "wasmi-trap-coredumps",
+        "repo": "wasmi-labs/wasmi",
+        "stock": {
+          "reward": 0,
+          "classification": "token_cap",
+          "turns": 21,
+          "primitive_ops": 31,
+          "output_tokens": 1389
+        },
+        "loop": {
+          "reward": 0,
+          "classification": "token_cap",
+          "turns": 48,
+          "primitive_ops": 61,
+          "output_tokens": 3772
+        },
+        "reused": false
+      },
+      {
+        "id": "wazero-multi-module-snapshots",
+        "repo": "wazero/wazero",
+        "stock": {
+          "reward": 0,
+          "classification": "turn_cap",
+          "turns": 61,
+          "primitive_ops": 64,
+          "output_tokens": 21005
+        },
+        "loop": {
+          "reward": 0,
+          "classification": "token_cap",
+          "turns": 42,
+          "primitive_ops": 51,
+          "output_tokens": 24576
+        },
+        "reused": false
+      },
+      {
+        "id": "yaegi-go-embed-directives",
+        "repo": "traefik/yaegi",
+        "stock": {
+          "reward": 0,
+          "classification": "turn_cap",
+          "turns": 64,
+          "primitive_ops": 64,
+          "output_tokens": 4182
+        },
+        "loop": {
+          "reward": 0,
+          "classification": "turn_cap",
+          "turns": 33,
+          "primitive_ops": 64,
+          "output_tokens": 4001
+        },
+        "reused": true
+      },
+      {
+        "id": "yjs-map-conflict-detection",
+        "repo": "yjs/yjs",
+        "stock": {
+          "reward": 0,
+          "classification": "token_cap",
+          "turns": 26,
+          "primitive_ops": 26,
+          "output_tokens": 9582
+        },
+        "loop": {
+          "reward": 0,
+          "classification": "turn_cap",
+          "turns": 64,
+          "primitive_ops": 64,
+          "output_tokens": 18545
+        },
+        "reused": true
+      },
+      {
+        "id": "ytt-jsonpath-query-api",
+        "repo": "carvel-dev/ytt",
+        "stock": {
+          "reward": 0,
+          "classification": "turn_cap",
+          "turns": 58,
+          "primitive_ops": 64,
+          "output_tokens": 23554
+        },
+        "loop": {
+          "reward": 0,
+          "classification": "token_cap",
+          "turns": 59,
+          "primitive_ops": 59,
+          "output_tokens": 24576
+        },
+        "reused": false
+      }
+    ],
+    "firstGroup": [
+      {
+        "tokens": 8571,
+        "reward": 0,
+        "advantage": -1.09
+      },
+      {
+        "tokens": 4567,
+        "reward": 0,
+        "advantage": -0.91
+      },
+      {
+        "tokens": 7757,
+        "reward": 1,
+        "advantage": 0.91
+      },
+      {
+        "tokens": 4648,
+        "reward": 1,
+        "advantage": 1.08
+      }
+    ],
+    "settings": {
+      "B0_stock_t1": 10,
+      "P0_u01_t1": 10,
+      "L_s1a_t4": 8,
+      "LP_u01_d1_t4": 10,
+      "LP_u01_t3": 7,
+      "LP_u01_t4": 12,
+      "LP_u01_t5": 10
+    },
+    "speed": {
+      "1": 120.9,
+      "4": 59.6
+    }
+  }
+}

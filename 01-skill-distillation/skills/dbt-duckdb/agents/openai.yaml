@@ -1,0 +1,4 @@
+interface:
+  display_name: "dbt and DuckDB"
+  short_description: "Check dbt projects in DuckDB with six extra checks"
+  default_prompt: "Use $dbt-duckdb to build and verify this local data pipeline against the supplied requirements."
