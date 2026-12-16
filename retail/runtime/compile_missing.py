@@ -28,6 +28,11 @@ def rebuild(folder, destination):
     if project.is_symlink() or any(p.is_symlink() for p in project.rglob("*")):
         raise ValueError("Links in project")
     source = plan.HERE / "data" / panel
+    recover_manifest(folder, destination, source)
+
+
+def recover_manifest(folder, destination, source):
+    project = folder / "project"
     with tempfile.TemporaryDirectory(prefix="replay-dbt-") as name:
         work = Path(name).resolve() / "project"
         shutil.copytree(

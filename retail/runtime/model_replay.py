@@ -270,12 +270,19 @@ def fetch(db, sql):
     return schema, Counter(rows)
 
 
-def extract(project, panel, output, reasons, rebuilt=None):
+def extract(project, panel, output, reasons, rebuilt=None, *, source=None, hashes=None):
+    if source is None and hashes is None:
+        source = ROOT / "retail" / "data" / panel
+        hashes = {
+            k: HASHES[f"retail/data/{panel}/{k}"]
+            for k in ("lines.parquet", "period.csv")
+        }
+    require(source is not None and hashes is not None, "missing registered input")
     require(project.resolve(strict=True) == project, "linked project")
     for name in ("lines.parquet", "period.csv"):
         content = regular(project / "input" / name, 16 << 20).read_bytes()
         require(
-            sha256(content).hexdigest() == HASHES[f"retail/data/{panel}/{name}"],
+            sha256(content).hexdigest() == hashes[name],
             "input changed",
         )
     (bounds,) = csv.DictReader(content.decode().splitlines())
@@ -319,10 +326,9 @@ def extract(project, panel, output, reasons, rebuilt=None):
     ):
         # Load only the pinned raw input. The reference ledger, cashbook,
         # exceptions and rankings are not available during this comparison.
-        raw = ROOT / "retail" / "data" / panel / "lines.parquet"
+        raw = source / "lines.parquet"
         require(
-            sha256(raw.read_bytes()).hexdigest()
-            == HASHES[f"retail/data/{panel}/lines.parquet"],
+            sha256(raw.read_bytes()).hexdigest() == hashes["lines.parquet"],
             "archived input changed",
         )
         db.execute("CREATE TABLE lines AS FROM read_parquet(?)", [str(raw)])

@@ -36,6 +36,11 @@ def audit(raw_teachers=None, recorded_answer=None):
         ):
             raise ValueError("Unexpected extraction messages, usage or final skill")
 
+    return {**teacher_inputs(source, raw_teachers), "promptBytes": len(prompt)}
+
+
+def teacher_inputs(source, raw_teachers=None):
+    """Check the two inputs and their recorded reads independently of any proposed skill."""
     with TemporaryDirectory() as tmp:
         work = Path(tmp) / "workspace"
         receipt = teachers.stage(work)
@@ -95,7 +100,7 @@ def audit(raw_teachers=None, recorded_answer=None):
                 ],
             }
         reads.append({"run": run["run"], "line": read["line"], "matches": matches})
-    return {"skills": skills, "reads": reads, "promptBytes": len(prompt)}
+    return {"skills": skills, "reads": reads}
 
 
 if __name__ == "__main__":
