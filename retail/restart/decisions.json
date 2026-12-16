@@ -1,0 +1,351 @@
+{
+  "digest": "c191756afe3f96219772a8b79031284b589b528e4c38d1b02e5522b79c9284e7",
+  "baseSha256": "ce4e9617da7ffd8982a27aa99754d53c93c5aaad65908b9bcf4235e2a72d3a22",
+  "scope": "Ten runs on one Taxi fixture. Reviewers challenged the same draft independently. Synthetic checks used DuckDB 1.5.5 and simulated dbt results. A check supports the wording only. The December study assigns this file only in the augmented condition.",
+  "sources": {
+    "taskCount": 1,
+    "runs": 10,
+    "passed": 10,
+    "events": 146,
+    "croppedOutputs": 73,
+    "fileEdits": 0,
+    "projection": "The ten accepted teacher projects all used the same staged input. The projection preserves command failures and cropped output. It excludes file edits and private conversation. Actions still refer to the assigned schema, rubric and concrete Taxi values."
+  },
+  "screening": {
+    "proposerEvents": 103,
+    "releasedEvents": 101,
+    "reason": "The final filter also excluded two filename searches for AGENTS.md. All original and final citations still match the retained events.",
+    "originalDigest": "025db5d81be383710187e6015674b5fc38074aebff468941f849d694ba13957c"
+  },
+  "baseline": "One independent writer saw only the two supplied skills. The writer merged them, replaced Taxi paths with contract references and made tool restrictions, non-negative measures, rejection handling, exports and SQL conditional on the assignment. Both proposed versions share this adaptation.",
+  "review": "Three independent Codex agents checked provenance, failure cases and transfer before comparing their findings. A separate Carbon review challenged the attribution of join checks and the omission of full group keys. Neon tested the reusable extractor. The final decisions include my synthesis and reviewer refinements. A reviewer's initial verdict can differ from the final decision.",
+  "changes": [
+    {
+      "id": "lookup-coverage",
+      "title": "Lookup joins",
+      "decision": "qualify",
+      "proposed": "Before a many-to-one enrichment, profile fact and lookup key counts, nulls and unmatched keys. Check each role with a left join against a non-null lookup key, then reconcile the fact grain.",
+      "rule": "For many-to-one equality joins, check lookup key uniqueness and missing matches. For more complex many-to-one joins, count matches separately per source row and role using the full predicate and a lookup-side marker such as 1 AS hit.",
+      "source": "Sol 02 checked lookup key counts. Four teachers joined both roles in one query. None counted matches separately with a constant marker.",
+      "challenge": "A date range can make a repeated key valid. A duplicate in one role can inflate the count for the other. A matched value can also be null.",
+      "transfer": "Keep the key and coverage checks. Reviewers proposed separate counts and a marker for complex cases. Those refinements came from the counterexample.",
+      "test": "Four input rows produced four inner-join rows despite a missing match and a double match. Joining both roles at once also inflated a correct count from one to two.",
+      "evidence": [
+        {
+          "run": "sol-02",
+          "line": 17,
+          "field": "action",
+          "quote": "count(*) as zone_rows, count(distinct location_id) as distinct_ids"
+        },
+        {
+          "run": "sol-07",
+          "line": 27,
+          "field": "action",
+          "quote": "left join zones p on t.pickup_location_id = p.location_id"
+        },
+        {
+          "run": "sol-08",
+          "line": 27,
+          "field": "output",
+          "quote": "unknown_pickup\tunknown_dropoff\tsubminute_boundary_trips\n1\t0\t0"
+        }
+      ],
+      "reviews": {
+        "source": "qualify",
+        "failure": "qualify",
+        "transfer": "keep"
+      }
+    },
+    {
+      "id": "dbt-coverage",
+      "title": "Materialized tables",
+      "decision": "qualify",
+      "proposed": "Check the current build’s run_results.json by resource ID and status against the intended selection. Verify required relations and their types in the DuckDB catalog separately.",
+      "rule": "Check this build’s run_results.json for successful results on the required models and tests. Verify the actual target. Resolve any aliases when matching models to the required database, schema, name and type in DuckDB.",
+      "source": "All ten runs checked dbt results. Nine also checked table types. Sol 04 found eight models and built five tables.",
+      "challenge": "A scratch build can succeed while the delivery database still holds old tables. Counting discovered models confuses helpers with required outputs.",
+      "transfer": "Keep the catalog and alias checks. Reviewers added explicit target verification. The original fixture assumed an alias mapping. A separate dbt run checked that mapping against a live DuckDB catalog.",
+      "test": "Synthetic dbt records with an alias and a helper passed. Stale or skipped records and a view in place of a table failed the check. Two dbt projects built daily as energy. Only the serving target and a manifest from the matching invocation passed.",
+      "evidence": [
+        {
+          "run": "sol-04",
+          "line": 21,
+          "field": "output",
+          "quote": "Found 8 models, 21 data tests"
+        },
+        {
+          "run": "sol-04",
+          "line": 21,
+          "field": "output",
+          "quote": "Finished running 5 table models, 21 data tests in"
+        },
+        {
+          "run": "sol-04",
+          "line": 32,
+          "field": "action",
+          "quote": "assert models == set(contract['requiredTables']), models"
+        },
+        {
+          "run": "sol-08",
+          "line": 39,
+          "field": "action",
+          "quote": "assert materialized[table] == \\\"BASE TABLE\\\", table"
+        }
+      ],
+      "reviews": {
+        "source": "qualify",
+        "failure": "keep",
+        "transfer": "keep"
+      }
+    },
+    {
+      "id": "source-reconciliation",
+      "title": "Independent source checks",
+      "decision": "qualify",
+      "proposed": "For important outputs, derive expected values directly from raw inputs using a separate calculation. Compare keyed facts, full grouping keys and measures with the built relations before trusting matching exports.",
+      "rule": "On bounded inputs, independently recompute key results from the same complete source snapshot. Compare by full output key, preserving nulls, numeric precision and duplicate counts.",
+      "source": "The rubric required independent aggregations of both metric tables. All ten agents also compared individual trips and rejections against the inputs.",
+      "challenge": "A table and its export can share the same error. A later source version or a batch of changes alone can give a false discrepancy.",
+      "transfer": "Reviewers limited this check to complete, bounded inputs. A batch of changes alone cannot verify a cumulative total. The Taxi agents saw a complete file.",
+      "test": "Swapping two group amounts left both totals at 11. Only the comparison by key found the swap. One meter started at 4 and gained 10. The next batch alone showed 10 while the complete source gave 14.",
+      "evidence": [
+        {
+          "run": "sol-06",
+          "line": 35,
+          "field": "action",
+          "quote": "return sum(non_null, Decimal(0)) if non_null else None"
+        },
+        {
+          "run": "sol-07",
+          "line": 45,
+          "field": "output",
+          "quote": "hourly_zone_metrics: 144 rows match staged source calculations and Parquet"
+        },
+        {
+          "run": "sol-02",
+          "line": 32,
+          "field": "action",
+          "quote": "expected[table]"
+        }
+      ],
+      "reviews": {
+        "source": "qualify",
+        "failure": "qualify",
+        "transfer": "keep"
+      }
+    },
+    {
+      "id": "export-assurance",
+      "title": "Parquet readback",
+      "decision": "qualify",
+      "proposed": "Reopen each required Parquet export. Check the file inventory, ordered column names, types and duplicate-preserving rows against the database. Test physical row order or byte stability separately only when required.",
+      "rule": "For required Parquet exports, check the file list against the contract. In the fresh connection, compare schema, values, precision and duplicate counts with the expected export projection. Check stored order only when required.",
+      "source": "The original skill required readable files. All ten agents compared exported rows. Nine checked types. Two tested row positions.",
+      "challenge": "Matching sets can hide duplicate errors. Requiring identical database and Parquet types can also reject a permitted lossless conversion.",
+      "transfer": "Reviewers distinguished a declared export conversion from a direct type match. Compare values before a lossy cast can hide an error.",
+      "test": "Two distinct HUGEINT values read back as the same DOUBLE. All three rows remained. A decimal projection preserved both values. The row check also caught a change in duplicate counts.",
+      "evidence": [
+        {
+          "run": "sol-06",
+          "line": 35,
+          "field": "action",
+          "quote": "assert served.types == exported.types, table"
+        },
+        {
+          "run": "sol-02",
+          "line": 32,
+          "field": "action",
+          "quote": "SELECT * FROM read_parquet(?) ORDER BY ALL"
+        },
+        {
+          "run": "sol-01",
+          "line": 36,
+          "field": "action",
+          "quote": "read_parquet(?, file_row_number = true) order by file_row_number"
+        }
+      ],
+      "reviews": {
+        "source": "keep",
+        "failure": "keep",
+        "transfer": "narrow"
+      }
+    },
+    {
+      "id": "duckdb-results",
+      "title": "Results from each query",
+      "decision": "qualify",
+      "proposed": "If a DuckDB command prints usage or only the last result, retry read-only probes with one plain -c query each. For supplied SQL, use extract_statements and fetch each result before executing the next.",
+      "rule": "For approved read-only SQL batches, check any specified statement count. Execute each statement once, in order, in the same session and capture its headers and rows. In DuckDB Python, use con.extract_statements(sql).",
+      "source": "The DuckDB skill required running the supplied SQL. All ten teachers used the parser. Two ran into unsupported flags on the Taxi wrapper.",
+      "challenge": "Splitting on semicolons breaks quoted text. Opening a connection per query loses session state. Retrying unknown statements can repeat writes.",
+      "transfer": "Use the parser when working in DuckDB Python. Other clients can capture results differently. Drop the wrapper-specific flag workaround.",
+      "test": "The first query contained the quoted value 'N;3' and the next returned zero rows. The batch showed only the last result. Parsing preserved both sets of columns in one session.",
+      "evidence": [
+        {
+          "run": "sol-01",
+          "line": 15,
+          "field": "action",
+          "quote": "duckdb -csv -c"
+        },
+        {
+          "run": "sol-08",
+          "line": 14,
+          "field": "action",
+          "quote": "duckdb -init /dev/null -c"
+        },
+        {
+          "run": "sol-04",
+          "line": 30,
+          "field": "action",
+          "quote": "statements = db.extract_statements(frozen_sql)"
+        },
+        {
+          "run": "sol-02",
+          "line": 30,
+          "field": "action",
+          "quote": "column[0] for column in result.description"
+        },
+        {
+          "run": "sol-07",
+          "line": 41,
+          "field": "action",
+          "quote": "writer.writerows(result.fetchall())"
+        }
+      ],
+      "reviews": {
+        "source": "qualify",
+        "failure": "qualify",
+        "transfer": "narrow"
+      }
+    },
+    {
+      "id": "reject-precedence",
+      "title": "Overlapping rejection rules",
+      "decision": "defer",
+      "rule": "For a single-reason reject table, inspect all failed predicates per row before choosing the first by declared priority. Verify the input partitions by row identity and reconcile the reason totals.",
+      "source": "Sol 05 counted failures per trip. Five trips failed exactly one rule. None failed two. The Taxi contract supplied the rule order.",
+      "challenge": "A predicate may require earlier validation. Evaluating it on an invalid value can raise an error. Mapping a fixed list of flags to reordered labels can assign the wrong reason.",
+      "transfer": "Keep this for projects that require one rejection reason. The general skill also serves projects without a reject table. A project-level check should cover safe evaluation and rule priority.",
+      "test": "A synthetic invalid value triggered a conversion error. Reordering two rules changed the winning reason. Swapped reasons kept the totals unchanged.",
+      "evidence": [
+        {
+          "run": "sol-05",
+          "line": 32,
+          "field": "output",
+          "quote": "rule_count\trow_count\n0\t995\n1\t5"
+        },
+        {
+          "run": "sol-04",
+          "line": 32,
+          "field": "action",
+          "quote": "zip(contract['quarantineReasonPrecedence'], flags) if flag"
+        }
+      ],
+      "reviews": {
+        "source": "qualify",
+        "failure": "qualify",
+        "transfer": "narrow"
+      }
+    },
+    {
+      "id": "time-boundaries",
+      "title": "Time units",
+      "decision": "defer",
+      "rule": "Separate timestamp validity from the duration metric. For a boundary count, compare the endpoints truncated to the requested unit. Check elapsed time directly when that is the intended metric.",
+      "source": "The teachers used minute boundaries for the Taxi metric. Their 1,000 trips had no positive interval contained in a single clock minute.",
+      "challenge": "For some units, a boundary count from truncated timestamps disagrees with the database function named in the contract.",
+      "transfer": "Define the metric with the project owner. The observed minute calculation does not justify a general rule for every unit.",
+      "test": "Two seconds across midnight on Monday crossed a calendar week boundary. DuckDB’s date_diff for weeks returned zero.",
+      "evidence": [
+        {
+          "run": "sol-03",
+          "line": 33,
+          "field": "action",
+          "quote": "dropoff.replace(second=0, microsecond=0)"
+        },
+        {
+          "run": "sol-08",
+          "line": 27,
+          "field": "output",
+          "quote": "subminute_boundary_trips\n1\t0\t0"
+        }
+      ],
+      "reviews": {
+        "source": "qualify",
+        "failure": "qualify",
+        "transfer": "conditional"
+      }
+    },
+    {
+      "id": "ranking-claims",
+      "title": "Claims about first place",
+      "decision": "defer",
+      "rule": "Before naming a unique winner, count ties on the requested metric across the full eligible population. Query each distinct ranking metric directly and state any selection rule.",
+      "source": "Sol 07 found eleven groups with the same highest trip count. Four teachers ran a second query to rank by revenue.",
+      "challenge": "Testing uniqueness does not always require a separate full count. A secondary sort can select one row while others tie on the main metric.",
+      "transfer": "Use this when interpreting rankings. The general skill only requires running the supplied queries and verifying the outputs.",
+      "test": "The first two rows alone did not reveal a three-way tie. Checking them for uniqueness agreed with a full count on 364 small integer score lists.",
+      "evidence": [
+        {
+          "run": "sol-07",
+          "line": 45,
+          "field": "output",
+          "quote": "Pickup zone-hours tied for highest trip count: (9, 11)"
+        },
+        {
+          "run": "sol-08",
+          "line": 41,
+          "field": "action",
+          "quote": "order by total_revenue desc, trip_count desc, pickup_zone, pickup_hour limit 1"
+        }
+      ],
+      "reviews": {
+        "source": "keep",
+        "failure": "qualify",
+        "transfer": "conditional"
+      }
+    },
+    {
+      "id": "aggregate-grain",
+      "title": "Aggregate keys",
+      "decision": "qualify",
+      "proposed": "Give each aggregate a dbt uniqueness test on its full grouping key. Check required key fields for nulls separately.",
+      "rule": "For aggregates, test uniqueness on the full declared group key, including any subtotal indicator. Exclude measures from the key and test required fields for nulls separately.",
+      "source": "The base calls for key tests. Nine of ten runs name a test for a metric table’s grain. Sol 03 logged uniqueness on both grouping fields together and separate null checks. The command excerpts omit test code.",
+      "challenge": "A subtotal and an unknown category can look identical. Adding a measure to the key can conceal duplicate groups.",
+      "transfer": "The transfer reviewer recommended refining the key check. I added a separate line to preserve the frozen base. The subtotal and measure advice comes from a synthetic example.",
+      "test": "A synthetic rollup needed its level as part of the key. Including a measure instead hid a duplicate.",
+      "evidence": [
+        {
+          "run": "sol-01",
+          "line": 27,
+          "field": "output",
+          "quote": "PASS unique_grain_daily_route_metrics_service_date__pickup_zone__dropoff_zone"
+        },
+        {
+          "run": "sol-02",
+          "line": 23,
+          "field": "output",
+          "quote": "PASS hourly_zone_metrics_grain"
+        },
+        {
+          "run": "sol-03",
+          "line": 28,
+          "field": "output",
+          "quote": "PASS not_null_hourly_zone_metrics_pickup_zone"
+        },
+        {
+          "run": "sol-03",
+          "line": 28,
+          "field": "output",
+          "quote": "PASS unique_grain_hourly_zone_metrics_pickup_zone__pickup_hour"
+        }
+      ],
+      "reviews": {
+        "source": "reject",
+        "failure": "qualify",
+        "transfer": "merge"
+      }
+    }
+  ]
+}

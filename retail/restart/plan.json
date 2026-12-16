@@ -1,0 +1,454 @@
+{
+  "added": 6,
+  "arms": [
+    "alone",
+    "base",
+    "augmented",
+    "sol"
+  ],
+  "autoCompact": 425000,
+  "bodyTokens": {
+    "augmented": 560,
+    "base": 311
+  },
+  "budgetSeconds": 900,
+  "context": 500000,
+  "effort": {
+    "alone": "xhigh",
+    "augmented": "xhigh",
+    "base": "xhigh",
+    "sol": "high"
+  },
+  "files": {
+    "native/lock.json": "4b71b013d5314268af2fba2886d232069ca7a2ae584cbc1b0228dd05ffb344d9",
+    "native/runtime.py": "6c0cd7cb7d008b9e9781053fbf5e03e33fe1b7d0b4f12884acc06d3611b011a0",
+    "pipeline/.codex/skills/dbt-data-product/SKILL.md": "ffe23209f0aee1dfbb91ed540b2338c9ecf2fc24bbaedd11fd06dedc79b89696",
+    "pipeline/.codex/skills/duckdb-analysis/SKILL.md": "7b080e4f7068e00f09c5df00bd6a7d71fe57dae798847438e4f51d55a54de5ba",
+    "pipeline/src/codex_taxi_distillation_demo/codex_runner.py": "b3945af0ef23767c35f405007cdffc3528b9aeaa5a6d7dbc77a3639fa310eb1e",
+    "pipeline/src/codex_taxi_distillation_demo/splash_client.py": "fd378ba0ca478d1705ea677ebd1075932056331520c5d27d0159ad7081886da2",
+    "pipeline/src/codex_taxi_distillation_demo/workspace.py": "9f9f83144ca084b1314344ac7c07e5ebc805b0790530c630ee854cf884b4a744",
+    "pipeline/uv.lock": "26de7cf2667e5b7be1872ac5c1ef9af052b39134677a27257af3a1b3b99046b8",
+    "retail/experiment.py": "c04f7bdcb01e9b52c58504720715c747f895de13f22dc7f3937d76ccc48ea122",
+    "retail/grade.py": "9fb31d5df2956cd8aadfd53b22ed72bb2c4c5dc8ae9039068dfb978201992423",
+    "retail/incremental/grader.py": "775e55a78c89875418b633abc63e8d487396252c7b841092f2c064c6f2b553d7",
+    "retail/incremental/inputs.py": "fc77828e092ce2012d9e87274b6e160961156f3b13fb694f60396b09dae217be",
+    "retail/incremental/oracle.py": "dafcfb050743aa5098912b602708eb47d43cc4f70fdba2918c6733d850921925",
+    "retail/incremental/solution/dbt_project.yml": "d7a76c56c5246388f8e8d68bf8cf18f35fd9b6135e473f7f327a83c59d505556",
+    "retail/incremental/solution/models/cashbook.sql": "3d925755d459b3c21da6a92fedad9a3eafe89dda29afd28b06ccfb13bdce184f",
+    "retail/incremental/solution/models/events.sql": "e9802764d9fd6ddcf2da64447ac89762e5ed786d37c7193e76c620dfe4bc60df",
+    "retail/incremental/solution/models/exceptions.sql": "1f6881d32c747efafe6cd95d6c089a36b80adaac00c2a3d64f7447cac81a24dc",
+    "retail/incremental/solution/models/ledger.sql": "6fadba319e7ca4ca417425a4ab9fb78d5e07d5a05f7238448b0da2843c9df341",
+    "retail/incremental/solution/models/prep/classified.sql": "5151d2b1b43732d4f57f05f15524a5ac6f1df204ab9d029aa5f3918adff6007d",
+    "retail/incremental/solution/profiles.yml": "5a9ba94040aa603623e5b4488863db330340759d23dacc8d5043eb087040b024",
+    "retail/incremental/solution/tests/accounted.sql": "e41af7d131e6d18425399a64a408e447684a5c1f855b96df99ae224130bfe979",
+    "retail/incremental/solution/tests/balances.sql": "333005b68bde927d200706fec1e6d521fb5bd168c775607a3231527d4cf4e2c9",
+    "retail/incremental/solution/tests/current_versions.sql": "b798b40bcb12d24fe081d487e54cf2d5e7440bffe4f2ee7c4ea1daf6a29124ab",
+    "retail/incremental/solution/tests/refunds.sql": "1134db9d197bdf37f087c1f83234b7af5b4130312c51497085ddab1b1ea3f089",
+    "retail/incremental/test_oracle.py": "8c9344a8621308b0c87eace3b1c551282c5adc2052d7b607926abf4168cb02b2",
+    "retail/incremental/test_trial.py": "92a63e6d3758e5ff48024c94248dd68703222fb32d20fba75fe35eddab78767b",
+    "retail/inputs.py": "9cd9f25dcbcdc6473bdb6239f20905a49d96a5a6ed72c006a145d566d48bdd73",
+    "retail/oracle.py": "362d1c2d2da8f78d07d55ae3f32600531ca306fe4b47a655c04064994f738354",
+    "retail/plan.py": "fafb876f3c48d6ce6385db42cf47f48b01be8f118f84190b841100e25d6f87d2",
+    "retail/probe.py": "78acfd8966dd6add89a90037ac114cd8b662c528162bb080a09e721a76eccb54",
+    "retail/restart/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "retail/restart/augmented/dbt-duckdb/SKILL.md": "f07087c819dd6e2058800259a3d96174efd50d62c19d6094e2c55173c2808729",
+    "retail/restart/base/dbt-duckdb/SKILL.md": "ce4e9617da7ffd8982a27aa99754d53c93c5aaad65908b9bcf4235e2a72d3a22",
+    "retail/restart/brief/incremental/assignment.md": "a3101bfadc95a223369ad51e2f26f2cb4b7aa6eb84112076771bfdaba6683c50",
+    "retail/restart/brief/incremental/questions.sql": "a7445f299f6ff6d9d48e9e79adffc71d326b3e73b7d1b1cac18e0e76ab1ccf72",
+    "retail/restart/brief/incremental/request.txt": "883ead7de3f1a07e6181a57229cc1b9cd0dc0529c20c7a18d760d776fbf75de0",
+    "retail/restart/brief/incremental/tables.json": "20de5d7402c28f682215148d712f5e9372a259cc5a92741e686fb9613cfc860b",
+    "retail/restart/brief/single/assignment.md": "41f293525ad84fa4fd68015bebedbc6b76e40da1f615fd7c2c542a7d8acd079a",
+    "retail/restart/brief/single/questions.sql": "61f0bb1a350ee8b7b328c5e76a3ea890bd9814c4e4e833d8ce9e4bbf5e30cc24",
+    "retail/restart/brief/single/request.txt": "64fff86526b6936921bd5bd5cd19d7c8019e0805edb1d20defcd808ae933b02c",
+    "retail/restart/brief/single/tables.json": "b0738b414ca896bd0594fa0731c6ee62889bea667c77210122b9cf00fa39b98c",
+    "retail/restart/client.py": "dbbcbc78d0b012bb70509fd97a6a6f49d203fdadc3eb9556f011bcc84291b4ed",
+    "retail/restart/data/2011-12-a/lines.parquet": "ff767469c69bdc1fb5639ee35db4654a8ed8be7628c6231e43ac30144f30f142",
+    "retail/restart/data/2011-12-a/period.csv": "946e574eb46e6d4246fe2afe6c19aea56fd10d004b13eb3dd08907ab02fc7bd7",
+    "retail/restart/data/2011-12-b/lines.parquet": "54076402815e05853cb6fafdc3913b5a98c5a7bf6a085f407d7081c869f2848a",
+    "retail/restart/data/2011-12-b/period.csv": "946e574eb46e6d4246fe2afe6c19aea56fd10d004b13eb3dd08907ab02fc7bd7",
+    "retail/restart/data/2011-12-c/lines.parquet": "6f2ec2d9add84d435aee749d86c5b83f379f84482ebf586f0a87d6978f7e561f",
+    "retail/restart/data/2011-12-c/period.csv": "946e574eb46e6d4246fe2afe6c19aea56fd10d004b13eb3dd08907ab02fc7bd7",
+    "retail/restart/data/2011-12-d/lines.parquet": "15daa164a638ef7dd1cbeaf822f8b99fdeb2e197340b891af32dede8e939becb",
+    "retail/restart/data/2011-12-d/period.csv": "946e574eb46e6d4246fe2afe6c19aea56fd10d004b13eb3dd08907ab02fc7bd7",
+    "retail/restart/decisions.json": "ab8fbec4df9ed0963970ddb5dad0a13914ab3de4d83b43c4e4fc8764a1578986",
+    "retail/restart/grading.py": "fce98828eb50973209037eb974866bbb2c632dcb42dea3f1356bef59b778425b",
+    "retail/restart/inputs.json": "19d9f6467ebf6fc72077506c99adff07cfcb7d789b0a3bd2d8abbe9047d83306",
+    "retail/restart/inputs.py": "56d7d97915b8aea96e6ce46dd7d22dc0e45c9f1094cd86caf9229444bb883ade",
+    "retail/restart/journal.py": "9426bfc10052ea7d70ea1366699a4ce112ed13238065b1d094143e32234b3549",
+    "retail/restart/lineage.mjs": "c33b6097efa84cf28cd7085ab2debc06d1cbf47f632712ac1fc30b23926cab12",
+    "retail/restart/omit.json": "6264d816ff5eae96a63eab139033a756c71603b90516c589dbc3ef237bfbb744",
+    "retail/restart/preflight.json": "95624a6db60b55b5b7dbd483aec219c7b3058944a70a2e683aeac41478b73d98",
+    "retail/restart/preflight.py": "26614f322b86b3d57703886de735eb2b79b96f3de43e5019f93ab7f13f271e45",
+    "retail/restart/protocol.md": "58cb87414c240e81b9a31a5185cfd6b0c8dd4c403f9dad7bfc5ab470d6276c1d",
+    "retail/restart/test_grading.py": "7784ff3111ca62398c5b37f035b987dd88419286f59ca1b75776f8a3a575475a",
+    "retail/restart/test_inputs.py": "b0f83655986cd09edc393f4e6a45f015ff58cc536443a9f7d9cbdb8856e0435e",
+    "retail/restart/test_launch.py": "98b5f1b53b1d6c80cab44b080d3e4abf06ca85cc6f2a5cbbee8f25f46427a88d",
+    "retail/restart/test_trial.py": "b6e2cd945c8485b973bfc272d94fcdff5d5fc92c74a5f016eef29f00455ed4b2",
+    "retail/restart/trace-extraction/SKILL.md": "b513ee16265086195b92fc3b9a90f8344cb22c9c9cd07207f43a1e648b6945e3",
+    "retail/restart/trace-extraction/agents/openai.yaml": "06411f603a730987802f9ded42aa7c549444858d6143f0bc8bb948db8a11c045",
+    "retail/restart/trace-extraction/scripts/evidence.mjs": "6679b428b07f0b5a22fd9313f813e989029be5da45c8ffa612ce8c61728bb9b0",
+    "retail/restart/trial.py": "514fcdbdca01268c2939dd3522e63baefd45a65e668c6f416b90cbd89090ca70",
+    "retail/restart/updates/2011-12-c/correction.parquet": "c47b95fbd69305477f527dae81682cf3ce4dd30ab43bd5a826861ac4706a2ac4",
+    "retail/restart/updates/2011-12-c/initial.parquet": "a27357f29116918822e5390f2da185183e0efcf609c9ba2c9e97bf58ffbf96de",
+    "retail/restart/updates/2011-12-c/period.csv": "946e574eb46e6d4246fe2afe6c19aea56fd10d004b13eb3dd08907ab02fc7bd7",
+    "retail/restart/updates/2011-12-c/update.parquet": "2963859693c9f9b3bf5c374612cfac5f6a8431e67a84235c69e1c322ce50e3a9",
+    "retail/restart/updates/2011-12-d/correction.parquet": "9bf1aa2724f6e9ee75cf1aec83dac22b3115d4e0aa842338c57156ca134b458b",
+    "retail/restart/updates/2011-12-d/initial.parquet": "ebe1666883eac1a3a8b25f83a142ee805b8acb77a4822ac3ee0ebce5e1af8665",
+    "retail/restart/updates/2011-12-d/period.csv": "946e574eb46e6d4246fe2afe6c19aea56fd10d004b13eb3dd08907ab02fc7bd7",
+    "retail/restart/updates/2011-12-d/update.parquet": "cf98ff55d9eb8cdee77de92620cd44d00583564af24b8e9147b12220325e93f7",
+    "retail/runtime/check_additions.py": "b7a96e04fc578852da296ed8ee33725eab71735b3eeb030e34cf01c8d83599c7",
+    "retail/runtime/harness.py": "3e04bc2a5b909e21c574a317f1a50da06c4dbae446c8920b3afa01fd837dbde1",
+    "retail/runtime/long_trial.py": "bfba423bdc1846a320ff664105079176e12e8ed61c4f1419abd93be060390c06",
+    "retail/runtime/teachers.json": "92477dfb35f01f4590a1f335dd8ed27a135891cae75aa5efb4668760dffda3e3",
+    "retail/runtime/trial.py": "8010fc8a3c7ada1ca05053e69f66264611db5ada8b53376d0e5fc2485100d55f",
+    "retail/solution/dbt_project.yml": "b796a849015c593ec922b8a0af63c4aeb0d2c7229d525ba004ba4b9304a9a205",
+    "retail/solution/models/cashbook.sql": "7338a6ade9d73fd0cbb0f22dbfa5a06cc13223afaf208a3395cdf86bf72786c8",
+    "retail/solution/models/exceptions.sql": "09174f73c5db496a165128662d60a5285674faa6e72a0fa98214881ae76ce8d4",
+    "retail/solution/models/ledger.sql": "72dc4e27947dee0f907b92575040c6ee2430604c85d3e6e3dc8835ee7318ba72",
+    "retail/solution/models/prep/classified.sql": "626645038035dc82d7718b1e039351b88b67b34618c6c17d9b9e93cba7f2e9a2",
+    "retail/solution/models/product_leaders.sql": "34018789cc9aa35d695ce479f1d9787e59b6d721f2e1c2c0c07c84c8473f507e",
+    "retail/solution/profiles.yml": "7052057b4085ba334f6c6c544d34c0ef3f13c49f829b8d2b06d5e0762ba3e21f",
+    "retail/solution/tests/accounted.sql": "e33d1498d75e3762619e457bab336449c25a74605629d64f39b11bde6943d03f",
+    "retail/solution/tests/balances.sql": "b21c0ad4edd7696e648429b1c05f07bc44b00cf1135e627aaa201418034666ef"
+  },
+  "models": {
+    "alone": "Qwen4-35B-A3B-UD-Q6_K_XL",
+    "augmented": "Qwen4-35B-A3B-UD-Q6_K_XL",
+    "base": "Qwen4-35B-A3B-UD-Q6_K_XL",
+    "sol": "gpt-6.2-sol"
+  },
+  "mount": ".agents/skills/dbt-duckdb/SKILL.md",
+  "packetSha256": "c191756afe3f96219772a8b79031284b589b528e4c38d1b02e5522b79c9284e7",
+  "panels": {
+    "incremental": [
+      "2011-12-c",
+      "2011-12-d"
+    ],
+    "single": [
+      "2011-12-a",
+      "2011-12-b"
+    ]
+  },
+  "prefix": "Invoke $dbt-duckdb.\n\n",
+  "primary": [
+    "augmented",
+    "base"
+  ],
+  "rebuildSeconds": 60,
+  "requestHashes": {
+    "incremental": {
+      "alone": "883ead7de3f1a07e6181a57229cc1b9cd0dc0529c20c7a18d760d776fbf75de0",
+      "augmented": "9c048a4dc44fe40331bddb1f98d24e4ad3fc315dc58ae43eae0202cd4dc36c2a",
+      "base": "9c048a4dc44fe40331bddb1f98d24e4ad3fc315dc58ae43eae0202cd4dc36c2a",
+      "sol": "883ead7de3f1a07e6181a57229cc1b9cd0dc0529c20c7a18d760d776fbf75de0"
+    },
+    "single": {
+      "alone": "64fff86526b6936921bd5bd5cd19d7c8019e0805edb1d20defcd808ae933b02c",
+      "augmented": "656a73c0e596ecbb2cf68ad92f2e970efd24fee7c03f0646a76a540d7a247750",
+      "base": "656a73c0e596ecbb2cf68ad92f2e970efd24fee7c03f0646a76a540d7a247750",
+      "sol": "64fff86526b6936921bd5bd5cd19d7c8019e0805edb1d20defcd808ae933b02c"
+    }
+  },
+  "reviewed": 9,
+  "skillSha256": {
+    "augmented": "f07087c819dd6e2058800259a3d96174efd50d62c19d6094e2c55173c2808729",
+    "base": "ce4e9617da7ffd8982a27aa99754d53c93c5aaad65908b9bcf4235e2a72d3a22"
+  },
+  "skillTokens": {
+    "augmented": 593,
+    "base": 344
+  },
+  "slots": [
+    {
+      "arm": "augmented",
+      "id": "1-2011-12-a-augmented",
+      "panel": "2011-12-a",
+      "position": 1,
+      "rep": 1,
+      "sequence": 1,
+      "task": "single"
+    },
+    {
+      "arm": "sol",
+      "id": "1-2011-12-a-sol",
+      "panel": "2011-12-a",
+      "position": 2,
+      "rep": 1,
+      "sequence": 2,
+      "task": "single"
+    },
+    {
+      "arm": "alone",
+      "id": "1-2011-12-a-alone",
+      "panel": "2011-12-a",
+      "position": 3,
+      "rep": 1,
+      "sequence": 3,
+      "task": "single"
+    },
+    {
+      "arm": "base",
+      "id": "1-2011-12-a-base",
+      "panel": "2011-12-a",
+      "position": 4,
+      "rep": 1,
+      "sequence": 4,
+      "task": "single"
+    },
+    {
+      "arm": "alone",
+      "id": "1-2011-12-c-alone",
+      "panel": "2011-12-c",
+      "position": 1,
+      "rep": 1,
+      "sequence": 5,
+      "task": "incremental"
+    },
+    {
+      "arm": "base",
+      "id": "1-2011-12-c-base",
+      "panel": "2011-12-c",
+      "position": 2,
+      "rep": 1,
+      "sequence": 6,
+      "task": "incremental"
+    },
+    {
+      "arm": "augmented",
+      "id": "1-2011-12-c-augmented",
+      "panel": "2011-12-c",
+      "position": 3,
+      "rep": 1,
+      "sequence": 7,
+      "task": "incremental"
+    },
+    {
+      "arm": "sol",
+      "id": "1-2011-12-c-sol",
+      "panel": "2011-12-c",
+      "position": 4,
+      "rep": 1,
+      "sequence": 8,
+      "task": "incremental"
+    },
+    {
+      "arm": "alone",
+      "id": "1-2011-12-b-alone",
+      "panel": "2011-12-b",
+      "position": 1,
+      "rep": 1,
+      "sequence": 9,
+      "task": "single"
+    },
+    {
+      "arm": "augmented",
+      "id": "1-2011-12-b-augmented",
+      "panel": "2011-12-b",
+      "position": 2,
+      "rep": 1,
+      "sequence": 10,
+      "task": "single"
+    },
+    {
+      "arm": "base",
+      "id": "1-2011-12-b-base",
+      "panel": "2011-12-b",
+      "position": 3,
+      "rep": 1,
+      "sequence": 11,
+      "task": "single"
+    },
+    {
+      "arm": "sol",
+      "id": "1-2011-12-b-sol",
+      "panel": "2011-12-b",
+      "position": 4,
+      "rep": 1,
+      "sequence": 12,
+      "task": "single"
+    },
+    {
+      "arm": "augmented",
+      "id": "1-2011-12-d-augmented",
+      "panel": "2011-12-d",
+      "position": 1,
+      "rep": 1,
+      "sequence": 13,
+      "task": "incremental"
+    },
+    {
+      "arm": "alone",
+      "id": "1-2011-12-d-alone",
+      "panel": "2011-12-d",
+      "position": 2,
+      "rep": 1,
+      "sequence": 14,
+      "task": "incremental"
+    },
+    {
+      "arm": "sol",
+      "id": "1-2011-12-d-sol",
+      "panel": "2011-12-d",
+      "position": 3,
+      "rep": 1,
+      "sequence": 15,
+      "task": "incremental"
+    },
+    {
+      "arm": "base",
+      "id": "1-2011-12-d-base",
+      "panel": "2011-12-d",
+      "position": 4,
+      "rep": 1,
+      "sequence": 16,
+      "task": "incremental"
+    },
+    {
+      "arm": "sol",
+      "id": "2-2011-12-b-sol",
+      "panel": "2011-12-b",
+      "position": 1,
+      "rep": 2,
+      "sequence": 17,
+      "task": "single"
+    },
+    {
+      "arm": "base",
+      "id": "2-2011-12-b-base",
+      "panel": "2011-12-b",
+      "position": 2,
+      "rep": 2,
+      "sequence": 18,
+      "task": "single"
+    },
+    {
+      "arm": "augmented",
+      "id": "2-2011-12-b-augmented",
+      "panel": "2011-12-b",
+      "position": 3,
+      "rep": 2,
+      "sequence": 19,
+      "task": "single"
+    },
+    {
+      "arm": "alone",
+      "id": "2-2011-12-b-alone",
+      "panel": "2011-12-b",
+      "position": 4,
+      "rep": 2,
+      "sequence": 20,
+      "task": "single"
+    },
+    {
+      "arm": "base",
+      "id": "2-2011-12-d-base",
+      "panel": "2011-12-d",
+      "position": 1,
+      "rep": 2,
+      "sequence": 21,
+      "task": "incremental"
+    },
+    {
+      "arm": "sol",
+      "id": "2-2011-12-d-sol",
+      "panel": "2011-12-d",
+      "position": 2,
+      "rep": 2,
+      "sequence": 22,
+      "task": "incremental"
+    },
+    {
+      "arm": "alone",
+      "id": "2-2011-12-d-alone",
+      "panel": "2011-12-d",
+      "position": 3,
+      "rep": 2,
+      "sequence": 23,
+      "task": "incremental"
+    },
+    {
+      "arm": "augmented",
+      "id": "2-2011-12-d-augmented",
+      "panel": "2011-12-d",
+      "position": 4,
+      "rep": 2,
+      "sequence": 24,
+      "task": "incremental"
+    },
+    {
+      "arm": "base",
+      "id": "2-2011-12-a-base",
+      "panel": "2011-12-a",
+      "position": 1,
+      "rep": 2,
+      "sequence": 25,
+      "task": "single"
+    },
+    {
+      "arm": "alone",
+      "id": "2-2011-12-a-alone",
+      "panel": "2011-12-a",
+      "position": 2,
+      "rep": 2,
+      "sequence": 26,
+      "task": "single"
+    },
+    {
+      "arm": "sol",
+      "id": "2-2011-12-a-sol",
+      "panel": "2011-12-a",
+      "position": 3,
+      "rep": 2,
+      "sequence": 27,
+      "task": "single"
+    },
+    {
+      "arm": "augmented",
+      "id": "2-2011-12-a-augmented",
+      "panel": "2011-12-a",
+      "position": 4,
+      "rep": 2,
+      "sequence": 28,
+      "task": "single"
+    },
+    {
+      "arm": "sol",
+      "id": "2-2011-12-c-sol",
+      "panel": "2011-12-c",
+      "position": 1,
+      "rep": 2,
+      "sequence": 29,
+      "task": "incremental"
+    },
+    {
+      "arm": "augmented",
+      "id": "2-2011-12-c-augmented",
+      "panel": "2011-12-c",
+      "position": 2,
+      "rep": 2,
+      "sequence": 30,
+      "task": "incremental"
+    },
+    {
+      "arm": "base",
+      "id": "2-2011-12-c-base",
+      "panel": "2011-12-c",
+      "position": 3,
+      "rep": 2,
+      "sequence": 31,
+      "task": "incremental"
+    },
+    {
+      "arm": "alone",
+      "id": "2-2011-12-c-alone",
+      "panel": "2011-12-c",
+      "position": 4,
+      "rep": 2,
+      "sequence": 32,
+      "task": "incremental"
+    }
+  ],
+  "study": "taxi-transfer-v2",
+  "teacherEffort": "high",
+  "teacherRuns": 10
+}
