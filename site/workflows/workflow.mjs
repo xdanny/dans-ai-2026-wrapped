@@ -1,7 +1,7 @@
 // Browser port of Hyperplane's concept, Board, review and release rules.
 // Pure functions over the public receipts. No SDK, browser control or publishing.
-// checks/extract.py projects the archive into small records. checks/archive.mjs
-// checks the full hashes, raw inputs, frames and motion samples with the host.
+// The original extraction and archive tests remain at b9883f5 under
+// site/workflows/checks. The current release runs .github/verify.mjs.
 export const roles = Object.freeze(["designer", "gamer"]);
 export const limits = Object.freeze({ minMs: 1_200_000, players: 20_000_000, months: 12, maxBuilds: 6 });
 const model = "gpt-6.3-astra";
@@ -84,10 +84,10 @@ function reviewBuild(build, used) {
     }
     requireEvidence(["revise", "approve"].includes(vote.verdict) && vote.summary &&
       Array.isArray(vote.changes), "Incomplete verdict");
-    if (vote.verdict === "approve" && vote.changes.length === 0) approved.push(role);
+    requireEvidence((vote.verdict === "approve") === (vote.changes.length === 0),
+      "The verdict must match the reviewer's unresolved changes");
+    if (vote.verdict === "approve") approved.push(role);
   }
-  requireEvidence(approved.length === roles.length || roles.some(r => build[r].verdict === "revise"),
-    "Approval has unresolved changes");
   return approved;
 }
 

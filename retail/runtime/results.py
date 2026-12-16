@@ -13,11 +13,11 @@ from pathlib import Path
 from retail import analyze, experiment, export, oracle, plan
 from retail.plan import read
 from retail.runtime import extract, trial
-from retail.runtime.trial import ARMS, checked
+from retail.runtime.trial import ARMS
 
 
-def study():
-    design, sig = checked()
+def study(registry=trial):
+    design, sig = registry.checked()
     sources = read(extract.BUNDLE)
     skill = read(extract.DERIVED)
     manifest = read(plan.HERE / "data/manifest.json")["panels"]
@@ -67,6 +67,7 @@ def study():
         }
     data.update(
         plan=sig,
+        budgetSeconds=design["budgetSeconds"],
         inputsAndGrader=design["originalInputsAndGrader"],
         order=[s["id"] for s in design["slots"]],
         prompts=design["requestHashes"],
@@ -88,8 +89,16 @@ def study():
     return data
 
 
-def summarize(rows):
-    design, sig = checked()
+def validate_verdict(v):
+    if (
+        v["pass"] is not analyze.expected_pass(v)
+        or (v.get("portability") is not None) != v["pass"]
+    ):
+        raise ValueError("Inconsistent grade")
+
+
+def summarize(rows, registry=trial):
+    design, sig = registry.checked()
     if len(rows) != len(design["slots"]):
         raise ValueError("Missing or extra pilot rows")
     previous, index = None, {}
@@ -112,11 +121,7 @@ def summarize(rows):
             raise ValueError("Invalid run timing")
         previous = finish
         v = r["verdict"]
-        if (
-            v["pass"] is not analyze.expected_pass(v)
-            or (v.get("portability") is not None) != v["pass"]
-        ):
-            raise ValueError("Inconsistent grade")
+        validate_verdict(v)
         index[slot["panel"], slot["rep"], arm] = v["pass"]
     panels = sorted({p for p, _, _ in index})
     groups = {}
@@ -247,8 +252,8 @@ def requests(logs):
     return result
 
 
-def prepare(root, destination, logs=(), august=None):
-    design, sig = checked()
+def prepare(root, destination, logs=(), august=None, registry=trial):
+    design, sig = registry.checked()
     slots = design["slots"]
     setup = read(root / "setup.json")
     if (
@@ -261,19 +266,37 @@ def prepare(root, destination, logs=(), august=None):
         )
     ):
         raise ValueError("Different model, context or skill sizes")
+    extended = "checkpointSeconds" in design
+    if extended and any(
+        setup[k] != design[k]
+        for k in ("parentPlanSha256", "budgetSeconds", "checkpointSeconds")
+    ):
+        raise ValueError("Unexpected time budget or registration")
     folders = [root / "runs" / s["id"] for s in slots]
     if not all((folder / "run.json").is_file() for folder in folders) or set(
         folders
     ) != set((root / "runs").iterdir()):
         raise ValueError("Pilot incomplete or unknown launches. No scores exported.")
     rows = [read(folder / "run.json") for folder in folders]
-    scores = summarize(rows)
+    scores = summarize(rows, registry)
     attempts, commands, used = [], {}, set()
     sizes = requests(logs)
     for folder, slot, row in zip(folders, slots, rows, strict=True):
-        trial.verify(folder, slot, sig)
+        record = registry.verify(folder, slot, sig)
         activation = verify_launch(folder, slot, design, row, used)
         attempt, actions = export.extract(folder, row)
+        if extended:
+            if registry.verify_grades(folder, record) != read(folder / "grades.json"):
+                raise ValueError("The archived grades changed")
+            observation = read(folder / "five.json")
+            earlier = observation["verdict"]
+            if earlier is not None:
+                validate_verdict(earlier)
+            attempt["checkpoint"] = {
+                **observation["checkpoint"],
+                "verdict": export.report(earlier),
+            }
+            attempt["projectSha256"] = record["projectSha256"]
         attempt["buildChain"] = any(
             action["exit"] == 0
             and re.search(r"\bdbt\s+build\b[^\n]*?&&", action["command"])
@@ -289,7 +312,9 @@ def prepare(root, destination, logs=(), august=None):
             attempt["localRequests"] = lengths or None
         attempts.append(attempt)
         commands[slot["id"]] = actions
-    data = study()
+    data = study(registry)
+    if extended:
+        data["parentPlan"] = design["parentPlanSha256"]
     if august:
         from retail.runtime.august import public_record
 
@@ -309,5 +334,15 @@ if __name__ == "__main__":
     parser.add_argument("destination", type=Path)
     parser.add_argument("--august", type=Path)
     parser.add_argument("--log", action="append", type=Path, default=[])
+    parser.add_argument(
+        "--extended",
+        action="store_true",
+        help="Use the 15-minute registration and verify the saved five-minute observations",
+    )
     args = parser.parse_args()
-    prepare(args.source, args.destination, args.log, args.august)
+    selected = trial
+    if args.extended:
+        from retail.runtime import long_trial
+
+        selected = long_trial
+    prepare(args.source, args.destination, args.log, args.august, selected)

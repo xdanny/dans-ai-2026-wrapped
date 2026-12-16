@@ -83,3 +83,46 @@ python3 -B site/workflows/checks/extract.py --write
 node site/workflows/checks/archive.mjs
 node --test site/workflows/checks/workflow.test.mjs
 ```
+
+## Comparing five and 15 minutes
+
+I chose a five-minute limit before I had measured these tasks with Qwen4 at `xhigh`. Eight of the first nine local builds hit the limit. I registered [a second batch](runtime/long_plan.json) before opening the first batch of grades. Both batches use the same two input files, 16 slots, prompts, model settings and external grader. Each agent starts in a new directory.
+
+The [timing protocol](runtime/time_budget.md) includes a check on the same project at five minutes. The launcher copies the live files outside the workspace without stopping the agent. It discards the observation if files change during the copy or if the timing falls outside the recorded window. The grader runs only after the agent stops. If the agent finishes early, both grades refer to the same files.
+
+Run the commands below after the five-minute pilot and the separate Taxi replay have exited. The first command verifies the second registration. Its SHA-256 is `52da600300dce207f87d34ed24b3214f3f144b66f158c6464d0436035becfd60`.
+
+```sh
+pipeline/.venv/bin/python -B -m retail.runtime.long_trial
+caffeinate -i pipeline/.venv/bin/python -Bu -m retail.runtime.long_trial --run .local/long > .local/long.log 2>&1
+pipeline/.venv/bin/python -B -m retail.runtime.results .local/long .local/review-long \
+  --log .local/long.log --extended --august .local/august
+```
+
+Keep the original results and traces separate from the 15-minute results and traces. Within a batch, pair builds by file and run number. Within each longer run, compare `checkpoint.verdict` with `verdict`. Exclude null checkpoint grades only from the within-run denominator. Record the count of excluded copies. A limit can interrupt an agent after it has already produced a passing project. Report timeouts separately from task failures.
+
+## Replaying individual dbt models in DuckDB
+
+The browser reads a single SQL query for each available table. The original build grade still covers the whole project. A query can reproduce an incorrect result exactly.
+
+To extract the SQL from your own completed 16 builds, use the same private directories as above. Pick a fresh destination.
+
+```sh
+pipeline/.venv/bin/python -B -m retail.runtime.model_replay .local/pilot/runs .local/model-sql --expect 16
+```
+
+The [extractor](runtime/model_replay.py) reads dbt’s compiled model files from each saved manifest. It replaces the Parquet reader with the original invoice lines, substitutes the two dates from `period.csv` and includes the agent’s upstream models as common table expressions. It runs each statement with file access disabled and no reference outputs in the database. It compares column names, types and all rows, including duplicates, with the original submission. It omits unverifiable queries. Inspect `submitted.json` before sharing. Keep `private-diagnostics.json` local.
+
+Add `--teachers .local/fresh/runs` to check compatible teacher classifiers as well. This optional audit expects the structure of the recorded ten Taxi projects. It resolves the source relations and compares the 1,000 trips, accepted IDs and rejection reasons with each agent’s own exports. New teachers can choose other model names or SQL structures.
+
+Some agents removed dbt’s target directory before submitting. For those projects the following optional step runs the original dbt build again on macOS, in a disposable copy with network access blocked. It only accepts previously successful clean rebuilds, checks input hashes again and saves the missing manifests to a private directory. For a partial manifest, the extractor can read the original compiled SQL from the saved target directory. In either case it still checks the SQL against the original submitted DuckDB database. No replay changes the benchmark grade.
+
+```sh
+pipeline/.venv/bin/python -B -m retail.runtime.compile_missing .local/pilot/runs .local/manifests
+pipeline/.venv/bin/python -B -m retail.runtime.model_replay .local/pilot/runs .local/recovered-sql \
+  --expect 16 --manifests .local/manifests
+```
+
+For the 15-minute set, use `.local/long/runs` as the source and separate directories for the manifests and extracted queries.
+
+These checks run after scoring. The distillation input contained the recorded shell commands, exit codes and output excerpts. It did not include these additional model files. The browser also shows the tags behind each blind Quail review. To reconstruct them from a teacher’s private `events.jsonl`, call `project` in [review.py](runtime/review.py). The site checks each set of tags and the corresponding prompt against their recorded SHA-256 hashes.

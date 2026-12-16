@@ -105,6 +105,8 @@ const invalid = [
   ["no observed motion", c => c.builds[2].designer.flights[1].observedSpeed=0, /Incomplete playtest/],
   ["zero landings", c => c.builds[2].gamer.flights.forEach(f => f.outcome="miss"), /landing/],
   ["an approval with required changes", c => c.builds[2].gamer.changes.push("Unresolved"), /unresolved/],
+  ["one unresolved approval while the other reviewer requests a revision", c => c.builds[0].gamer.changes.push("Unresolved"), /unresolved/],
+  ["a request to revise with no required changes", c => c.builds[0].designer.changes=[], /unresolved/],
   ["a speedup", c => c.builds[2].campaign.speed=2, /real-time/],
   ["missing launch evidence", c => c.builds[2].campaign.allTrusted=false, /real-time/],
   ["an incomplete campaign", c => c.builds[2].campaign.flights.pop(), /delivery/],
