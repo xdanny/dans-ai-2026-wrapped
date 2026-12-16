@@ -107,9 +107,12 @@ pipeline/.venv/bin/python -B -m retail.incremental.preflight
 caffeinate -i pipeline/.venv/bin/python -Bu -m retail.incremental.trial --run .local/incremental > .local/incremental.log 2>&1
 pipeline/.venv/bin/python -Bu -m retail.incremental.trial --grade .local/incremental
 pipeline/.venv/bin/python -Bu -m retail.incremental.report .local/incremental .local/incremental-web --log .local/incremental.log --recheck
+pipeline/.venv/bin/python -B -m retail.incremental.browser .local/june-database
 ```
 
 The [exporter](incremental/report.py) checks submission hashes, skill receipts and usage. With `--recheck` it repeats all delivery steps and compares the new grades to the saved grades. Review the exported command excerpts for private material before sharing them.
+
+The [browser example](incremental/browser.py) runs the reference project on June deliveries. It packages the incoming rows and the four tables after each build, so you can trace the same refund across all four steps in DuckDB.
 
 ## Run a dbt model in DuckDB
 
