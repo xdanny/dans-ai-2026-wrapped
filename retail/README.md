@@ -14,6 +14,10 @@ The excerpts also contained text from the Taxi rubric and contract. The projecti
 
 The [source check](runtime/lineage.py) reconstructs the teacher workspace receipt and the extraction input. It verifies the quoted fragments and the rendered skill. A citation identifies an example in a command. It cannot establish where every instruction came from. Neither retail study assigns the two original skills as a comparison condition. The general control is a separate checklist.
 
+## Proposed follow-up
+
+A separate trial would compare a skill based on the two starting files with the same file plus five reviewed additions. Neither measured study used this revision. The council [checked nine proposed rules](runtime/check_additions.py) on small, independent examples. Run `pipeline/.venv/bin/python -B -m retail.runtime.check_additions` with DuckDB 1.5.5 and fsspec 2026.7.0. The examples use in-memory data and simulated dbt records. They exercise specific checks and cannot measure whether a model follows the instructions.
+
 The [single-file assignment](brief/assignment.md) asks for a retail ledger, exceptions, a daily cashbook and product rankings. The inputs come from [UCI Online Retail](https://doi.org/10.24432/C5BW33), Daqing Chen, 2015, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The [manifest](data/manifest.json) records the aliases, omitted columns, rounding and file hashes.
 
 I excluded the prompt-only runs and a pilot that used low reasoning effort for Qwen4. The [registered comparison](runtime/long_plan.json) reuses the two files selected by the original random order, covering 39,980 lines in March and August 2011. Each gets two fresh attempts per condition, reversing the order on the repeat. All 16 attempts count, including timeouts.
