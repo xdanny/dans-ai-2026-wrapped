@@ -281,7 +281,7 @@ export function makeInspector(study,{node,button,follow}){
       (save()?"":" Browser storage is unavailable. Download your notes before leaving.");
   }
   function notebook(message){
-    open("Trace notes · "+minutes+"-minute batch");
+    open("Taxi trace notes");
     content.append(p("Notes stay in this browser. Download a copy to move them to another browser. Importing adds notes only to commands you haven’t annotated."));
     const input=node("input"),status=p(typeof message==="string"?message:"");
     const token=active;

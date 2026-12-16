@@ -7,7 +7,6 @@ const source = $("#highlight");
 const tables = $("#tables");
 const dbt = $("#dbt");
 const run = $("#run");
-const PILOT_PLAN = "fa13b28a85ab676f05a4753bc6c8a38bdadbacce17322278a81e0a790132452a";
 const samples = new Map([["retail","2011-12-a"], ["retail-2011-12-b","2011-12-b"]]);
 const deliveries = new Set(["deliveries", "deliveries-d"]);
 const taxis = new Set(["taxi", "taxi-august"]);
@@ -38,9 +37,6 @@ function route(panel = {}) {
   else if (example.table) url.searchParams.set("table", example.table);
   else url.searchParams.set("example", example.id);
   if (example.build) url.searchParams.set("build", example.build);
-  if (dataset.verifiedPilot && dataset.comparison) {
-    for (const [k,v] of Object.entries(dataset.comparison)) url.searchParams.set(k,v);
-  }
   if (panel.schema) url.searchParams.set("schema", panel.schema);
   if (url.href !== location.href) history.replaceState(null, "", url);
 }
@@ -269,62 +265,28 @@ function showUnavailable(message, actionLabel, action) {
   box.hidden = false;
 }
 
-// The augmented skill can be paired with three different conditions.
-function comparisonFor(period) {
-  const pair = params.get("pair");
-  const match = /^([12])-(2011-12-[ab])-(alone|base|sol)$/.exec(pair);
-  if (!match || match[2] !== period) return;
-  const side = params.get("side") ?? "augmented";
-  if (side === "augmented" || side === match[3]) return {pair, side};
-}
-
-// Reject older coordinates before resolving a model. Dataset names and some
-// condition names were also used by earlier studies.
+// This edition includes only Taxi teacher replays. A link to an earlier
+// retail result must never silently open a different project's SQL.
 function staleLink(id) {
-  if (params.has("round") || params.getAll("budget").some(v => v !== "15") ||
-      params.getAll("plan").some(v => v !== PILOT_PLAN) ||
-      ["dataset","build","pair","side"].some(key => params.getAll(key).length > 1)) return true;
-  if (!catalog.some(d => d.id === id)) return true;
-  const period = samples.get(id);
-  const comparison = comparisonFor(period);
-  if ((params.has("pair") || params.has("side")) && !comparison) return true;
-  if (!params.has("build")) return false;
-  const build = params.get("build");
-  if (id === "taxi") return !/^sol-(?:0[1-9]|10)$/.test(build);
-  const match = /^([12])-(2011-12-[ab])-(alone|base|augmented|sol)$/.exec(build);
-  if (!match || match[2] !== period) return true;
-  if (!comparison) return false;
-  // A replay must belong to the requested pair and repetition.
-  return comparison.pair[0] !== match[1] ||
-    (match[3] !== "augmented" && build !== comparison.pair) ||
-    (params.has("side") && match[3] !== comparison.side);
+  if (["round","budget","plan","pair","side"].some(key => params.has(key))) return true;
+  if (["dataset","build"].some(key => params.getAll(key).length > 1)) return true;
+  const item = catalog.find(d => d.id === id);
+  if (!item) return true;
+  return params.has("build") && (id !== "taxi" || !Object.hasOwn(item.teachers, params.get("build")));
 }
 
 function prepareModels(build) {
   const projects = dataset.projects;
   const selected = projects?.get(build);
   const picker = $("#project");
-  if (dataset.verifiedPilot && selected?.steps.length) {
-    const {rep, arm} = selected;
-    const opponent = arm === "augmented" ? dataset.comparison?.pair.split("-").at(-1) || "base" : arm;
-    dataset.comparison = {pair:[rep, dataset.period, opponent].join("-"), side:arm};
-  }
-  let record = dataset.link;
-  if (dataset.verifiedPilot) {
-    const pair = dataset.comparison ?? {pair:"1-" + dataset.period + "-base", side:"augmented"};
-    record = dataset.link.split(/[?#]/)[0] + "?" + new URLSearchParams(pair) + "#pairs";
-  }
-  $("#study").href = record;
+  $("#study").href = dataset.link;
   $("#project-picker").hidden = !projects;
   $("#models").classList.toggle("with-projects", !!projects);
   $("#build-record").hidden = !selected?.steps.length;
-  $("#scope").textContent = selected?.scope || (selected?.steps.length
-    ? "DuckDB runs the submitted SQL on the original invoices. This check compares one table with the reference. The study also checked the other tables, Parquet exports and a clean dbt build."
-    : defaultScope);
+  $("#scope").textContent = selected?.scope || defaultScope;
   if (projects) {
-    const taxi = dataset.id === "taxi";
-    picker.replaceChildren(new Option(taxi ? "Qwen4 · Taxi reference" : "Reference project", ""));
-    $("#build-record").textContent = taxi ? "Teacher trace ↗" : "Build record ↗";
+    picker.replaceChildren(new Option("Qwen4 · Taxi reference", ""));
+    $("#build-record").textContent = "Teacher trace ↗";
     for (const [id, project] of projects) {
       const option = new Option(project.name + (project.steps.length ? "" : " · unavailable"), id);
       option.disabled = !project.steps.length;
@@ -332,7 +294,7 @@ function prepareModels(build) {
     }
     dataset.pipeline = selected?.steps.length ? selected : dataset.reference;
     picker.value = dataset.pipeline.build || "";
-    if (selected?.steps.length) $("#build-record").href = selected.record ?? record;
+    if (selected?.steps.length) $("#build-record").href = selected.record;
   } else if (dataset.reference) {
     dataset.pipeline = dataset.reference;
   }
@@ -433,7 +395,7 @@ function openExample({id, table, schema, model} = {}) {
     lastModel.set(dataset.id, step.model);
     $("#model").value = step.model;
     $("#inputs").textContent = step.inputs;
-    $("#rule").textContent = (step.build && dataset.verifiedPilot ? "Reference · " : "") + step.rule;
+    $("#rule").textContent = step.rule;
   } else lastQuery.set(dataset.id, example);
   $("#mode").textContent = step ? "Analyst questions" : "Inspect dbt models";
   $("#lead").textContent = step
@@ -469,24 +431,13 @@ function changeDataset(id, options = {}) {
     return button;
   }));
   $("#source").textContent = dataset.source;
-  $("#study").textContent = (dataset.verifiedPilot ? "Compare the builds" : dataset.linkLabel) + " →";
+  $("#study").textContent = dataset.linkLabel + " →";
   $("#credit").hidden = taxis.has(dataset.id);
   chooseSource(options);
 }
 
 function chooseSource(options) {
   const {build, model} = options;
-  if (build && samples.has(dataset.id) && !dataset.verifiedPilot) {
-    const ref = dataset.reference;
-    const target = ref.steps.find(s => s.model === model)?.model ?? ref.default;
-    openExample({});
-    showUnavailable(
-      "The submitted SQL needs a verified record from the 15-minute study.",
-      "Open reference project",
-      () => openExample({model:target})
-    );
-    return;
-  }
   const chosen = dataset.pipeline;
   const valid = chosen?.build && chosen.build === build;
   const found = chosen?.steps.some(s => s.model === model);
@@ -568,56 +519,6 @@ function teacherProjects(taxi) {
   }));
 }
 
-function verifiedPilot(pilot) {
-  return pilot?.budgetSeconds === 900 && pilot?.planSha256 === PILOT_PLAN;
-}
-
-// Each replay uses the agent's SQL for every dependency. Only the comparison
-// reads the saved answers, and it always uses the same Python reference.
-function submittedProjects(pilot, period, reference) {
-  if (!verifiedPilot(pilot) || !pilot.submissions || typeof pilot.submissions !== "object" || Array.isArray(pilot.submissions)) return;
-  const {submissions} = pilot;
-  const projects = new Map();
-  const names = {alone:"Qwen4 alone", base:"Qwen4 + base skill", augmented:"Qwen4 + augmented skill", sol:"Headless Sol"};
-  for (const rep of [1, 2]) {
-    for (const [arm, name] of Object.entries(names)) {
-      const build = [rep, period, arm].join("-");
-      const outputs = submissions[build];
-      const steps = reference.steps.flatMap(s => {
-        const item = !s.test ? outputs?.[s.model] : null;
-        if (!item || typeof item.sql !== "string" || !item.sql.trim() ||
-            typeof item.original !== "string" || !item.original.trim() ||
-            typeof item.path !== "string" || !item.path.trim() ||
-            (item.rows !== undefined && (!Number.isSafeInteger(item.rows) || item.rows < 0))) return [];
-        return [{
-          ...s,
-          sql:item.sql,
-          original:item.original,
-          path:item.path,
-          rows:item.rows ?? s.rows,
-          build,
-          inputs:"lines, period dates"
-        }];
-      });
-      projects.set(build, {
-        build, rep, arm, name:name + " · " + rep, label:name + " · Run " + rep + " · 15 min limit",
-        default:steps.find(s => s.model === "cashbook")?.model ?? steps[0]?.model, steps,
-        description:"The source above is the submitted dbt template. The editor runs its compiled SQL, including upstream models, on the same invoice lines and reporting dates."
-      });
-    }
-  }
-  return projects;
-}
-
-function prepareSample(item, comparison) {
-  const {period, pilot, pipeline} = item;
-  if (period !== samples.get(item.id)) throw new Error("The catalog needs the December retail samples.");
-  item.reference = pipeline;
-  item.projects = submittedProjects(pilot, period, pipeline);
-  item.verifiedPilot = Boolean(item.projects);
-  item.comparison = item.verifiedPilot ? comparison : undefined;
-}
-
 try {
   const response = await fetch(new URL("./catalog.json", import.meta.url));
   if (!response.ok) throw new Error("Missing dataset list.");
@@ -632,7 +533,7 @@ try {
   const retiredLink = staleLink(id);
   for (const item of catalog) {
     if (samples.has(item.id)) {
-      prepareSample(item, !retiredLink && item.id === id ? comparisonFor(item.period) : undefined);
+      if (item.period !== samples.get(item.id)) throw new Error("The catalog needs the December retail samples.");
     } else if (item.id === "taxi" && item.teachers) {
       item.reference = item.pipeline;
       item.projects = teacherProjects(item);
