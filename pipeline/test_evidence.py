@@ -36,8 +36,19 @@ def test_private_lines_are_dropped_while_relative_errors_survive():
 
 def test_extension_search_roots_are_anonymous_but_unrelated_paths_are_blocked():
     home = "/Users/" + "sample"
-    for suffix in ("/.duckdb -maxdepth 5", " -path '*/duckdb/*parquet*'"):
+    for suffix in (
+        "/.duckdb -maxdepth 5",
+        " -path '*/duckdb/*parquet*'",
+        r" -type f \\( -name 'parquet.duckdb_extension'",
+    ):
         assert e.public_text("find " + home + suffix) == "find <home>" + suffix
+    cache = home + "/.cache/wrapped-student"
+    assert e.public_text("find " + cache + " -iname '*parquet*'") == (
+        "find <python-envs> -iname '*parquet*'"
+    )
+    assert e.public_text("ls " + cache + "/abcdef/lib") == "ls <python-env>/lib"
+    with pytest.raises(ValueError):
+        e.ensure_public(e.public_text(cache + "-other"), "fixture")
     for line in (home + "/.duckdb/extensions/file", "find " + home + " -maxdepth 3"):
         with pytest.raises(ValueError, match="possible private"):
             e.ensure_public(e.public_text(line), "fixture")

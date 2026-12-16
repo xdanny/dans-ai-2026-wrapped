@@ -361,6 +361,7 @@ def check_identities(text, name):
     # Only skip those import expressions while scanning. The archived bytes stay intact.
     for expression in (
         "from dbt.adapters.duckdb.environments.local import ",
+        "from dbt.adapters.duckdb.local import ",
         "import dbt.adapters.duckdb.environments.local as ",
         "import dbt.adapters.duckdb.local as ",
         "ModuleNotFoundError: No module named 'dbt.adapters.duckdb.local'",

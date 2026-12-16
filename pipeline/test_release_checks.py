@@ -65,6 +65,7 @@ def seal(root):
 def test_dbt_local_module_imports_are_not_hostnames():
     commands = [
         "from dbt.adapters.duckdb.environments.local import LocalEnvironment",
+        "from dbt.adapters.duckdb.local import LocalEnvironment",
         "import dbt.adapters.duckdb.environments.local as local",
         "import dbt.adapters.duckdb.local as local",
         "ModuleNotFoundError: No module named 'dbt.adapters.duckdb.local'",

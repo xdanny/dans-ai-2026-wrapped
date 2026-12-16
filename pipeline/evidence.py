@@ -78,10 +78,15 @@ def public_text(value):
     clean = re.sub(
         r"/(?:Users|home)/[^/\s\"']+/\.cache/wrapped-student/[a-f0-9]+", "<python-env>", clean
     )
-    # Keep both DuckDB extension searches visible without identifying the host.
+    clean = re.sub(
+        r"/(?:Users|home)/[\w.-]+/\.cache/wrapped-student(?=\s|$)", "<python-envs>", clean
+    )
+    # Keep the DuckDB extension searches visible without identifying the host.
     # All other home paths, including any search results, still trigger screening.
     clean = re.sub(
-        r"(?<=find )/(?:Users|home)/[\w.-]+(?=/\.duckdb -maxdepth | -path '\*/duckdb/\*parquet\*')",
+        r"(?<=find )/(?:Users|home)/[\w.-]+"
+        r"(?=/\.duckdb -maxdepth | -path '\*/duckdb/\*parquet\*'|"
+        r" -type f [\\( ]+-name 'parquet\.duckdb_extension')",
         "<home>",
         clean,
     )
