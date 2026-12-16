@@ -1,0 +1,1034 @@
+{
+  "comparisons": {
+    "trace-general": {
+      "final": {
+        "bothAccepted": 44,
+        "bothRejected": 0,
+        "byRep": {
+          "1": {
+            "bothAccepted": 21,
+            "bothRejected": 0,
+            "deltaPp": 12.5,
+            "gains": 3,
+            "losses": 0,
+            "pairs": 24,
+            "ties": 21
+          },
+          "2": {
+            "bothAccepted": 23,
+            "bothRejected": 0,
+            "deltaPp": -4.166667,
+            "gains": 0,
+            "losses": 1,
+            "pairs": 24,
+            "ties": 23
+          }
+        },
+        "byService": {
+          "green": {
+            "bothAccepted": 23,
+            "bothRejected": 0,
+            "deltaPp": 4.166667,
+            "gains": 1,
+            "losses": 0,
+            "pairs": 24,
+            "ties": 23
+          },
+          "yellow": {
+            "bothAccepted": 21,
+            "bothRejected": 0,
+            "deltaPp": 4.166667,
+            "gains": 2,
+            "losses": 1,
+            "pairs": 24,
+            "ties": 21
+          }
+        },
+        "byServiceRep": {
+          "green": {
+            "1": {
+              "bothAccepted": 11,
+              "bothRejected": 0,
+              "deltaPp": 8.333333,
+              "gains": 1,
+              "losses": 0,
+              "pairs": 12,
+              "ties": 11
+            },
+            "2": {
+              "bothAccepted": 12,
+              "bothRejected": 0,
+              "deltaPp": 0.0,
+              "gains": 0,
+              "losses": 0,
+              "pairs": 12,
+              "ties": 12
+            }
+          },
+          "yellow": {
+            "1": {
+              "bothAccepted": 10,
+              "bothRejected": 0,
+              "deltaPp": 16.666667,
+              "gains": 2,
+              "losses": 0,
+              "pairs": 12,
+              "ties": 10
+            },
+            "2": {
+              "bothAccepted": 11,
+              "bothRejected": 0,
+              "deltaPp": -8.333333,
+              "gains": 0,
+              "losses": 1,
+              "pairs": 12,
+              "ties": 11
+            }
+          }
+        },
+        "deltaPp": 4.166667,
+        "gains": 3,
+        "losses": 1,
+        "pairs": 48,
+        "ties": 44
+      },
+      "first": {
+        "bothAccepted": 36,
+        "bothRejected": 1,
+        "byRep": {
+          "1": {
+            "bothAccepted": 17,
+            "bothRejected": 0,
+            "deltaPp": 12.5,
+            "gains": 5,
+            "losses": 2,
+            "pairs": 24,
+            "ties": 17
+          },
+          "2": {
+            "bothAccepted": 19,
+            "bothRejected": 1,
+            "deltaPp": -8.333333,
+            "gains": 1,
+            "losses": 3,
+            "pairs": 24,
+            "ties": 20
+          }
+        },
+        "byService": {
+          "green": {
+            "bothAccepted": 19,
+            "bothRejected": 0,
+            "deltaPp": -4.166667,
+            "gains": 2,
+            "losses": 3,
+            "pairs": 24,
+            "ties": 19
+          },
+          "yellow": {
+            "bothAccepted": 17,
+            "bothRejected": 1,
+            "deltaPp": 8.333333,
+            "gains": 4,
+            "losses": 2,
+            "pairs": 24,
+            "ties": 18
+          }
+        },
+        "byServiceRep": {
+          "green": {
+            "1": {
+              "bothAccepted": 8,
+              "bothRejected": 0,
+              "deltaPp": 0.0,
+              "gains": 2,
+              "losses": 2,
+              "pairs": 12,
+              "ties": 8
+            },
+            "2": {
+              "bothAccepted": 11,
+              "bothRejected": 0,
+              "deltaPp": -8.333333,
+              "gains": 0,
+              "losses": 1,
+              "pairs": 12,
+              "ties": 11
+            }
+          },
+          "yellow": {
+            "1": {
+              "bothAccepted": 9,
+              "bothRejected": 0,
+              "deltaPp": 25.0,
+              "gains": 3,
+              "losses": 0,
+              "pairs": 12,
+              "ties": 9
+            },
+            "2": {
+              "bothAccepted": 8,
+              "bothRejected": 1,
+              "deltaPp": -8.333333,
+              "gains": 1,
+              "losses": 2,
+              "pairs": 12,
+              "ties": 9
+            }
+          }
+        },
+        "deltaPp": 2.083333,
+        "gains": 6,
+        "losses": 5,
+        "months": [
+          {
+            "deltaPp": 25.0,
+            "month": "2025-01",
+            "pairs": 4
+          },
+          {
+            "deltaPp": 0.0,
+            "month": "2025-02",
+            "pairs": 4
+          },
+          {
+            "deltaPp": -25.0,
+            "month": "2025-03",
+            "pairs": 4
+          },
+          {
+            "deltaPp": 25.0,
+            "month": "2025-04",
+            "pairs": 4
+          },
+          {
+            "deltaPp": 0.0,
+            "month": "2025-05",
+            "pairs": 4
+          },
+          {
+            "deltaPp": 0.0,
+            "month": "2025-06",
+            "pairs": 4
+          },
+          {
+            "deltaPp": 0.0,
+            "month": "2025-07",
+            "pairs": 4
+          },
+          {
+            "deltaPp": 0.0,
+            "month": "2025-08",
+            "pairs": 4
+          },
+          {
+            "deltaPp": 25.0,
+            "month": "2025-09",
+            "pairs": 4
+          },
+          {
+            "deltaPp": 0.0,
+            "month": "2025-10",
+            "pairs": 4
+          },
+          {
+            "deltaPp": 0.0,
+            "month": "2025-11",
+            "pairs": 4
+          },
+          {
+            "deltaPp": -25.0,
+            "month": "2025-12",
+            "pairs": 4
+          }
+        ],
+        "pairs": 48,
+        "ties": 37,
+        "uncertainty": {
+          "bootstrapSamples": 20000,
+          "ci95Pp": [
+            -6.25,
+            10.416667
+          ],
+          "extremeAssignments": 4096,
+          "seed": 26001215,
+          "signAssignments": 4096,
+          "signFlipP": 1.0
+        }
+      }
+    },
+    "trace-standard": {
+      "final": {
+        "bothAccepted": 44,
+        "bothRejected": 0,
+        "byRep": {
+          "1": {
+            "bothAccepted": 23,
+            "bothRejected": 0,
+            "deltaPp": 4.166667,
+            "gains": 1,
+            "losses": 0,
+            "pairs": 24,
+            "ties": 23
+          },
+          "2": {
+            "bothAccepted": 21,
+            "bothRejected": 0,
+            "deltaPp": 4.166667,
+            "gains": 2,
+            "losses": 1,
+            "pairs": 24,
+            "ties": 21
+          }
+        },
+        "byService": {
+          "green": {
+            "bothAccepted": 22,
+            "bothRejected": 0,
+            "deltaPp": 8.333333,
+            "gains": 2,
+            "losses": 0,
+            "pairs": 24,
+            "ties": 22
+          },
+          "yellow": {
+            "bothAccepted": 22,
+            "bothRejected": 0,
+            "deltaPp": 0.0,
+            "gains": 1,
+            "losses": 1,
+            "pairs": 24,
+            "ties": 22
+          }
+        },
+        "byServiceRep": {
+          "green": {
+            "1": {
+              "bothAccepted": 11,
+              "bothRejected": 0,
+              "deltaPp": 8.333333,
+              "gains": 1,
+              "losses": 0,
+              "pairs": 12,
+              "ties": 11
+            },
+            "2": {
+              "bothAccepted": 11,
+              "bothRejected": 0,
+              "deltaPp": 8.333333,
+              "gains": 1,
+              "losses": 0,
+              "pairs": 12,
+              "ties": 11
+            }
+          },
+          "yellow": {
+            "1": {
+              "bothAccepted": 12,
+              "bothRejected": 0,
+              "deltaPp": 0.0,
+              "gains": 0,
+              "losses": 0,
+              "pairs": 12,
+              "ties": 12
+            },
+            "2": {
+              "bothAccepted": 10,
+              "bothRejected": 0,
+              "deltaPp": 0.0,
+              "gains": 1,
+              "losses": 1,
+              "pairs": 12,
+              "ties": 10
+            }
+          }
+        },
+        "deltaPp": 4.166667,
+        "gains": 3,
+        "losses": 1,
+        "pairs": 48,
+        "ties": 44
+      },
+      "first": {
+        "bothAccepted": 29,
+        "bothRejected": 1,
+        "byRep": {
+          "1": {
+            "bothAccepted": 15,
+            "bothRejected": 1,
+            "deltaPp": 25.0,
+            "gains": 7,
+            "losses": 1,
+            "pairs": 24,
+            "ties": 16
+          },
+          "2": {
+            "bothAccepted": 14,
+            "bothRejected": 0,
+            "deltaPp": 8.333333,
+            "gains": 6,
+            "losses": 4,
+            "pairs": 24,
+            "ties": 14
+          }
+        },
+        "byService": {
+          "green": {
+            "bothAccepted": 15,
+            "bothRejected": 1,
+            "deltaPp": 16.666667,
+            "gains": 6,
+            "losses": 2,
+            "pairs": 24,
+            "ties": 16
+          },
+          "yellow": {
+            "bothAccepted": 14,
+            "bothRejected": 0,
+            "deltaPp": 16.666667,
+            "gains": 7,
+            "losses": 3,
+            "pairs": 24,
+            "ties": 14
+          }
+        },
+        "byServiceRep": {
+          "green": {
+            "1": {
+              "bothAccepted": 6,
+              "bothRejected": 1,
+              "deltaPp": 25.0,
+              "gains": 4,
+              "losses": 1,
+              "pairs": 12,
+              "ties": 7
+            },
+            "2": {
+              "bothAccepted": 9,
+              "bothRejected": 0,
+              "deltaPp": 8.333333,
+              "gains": 2,
+              "losses": 1,
+              "pairs": 12,
+              "ties": 9
+            }
+          },
+          "yellow": {
+            "1": {
+              "bothAccepted": 9,
+              "bothRejected": 0,
+              "deltaPp": 25.0,
+              "gains": 3,
+              "losses": 0,
+              "pairs": 12,
+              "ties": 9
+            },
+            "2": {
+              "bothAccepted": 5,
+              "bothRejected": 0,
+              "deltaPp": 8.333333,
+              "gains": 4,
+              "losses": 3,
+              "pairs": 12,
+              "ties": 5
+            }
+          }
+        },
+        "deltaPp": 16.666667,
+        "gains": 13,
+        "losses": 5,
+        "months": [
+          {
+            "deltaPp": 50.0,
+            "month": "2025-01",
+            "pairs": 4
+          },
+          {
+            "deltaPp": 0.0,
+            "month": "2025-02",
+            "pairs": 4
+          },
+          {
+            "deltaPp": -25.0,
+            "month": "2025-03",
+            "pairs": 4
+          },
+          {
+            "deltaPp": 50.0,
+            "month": "2025-04",
+            "pairs": 4
+          },
+          {
+            "deltaPp": 0.0,
+            "month": "2025-05",
+            "pairs": 4
+          },
+          {
+            "deltaPp": 0.0,
+            "month": "2025-06",
+            "pairs": 4
+          },
+          {
+            "deltaPp": 50.0,
+            "month": "2025-07",
+            "pairs": 4
+          },
+          {
+            "deltaPp": 0.0,
+            "month": "2025-08",
+            "pairs": 4
+          },
+          {
+            "deltaPp": 25.0,
+            "month": "2025-09",
+            "pairs": 4
+          },
+          {
+            "deltaPp": 0.0,
+            "month": "2025-10",
+            "pairs": 4
+          },
+          {
+            "deltaPp": 25.0,
+            "month": "2025-11",
+            "pairs": 4
+          },
+          {
+            "deltaPp": 25.0,
+            "month": "2025-12",
+            "pairs": 4
+          }
+        ],
+        "pairs": 48,
+        "ties": 30,
+        "uncertainty": {
+          "bootstrapSamples": 20000,
+          "ci95Pp": [
+            4.166667,
+            29.166667
+          ],
+          "extremeAssignments": 320,
+          "seed": 26001215,
+          "signAssignments": 4096,
+          "signFlipP": 0.078125
+        }
+      }
+    }
+  },
+  "complete": true,
+  "conditions": {
+    "general": {
+      "final": {
+        "accepted": 45,
+        "commands": 2435,
+        "disagreements": 9,
+        "hadTimeout": 0,
+        "independent": 36,
+        "n": 48,
+        "normal": 48,
+        "normalAccepted": 45,
+        "otherAccepted": 0,
+        "otherExits": 0,
+        "pct": 93.75,
+        "receiptChanges": 0,
+        "seconds": {
+          "max": 250.1802,
+          "median": 124.0826,
+          "min": 67.9062,
+          "p25": 93.026675,
+          "p75": 171.110175,
+          "total": 6747.5454
+        },
+        "timeoutAccepted": 0,
+        "timeouts": 0,
+        "tokens": {
+          "cachedInput": 55276192,
+          "input": 58181123,
+          "missing": 0,
+          "output": 804415,
+          "reported": 55
+        }
+      },
+      "first": {
+        "accepted": 41,
+        "commands": 2190,
+        "disagreements": 8,
+        "hadTimeout": 0,
+        "independent": 33,
+        "n": 48,
+        "normal": 48,
+        "normalAccepted": 41,
+        "otherAccepted": 0,
+        "otherExits": 0,
+        "pct": 85.416667,
+        "receiptChanges": 0,
+        "seconds": {
+          "max": 245.0214,
+          "median": 115.3492,
+          "min": 67.9062,
+          "p25": 91.91265,
+          "p75": 165.546325,
+          "total": 6319.4442
+        },
+        "timeoutAccepted": 0,
+        "timeouts": 0,
+        "tokens": {
+          "cachedInput": 49540896,
+          "input": 52271443,
+          "missing": 0,
+          "output": 746322,
+          "reported": 48
+        }
+      },
+      "repair": {
+        "accepted": 4,
+        "commands": 245,
+        "disagreements": 1,
+        "hadTimeout": 0,
+        "independent": 3,
+        "n": 7,
+        "normal": 7,
+        "normalAccepted": 4,
+        "otherAccepted": 0,
+        "otherExits": 0,
+        "pct": 57.142857,
+        "receiptChanges": 0,
+        "seconds": {
+          "max": 92.9295,
+          "median": 55.5213,
+          "min": 36.0261,
+          "p25": 41.69725,
+          "p75": 80.1149,
+          "total": 428.1012
+        },
+        "timeoutAccepted": 0,
+        "timeouts": 0,
+        "tokens": {
+          "cachedInput": 5735296,
+          "input": 5909680,
+          "missing": 0,
+          "output": 58093,
+          "reported": 7
+        }
+      },
+      "stability": {
+        "final": {
+          "bothAccepted": 21,
+          "bothRejected": 0,
+          "changedInputs": [
+            "green-2025-01",
+            "yellow-2025-08",
+            "yellow-2025-09"
+          ],
+          "deltaPp": 12.5,
+          "gains": 3,
+          "losses": 0,
+          "pairs": 24,
+          "ties": 21
+        },
+        "first": {
+          "bothAccepted": 17,
+          "bothRejected": 0,
+          "changedInputs": [
+            "green-2025-01",
+            "green-2025-06",
+            "yellow-2025-04",
+            "yellow-2025-08",
+            "yellow-2025-09",
+            "yellow-2025-10",
+            "yellow-2025-12"
+          ],
+          "deltaPp": 12.5,
+          "gains": 5,
+          "losses": 2,
+          "pairs": 24,
+          "ties": 17
+        }
+      }
+    },
+    "standard": {
+      "final": {
+        "accepted": 45,
+        "commands": 2217,
+        "disagreements": 5,
+        "hadTimeout": 1,
+        "independent": 40,
+        "n": 48,
+        "normal": 47,
+        "normalAccepted": 44,
+        "otherAccepted": 0,
+        "otherExits": 0,
+        "pct": 93.75,
+        "receiptChanges": 0,
+        "seconds": {
+          "max": 300.3817,
+          "median": 126.07275,
+          "min": 65.2986,
+          "p25": 98.224775,
+          "p75": 177.82285,
+          "total": 6798.0678
+        },
+        "timeoutAccepted": 1,
+        "timeouts": 1,
+        "tokens": {
+          "cachedInput": 47394240,
+          "input": 50040589,
+          "missing": 1,
+          "output": 777968,
+          "reported": 61
+        }
+      },
+      "first": {
+        "accepted": 34,
+        "commands": 1969,
+        "disagreements": 5,
+        "hadTimeout": 1,
+        "independent": 29,
+        "n": 48,
+        "normal": 47,
+        "normalAccepted": 33,
+        "otherAccepted": 0,
+        "otherExits": 0,
+        "pct": 70.833333,
+        "receiptChanges": 0,
+        "seconds": {
+          "max": 300.3817,
+          "median": 115.66295,
+          "min": 59.5953,
+          "p25": 82.888725,
+          "p75": 173.682875,
+          "total": 6200.9533
+        },
+        "timeoutAccepted": 1,
+        "timeouts": 1,
+        "tokens": {
+          "cachedInput": 42750208,
+          "input": 45111031,
+          "missing": 1,
+          "output": 712883,
+          "reported": 47
+        }
+      },
+      "repair": {
+        "accepted": 11,
+        "commands": 248,
+        "disagreements": 0,
+        "hadTimeout": 0,
+        "independent": 11,
+        "n": 14,
+        "normal": 14,
+        "normalAccepted": 11,
+        "otherAccepted": 0,
+        "otherExits": 0,
+        "pct": 78.571429,
+        "receiptChanges": 0,
+        "seconds": {
+          "max": 72.9143,
+          "median": 38.60205,
+          "min": 21.9611,
+          "p25": 35.276975,
+          "p75": 46.4387,
+          "total": 597.1145
+        },
+        "timeoutAccepted": 0,
+        "timeouts": 0,
+        "tokens": {
+          "cachedInput": 4644032,
+          "input": 4929558,
+          "missing": 0,
+          "output": 65085,
+          "reported": 14
+        }
+      },
+      "stability": {
+        "final": {
+          "bothAccepted": 21,
+          "bothRejected": 0,
+          "changedInputs": [
+            "green-2025-08",
+            "green-2025-09",
+            "yellow-2025-04"
+          ],
+          "deltaPp": -4.166667,
+          "gains": 1,
+          "losses": 2,
+          "pairs": 24,
+          "ties": 21
+        },
+        "first": {
+          "bothAccepted": 12,
+          "bothRejected": 2,
+          "changedInputs": [
+            "green-2025-01",
+            "green-2025-04",
+            "green-2025-06",
+            "green-2025-08",
+            "green-2025-09",
+            "yellow-2025-01",
+            "yellow-2025-04",
+            "yellow-2025-10",
+            "yellow-2025-11",
+            "yellow-2025-12"
+          ],
+          "deltaPp": 8.333333,
+          "gains": 6,
+          "losses": 4,
+          "pairs": 24,
+          "ties": 14
+        }
+      }
+    },
+    "trace": {
+      "final": {
+        "accepted": 47,
+        "commands": 1833,
+        "disagreements": 7,
+        "hadTimeout": 2,
+        "independent": 40,
+        "n": 48,
+        "normal": 46,
+        "normalAccepted": 46,
+        "otherAccepted": 0,
+        "otherExits": 0,
+        "pct": 97.916667,
+        "receiptChanges": 0,
+        "seconds": {
+          "max": 332.7713,
+          "median": 94.3462,
+          "min": 47.6172,
+          "p25": 75.85605,
+          "p75": 112.1505,
+          "total": 5541.5604
+        },
+        "timeoutAccepted": 1,
+        "timeouts": 2,
+        "tokens": {
+          "cachedInput": 40541184,
+          "input": 42251498,
+          "missing": 2,
+          "output": 748569,
+          "reported": 52
+        }
+      },
+      "first": {
+        "accepted": 42,
+        "commands": 1643,
+        "disagreements": 6,
+        "hadTimeout": 0,
+        "independent": 36,
+        "n": 48,
+        "normal": 48,
+        "normalAccepted": 42,
+        "otherAccepted": 0,
+        "otherExits": 0,
+        "pct": 87.5,
+        "receiptChanges": 0,
+        "seconds": {
+          "max": 291.6884,
+          "median": 92.04275,
+          "min": 47.6172,
+          "p25": 75.2752,
+          "p75": 110.094725,
+          "total": 5150.8681
+        },
+        "timeoutAccepted": 0,
+        "timeouts": 0,
+        "tokens": {
+          "cachedInput": 39351936,
+          "input": 40991481,
+          "missing": 0,
+          "output": 730925,
+          "reported": 48
+        }
+      },
+      "repair": {
+        "accepted": 5,
+        "commands": 190,
+        "disagreements": 1,
+        "hadTimeout": 2,
+        "independent": 4,
+        "n": 6,
+        "normal": 4,
+        "normalAccepted": 4,
+        "otherAccepted": 0,
+        "otherExits": 0,
+        "pct": 83.333333,
+        "receiptChanges": 0,
+        "seconds": {
+          "max": 120.3849,
+          "median": 44.41345,
+          "min": 26.2022,
+          "p25": 36.6166,
+          "p75": 102.04885,
+          "total": 390.6923
+        },
+        "timeoutAccepted": 1,
+        "timeouts": 2,
+        "tokens": {
+          "cachedInput": 1189248,
+          "input": 1260017,
+          "missing": 2,
+          "output": 17644,
+          "reported": 4
+        }
+      },
+      "stability": {
+        "final": {
+          "bothAccepted": 23,
+          "bothRejected": 0,
+          "changedInputs": [
+            "yellow-2025-12"
+          ],
+          "deltaPp": -4.166667,
+          "gains": 0,
+          "losses": 1,
+          "pairs": 24,
+          "ties": 23
+        },
+        "first": {
+          "bothAccepted": 18,
+          "bothRejected": 0,
+          "changedInputs": [
+            "green-2025-03",
+            "green-2025-06",
+            "green-2025-12",
+            "yellow-2025-08",
+            "yellow-2025-10",
+            "yellow-2025-12"
+          ],
+          "deltaPp": -8.333333,
+          "gains": 2,
+          "losses": 4,
+          "pairs": 24,
+          "ties": 18
+        }
+      }
+    }
+  },
+  "coverage": {
+    "attempts": 171,
+    "completeBlocks": 48,
+    "completed": 144,
+    "emptyBlocks": 0,
+    "excluded": 0,
+    "missing": [],
+    "partialBlocks": 0,
+    "planned": 144,
+    "plannedBlocks": 48,
+    "timeouts": 3
+  },
+  "diagnostics": {
+    "auditDisagreements": [
+      {
+        "accepted": true,
+        "attempt": 1,
+        "id": "1-yellow-2025-08-standard"
+      },
+      {
+        "accepted": true,
+        "attempt": 1,
+        "id": "1-green-2025-07-general"
+      },
+      {
+        "accepted": true,
+        "attempt": 1,
+        "id": "1-green-2025-07-standard"
+      },
+      {
+        "accepted": true,
+        "attempt": 1,
+        "id": "1-green-2025-07-trace"
+      },
+      {
+        "accepted": true,
+        "attempt": 2,
+        "id": "1-green-2025-06-general"
+      },
+      {
+        "accepted": true,
+        "attempt": 1,
+        "id": "1-green-2025-08-general"
+      },
+      {
+        "accepted": true,
+        "attempt": 1,
+        "id": "1-yellow-2025-03-general"
+      },
+      {
+        "accepted": true,
+        "attempt": 1,
+        "id": "1-yellow-2025-03-trace"
+      },
+      {
+        "accepted": true,
+        "attempt": 1,
+        "id": "1-green-2025-11-general"
+      },
+      {
+        "accepted": true,
+        "attempt": 1,
+        "id": "1-yellow-2025-04-trace"
+      },
+      {
+        "accepted": true,
+        "attempt": 1,
+        "id": "2-yellow-2025-06-general"
+      },
+      {
+        "accepted": true,
+        "attempt": 1,
+        "id": "2-yellow-2025-06-standard"
+      },
+      {
+        "accepted": true,
+        "attempt": 1,
+        "id": "2-green-2025-11-general"
+      },
+      {
+        "accepted": true,
+        "attempt": 1,
+        "id": "2-green-2025-05-trace"
+      },
+      {
+        "accepted": true,
+        "attempt": 1,
+        "id": "2-green-2025-07-standard"
+      },
+      {
+        "accepted": true,
+        "attempt": 1,
+        "id": "2-green-2025-07-general"
+      },
+      {
+        "accepted": true,
+        "attempt": 1,
+        "id": "2-yellow-2025-07-trace"
+      },
+      {
+        "accepted": true,
+        "attempt": 1,
+        "id": "2-green-2025-12-trace"
+      },
+      {
+        "accepted": true,
+        "attempt": 2,
+        "id": "2-green-2025-06-trace"
+      },
+      {
+        "accepted": true,
+        "attempt": 1,
+        "id": "2-yellow-2025-05-standard"
+      },
+      {
+        "accepted": true,
+        "attempt": 1,
+        "id": "2-yellow-2025-01-general"
+      }
+    ],
+    "otherExits": [],
+    "receiptChanges": []
+  },
+  "model": "Qwen4-35B-A3B-UD-Q6_K_XL",
+  "scheduleSha256": "34a5e0f1159feec50f2c0f747c7a6eb40847cc5100b2c55fc09c6c02a0b855d9",
+  "schema": 1
+}

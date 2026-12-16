@@ -1,0 +1,916 @@
+{
+  "schema": 1,
+  "scheduleSha256": "34a5e0f1159feec50f2c0f747c7a6eb40847cc5100b2c55fc09c6c02a0b855d9",
+  "exploratory": true,
+  "attempt": 1,
+  "groups": {
+    "standard": {
+      "n": 48,
+      "parse": [
+        {
+          "id": "2-green-2025-07-standard",
+          "line": 125
+        }
+      ],
+      "ids": [],
+      "receipt": [
+        {
+          "id": "1-green-2025-02-standard",
+          "line": 103
+        },
+        {
+          "id": "1-green-2025-12-standard",
+          "line": 33
+        },
+        {
+          "id": "1-yellow-2025-01-standard",
+          "line": 69
+        },
+        {
+          "id": "1-green-2025-05-standard",
+          "line": 47
+        },
+        {
+          "id": "1-yellow-2025-06-standard",
+          "line": 112
+        },
+        {
+          "id": "1-yellow-2025-02-standard",
+          "line": 62
+        },
+        {
+          "id": "1-yellow-2025-08-standard",
+          "line": 110
+        },
+        {
+          "id": "1-green-2025-07-standard",
+          "line": 44
+        },
+        {
+          "id": "1-yellow-2025-12-standard",
+          "line": 46
+        },
+        {
+          "id": "1-green-2025-06-standard",
+          "line": 152
+        },
+        {
+          "id": "1-yellow-2025-03-standard",
+          "line": 59
+        },
+        {
+          "id": "1-yellow-2025-11-standard",
+          "line": 43
+        },
+        {
+          "id": "1-green-2025-01-standard",
+          "line": 85
+        },
+        {
+          "id": "1-green-2025-11-standard",
+          "line": 57
+        },
+        {
+          "id": "1-green-2025-04-standard",
+          "line": 84
+        },
+        {
+          "id": "1-yellow-2025-07-standard",
+          "line": 123
+        },
+        {
+          "id": "1-yellow-2025-04-standard",
+          "line": 139
+        },
+        {
+          "id": "1-yellow-2025-05-standard",
+          "line": 78
+        },
+        {
+          "id": "2-yellow-2025-09-standard",
+          "line": 205
+        },
+        {
+          "id": "2-green-2025-01-standard",
+          "line": 93
+        },
+        {
+          "id": "2-yellow-2025-10-standard",
+          "line": 115
+        },
+        {
+          "id": "2-green-2025-11-standard",
+          "line": 71
+        },
+        {
+          "id": "2-green-2025-10-standard",
+          "line": 80
+        },
+        {
+          "id": "2-green-2025-05-standard",
+          "line": 134
+        },
+        {
+          "id": "2-green-2025-09-standard",
+          "line": 75
+        },
+        {
+          "id": "2-yellow-2025-11-standard",
+          "line": 36
+        },
+        {
+          "id": "2-green-2025-04-standard",
+          "line": 49
+        },
+        {
+          "id": "2-yellow-2025-02-standard",
+          "line": 140
+        },
+        {
+          "id": "2-green-2025-07-standard",
+          "line": 119
+        },
+        {
+          "id": "2-green-2025-03-standard",
+          "line": 86
+        },
+        {
+          "id": "2-green-2025-12-standard",
+          "line": 61
+        },
+        {
+          "id": "2-green-2025-06-standard",
+          "line": 116
+        },
+        {
+          "id": "2-green-2025-08-standard",
+          "line": 42
+        },
+        {
+          "id": "2-yellow-2025-05-standard",
+          "line": 17
+        },
+        {
+          "id": "2-yellow-2025-12-standard",
+          "line": 162
+        },
+        {
+          "id": "2-yellow-2025-01-standard",
+          "line": 55
+        },
+        {
+          "id": "2-green-2025-02-standard",
+          "line": 52
+        },
+        {
+          "id": "2-yellow-2025-08-standard",
+          "line": 55
+        }
+      ]
+    },
+    "general": {
+      "n": 48,
+      "parse": [],
+      "ids": [],
+      "receipt": [
+        {
+          "id": "1-yellow-2025-10-general",
+          "line": 66
+        },
+        {
+          "id": "1-yellow-2025-01-general",
+          "line": 63
+        },
+        {
+          "id": "1-green-2025-09-general",
+          "line": 65
+        },
+        {
+          "id": "1-green-2025-05-general",
+          "line": 53
+        },
+        {
+          "id": "1-yellow-2025-06-general",
+          "line": 86
+        },
+        {
+          "id": "1-yellow-2025-02-general",
+          "line": 122
+        },
+        {
+          "id": "1-yellow-2025-08-general",
+          "line": 62
+        },
+        {
+          "id": "1-yellow-2025-12-general",
+          "line": 19
+        },
+        {
+          "id": "1-green-2025-06-general",
+          "line": 69
+        },
+        {
+          "id": "1-green-2025-08-general",
+          "line": 114
+        },
+        {
+          "id": "1-yellow-2025-03-general",
+          "line": 110
+        },
+        {
+          "id": "1-yellow-2025-11-general",
+          "line": 48
+        },
+        {
+          "id": "1-green-2025-03-general",
+          "line": 70
+        },
+        {
+          "id": "1-yellow-2025-09-general",
+          "line": 47
+        },
+        {
+          "id": "1-green-2025-10-general",
+          "line": 233
+        },
+        {
+          "id": "1-green-2025-01-general",
+          "line": 136
+        },
+        {
+          "id": "1-green-2025-11-general",
+          "line": 145
+        },
+        {
+          "id": "1-green-2025-04-general",
+          "line": 51
+        },
+        {
+          "id": "1-yellow-2025-07-general",
+          "line": 19
+        },
+        {
+          "id": "1-yellow-2025-05-general",
+          "line": 67
+        },
+        {
+          "id": "2-yellow-2025-06-general",
+          "line": 62
+        },
+        {
+          "id": "2-yellow-2025-09-general",
+          "line": 81
+        },
+        {
+          "id": "2-green-2025-01-general",
+          "line": 48
+        },
+        {
+          "id": "2-yellow-2025-10-general",
+          "line": 96
+        },
+        {
+          "id": "2-green-2025-11-general",
+          "line": 19
+        },
+        {
+          "id": "2-green-2025-10-general",
+          "line": 44
+        },
+        {
+          "id": "2-green-2025-09-general",
+          "line": 85
+        },
+        {
+          "id": "2-yellow-2025-11-general",
+          "line": 78
+        },
+        {
+          "id": "2-green-2025-04-general",
+          "line": 98
+        },
+        {
+          "id": "2-yellow-2025-02-general",
+          "line": 10
+        },
+        {
+          "id": "2-green-2025-03-general",
+          "line": 129
+        },
+        {
+          "id": "2-yellow-2025-04-general",
+          "line": 44
+        },
+        {
+          "id": "2-yellow-2025-07-general",
+          "line": 93
+        },
+        {
+          "id": "2-green-2025-12-general",
+          "line": 123
+        },
+        {
+          "id": "2-green-2025-06-general",
+          "line": 85
+        },
+        {
+          "id": "2-yellow-2025-05-general",
+          "line": 126
+        },
+        {
+          "id": "2-yellow-2025-12-general",
+          "line": 139
+        },
+        {
+          "id": "2-yellow-2025-01-general",
+          "line": 15
+        },
+        {
+          "id": "2-green-2025-02-general",
+          "line": 112
+        },
+        {
+          "id": "2-yellow-2025-08-general",
+          "line": 21
+        }
+      ]
+    },
+    "trace": {
+      "n": 48,
+      "parse": [
+        {
+          "id": "1-green-2025-02-trace",
+          "line": 60
+        },
+        {
+          "id": "1-yellow-2025-10-trace",
+          "line": 42
+        },
+        {
+          "id": "1-green-2025-12-trace",
+          "line": 42
+        },
+        {
+          "id": "1-yellow-2025-01-trace",
+          "line": 139
+        },
+        {
+          "id": "1-green-2025-09-trace",
+          "line": 50
+        },
+        {
+          "id": "1-green-2025-05-trace",
+          "line": 98
+        },
+        {
+          "id": "1-yellow-2025-06-trace",
+          "line": 72
+        },
+        {
+          "id": "1-yellow-2025-02-trace",
+          "line": 77
+        },
+        {
+          "id": "1-yellow-2025-08-trace",
+          "line": 77
+        },
+        {
+          "id": "1-green-2025-07-trace",
+          "line": 94
+        },
+        {
+          "id": "1-yellow-2025-12-trace",
+          "line": 61
+        },
+        {
+          "id": "1-green-2025-06-trace",
+          "line": 46
+        },
+        {
+          "id": "1-green-2025-08-trace",
+          "line": 43
+        },
+        {
+          "id": "1-yellow-2025-03-trace",
+          "line": 124
+        },
+        {
+          "id": "1-yellow-2025-11-trace",
+          "line": 56
+        },
+        {
+          "id": "1-green-2025-03-trace",
+          "line": 194
+        },
+        {
+          "id": "1-yellow-2025-09-trace",
+          "line": 48
+        },
+        {
+          "id": "1-green-2025-10-trace",
+          "line": 43
+        },
+        {
+          "id": "1-green-2025-01-trace",
+          "line": 63
+        },
+        {
+          "id": "1-green-2025-11-trace",
+          "line": 41
+        },
+        {
+          "id": "1-green-2025-04-trace",
+          "line": 47
+        },
+        {
+          "id": "1-yellow-2025-07-trace",
+          "line": 40
+        },
+        {
+          "id": "1-yellow-2025-04-trace",
+          "line": 329
+        },
+        {
+          "id": "1-yellow-2025-05-trace",
+          "line": 55
+        },
+        {
+          "id": "2-yellow-2025-06-trace",
+          "line": 57
+        },
+        {
+          "id": "2-yellow-2025-09-trace",
+          "line": 49
+        },
+        {
+          "id": "2-green-2025-01-trace",
+          "line": 93
+        },
+        {
+          "id": "2-yellow-2025-10-trace",
+          "line": 68
+        },
+        {
+          "id": "2-green-2025-11-trace",
+          "line": 64
+        },
+        {
+          "id": "2-green-2025-10-trace",
+          "line": 47
+        },
+        {
+          "id": "2-green-2025-05-trace",
+          "line": 83
+        },
+        {
+          "id": "2-green-2025-09-trace",
+          "line": 30
+        },
+        {
+          "id": "2-yellow-2025-11-trace",
+          "line": 71
+        },
+        {
+          "id": "2-green-2025-04-trace",
+          "line": 65
+        },
+        {
+          "id": "2-yellow-2025-02-trace",
+          "line": 57
+        },
+        {
+          "id": "2-green-2025-07-trace",
+          "line": 39
+        },
+        {
+          "id": "2-green-2025-03-trace",
+          "line": 67
+        },
+        {
+          "id": "2-yellow-2025-03-trace",
+          "line": 92
+        },
+        {
+          "id": "2-yellow-2025-04-trace",
+          "line": 83
+        },
+        {
+          "id": "2-yellow-2025-07-trace",
+          "line": 227
+        },
+        {
+          "id": "2-green-2025-12-trace",
+          "line": 62
+        },
+        {
+          "id": "2-green-2025-06-trace",
+          "line": 134
+        },
+        {
+          "id": "2-green-2025-08-trace",
+          "line": 74
+        },
+        {
+          "id": "2-yellow-2025-05-trace",
+          "line": 88
+        },
+        {
+          "id": "2-yellow-2025-12-trace",
+          "line": 58
+        },
+        {
+          "id": "2-yellow-2025-01-trace",
+          "line": 49
+        },
+        {
+          "id": "2-green-2025-02-trace",
+          "line": 44
+        },
+        {
+          "id": "2-yellow-2025-08-trace",
+          "line": 152
+        }
+      ],
+      "ids": [
+        {
+          "id": "1-green-2025-02-trace",
+          "file": "tests/assert_raw_accepted_quarantined_accounting.sql"
+        },
+        {
+          "id": "1-yellow-2025-10-trace",
+          "file": "tests/assert_raw_published_row_accounting.sql"
+        },
+        {
+          "id": "1-green-2025-12-trace",
+          "file": "models/tests/test_row_accounting.sql"
+        },
+        {
+          "id": "1-yellow-2025-01-trace",
+          "file": "tests/assert_no_missing_or_duplicate_trip_ids.sql"
+        },
+        {
+          "id": "1-green-2025-09-trace",
+          "file": "tests/raw_accepted_quarantine_accounting.sql"
+        },
+        {
+          "id": "1-green-2025-05-trace",
+          "file": "tests/assert_complete_row_accounting.sql"
+        },
+        {
+          "id": "1-yellow-2025-06-trace",
+          "file": "tests/test_row_accounting.sql"
+        },
+        {
+          "id": "1-yellow-2025-02-trace",
+          "file": "tests/test_raw_row_accounting.sql"
+        },
+        {
+          "id": "1-yellow-2025-08-trace",
+          "file": "tests/test_row_accounting.sql"
+        },
+        {
+          "id": "1-green-2025-07-trace",
+          "file": "models/tests/test_raw_row_accounting.sql"
+        },
+        {
+          "id": "1-yellow-2025-12-trace",
+          "file": "models/tests/raw_accepted_quarantined_accounting.sql"
+        },
+        {
+          "id": "1-green-2025-06-trace",
+          "file": "tests/raw_accepted_quarantined_accounting.sql"
+        },
+        {
+          "id": "1-yellow-2025-03-trace",
+          "file": "tests/published_ids_reconcile_with_raw_ids.sql"
+        },
+        {
+          "id": "1-yellow-2025-11-trace",
+          "file": "tests/test_row_accounting.sql"
+        },
+        {
+          "id": "1-green-2025-03-trace",
+          "file": "tests/assert_raw_published_row_accounting.sql"
+        },
+        {
+          "id": "1-yellow-2025-09-trace",
+          "file": "tests/assert_row_accounting.sql"
+        },
+        {
+          "id": "1-green-2025-10-trace",
+          "file": "tests/assert_row_accounting.sql"
+        },
+        {
+          "id": "1-green-2025-01-trace",
+          "file": "tests/published_ids_reconcile_to_raw_ids.sql"
+        },
+        {
+          "id": "1-green-2025-11-trace",
+          "file": "tests/test_row_accounting.sql"
+        },
+        {
+          "id": "1-green-2025-04-trace",
+          "file": "tests/test_raw_accepted_quarantined_accounting.sql"
+        },
+        {
+          "id": "1-yellow-2025-07-trace",
+          "file": "tests/test_row_accounting.sql"
+        },
+        {
+          "id": "1-yellow-2025-04-trace",
+          "file": "tests/test_row_accounting.sql"
+        },
+        {
+          "id": "1-yellow-2025-05-trace",
+          "file": "tests/assert_raw_published_accounting.sql"
+        },
+        {
+          "id": "2-yellow-2025-06-trace",
+          "file": "tests/test_row_accounting.sql"
+        },
+        {
+          "id": "2-yellow-2025-09-trace",
+          "file": "tests/test_trip_id_reconciliation.sql"
+        },
+        {
+          "id": "2-green-2025-01-trace",
+          "file": "tests/test_raw_row_accounting.sql"
+        },
+        {
+          "id": "2-yellow-2025-10-trace",
+          "file": "tests/assert_raw_accepted_quarantine_accounting.sql"
+        },
+        {
+          "id": "2-green-2025-11-trace",
+          "file": "tests/assert_row_accounting.sql"
+        },
+        {
+          "id": "2-green-2025-10-trace",
+          "file": "tests/test_row_accounting.sql"
+        },
+        {
+          "id": "2-green-2025-05-trace",
+          "file": "tests/assert_row_accounting_matches.sql"
+        },
+        {
+          "id": "2-green-2025-09-trace",
+          "file": "models/tests/test_row_accounting.sql"
+        },
+        {
+          "id": "2-yellow-2025-11-trace",
+          "file": "tests/assert_raw_row_accounting.sql"
+        },
+        {
+          "id": "2-green-2025-04-trace",
+          "file": "tests/test_raw_accepted_quarantined_accounting.sql"
+        },
+        {
+          "id": "2-yellow-2025-02-trace",
+          "file": "tests/assert_published_trip_ids_match_raw.sql"
+        },
+        {
+          "id": "2-green-2025-07-trace",
+          "file": "tests/test_published_trip_ids_match_source.sql"
+        },
+        {
+          "id": "2-green-2025-03-trace",
+          "file": "tests/test_raw_row_accounting.sql"
+        },
+        {
+          "id": "2-yellow-2025-03-trace",
+          "file": "tests/test_trip_id_accounting.sql"
+        },
+        {
+          "id": "2-yellow-2025-04-trace",
+          "file": "tests/test_row_accounting.sql"
+        },
+        {
+          "id": "2-yellow-2025-07-trace",
+          "file": "models/tests/assert_raw_accounting.sql"
+        },
+        {
+          "id": "2-green-2025-12-trace",
+          "file": "tests/test_raw_row_accounting.sql"
+        },
+        {
+          "id": "2-green-2025-06-trace",
+          "file": "tests/raw_accepted_quarantined_row_accounting.sql"
+        },
+        {
+          "id": "2-green-2025-08-trace",
+          "file": "tests/singular_row_accounting.sql"
+        },
+        {
+          "id": "2-yellow-2025-05-trace",
+          "file": "tests/assert_row_accounting.sql"
+        },
+        {
+          "id": "2-yellow-2025-01-trace",
+          "file": "tests/assert_trip_id_multiplicity_reconciles.sql"
+        },
+        {
+          "id": "2-green-2025-02-trace",
+          "file": "tests/raw_row_accounting.sql"
+        },
+        {
+          "id": "2-yellow-2025-08-trace",
+          "file": "tests/assert_trip_id_multiplicity.sql"
+        }
+      ],
+      "receipt": [
+        {
+          "id": "1-green-2025-02-trace",
+          "line": 63
+        },
+        {
+          "id": "1-yellow-2025-10-trace",
+          "line": 42
+        },
+        {
+          "id": "1-green-2025-12-trace",
+          "line": 15
+        },
+        {
+          "id": "1-yellow-2025-01-trace",
+          "line": 150
+        },
+        {
+          "id": "1-green-2025-09-trace",
+          "line": 120
+        },
+        {
+          "id": "1-green-2025-05-trace",
+          "line": 100
+        },
+        {
+          "id": "1-yellow-2025-06-trace",
+          "line": 74
+        },
+        {
+          "id": "1-yellow-2025-02-trace",
+          "line": 80
+        },
+        {
+          "id": "1-yellow-2025-08-trace",
+          "line": 80
+        },
+        {
+          "id": "1-green-2025-07-trace",
+          "line": 97
+        },
+        {
+          "id": "1-yellow-2025-12-trace",
+          "line": 61
+        },
+        {
+          "id": "1-green-2025-06-trace",
+          "line": 13
+        },
+        {
+          "id": "1-green-2025-08-trace",
+          "line": 43
+        },
+        {
+          "id": "1-yellow-2025-03-trace",
+          "line": 126
+        },
+        {
+          "id": "1-yellow-2025-11-trace",
+          "line": 59
+        },
+        {
+          "id": "1-green-2025-03-trace",
+          "line": 204
+        },
+        {
+          "id": "1-yellow-2025-09-trace",
+          "line": 17
+        },
+        {
+          "id": "1-green-2025-10-trace",
+          "line": 45
+        },
+        {
+          "id": "1-green-2025-01-trace",
+          "line": 65
+        },
+        {
+          "id": "1-green-2025-11-trace",
+          "line": 44
+        },
+        {
+          "id": "1-green-2025-04-trace",
+          "line": 50
+        },
+        {
+          "id": "1-yellow-2025-07-trace",
+          "line": 42
+        },
+        {
+          "id": "1-yellow-2025-04-trace",
+          "line": 331
+        },
+        {
+          "id": "1-yellow-2025-05-trace",
+          "line": 17
+        },
+        {
+          "id": "2-yellow-2025-06-trace",
+          "line": 25
+        },
+        {
+          "id": "2-yellow-2025-09-trace",
+          "line": 49
+        },
+        {
+          "id": "2-green-2025-01-trace",
+          "line": 15
+        },
+        {
+          "id": "2-yellow-2025-10-trace",
+          "line": 75
+        },
+        {
+          "id": "2-green-2025-11-trace",
+          "line": 66
+        },
+        {
+          "id": "2-green-2025-10-trace",
+          "line": 47
+        },
+        {
+          "id": "2-green-2025-05-trace",
+          "line": 80
+        },
+        {
+          "id": "2-green-2025-09-trace",
+          "line": 32
+        },
+        {
+          "id": "2-yellow-2025-11-trace",
+          "line": 13
+        },
+        {
+          "id": "2-green-2025-04-trace",
+          "line": 17
+        },
+        {
+          "id": "2-yellow-2025-02-trace",
+          "line": 57
+        },
+        {
+          "id": "2-green-2025-07-trace",
+          "line": 44
+        },
+        {
+          "id": "2-green-2025-03-trace",
+          "line": 69
+        },
+        {
+          "id": "2-yellow-2025-03-trace",
+          "line": 95
+        },
+        {
+          "id": "2-yellow-2025-04-trace",
+          "line": 10
+        },
+        {
+          "id": "2-yellow-2025-07-trace",
+          "line": 17
+        },
+        {
+          "id": "2-green-2025-12-trace",
+          "line": 64
+        },
+        {
+          "id": "2-green-2025-06-trace",
+          "line": 18
+        },
+        {
+          "id": "2-green-2025-08-trace",
+          "line": 17
+        },
+        {
+          "id": "2-yellow-2025-05-trace",
+          "line": 90
+        },
+        {
+          "id": "2-yellow-2025-12-trace",
+          "line": 68
+        },
+        {
+          "id": "2-yellow-2025-01-trace",
+          "line": 49
+        },
+        {
+          "id": "2-green-2025-02-trace",
+          "line": 47
+        },
+        {
+          "id": "2-yellow-2025-08-trace",
+          "line": 84
+        }
+      ]
+    }
+  }
+}

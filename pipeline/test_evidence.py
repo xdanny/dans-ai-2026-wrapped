@@ -30,8 +30,18 @@ def test_private_lines_are_dropped_while_relative_errors_survive():
     assert text == parts[0] + "\n" + parts[-1]
     command = e.public_text("\x1b[32mcat /private/var/folders/ab/cd/T/taxi-build-123/workspace/faq")
     assert command == "cat <workspace>/faq"
+    assert e.public_text("find /private/var/folders/ab/cd/T/taxi-build-123 -maxdepth 4") == (
+        "find <build-root> -maxdepth 4"
+    )
+    assert e.public_text("find /private/tmp -name parquet") == "find <temp> -name parquet"
     with pytest.raises(ValueError, match="possible private"):
         e.dump(Path("never-created.json"), {"text": parts[4]})
+
+
+def test_settings_dump_does_not_expose_host_timezone_or_change_other_literals():
+    zone = "America/New_York"
+    text = f"('TimeZone', '{zone}', 'The current time zone', 'VARCHAR')\nSELECT '{zone}'"
+    assert e.excerpt(text) == (text.replace(zone, "<host timezone>", 1), False)
 
 
 def test_extension_search_roots_are_anonymous_but_unrelated_paths_are_blocked():

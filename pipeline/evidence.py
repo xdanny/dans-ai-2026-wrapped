@@ -93,6 +93,12 @@ def public_text(value):
     clean = re.sub(
         r"(?:/private)?/var/folders/[^/\s]+/[^/\s]+/T/taxi-client-[a-zA-Z0-9_-]+", "<client>", clean
     )
+    clean = re.sub(
+        r"(?:/private)?/var/folders/[^/\s]+/[^/\s]+/T/taxi-build-[a-zA-Z0-9_-]+(?=\s|$)",
+        "<build-root>",
+        clean,
+    )
+    clean = re.sub(r"/private/tmp(?=\s|$)", "<temp>", clean)
     clean = re.sub(r"(?:/private)?/tmp/", "<temp>/", clean)
     clean = re.sub(r"\b(?:localhost|127\.0\.0\.1):\d+", "<loopback>", clean)
     clean = re.sub(r"(?i)\b[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}\b", "<id>", clean)
@@ -119,6 +125,13 @@ def dump(path, obj):
 
 def excerpt(output):
     """Only keep bounded console excerpts. Drop host paths, long random data and ls ownership."""
+    # DuckDB's settings dump includes the host's default time zone. Leave the
+    # setting name visible without changing SQL literals elsewhere in a trace.
+    output = re.sub(
+        r"(\('TimeZone', ')[^'\r\n]+(', 'The current time zone')",
+        r"\g<1><host timezone>\g<2>",
+        output,
+    )
     lines = []
     removed = False
     for line in public_text(output).splitlines():

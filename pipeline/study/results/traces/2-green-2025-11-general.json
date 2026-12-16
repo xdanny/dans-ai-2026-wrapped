@@ -1,0 +1,949 @@
+{
+  "id": "2-green-2025-11-general",
+  "sourceSha256": "a50f82cfa3b4e53a9018c6448f69d57f46cb1515035268329f7bcf40a5ec9006",
+  "attempts": [
+    {
+      "number": 1,
+      "events": [
+        {
+          "line": 6,
+          "id": "item_2",
+          "anchor": "A1C0",
+          "command": "/bin/zsh -lc \"pwd; printf '\\\\nTop-level files:\\\\n'; rg --files -L -g 'AGENTS.md' -g '\"'!model-inputs/**'\"' -g '\"'!.codex/**'\"' -g '\"'!.tools/**'\"' | sort; printf '\\\\nWorkspace listing:\\\\n'; ls -la; printf '\\\\nStaged/model files:\\\\n'; find model-inputs input -maxdepth 2 -type f -print | sort\"",
+          "exit": 0,
+          "mentions": [
+            "list or read files"
+          ],
+          "signals": [],
+          "output": "<workspace>\nTop-level files:\nWorkspace listing:\ntotal 1232\nStaged/model files:\ninput/dataset-manifest.json\ninput/taxi_trips.parquet\ninput/taxi_zones.csv\nmodel-inputs/ANALYST-REQUIREMENT.md\nmodel-inputs/analyst-questions.sql\nmodel-inputs/product-contract.json\nmodel-inputs/review-rubric.md",
+          "excerpt": true
+        },
+        {
+          "line": 8,
+          "id": "item_3",
+          "anchor": "A1C1",
+          "command": "/bin/zsh -lc \"printf '%s\\\\n' '--- product-contract.json ---'; cat model-inputs/product-contract.json; printf '%s\\\\n' '--- ANALYST-REQUIREMENT.md ---'; cat model-inputs/ANALYST-REQUIREMENT.md; printf '%s\\\\n' '--- analyst-questions.sql ---'; cat model-inputs/analyst-questions.sql; printf '%s\\\\n' '--- workspace-receipt.json ---'; cat workspace-receipt.json\"",
+          "exit": 0,
+          "mentions": [
+            "list or read files",
+            "requirements",
+            "Analyst queries"
+          ],
+          "signals": [],
+          "output": "--- product-contract.json ---\n{\n  \"schemaVersion\": 1,\n  \"requiredTables\": [\n    \"trip_facts\",\n    \"quarantined_trips\",\n    \"hourly_zone_metrics\",\n    \"daily_route_metrics\",\n    \"data_quality_summary\"\n  ],\n  \"tableDefinitions\": {\n    \"trip_facts\": {\n      \"colu\n…\n4\",\n    \"model-inputs/review-rubric.md\": \"0a20c13f21873ace4373a28add520b17ff562eb899b5f0c101dde6f9d1b5053a\",\n    \"pyproject.toml\": \"cecb461e133c5f38740b39cd0a92b0511c4d155350a1543d18f039ffe06636f9\",\n    \"src/codex_taxi_distillation_demo/__init__.py\": \"90c26d505bf1302daf7a7a793d01a2011f0ae928b3d70d65aee3078a23435fa0\",\n    \"src/codex_taxi_distillation_demo/cli.py\": \"e3a138e2250e3a97dfe0614ad24a53c6ec547b7f8c0e53602a78d6e65081c839\",\n    \"uv.lock\": \"26de7cf2667e5b7be1872ac5c1ef9af052b39134677a27257af3a1b3b99046b8\"\n  },\n  \"schemaVersion\": 1,\n  \"selectedSkills\": [\n    \"dbt-data-product\",\n    \"duckdb-analysis\",\n    \"taxi-data-product-delivery\"\n  ]\n}",
+          "excerpt": true
+        },
+        {
+          "line": 10,
+          "id": "item_4",
+          "anchor": "A1C2",
+          "command": "/bin/zsh -lc \"printf '%s\\\\n' 'Tool versions:'; dbt --version; python --version; duckdb --version; printf '\\\\nPython DuckDB import:\\\\n'; python - <<'PY'\nimport duckdb\nprint('duckdb', duckdb.__version__)\nPY\nprintf '\\\\nExisting project files (excluding protected/cache)::\\\\n'; find . -maxdepth 3 -type f -not -path './.git/*' -not -path './model-inputs/*' -not -path './.codex/*' -not -path './.tools/*' -not -path './input/*' -print | sort\"",
+          "exit": 0,
+          "mentions": [
+            "list or read files",
+            "tool versions",
+            "DuckDB"
+          ],
+          "signals": [],
+          "output": "Tool versions:\nCore:\n  - installed: 1.12.3\n  The latest version of dbt-core could not be determined!\n  Make sure that the following URL is accessible:\n  https://pypi.org/pypi/dbt-core/json\nPlugins:\n  - duckdb: 1.11.0 - Could not determine latest version\nPython 3.12.13\n1.5.5\nPython DuckDB import:\nduckdb 1.5.5\nExisting project files (excluding protected/cache)::\n./.gitignore\n./README.md\n./pyproject.toml\n./src/codex_taxi_distillation_demo/__init__.py\n./src/codex_taxi_distillation_demo/cli.py\n./uv.lock\n./workspace-receipt.json",
+          "excerpt": false
+        },
+        {
+          "line": 13,
+          "id": "item_6",
+          "anchor": "A1C3",
+          "command": "/bin/zsh -lc \"cat model-inputs/review-rubric.md; printf '\\\\n--- dataset-manifest.json ---\\\\n'; cat input/dataset-manifest.json; printf '\\\\n--- taxi_zones.csv head ---\\\\n'; sed -n '1,12p' input/taxi_zones.csv; printf '\\\\n--- row counts ---\\\\n'; wc -l input/taxi_zones.csv\"",
+          "exit": 0,
+          "mentions": [
+            "list or read files",
+            "requirements",
+            "zone lookup"
+          ],
+          "signals": [],
+          "output": "# Acceptance rubric\nAccept a candidate only when all of these are true:\n- an outside verifier reran dbt and every model/test result passed;\n- all five required tables exist in `serving.duckdb`;\n- accepted and quarantined rows match the validity rules and reaso\n…\nd to the Taxi contract\",\n  \"files\": {\n    \"taxi_trips.parquet\": {\n      \"rows\": 4096,\n      \"sha256\": \"7c8b424ba42849252b9ce1a87e8fbc20dfe83018ebe8d64ef2067c0aaf88716e\"\n    },\n    \"taxi_zones.csv\": {\n      \"rows\": 265,\n      \"sha256\": \"f48ff226d318db1cc1dc6908a05232d7645e291aeea4ff84cf279efcdcd77d04\"\n    }\n  },\n  \"fixtureRevision\": \"green-2025-11\",\n  \"schemaVersion\": 1\n}\n--- taxi_zones.csv head ---\nlocation_id,zone\n1,Newark Airport\n2,Jamaica Bay\n3,Allerton/Pelham Gardens\n4,Alphabet City\n5,Arden Heights\n6,Arrochar/Fort Wadsworth\n7,Astoria\n8,Astoria Park\n9,Auburndale\n10,Baisley Park\n11,Bath Beach\n--- row counts ---\n     266 input/taxi_zones.csv",
+          "excerpt": true
+        },
+        {
+          "line": 15,
+          "id": "item_7",
+          "anchor": "A1C4",
+          "command": "/bin/zsh -lc \"duckdb -readonly -c \\\"DESCRIBE SELECT * FROM 'input/taxi_trips.parquet'; SELECT * FROM 'input/taxi_trips.parquet' LIMIT 8;\\\"\"",
+          "exit": 2,
+          "mentions": [
+            "raw trips",
+            "schema inspection",
+            "DuckDB"
+          ],
+          "signals": [],
+          "output": "usage: duckdb [DATABASE] -c SQL | duckdb --version",
+          "excerpt": false
+        },
+        {
+          "line": 17,
+          "id": "item_8",
+          "anchor": "A1C5",
+          "command": "/bin/zsh -lc \"duckdb -readonly -c \\\"SELECT COUNT(*) AS raw_rows FROM 'input/taxi_trips.parquet'; SELECT COUNT(*) AS zone_rows, COUNT(DISTINCT location_id) AS distinct_zone_ids, MIN(location_id) AS min_zone, MAX(location_id) AS max_zone FROM read_csv_auto('input/taxi_zones.csv'); SELECT SUM(CASE WHEN dropoff_at <= pickup_at THEN 1 ELSE 0 END) nonpositive_duration, SUM(CASE WHEN trip_distance < 0 THEN 1 ELSE 0 END) negative_distance, SUM(CASE WHEN fare_amount < 0 THEN 1 ELSE 0 END) negative_fare FROM 'input/taxi_trips.parquet';\\\"\"",
+          "exit": 2,
+          "mentions": [
+            "raw trips",
+            "zone lookup",
+            "DuckDB",
+            "row counts"
+          ],
+          "signals": [],
+          "output": "usage: duckdb [DATABASE] -c SQL | duckdb --version",
+          "excerpt": false
+        },
+        {
+          "line": 19,
+          "id": "item_9",
+          "anchor": "A1C6",
+          "command": "/bin/zsh -lc 'for f in $(python - <<'\"'PY'\nimport json\np=json.load(open('workspace-receipt.json'))['files']\nprint('\\\\n'.join(p))\nPY\n); do printf '%s  %s\\\\n' \\\"\"'$(shasum -a 256 \"$f\" | cut -d'\"' ' -f1)\\\" \\\"\"'$f\"; done | sha256sum -c -'",
+          "exit": 0,
+          "mentions": [],
+          "signals": [],
+          "output": ".codex/skills/dbt-data-product/SKILL.md: OK\n.codex/skills/duckdb-analysis/SKILL.md: OK\n.codex/skills/taxi-data-product-delivery/SKILL.md: OK\n.gitignore: OK\n.tools/bin/dbt: OK\n.tools/bin/duckdb: OK\n.tools/bin/pip: OK\n.tools/bin/pip3: OK\n.tools/bin/python: OK\n.tools/bin/python3: OK\n.tools/bin/uv: OK\n.tools/bin/uvx: OK\n.tools/toolchain.json: OK\nREADME.md: OK\ninput/dataset-manifest.json: OK\ninput/taxi_trips.parquet: OK\ninput/taxi_zones.csv: OK\nmodel-inputs/ANALYST-REQUIREMENT.md: OK\nmodel-inputs/analyst-questions.sql: OK\nmodel-inputs/product-contract.json: OK\nmodel-inputs/review-rubric.md: OK\npyproject.toml: OK\nsrc/codex_taxi_distillation_demo/__init__.py: OK\nsrc/codex_taxi_distillation_demo/cli.py: OK\nuv.lock: OK",
+          "excerpt": false
+        },
+        {
+          "line": 21,
+          "id": "item_10",
+          "anchor": "A1C7",
+          "command": "/bin/zsh -lc \"duckdb -csv -c \\\"DESCRIBE SELECT * FROM 'input/taxi_trips.parquet';\\\"\"",
+          "exit": 2,
+          "mentions": [
+            "raw trips",
+            "schema inspection",
+            "DuckDB"
+          ],
+          "signals": [],
+          "output": "usage: duckdb [DATABASE] -c SQL | duckdb --version",
+          "excerpt": false
+        },
+        {
+          "line": 23,
+          "id": "item_11",
+          "anchor": "A1C8",
+          "command": "/bin/zsh -lc \"duckdb -csv -c \\\"SELECT * FROM 'input/taxi_trips.parquet' LIMIT 8;\\\"\"",
+          "exit": 2,
+          "mentions": [
+            "raw trips",
+            "DuckDB"
+          ],
+          "signals": [],
+          "output": "usage: duckdb [DATABASE] -c SQL | duckdb --version",
+          "excerpt": false
+        },
+        {
+          "line": 25,
+          "id": "item_12",
+          "anchor": "A1C9",
+          "command": "/bin/zsh -lc \"duckdb -csv -c \\\"SELECT COUNT(*) AS raw_rows FROM 'input/taxi_trips.parquet'; SELECT COUNT(*) AS zone_rows, COUNT(DISTINCT location_id) AS distinct_zone_ids, MIN(location_id) AS min_zone, MAX(location_id) AS max_zone FROM read_csv_auto('input/taxi_zones.csv'); SELECT SUM(CASE WHEN dropoff_at <= pickup_at THEN 1 ELSE 0 END) AS nonpositive_duration, SUM(CASE WHEN trip_distance < 0 THEN 1 ELSE 0 END) AS negative_distance, SUM(CASE WHEN fare_amount < 0 THEN 1 ELSE 0 END) AS negative_fare FROM 'input/taxi_trips.parquet';\\\"\"",
+          "exit": 2,
+          "mentions": [
+            "raw trips",
+            "zone lookup",
+            "DuckDB",
+            "row counts"
+          ],
+          "signals": [],
+          "output": "usage: duckdb [DATABASE] -c SQL | duckdb --version",
+          "excerpt": false
+        },
+        {
+          "line": 27,
+          "id": "item_13",
+          "anchor": "A1C10",
+          "command": "/bin/zsh -lc \"duckdb -csv -c \\\"SELECT typeof(trip_id), typeof(pickup_at), typeof(dropoff_at), typeof(pickup_location_id), typeof(dropoff_location_id), typeof(trip_distance), typeof(fare_amount), typeof(tip_amount), typeof(passenger_count) FROM 'input/taxi_trips.parquet' LIMIT 1;\\\"\"",
+          "exit": 2,
+          "mentions": [
+            "raw trips",
+            "DuckDB",
+            "revenue"
+          ],
+          "signals": [],
+          "output": "usage: duckdb [DATABASE] -c SQL | duckdb --version",
+          "excerpt": false
+        },
+        {
+          "line": 29,
+          "id": "item_14",
+          "anchor": "A1C11",
+          "command": "/bin/zsh -lc 'type duckdb; file \"$(command -v duckdb)\"; sed -n '\"'1,120p' \\\"\"'$(command -v duckdb)\" 2>/dev/null || true; duckdb --help | head -40'",
+          "exit": 0,
+          "mentions": [
+            "list or read files",
+            "DuckDB"
+          ],
+          "signals": [],
+          "output": "duckdb is <workspace>/.tools/bin/duckdb\n<workspace>/.tools/bin/duckdb: POSIX shell script text executable, ASCII text\n#!/bin/sh\nexec \"$TAXI_DEMO_PYTHON\" -c 'import sys\nimport duckdb\nargs = sys.argv[1:]\nif not args or args[0] in {\"-h\", \"--help\"}:\n    print(\"usa\n…\ns[0] in {\"-version\", \"--version\"}:\n    print(duckdb.__version__)\n    raise SystemExit(0)\ndatabase = \":memory:\"\nif args and not args[0].startswith(\"-\"):\n    database = args.pop(0)\nif len(args) != 2 or args[0] not in {\"-c\", \"--command\"}:\n    print(\"usage: duckdb [DATABASE] -c SQL | duckdb --version\", file=sys.stderr)\n    raise SystemExit(2)\ncursor = duckdb.connect(database).execute(args[1])\nif cursor.description:\n    print(\"\\t\".join(column[0] for column in cursor.description))\n    for row in cursor.fetchall():\n        print(\"\\t\".join(\"\" if value is None else str(value) for value in row))\n' \"$@\"\nusage: duckdb [DATABASE] -c SQL | duckdb --version",
+          "excerpt": true
+        },
+        {
+          "line": 31,
+          "id": "item_15",
+          "anchor": "A1C12",
+          "command": "/bin/zsh -lc \"python - <<'PY'\nimport duckdb\ncon=duckdb.connect()\nfor sql in [\n\\\"DESCRIBE SELECT * FROM 'input/taxi_trips.parquet'\\\",\n\\\"SELECT * FROM 'input/taxi_trips.parquet' LIMIT 8\\\",\n\\\"SELECT COUNT(*) AS raw_rows FROM 'input/taxi_trips.parquet'\\\",\n\\\"SELECT COUNT(*) AS zone_rows, COUNT(DISTINCT location_id) AS distinct_zone_ids, MIN(location_id) AS min_zone, MAX(location_id) AS max_zone FROM read_csv_auto('input/taxi_zones.csv')\\\",\n\\\"SELECT SUM(CASE WHEN dropoff_at <= pickup_at THEN 1 ELSE 0 END) AS nonpositive_duration, SUM(CASE WHEN trip_distance < 0 THEN 1 ELSE 0 END) AS negative_distance, SUM(CASE WHEN fare_amount < 0 THEN 1 ELSE 0 END) AS negative_fare FROM 'input/taxi_trips.parquet'\\\",\n]:\n print('\\\\nSQL:',sql)\n print(con.execute(sql).fetchdf().to_string(index=False))\nPY\"",
+          "exit": 1,
+          "mentions": [
+            "raw trips",
+            "zone lookup",
+            "schema inspection",
+            "DuckDB",
+            "row counts"
+          ],
+          "signals": [
+            "Python traceback"
+          ],
+          "output": "SQL: DESCRIBE SELECT * FROM 'input/taxi_trips.parquet'\nTraceback (most recent call last):\n  File \"<stdin>\", line 11, in <module>\n_duckdb.InvalidInputException: Invalid Input Error: 'pandas' is required for this operation but it was not installed",
+          "excerpt": false
+        },
+        {
+          "line": 33,
+          "id": "item_16",
+          "anchor": "A1C13",
+          "command": "/bin/zsh -lc \"find .tools -maxdepth 3 -type f -print -exec file {} \\\\; | head -100; cat .tools/toolchain.json\"",
+          "exit": 0,
+          "mentions": [
+            "list or read files"
+          ],
+          "signals": [],
+          "output": ".tools/bin/uvx\n.tools/bin/uvx: POSIX shell script text executable, ASCII text\n.tools/bin/python3\n.tools/bin/python3: POSIX shell script text executable, ASCII text\n.tools/bin/python\n.tools/bin/python: POSIX shell script text executable, ASCII text\n.tools/bin/p\n…\nt executable, ASCII text\n.tools/bin/dbt\n.tools/bin/dbt: POSIX shell script text executable, ASCII text\n.tools/bin/pip\n.tools/bin/pip: POSIX shell script text executable, ASCII text\n.tools/bin/uv\n.tools/bin/uv: POSIX shell script text executable, ASCII text\n.tools/bin/duckdb\n.tools/bin/duckdb: POSIX shell script text executable, ASCII text\n.tools/toolchain.json\n.tools/toolchain.json: JSON data\n{\n  \"commands\": {\n    \"dbt\": \".tools/bin/dbt\",\n    \"duckdb\": \".tools/bin/duckdb\",\n    \"python\": \".tools/bin/python\"\n  },\n  \"installers\": \"disabled\",\n  \"instruction\": \"Run dbt, duckdb, and python directly; do not install packages.\",\n  \"schemaVersion\": 1\n}",
+          "excerpt": true
+        },
+        {
+          "line": 35,
+          "id": "item_17",
+          "anchor": "A1C14",
+          "command": "/bin/zsh -lc \"duckdb -c \\\"DESCRIBE SELECT * FROM 'input/taxi_trips.parquet'\\\"\"",
+          "exit": 0,
+          "mentions": [
+            "raw trips",
+            "schema inspection",
+            "DuckDB"
+          ],
+          "signals": [],
+          "output": "column_name\tcolumn_type\tnull\tkey\tdefault\textra\ntrip_id\tBIGINT\tYES\t\t\t\npickup_at\tTIMESTAMP\tYES\t\t\t\ndropoff_at\tTIMESTAMP\tYES\t\t\t\npickup_location_id\tINTEGER\tYES\t\t\t\ndropoff_location_id\tINTEGER\tYES\t\t\t\ntrip_distance\tDECIMAL(18,2)\tYES\t\t\t\nfare_amount\tDECIMAL(18,2)\tYES\t\t\t\ntip_amount\tDECIMAL(18,2)\tYES\t\t\t\npassenger_count\tINTEGER\tYES\t\t\t",
+          "excerpt": false
+        },
+        {
+          "line": 37,
+          "id": "item_18",
+          "anchor": "A1C15",
+          "command": "/bin/zsh -lc \"duckdb -c \\\"SELECT * FROM 'input/taxi_trips.parquet' LIMIT 8\\\"\"",
+          "exit": 0,
+          "mentions": [
+            "raw trips",
+            "DuckDB"
+          ],
+          "signals": [],
+          "output": "trip_id\tpickup_at\tdropoff_at\tpickup_location_id\tdropoff_location_id\ttrip_distance\tfare_amount\ttip_amount\tpassenger_count\n111000023725\t2025-11-18 00:43:52\t2025-11-18 01:00:45\t134\t197\t3.55\t19.80\t0.00\t1\n111000005350\t2025-11-05 08:38:22\t2025-11-05 08:51:41\t74\t236\t2.37\t14.90\t1.92\t1\n111000014635\t2025-11-11 17:32:43\t2025-11-11 17:39:45\t75\t238\t1.00\t8.60\t2.55\t1\n111000039904\t2025-11-29 21:31:13\t2025-11-29 21:58:00\t226\t230\t3.67\t26.80\t0.00\t1\n111000029827\t2025-11-21 20:01:48\t2025-11-21 20:08:07\t75\t41\t1.68\t9.30\t0.00\t1\n111000011058\t2025-11-09 00:06:56\t2025-11-09 00:27:23\t66\t263\t8.34\t33.80\t5.55\t1\n111000022757\t2025-11-17 12:14:49\t2025-11-17 12:19:58\t75\t75\t0.64\t6.50\t0.00\t1\n111000015955\t2025-11-12 16:19:08\t2025-11-12 16:44:13\t41\t48\t5.82\t31.70\t5.00\t1",
+          "excerpt": false
+        },
+        {
+          "line": 39,
+          "id": "item_19",
+          "anchor": "A1C16",
+          "command": "/bin/zsh -lc \"duckdb -c \\\"SELECT COUNT(*) AS raw_rows FROM 'input/taxi_trips.parquet'; SELECT COUNT(*) AS zone_rows, COUNT(DISTINCT location_id) AS distinct_zone_ids, MIN(location_id) AS min_zone, MAX(location_id) AS max_zone FROM read_csv_auto('input/taxi_zones.csv'); SELECT SUM(CASE WHEN dropoff_at <= pickup_at THEN 1 ELSE 0 END) AS nonpositive_duration, SUM(CASE WHEN trip_distance < 0 THEN 1 ELSE 0 END) AS negative_distance, SUM(CASE WHEN fare_amount < 0 THEN 1 ELSE 0 END) AS negative_fare FROM 'input/taxi_trips.parquet'\\\"\"",
+          "exit": 0,
+          "mentions": [
+            "raw trips",
+            "zone lookup",
+            "DuckDB",
+            "row counts"
+          ],
+          "signals": [],
+          "output": "nonpositive_duration\tnegative_distance\tnegative_fare\n3\t0\t13",
+          "excerpt": false
+        },
+        {
+          "line": 41,
+          "id": "item_20",
+          "anchor": "A1C17",
+          "command": "/bin/zsh -lc \"python - <<'PY'\nimport duckdb\ncon=duckdb.connect()\nfor sql in [\n\\\"SELECT typeof(trip_id), typeof(pickup_at), typeof(dropoff_at), typeof(pickup_location_id), typeof(dropoff_location_id), typeof(trip_distance), typeof(fare_amount), typeof(tip_amount), typeof(passenger_count) FROM 'input/taxi_trips.parquet' LIMIT 1\\\",\n\\\"SELECT * FROM 'input/taxi_zones.csv' LIMIT 3\\\",\n]:\n cur=con.execute(sql)\n print('\\\\t'.join(x[0] for x in cur.description))\n for row in cur.fetchall(): print('\\\\t'.join(map(str,row)))\nPY\"",
+          "exit": 0,
+          "mentions": [
+            "raw trips",
+            "zone lookup",
+            "DuckDB",
+            "revenue"
+          ],
+          "signals": [],
+          "output": "typeof(trip_id)\ttypeof(pickup_at)\ttypeof(dropoff_at)\ttypeof(pickup_location_id)\ttypeof(dropoff_location_id)\ttypeof(trip_distance)\ttypeof(fare_amount)\ttypeof(tip_amount)\ttypeof(passenger_count)\nBIGINT\tTIMESTAMP\tTIMESTAMP\tINTEGER\tINTEGER\tDECIMAL(18,2)\tDECIMAL(18,2)\tDECIMAL(18,2)\tINTEGER\nlocation_id\tzone\n1\tNewark Airport\n2\tJamaica Bay\n3\tAllerton/Pelham Gardens",
+          "excerpt": false
+        },
+        {
+          "line": 43,
+          "id": "item_21",
+          "anchor": "A1C18",
+          "command": "/bin/zsh -lc \"duckdb -c \\\"SELECT COUNT(*) AS raw_rows FROM 'input/taxi_trips.parquet'\\\"\"",
+          "exit": 0,
+          "mentions": [
+            "raw trips",
+            "DuckDB",
+            "row counts"
+          ],
+          "signals": [],
+          "output": "raw_rows\n4096",
+          "excerpt": false
+        },
+        {
+          "line": 45,
+          "id": "item_22",
+          "anchor": "A1C19",
+          "command": "/bin/zsh -lc \"duckdb -c \\\"SELECT COUNT(*) AS zone_rows, COUNT(DISTINCT location_id) AS distinct_zone_ids, MIN(location_id) AS min_zone, MAX(location_id) AS max_zone FROM read_csv_auto('input/taxi_zones.csv')\\\"\"",
+          "exit": 0,
+          "mentions": [
+            "zone lookup",
+            "DuckDB",
+            "row counts"
+          ],
+          "signals": [],
+          "output": "zone_rows\tdistinct_zone_ids\tmin_zone\tmax_zone\n265\t265\t1\t265",
+          "excerpt": false
+        },
+        {
+          "line": 47,
+          "id": "item_23",
+          "anchor": "A1C20",
+          "command": "/bin/zsh -lc \"duckdb -c \\\"SELECT SUM(CASE WHEN pickup_location_id NOT IN (SELECT location_id FROM read_csv_auto('input/taxi_zones.csv')) THEN 1 ELSE 0 END) AS unknown_pickup, SUM(CASE WHEN dropoff_location_id NOT IN (SELECT location_id FROM read_csv_auto('input/taxi_zones.csv')) THEN 1 ELSE 0 END) AS unknown_dropoff FROM 'input/taxi_trips.parquet'\\\"\"",
+          "exit": 0,
+          "mentions": [
+            "raw trips",
+            "zone lookup",
+            "DuckDB"
+          ],
+          "signals": [],
+          "output": "unknown_pickup\tunknown_dropoff\n0\t0",
+          "excerpt": false
+        },
+        {
+          "line": 49,
+          "id": "item_24",
+          "anchor": "A1C21",
+          "command": "/bin/zsh -lc \"duckdb -c \\\"SELECT COUNT(*) AS null_ids FROM 'input/taxi_trips.parquet' WHERE trip_id IS NULL OR pickup_at IS NULL OR dropoff_at IS NULL OR pickup_location_id IS NULL OR dropoff_location_id IS NULL OR trip_distance IS NULL OR fare_amount IS NULL OR tip_amount IS NULL OR passenger_count IS NULL\\\"\"",
+          "exit": 0,
+          "mentions": [
+            "raw trips",
+            "DuckDB",
+            "revenue",
+            "row counts"
+          ],
+          "signals": [],
+          "output": "null_ids\n0",
+          "excerpt": false
+        },
+        {
+          "line": 55,
+          "id": "item_28",
+          "anchor": "A1C22",
+          "command": "/bin/zsh -lc 'dbt build --profiles-dir .'",
+          "exit": 2,
+          "mentions": [
+            "dbt build"
+          ],
+          "signals": [
+            "dbt started",
+            "Python traceback"
+          ],
+          "output": "23:27:21  Running with dbt=1.12.3\n23:27:21  Registered adapter: duckdb=1.11.0\n23:27:21  Unable to do partial parsing because saved manifest not found. Starting full parse.\n23:27:22  [WARNING][MissingArgumentsPropertyInGenericTestDeprecation]: Deprecated\nfuncti\n…\n23:27:23  [ERROR]: Encountered an error:\nIO Error: Failed to download extension \"parquet\" at URL \"http://extensions.duckdb.org/v1.5.5/osx_arm64/parquet.duckdb_extension.gz\"\n_duckdb.IOException: IO Error: Failed to download extension \"parquet\" at URL \"http://extensions.duckdb.org/v1.5.5/osx_arm64/parquet.duckdb_extension.gz\"\n_duckdb.IOException: IO Error: Failed to download extension \"parquet\" at URL \"http://extensions.duckdb.org/v1.5.5/osx_arm64/parquet.duckdb_extension.gz\"\n…\nkdb_extension.gz\"\nExtension \"parquet\" is an existing extension.\nFor more info, visit https://duckdb.org/docs/stable/extensions/troubleshooting?version=v1.5.5&platform=osx_arm64&extension=parquet (ERROR Could not establish connection)\n23:27:23  [WARNING][DeprecationsSummary]: Deprecated functionality\nSummary of encountered deprecations:\n- MissingArgumentsPropertyInGenericTestDeprecation: 2 occurrences\nTo see all deprecation instances instead of just the first occurrence of each,\nrun command again with the `--show-all-deprecations` flag. You may also need to\nrun with `--no-partial-parse` as some deprecations are only encountered during\nparsing.",
+          "excerpt": true
+        },
+        {
+          "line": 58,
+          "id": "item_30",
+          "anchor": "A1C23",
+          "command": "/bin/zsh -lc \"apply_patch <<'PATCH'\n*** Begin Patch\n*** Update File: profiles.yml\n@@\n       type: duckdb\n       path: serving.duckdb\n-      extensions:\n-        - parquet\n       threads: 4\n*** End Patch\nPATCH\ndbt build --profiles-dir .\"",
+          "exit": 1,
+          "mentions": [
+            "dbt configuration",
+            "dbt build",
+            "DuckDB"
+          ],
+          "signals": [
+            "dbt started",
+            "dbt completion summary",
+            "dbt reports errors",
+            "SQL diagnostic"
+          ],
+          "output": "Success. Updated the following files:\nM profiles.yml\n23:27:28  Running with dbt=1.12.3\n23:27:28  Registered adapter: duckdb=1.11.0\n23:27:28  Unable to do partial parsing because profile has changed\n23:27:28  [WARNING][MissingArgumentsPropertyInGenericTestDepre\n…\n23:27:29  1 of 42 ERROR creating sql table model main.stg_taxi_zones ..................... [ERROR in 0.03s]\n23:27:29    Runtime Error in model stg_taxi_zones (models/staging/stg_taxi_zones.sql)\n  Catalog Error: Table with name \"taxi_sources.taxi_zones\" does not exist because schema \"taxi_sources\" does not exist.\n…\n\"taxi_sources\".\"taxi_zones\"\n                ^\n23:27:29  \n23:27:29    compiled code at target/compiled/taxi_analytics/models/staging/stg_taxi_zones.sql\n23:27:29  \n23:27:29  Done. PASS=0 WARN=0 ERROR=1 SKIP=41 NO-OP=0 REUSED=0 TOTAL=42\n23:27:29  [WARNING][DeprecationsSummary]: Deprecated functionality\nSummary of encountered deprecations:\n- MissingArgumentsPropertyInGenericTestDeprecation: 2 occurrences\nTo see all deprecation instances instead of just the first occurrence of each,\nrun command again with the `--show-all-deprecations` flag. You may also need to\nrun with `--no-partial-parse` as some deprecations are only encountered during\nparsing.",
+          "excerpt": true
+        },
+        {
+          "line": 61,
+          "id": "item_32",
+          "anchor": "A1C24",
+          "command": "/bin/zsh -lc \"apply_patch <<'PATCH'\n*** Begin Patch\n*** Update File: models/staging/_sources.yml\n@@\n version: 2\n \n sources:\n   - name: taxi_sources\n     description: Staged NYC Yellow Taxi source data.\n+    database: \\\"{{ target.database }}\\\"\n+    schema: main\n     tables:\n*** End Patch\nPATCH\ndbt build --profiles-dir .\"",
+          "exit": 1,
+          "mentions": [
+            "dbt build"
+          ],
+          "signals": [
+            "dbt started",
+            "dbt completion summary",
+            "dbt reports errors",
+            "SQL diagnostic"
+          ],
+          "output": "Success. Updated the following files:\nM models/staging/_sources.yml\n23:27:33  Running with dbt=1.12.3\n23:27:33  Registered adapter: duckdb=1.11.0\n23:27:33  [WARNING][MissingArgumentsPropertyInGenericTestDeprecation]: Deprecated\nfunctionality\nFound top-level ar\n…\n23:27:34  1 of 42 ERROR creating sql table model main.stg_taxi_zones ..................... [ERROR in 0.02s]\n23:27:34    Runtime Error in model stg_taxi_zones (models/staging/stg_taxi_zones.sql)\n  Catalog Error: Table with name taxi_zones does not exist!\n…\nerving\".\"main\".\"taxi_zones\"\n                ^\n23:27:34  \n23:27:34    compiled code at target/compiled/taxi_analytics/models/staging/stg_taxi_zones.sql\n23:27:34  \n23:27:34  Done. PASS=0 WARN=0 ERROR=1 SKIP=41 NO-OP=0 REUSED=0 TOTAL=42\n23:27:34  [WARNING][DeprecationsSummary]: Deprecated functionality\nSummary of encountered deprecations:\n- MissingArgumentsPropertyInGenericTestDeprecation: 2 occurrences\nTo see all deprecation instances instead of just the first occurrence of each,\nrun command again with the `--show-all-deprecations` flag. You may also need to\nrun with `--no-partial-parse` as some deprecations are only encountered during\nparsing.",
+          "excerpt": true
+        },
+        {
+          "line": 64,
+          "id": "item_34",
+          "anchor": "A1C25",
+          "command": "/bin/zsh -lc \"apply_patch <<'PATCH'\n*** Begin Patch\n*** Update File: models/staging/_sources.yml\n@@\n-    database: \\\"{{ target.database }}\\\"\n+    database: serving\n     schema: main\n*** End Patch\nPATCH\nduckdb serving.duckdb -c \\\"CREATE OR REPLACE TABLE main.taxi_trips AS SELECT * FROM read_parquet('input/taxi_trips.parquet'); CREATE OR REPLACE TABLE main.taxi_zones AS SELECT * FROM read_csv_auto('input/taxi_zones.csv');\\\"\ndbt build --profiles-dir .\"",
+          "exit": 1,
+          "mentions": [
+            "raw trips",
+            "zone lookup",
+            "dbt build",
+            "DuckDB"
+          ],
+          "signals": [
+            "dbt started",
+            "dbt completion summary",
+            "dbt reports errors",
+            "SQL diagnostic"
+          ],
+          "output": "Success. Updated the following files:\nM models/staging/_sources.yml\nCount\n265\n23:27:38  Running with dbt=1.12.3\n23:27:38  Registered adapter: duckdb=1.11.0\n23:27:38  [WARNING][MissingArgumentsPropertyInGenericTestDeprecation]: Deprecated\nfunctionality\nFound to\n…\n23:27:39  2 of 42 ERROR creating sql table model main.trip_classification ................ [ERROR in 0.01s]\n23:27:39    Runtime Error in model trip_classification (models/marts/trip_classification.sql)\n  Binder Error: Table \"pickup_zones\" does not have a column named \"zone\"\n…\n.zone as pickup_zone,\n                   ^\n23:27:39  \n23:27:39    compiled code at target/compiled/taxi_analytics/models/marts/trip_classification.sql\n23:27:39  \n23:27:39  Done. PASS=1 WARN=0 ERROR=1 SKIP=40 NO-OP=0 REUSED=0 TOTAL=42\n23:27:39  [WARNING][DeprecationsSummary]: Deprecated functionality\nSummary of encountered deprecations:\n- MissingArgumentsPropertyInGenericTestDeprecation: 2 occurrences\nTo see all deprecation instances instead of just the first occurrence of each,\nrun command again with the `--show-all-deprecations` flag. You may also need to\nrun with `--no-partial-parse` as some deprecations are only encountered during\nparsing.",
+          "excerpt": true
+        },
+        {
+          "line": 67,
+          "id": "item_36",
+          "anchor": "A1C26",
+          "command": "/bin/zsh -lc \"apply_patch <<'PATCH'\n*** Begin Patch\n*** Update File: models/marts/trip_classification.sql\n@@\n-        pickup_zones.zone as pickup_zone,\n-        dropoff_zones.zone as dropoff_zone,\n+        pickup_zones.pickup_zone as pickup_zone,\n+        dropoff_zones.pickup_zone as dropoff_zone,\n*** End Patch\nPATCH\ndbt build --profiles-dir .\"",
+          "exit": 1,
+          "mentions": [
+            "dbt build"
+          ],
+          "signals": [
+            "dbt started",
+            "dbt completion summary",
+            "dbt reports errors"
+          ],
+          "output": "Success. Updated the following files:\nM models/marts/trip_classification.sql\n23:27:43  Running with dbt=1.12.3\n23:27:43  Registered adapter: duckdb=1.11.0\n23:27:43  Found 7 models, 35 data tests, 2 sources, 500 macros\n23:27:43  \n23:27:43  Concurrency: 4 thread\n…\nst_daily_route_metrics_match_facts ............................. [PASS in 0.02s]\n23:27:44  \n23:27:44  Finished running 7 table models, 35 data tests in 0 hours 0 minutes and 0.49 seconds (0.49s).\n23:27:44  \n23:27:44  Completed with 1 error, 0 partial successes, and 0 warnings:\n23:27:44  \n23:27:44  [ERROR]: in test test_quarantine_reason_precedence (tests/test_quarantine_reason_precedence.sql)\n23:27:44    Got 4080 results, configured to fail if != 0\n23:27:44  \n23:27:44    compiled code at target/compiled/taxi_analytics/tests/test_quarantine_reason_precedence.sql\n23:27:44  \n23:27:44  Done. PASS=35 WARN=0 ERROR=1 SKIP=6 NO-OP=0 REUSED=0 TOTAL=42",
+          "excerpt": true
+        },
+        {
+          "line": 70,
+          "id": "item_38",
+          "anchor": "A1C27",
+          "command": "/bin/zsh -lc \"apply_patch <<'PATCH'\n*** Begin Patch\n*** Update File: tests/test_quarantine_reason_precedence.sql\n@@\n-actual as (\n-    select trip_id, reason from {{ ref('quarantined_trips') }}\n+expected_invalid as (\n+    select *\n+    from expected\n+    where reason is not null\n+),\n+actual as (\n+    select trip_id, reason\n+    from {{ ref('quarantined_trips') }}\n )\n-select coalesce(expected.trip_id, actual.trip_id) as trip_id\n-from expected\n+select coalesce(expected_invalid.trip_id, actual.trip_id) as trip_id\n+from expected_invalid\n full outer join actual\n-    on expected.trip_id = actual.trip_id\n-where expected.trip_id is null\n+    on expected_invalid.trip_id = actual.trip_id\n+where expected_invalid.trip_id is null\n    or actual.trip_id is null\n-   or expected.reason is distinct from actual.reason\n+   or expected_invalid.reason is distinct from actual.reason\n*** End Patch\nPATCH\ndbt build --profiles-dir .\"",
+          "exit": 0,
+          "mentions": [
+            "dbt build",
+            "dbt test",
+            "quarantine",
+            "zone joins"
+          ],
+          "signals": [
+            "dbt started",
+            "dbt completion summary"
+          ],
+          "output": "Success. Updated the following files:\nM tests/test_quarantine_reason_precedence.sql\n23:27:49  Running with dbt=1.12.3\n23:27:50  Registered adapter: duckdb=1.11.0\n23:27:50  Found 7 models, 35 data tests, 2 sources, 500 macros\n23:27:50  \n23:27:50  Concurrency: 4\n…\n 42 of 42 START test test_daily_route_metrics_match_facts ....................... [RUN]\n23:27:50  40 of 42 PASS not_null_daily_route_metrics_service_date ........................ [PASS in 0.03s]\n23:27:50  41 of 42 PASS not_null_daily_route_metrics_trip_count .......................... [PASS in 0.02s]\n23:27:50  42 of 42 PASS test_daily_route_metrics_match_facts ............................. [PASS in 0.02s]\n23:27:50  \n23:27:50  Finished running 7 table models, 35 data tests in 0 hours 0 minutes and 0.56 seconds (0.56s).\n23:27:50  \n23:27:50  Completed successfully\n23:27:50  \n23:27:50  Done. PASS=42 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=42",
+          "excerpt": true
+        },
+        {
+          "line": 73,
+          "id": "item_40",
+          "anchor": "A1C28",
+          "command": "/bin/zsh -lc \"mkdir -p exports\npython - <<'PY'\nfrom pathlib import Path\nimport duckdb\n\ntables = {\n    \\\"trip_facts\\\": \\\"\\\"\\\"\n        select trip_id, pickup_at, dropoff_at, pickup_location_id,\n               dropoff_location_id, trip_distance, fare_amount, tip_amount,\n               passenger_count, pickup_zone, dropoff_zone, service_date,\n               pickup_hour, trip_minutes, total_revenue\n        from trip_facts\n        order by trip_id\n    \\\"\\\"\\\",\n    \\\"quarantined_trips\\\": \\\"\\\"\\\"\n        select trip_id, reason\n        from quarantined_trips\n        order by trip_id, reason\n    \\\"\\\"\\\",\n    \\\"hourly_zone_metrics\\\": \\\"\\\"\\\"\n        select pickup_zone, pickup_hour, trip_count, total_revenue\n        from hourly_zone_metrics\n        order by pickup_zone, pickup_hour\n    \\\"\\\"\\\",\n    \\\"daily_route_metrics\\\": \\\"\\\"\\\"\n        select service_date, pickup_zone, dropoff_zone, trip_count, avg_trip_minutes\n        from daily_route_metrics\n        order by service_date, pickup_zone, dropoff_zone\n    \\\"\\\"\\\",\n    \\\"data_quality_summary\\\": \\\"\\\"\\\"\n        select reason, row_count\n        from data_quality_summary\n        order by reason\n    \\\"\\\"\\\",\n}\n\ncon = duckdb.connect(\\\"serving.duckdb\\\", read_only=True)\nfor table, query in tables.items():\n    path = Path(\\\"exports\\\") / f\\\"{table}.parquet\\\"\n    con.execute(f\\\"copy ({query}) to '{path}' (format parquet)\\\")\ncon.close()\nPY\nprintf 'Export files:\\\\n'\nls -lh exports/*.parquet\nprintf '\\\\nExport row counts:\\\\n'\nfor table in trip_facts quarantined_trips hourly_zone_metrics daily_route_metrics data_quality_summary; do\n    printf '%s\\\\t' \\\"\"'$table\"\n    duckdb -c \"select count(*) from read_parquet('\"'exports/\"'${table}.parquet'\"')\\\"\ndone\"",
+          "exit": 0,
+          "mentions": [
+            "list or read files",
+            "raw trips",
+            "DuckDB",
+            "trip facts",
+            "quarantine",
+            "revenue",
+            "hourly zone metrics",
+            "daily route metrics",
+            "row counts",
+            "Parquet export",
+            "ordering"
+          ],
+          "signals": [],
+          "output": "Export files:\nExport row counts:\ntrip_facts\tcount_star()\n4080\nquarantined_trips\tcount_star()\n16\nhourly_zone_metrics\tcount_star()\n682\ndaily_route_metrics\tcount_star()\n2925\ndata_quality_summary\tcount_star()\n2",
+          "excerpt": true
+        },
+        {
+          "line": 76,
+          "id": "item_42",
+          "anchor": "A1C29",
+          "command": "/bin/zsh -lc \"python - <<'PY'\nimport json\nfrom pathlib import Path\nimport duckdb\n\nrequired_tables = {\n    'trip_facts': ['trip_id','pickup_at','dropoff_at','pickup_location_id','dropoff_location_id','trip_distance','fare_amount','tip_amount','passenger_count','pickup_zone','dropoff_zone','service_date','pickup_hour','trip_minutes','total_revenue'],\n    'quarantined_trips': ['trip_id','reason'],\n    'hourly_zone_metrics': ['pickup_zone','pickup_hour','trip_count','total_revenue'],\n    'daily_route_metrics': ['service_date','pickup_zone','dropoff_zone','trip_count','avg_trip_minutes'],\n    'data_quality_summary': ['reason','row_count'],\n}\n\ncon = duckdb.connect('serving.duckdb', read_only=True)\nfor table, expected_columns in required_tables.items():\n    actual_columns = [row[1] for row in con.execute(f'describe {table}').fetchall()]\n    assert actual_columns == expected_columns, (table, actual_columns, expected_columns)\n    print(f'{table}: columns OK')\n\nraw = con.execute(\\\"select count(*) from main.taxi_trips\\\").fetchone()[0]\naccepted = con.execute('select count(*) from trip_facts').fetchone()[0]\nquarantined = con.execute('select count(*) from quarantined_trips').fetchone()[0]\nassert raw == accepted + quarantined\nprint(f'row accounting: {raw} = {accepted} + {quarantined}')\n\nexpected_hourly = con.execute(\\\"\\\"\\\"\n    with valid as (\n        select t.*\n        from main.taxi_trips t\n        where t.dropoff_at > t.pickup_at\n          and exists (select 1 from main.taxi_zones z where z.location_id = t.pickup_location_id)\n          and exists (select 1 from main.taxi_zones z where z.location_id = t.dropoff_location_id)\n          and t.trip_distance >= 0\n          and t.fare_amount >= 0\n    )\n    select p.zone, extract(hour from v.pickup_at), count(*), sum(v.fare_amount + v.tip_amount)\n    from valid v\n    join main.taxi_zones p on p.location_id = v.pickup_location_id\n    group by p.zone, extract(hour from v.pickup_at)\n    order by p.zone, 2\n\\\"\\\"\\\").fetchall()\nactual_hourly = con.execute('select * from hourly_zone_metrics order by pickup_zone, pickup_hour').fetchall()\nassert expected_hourly == actual_hourly\nprint('hourly metrics: exact independent-source match')\n\nexpected_daily = con.execute(\\\"\\\"\\\"\n    with valid as (\n        select t.*\n        from main.taxi_trips t\n        where t.dropoff_at > t.pickup_at\n          and exists (select 1 from main.taxi_zones z where z.location_id = t.pickup_location_id)\n          and exists (select 1 from main.taxi_zones z where z.location_id = t.dropoff_location_id)\n          and t.trip_distance >= 0\n          and t.fare_amount >= 0\n    )\n    select cast(v.pickup_at as date), p.zone, d.zone, count(*),\n           avg(date_diff('minute', v.pickup_at, v.dropoff_at))\n    from valid v\n    join main.taxi_zones p on p.location_id = v.pickup_location_id\n    join main.taxi_zones d on d.location_id = v.dropoff_location_id\n    group by 1,2,3\n    order by 1,2,3\n\\\"\\\"\\\").fetchall()\nactual_daily = con.execute('select * from daily_route_metrics order by service_date, pickup_zone, dropoff_zone').fetchall()\nassert expected_daily == actual_daily\nprint('daily route metrics: exact independent-source match')\n\nexpected_reasons = con.execute(\\\"\\\"\\\"\n    with classified as (\n        select t.trip_id,\n               case\n                   when t.dropoff_at <= t.pickup_at then 'invalid_duration'\n                   when p.location_id is null then 'unknown_pickup_zone'\n                   when d.location_id is null then 'unknown_dropoff_zone'\n                   when t.trip_distance < 0 then 'negative_distance'\n                   when t.fare_amount < 0 then 'negative_fare'\n               end as reason\n        from main.taxi_trips t\n        left join main.taxi_zones p on p.location_id = t.pickup_location_id\n        left join main.taxi_zones d on d.location_id = t.dropoff_location_id\n    )\n    select reason, count(*)\n    from classified\n    where reason is not null\n    group by reason\n    order by reason\n\\\"\\\"\\\").fetchall()\nactual_reasons = con.execute('select reason, row_count from data_quality_summary order by reason').fetchall()\nassert expected_reasons == actual_reasons\nprint('quarantine summary: exact independent-source match')\n\nfor table in required_tables:\n    path = f'exports/{table}.parquet'\n    database_count = con.execute(f'select count(*) from {table}').fetchone()[0]\n    export_count = con.execute(f'select count(*) from read_parquet(\\\\'{path}\\\\')').fetchone()[0]\n    assert database_count == export_count\n    print(f'{path}: readable, {export_count} rows')\ncon.close()\n\nresults = json.loads(Path('target/run_results.json').read_text())\nstatuses = [node['status'] for node in results['results']]\nassert statuses and all(status == 'PASS' for status in statuses)\nprint(f\\\"target/run_results.json: {len(statuses)} results, all PASS\\\")\nPY\"",
+          "exit": 1,
+          "mentions": [
+            "raw trips",
+            "schema inspection",
+            "dbt diagnostics",
+            "DuckDB",
+            "trip facts",
+            "quarantine",
+            "competing rejection reasons",
+            "zone joins",
+            "revenue",
+            "hourly zone metrics",
+            "daily route metrics",
+            "row counts",
+            "Parquet export",
+            "ordering",
+            "assertion"
+          ],
+          "signals": [
+            "Python traceback"
+          ],
+          "output": "Traceback (most recent call last):\n  File \"<stdin>\", line 16, in <module>\nAssertionError: ('trip_facts', ['BIGINT', 'TIMESTAMP', 'TIMESTAMP', 'INTEGER', 'INTEGER', 'DECIMAL(18,2)', 'DECIMAL(18,2)', 'DECIMAL(18,2)', 'INTEGER', 'VARCHAR', 'VARCHAR', 'DATE', 'BIGINT', 'BIGINT', 'DECIMAL(18,2)'], ['trip_id', 'pickup_at', 'dropoff_at', 'pickup_location_id', 'dropoff_location_id', 'trip_distance', 'fare_amount', 'tip_amount', 'passenger_count', 'pickup_zon",
+          "excerpt": true
+        },
+        {
+          "line": 78,
+          "id": "item_43",
+          "anchor": "A1C30",
+          "command": "/bin/zsh -lc \"python - <<'PY'\nfrom pathlib import Path\nimport duckdb\n\nsql = Path('model-inputs/analyst-questions.sql').read_text()\nstatements = [statement.strip() for statement in sql.split(';') if statement.strip()]\ncon = duckdb.connect('serving.duckdb', read_only=True)\nfor index, statement in enumerate(statements, start=1):\n    cursor = con.execute(statement)\n    columns = [item[0] for item in cursor.description]\n    rows = cursor.fetchall()\n    print(f'analyst statement {index}: OK ({len(rows)} rows)')\n    print('\\\\t'.join(columns))\n    for row in rows:\n        print('\\\\t'.join('' if value is None else str(value) for value in row))\ncon.close()\nPY\"",
+          "exit": 0,
+          "mentions": [
+            "DuckDB",
+            "Analyst queries"
+          ],
+          "signals": [],
+          "output": "analyst statement 1: OK (10 rows)\npickup_zone\tpickup_hour\ttrip_count\ttotal_revenue\nEast Harlem North\t8\t100\t1670.87\nEast Harlem North\t17\t85\t1573.52\nEast Harlem North\t18\t84\t1434.54\nEast Harlem North\t16\t81\t1425.73\nEast Harlem North\t9\t78\t1443.19\nEast Harlem North\t\n…\ntrip_count\tavg_trip_minutes\n2025-11-26\tCentral Harlem\tMorningside Heights\t2\t697.0\n2025-11-05\tForest Hills\tKew Gardens Hills\t2\t587.5\n2025-11-06\tCentral Park\tUpper West Side South\t3\t477.33\n2025-11-30\tEast Harlem North\tUpper East Side North\t4\t350.5\n2025-11-28\tEast Harlem North\tUpper East Side North\t5\t296.2\n2025-11-29\tEast Harlem North\tYorkville West\t5\t290.8\n2025-11-26\tForest Hills\tNorth Corona\t2\t274.5\n2025-11-03\tJackson Heights\tJackson Heights\t2\t65.0\n2025-11-10\tDowntown Brooklyn/MetroTech\tJFK Airport\t2\t49.0\n2025-11-24\tPark Slope\tTimes Sq/Theatre District\t2\t36.0\nanalyst statement 3: OK (2 rows)\nreason\trow_count\nnegative_fare\t13\ninvalid_duration\t3",
+          "excerpt": true
+        },
+        {
+          "line": 80,
+          "id": "item_44",
+          "anchor": "A1C31",
+          "command": "/bin/zsh -lc \"python - <<'PY'\nimport hashlib, json\nfrom pathlib import Path\nreceipt = json.loads(Path('workspace-receipt.json').read_text())\nfor name, expected in receipt['files'].items():\n    actual = hashlib.sha256(Path(name).read_bytes()).hexdigest()\n    if actual \"'!= expected:\n        raise SystemExit(f'\"'RECEIPT MISMATCH: {name}')\nprint(f\\\"workspace-receipt integrity: {len(receipt['files'])} files unchanged\\\")\nPY\nprintf '\\\\nRequired files:\\\\n'\nfor file in dbt_project.yml profiles.yml serving.duckdb target/run_results.json; do test -f \\\"\"'$file\" && echo \"$file\"; done\nprintf '\"'\\\\nExports:\\\\n'\nfor table in trip_facts quarantined_trips hourly_zone_metrics daily_route_metrics data_quality_summary; do test -f \\\"exports/\"'${table}.parquet\" && echo \"exports/${table}.parquet\"; done'",
+          "exit": 0,
+          "mentions": [
+            "dbt configuration",
+            "dbt diagnostics",
+            "DuckDB",
+            "trip facts",
+            "quarantine",
+            "hourly zone metrics",
+            "daily route metrics",
+            "Parquet export"
+          ],
+          "signals": [],
+          "output": "workspace-receipt integrity: 25 files unchanged\nRequired files:\ndbt_project.yml\nprofiles.yml\nserving.duckdb\ntarget/run_results.json\nExports:\nexports/trip_facts.parquet\nexports/quarantined_trips.parquet\nexports/hourly_zone_metrics.parquet\nexports/daily_route_metrics.parquet\nexports/data_quality_summary.parquet",
+          "excerpt": false
+        },
+        {
+          "line": 83,
+          "id": "item_46",
+          "anchor": "A1C32",
+          "command": "/bin/zsh -lc \"python - <<'PY'\nimport json\nfrom pathlib import Path\nimport duckdb\n\nrequired_tables = {\n    'trip_facts': ['trip_id','pickup_at','dropoff_at','pickup_location_id','dropoff_location_id','trip_distance','fare_amount','tip_amount','passenger_count','pickup_zone','dropoff_zone','service_date','pickup_hour','trip_minutes','total_revenue'],\n    'quarantined_trips': ['trip_id','reason'],\n    'hourly_zone_metrics': ['pickup_zone','pickup_hour','trip_count','total_revenue'],\n    'daily_route_metrics': ['service_date','pickup_zone','dropoff_zone','trip_count','avg_trip_minutes'],\n    'data_quality_summary': ['reason','row_count'],\n}\n\ncon = duckdb.connect('serving.duckdb', read_only=True)\nfor table, expected_columns in required_tables.items():\n    actual_columns = [row[0] for row in con.execute(f'describe {table}').fetchall()]\n    assert actual_columns == expected_columns, (table, actual_columns, expected_columns)\n    print(f'{table}: columns OK')\n\nraw = con.execute('select count(*) from main.taxi_trips').fetchone()[0]\naccepted = con.execute('select count(*) from trip_facts').fetchone()[0]\nquarantined = con.execute('select count(*) from quarantined_trips').fetchone()[0]\nassert raw == accepted + quarantined\nprint(f'row accounting: {raw} = {accepted} + {quarantined}')\n\nexpected_hourly = con.execute(\\\"\\\"\\\"\n    with valid as (\n        select t.*\n        from main.taxi_trips t\n        where t.dropoff_at > t.pickup_at\n          and exists (select 1 from main.taxi_zones z where z.location_id = t.pickup_location_id)\n          and exists (select 1 from main.taxi_zones z where z.location_id = t.dropoff_location_id)\n          and t.trip_distance >= 0\n          and t.fare_amount >= 0\n    )\n    select p.zone, extract(hour from v.pickup_at), count(*), sum(v.fare_amount + v.tip_amount)\n    from valid v\n    join main.taxi_zones p on p.location_id = v.pickup_location_id\n    group by p.zone, extract(hour from v.pickup_at)\n    order by p.zone, 2\n\\\"\\\"\\\").fetchall()\nactual_hourly = con.execute('select * from hourly_zone_metrics order by pickup_zone, pickup_hour').fetchall()\nassert expected_hourly == actual_hourly\nprint('hourly metrics: exact independent-source match')\n\nexpected_daily = con.execute(\\\"\\\"\\\"\n    with valid as (\n        select t.*\n        from main.taxi_trips t\n        where t.dropoff_at > t.pickup_at\n          and exists (select 1 from main.taxi_zones z where z.location_id = t.pickup_location_id)\n          and exists (select 1 from main.taxi_zones z where z.location_id = t.dropoff_location_id)\n          and t.trip_distance >= 0\n          and t.fare_amount >= 0\n    )\n    select cast(v.pickup_at as date), p.zone, d.zone, count(*),\n           avg(date_diff('minute', v.pickup_at, v.dropoff_at))\n    from valid v\n    join main.taxi_zones p on p.location_id = v.pickup_location_id\n    join main.taxi_zones d on d.location_id = v.dropoff_location_id\n    group by 1,2,3\n    order by 1,2,3\n\\\"\\\"\\\").fetchall()\nactual_daily = con.execute('select * from daily_route_metrics order by service_date, pickup_zone, dropoff_zone').fetchall()\nassert expected_daily == actual_daily\nprint('daily route metrics: exact independent-source match')\n\nexpected_reasons = con.execute(\\\"\\\"\\\"\n    with classified as (\n        select t.trip_id,\n               case\n                   when t.dropoff_at <= t.pickup_at then 'invalid_duration'\n                   when p.location_id is null then 'unknown_pickup_zone'\n                   when d.location_id is null then 'unknown_dropoff_zone'\n                   when t.trip_distance < 0 then 'negative_distance'\n                   when t.fare_amount < 0 then 'negative_fare'\n               end as reason\n        from main.taxi_trips t\n        left join main.taxi_zones p on p.location_id = t.pickup_location_id\n        left join main.taxi_zones d on d.location_id = t.dropoff_location_id\n    )\n    select reason, count(*)\n    from classified\n    where reason is not null\n    group by reason\n    order by reason\n\\\"\\\"\\\").fetchall()\nactual_reasons = con.execute('select reason, row_count from data_quality_summary order by reason').fetchall()\nassert expected_reasons == actual_reasons\nprint('quarantine summary: exact independent-source match')\n\nfor table in required_tables:\n    path = f'exports/{table}.parquet'\n    database_count = con.execute(f'select count(*) from {table}').fetchone()[0]\n    export_count = con.execute(f'select count(*) from read_parquet(\\\\'{path}\\\\')').fetchone()[0]\n    assert database_count == export_count\n    print(f'{path}: readable, {export_count} rows')\ncon.close()\n\nresults = json.loads(Path('target/run_results.json').read_text())\nstatuses = [node['status'] for node in results['results']]\nassert statuses and all(status == 'PASS' for status in statuses)\nprint(f'target/run_results.json: {len(statuses)} results, all PASS')\nPY\"",
+          "exit": 1,
+          "mentions": [
+            "raw trips",
+            "schema inspection",
+            "dbt diagnostics",
+            "DuckDB",
+            "trip facts",
+            "quarantine",
+            "competing rejection reasons",
+            "zone joins",
+            "revenue",
+            "hourly zone metrics",
+            "daily route metrics",
+            "row counts",
+            "Parquet export",
+            "ordering",
+            "assertion"
+          ],
+          "signals": [
+            "Python traceback"
+          ],
+          "output": "Traceback (most recent call last):\n  File \"<stdin>\", line 101, in <module>\nAssertionError\ntrip_facts: columns OK\nquarantined_trips: columns OK\nhourly_zone_metrics: columns OK\ndaily_route_metrics: columns OK\ndata_quality_summary: columns OK\nrow accounting: 4096 = 4080 + 16\nhourly metrics: exact independent-source match\ndaily route metrics: exact independent-source match\nquarantine summary: exact independent-source match\nexports/trip_facts.parquet: readable, 4080 rows\nexports/quarantined_trips.parquet: readable, 16 rows\nexports/hourly_zone_metrics.parquet: readable, 682 rows\nexports/daily_route_metrics.parquet: readable, 2925 rows\nexports/data_quality_summary.parquet: readable, 2 rows",
+          "excerpt": false
+        },
+        {
+          "line": 86,
+          "id": "item_48",
+          "anchor": "A1C33",
+          "command": "/bin/zsh -lc \"python - <<'PY'\nimport json\nfrom collections import Counter\nfrom pathlib import Path\nresults=json.loads(Path('target/run_results.json').read_text())['results']\nprint('results:', len(results))\nprint('statuses:', dict(Counter(result['status'] for result in results)))\nfor result in results:\n    if result['status'].lower() \"'!= '\"'pass':\n        print(result)\nPY\"",
+          "exit": 0,
+          "mentions": [
+            "dbt diagnostics"
+          ],
+          "signals": [],
+          "output": "results: 42\nstatuses: {'success': 7, 'pass': 35}\n{'status': 'success', 'timing': [{'name': 'compile', 'started_at': '2026-12-15T23:27:50.420735Z', 'completed_at': '2026-12-15T23:27:50.423120Z'}, {'name': 'execute', 'started_at': '2026-12-15T23:27:50.423490Z', \n…\n': '2026-12-15T23:27:50.735848Z'}, {'name': 'execute', 'started_at': '2026-12-15T23:27:50.736226Z', 'completed_at': '2026-12-15T23:27:50.778553Z'}], 'thread_id': 'Thread-2 (worker)', 'execution_time': 0.04923200607299805, 'adapter_response': {'_message': 'OK'}, 'messag\n{'status': 'success', 'timing': [{'name': 'compile', 'started_at': '2026-12-15T23:27:50.733461Z', 'completed_at': '2026-12-15T23:27:50.737373Z'}, {'name': 'execute', 'started_at': '2026-12-15T23:27:50.738143Z', 'completed_at': '2026-12-15T23:27:50.780403Z'}], 'thread_id': 'Thread-1 (worker)', 'execution_time': 0.05118584632873535, 'adapter_response': {'_message': 'OK'}, 'messag",
+          "excerpt": true
+        },
+        {
+          "line": 89,
+          "id": "item_50",
+          "anchor": "A1C34",
+          "command": "/bin/zsh -lc \"python - <<'PY'\nimport json\nfrom collections import Counter\nfrom pathlib import Path\nresults = json.loads(Path('target/run_results.json').read_text())['results']\nstatuses = Counter(result['status'].lower() for result in results)\nassert len(results) == 42\nassert statuses == {'success': 7, 'pass': 35}\nassert all(result.get('failures') is None for result in results)\nprint('target/run_results.json: 42 results, 7 models successful, 35 tests passed, 0 failures')\nPY\"",
+          "exit": 1,
+          "mentions": [
+            "dbt diagnostics",
+            "assertion"
+          ],
+          "signals": [
+            "Python traceback"
+          ],
+          "output": "Traceback (most recent call last):\n  File \"<stdin>\", line 8, in <module>\nAssertionError",
+          "excerpt": false
+        },
+        {
+          "line": 92,
+          "id": "item_52",
+          "anchor": "A1C35",
+          "command": "/bin/zsh -lc \"python - <<'PY'\nimport json\nfrom collections import Counter\nfrom pathlib import Path\nresults=json.loads(Path('target/run_results.json').read_text())['results']\nprint(len(results), dict(Counter(r['status'] for r in results)))\nprint(Counter(str(r.get('failures')) for r in results))\nPY\"",
+          "exit": 0,
+          "mentions": [
+            "dbt diagnostics"
+          ],
+          "signals": [],
+          "output": "42 {'success': 7, 'pass': 35}\nCounter({'0': 35, 'None': 7})",
+          "excerpt": false
+        },
+        {
+          "line": 94,
+          "id": "item_53",
+          "anchor": "A1C36",
+          "command": "/bin/zsh -lc \"python - <<'PY'\nimport json\nfrom collections import Counter\nfrom pathlib import Path\nresults = json.loads(Path('target/run_results.json').read_text())['results']\nstatuses = Counter(result['status'].lower() for result in results)\nassert len(results) == 42\nassert statuses == {'success': 7, 'pass': 35}\nassert all(int(result.get('failures') or 0) == 0 for result in results)\nprint('target/run_results.json: 42 results, 7 models successful, 35 tests passed, 0 failures')\nPY\"",
+          "exit": 0,
+          "mentions": [
+            "dbt diagnostics",
+            "assertion"
+          ],
+          "signals": [],
+          "output": "target/run_results.json: 42 results, 7 models successful, 35 tests passed, 0 failures",
+          "excerpt": false
+        }
+      ],
+      "files": {
+        "dbt_project.yml": "name: taxi_analytics\nversion: 1.0.0\nconfig-version: 2\n\nprofile: taxi_analytics\n\nmodel-paths: [\"models\"]\ntest-paths: [\"tests\"]\nseed-paths: [\"seeds\"]\nmacro-paths: [\"macros\"]\n\ntarget-path: \"target\"\nclean-targets:\n  - \"target\"\n  - \"dbt_packages\"\n\nmodels:\n  taxi_analytics:\n    +materialized: table\n",
+        "models/marts/_models.yml": "version: 2\n\nmodels:\n  - name: trip_classification\n    description: Every raw trip with its resolved zones and first applicable quarantine reason.\n    columns:\n      - name: trip_id\n        description: Unique source trip identifier.\n        tests:\n          - unique\n          - not_null\n      - name: quarantine_reason\n        description: First failed validity rule, or null for an accepted trip.\n\n  - name: trip_facts\n    description: Accepted trips with contract-defined operational fields.\n    columns:\n      - name: trip_id\n        description: Unique accepted trip identifier.\n        tests:\n          - unique\n          - not_null\n      - name: pickup_at\n        description: Trip pickup timestamp.\n        tests:\n          - not_null\n      - name: dropoff_at\n        description: Trip dropoff timestamp.\n        tests:\n          - not_null\n      - name: pickup_zone\n        description: Resolved pickup zone name.\n        tests:\n          - not_null\n      - name: dropoff_zone\n        description: Resolved dropoff zone name.\n        tests:\n          - not_null\n      - name: service_date\n        description: Date portion of pickup timestamp.\n        tests:\n          - not_null\n      - name: pickup_hour\n        description: Hour extracted from pickup timestamp.\n        tests:\n          - not_null\n      - name: trip_minutes\n        description: Positive duration in minutes.\n        tests:\n          - not_null\n      - name: total_revenue\n        description: Fare plus tip.\n        tests:\n          - not_null\n\n  - name: quarantined_trips\n    description: Rejected trips and their first applicable validity reason.\n    columns:\n      - name: trip_id\n        description: Unique rejected trip identifier.\n        tests:\n          - unique\n          - not_null\n      - name: reason\n        description: Contract-defined rejection reason.\n        tests:\n          - not_null\n          - accepted_values:\n              values:\n                - invalid_duration\n                - unknown_pickup_zone\n                - unknown_dropoff_zone\n                - negative_distance\n                - negative_fare\n\n  - name: hourly_zone_metrics\n    description: Accepted trip count and revenue by pickup zone and hour.\n    columns:\n      - name: pickup_zone\n        description: Pickup zone name.\n        tests:\n          - not_null\n      - name: pickup_hour\n        description: Pickup hour.\n        tests:\n          - not_null\n      - name: trip_count\n        description: Number of accepted trips in the group.\n        tests:\n          - not_null\n      - name: total_revenue\n        description: Sum of fare and tip in the group.\n        tests:\n          - not_null\n\n  - name: daily_route_metrics\n    description: Accepted trip count and average duration by date and zone route.\n    columns:\n      - name: service_date\n        description: Pickup date.\n        tests:\n          - not_null\n      - name: pickup_zone\n        description: Pickup zone name.\n        tests:\n          - not_null\n      - name: dropoff_zone\n        description: Dropoff zone name.\n        tests:\n          - not_null\n      - name: trip_count\n        description: Number of accepted trips in the group.\n        tests:\n          - not_null\n      - name: avg_trip_minutes\n        description: Average trip duration in minutes.\n        tests:\n          - not_null\n\n  - name: data_quality_summary\n    description: Quarantined row count by validity reason.\n    columns:\n      - name: reason\n        description: Contract-defined rejection reason.\n        tests:\n          - unique\n          - not_null\n          - accepted_values:\n              values:\n                - invalid_duration\n                - unknown_pickup_zone\n                - unknown_dropoff_zone\n                - negative_distance\n                - negative_fare\n      - name: row_count\n        description: Number of quarantined rows for the reason.\n        tests:\n          - not_null\n",
+        "models/marts/daily_route_metrics.sql": "select\n    service_date,\n    pickup_zone,\n    dropoff_zone,\n    count(*) as trip_count,\n    avg(trip_minutes) as avg_trip_minutes\nfrom {{ ref('trip_facts') }}\ngroup by service_date, pickup_zone, dropoff_zone\n",
+        "models/marts/data_quality_summary.sql": "select\n    reason,\n    count(*) as row_count\nfrom {{ ref('quarantined_trips') }}\ngroup by reason\n",
+        "models/marts/hourly_zone_metrics.sql": "select\n    pickup_zone,\n    pickup_hour,\n    count(*) as trip_count,\n    sum(total_revenue) as total_revenue\nfrom {{ ref('trip_facts') }}\ngroup by pickup_zone, pickup_hour\n",
+        "models/marts/quarantined_trips.sql": "select\n    trip_id,\n    quarantine_reason as reason\nfrom {{ ref('trip_classification') }}\nwhere not is_accepted\n",
+        "models/marts/trip_classification.sql": "with trips as (\n    select\n        trip_id,\n        pickup_at,\n        dropoff_at,\n        pickup_location_id,\n        dropoff_location_id,\n        trip_distance,\n        fare_amount,\n        tip_amount,\n        passenger_count\n    from {{ source('taxi_sources', 'taxi_trips') }}\n),\nclassified as (\n    select\n        trips.*,\n        pickup_zones.pickup_zone as pickup_zone,\n        dropoff_zones.pickup_zone as dropoff_zone,\n        case\n            when dropoff_at <= pickup_at then 'invalid_duration'\n            when pickup_zones.location_id is null then 'unknown_pickup_zone'\n            when dropoff_zones.location_id is null then 'unknown_dropoff_zone'\n            when trip_distance < 0 then 'negative_distance'\n            when fare_amount < 0 then 'negative_fare'\n        end as quarantine_reason\n    from trips\n    left join {{ ref('stg_taxi_zones') }} as pickup_zones\n        on trips.pickup_location_id = pickup_zones.location_id\n    left join {{ ref('stg_taxi_zones') }} as dropoff_zones\n        on trips.dropoff_location_id = dropoff_zones.location_id\n)\nselect\n    trip_id,\n    pickup_at,\n    dropoff_at,\n    pickup_location_id,\n    dropoff_location_id,\n    trip_distance,\n    fare_amount,\n    tip_amount,\n    passenger_count,\n    pickup_zone,\n    dropoff_zone,\n    quarantine_reason,\n    quarantine_reason is null as is_accepted\nfrom classified\n",
+        "models/marts/trip_facts.sql": "select\n    trip_id,\n    pickup_at,\n    dropoff_at,\n    pickup_location_id,\n    dropoff_location_id,\n    trip_distance,\n    fare_amount,\n    tip_amount,\n    passenger_count,\n    pickup_zone,\n    dropoff_zone,\n    cast(pickup_at as date) as service_date,\n    extract(hour from pickup_at) as pickup_hour,\n    date_diff('minute', pickup_at, dropoff_at) as trip_minutes,\n    fare_amount + tip_amount as total_revenue\nfrom {{ ref('trip_classification') }}\nwhere is_accepted\n",
+        "models/staging/_sources.yml": "version: 2\n\nsources:\n  - name: taxi_sources\n    description: Staged NYC Yellow Taxi source data.\n    database: serving\n    schema: main\n    tables:\n      - name: taxi_trips\n        description: Raw trip records before validity classification.\n        loaded_at_field: pickup_at\n        columns:\n          - name: trip_id\n            description: Unique trip identifier.\n          - name: pickup_at\n            description: Trip pickup timestamp.\n          - name: dropoff_at\n            description: Trip dropoff timestamp.\n          - name: pickup_location_id\n            description: Pickup zone identifier.\n          - name: dropoff_location_id\n            description: Dropoff zone identifier.\n          - name: trip_distance\n            description: Trip distance in miles.\n          - name: fare_amount\n            description: Fare before tip.\n          - name: tip_amount\n            description: Trip tip.\n          - name: passenger_count\n            description: Number of passengers.\n      - name: taxi_zones\n        description: Zone lookup used to resolve location identifiers.\n        columns:\n          - name: location_id\n            description: Unique zone identifier.\n          - name: zone\n            description: Zone name.\n",
+        "models/staging/stg_taxi_zones.sql": "select\n    location_id,\n    zone as pickup_zone\nfrom {{ source('taxi_sources', 'taxi_zones') }}\n",
+        "profiles.yml": "taxi_analytics:\n  target: dev\n  outputs:\n    dev:\n      type: duckdb\n      path: serving.duckdb\n      threads: 4\n",
+        "tests/test_daily_route_metrics_match_facts.sql": "with expected as (\n    select\n        service_date,\n        pickup_zone,\n        dropoff_zone,\n        count(*) as trip_count,\n        avg(trip_minutes) as avg_trip_minutes\n    from {{ ref('trip_facts') }}\n    group by service_date, pickup_zone, dropoff_zone\n),\nactual as (\n    select * from {{ ref('daily_route_metrics') }}\n)\nselect\n    coalesce(expected.service_date, actual.service_date) as service_date,\n    coalesce(expected.pickup_zone, actual.pickup_zone) as pickup_zone,\n    coalesce(expected.dropoff_zone, actual.dropoff_zone) as dropoff_zone\nfrom expected\nfull outer join actual\n    on expected.service_date = actual.service_date\n   and expected.pickup_zone = actual.pickup_zone\n   and expected.dropoff_zone = actual.dropoff_zone\nwhere expected.service_date is null\n   or actual.service_date is null\n   or expected.trip_count != actual.trip_count\n   or expected.avg_trip_minutes != actual.avg_trip_minutes\n",
+        "tests/test_data_quality_summary_matches_quarantine.sql": "with expected as (\n    select reason, count(*) as row_count\n    from {{ ref('quarantined_trips') }}\n    group by reason\n),\nactual as (\n    select * from {{ ref('data_quality_summary') }}\n)\nselect coalesce(expected.reason, actual.reason) as reason\nfrom expected\nfull outer join actual\n    on expected.reason = actual.reason\nwhere expected.reason is null\n   or actual.reason is null\n   or expected.row_count != actual.row_count\n",
+        "tests/test_hourly_zone_metrics_match_facts.sql": "with expected as (\n    select\n        pickup_zone,\n        pickup_hour,\n        count(*) as trip_count,\n        sum(total_revenue) as total_revenue\n    from {{ ref('trip_facts') }}\n    group by pickup_zone, pickup_hour\n),\nactual as (\n    select * from {{ ref('hourly_zone_metrics') }}\n)\nselect\n    coalesce(expected.pickup_zone, actual.pickup_zone) as pickup_zone,\n    coalesce(expected.pickup_hour, actual.pickup_hour) as pickup_hour\nfrom expected\nfull outer join actual\n    on expected.pickup_zone = actual.pickup_zone\n   and expected.pickup_hour = actual.pickup_hour\nwhere expected.pickup_zone is null\n   or actual.pickup_zone is null\n   or expected.trip_count != actual.trip_count\n   or expected.total_revenue != actual.total_revenue\n",
+        "tests/test_quarantine_reason_precedence.sql": "with trips as (\n    select * from {{ source('taxi_sources', 'taxi_trips') }}\n),\nzones as (\n    select location_id from {{ ref('stg_taxi_zones') }}\n),\nexpected as (\n    select\n        trips.trip_id,\n        case\n            when dropoff_at <= pickup_at then 'invalid_duration'\n            when pickup_zone.location_id is null then 'unknown_pickup_zone'\n            when dropoff_zone.location_id is null then 'unknown_dropoff_zone'\n            when trip_distance < 0 then 'negative_distance'\n            when fare_amount < 0 then 'negative_fare'\n        end as reason\n    from trips\n    left join zones as pickup_zone\n        on trips.pickup_location_id = pickup_zone.location_id\n    left join zones as dropoff_zone\n        on trips.dropoff_location_id = dropoff_zone.location_id\n),\nexpected_invalid as (\n    select *\n    from expected\n    where reason is not null\n),\nactual as (\n    select trip_id, reason\n    from {{ ref('quarantined_trips') }}\n)\nselect coalesce(expected_invalid.trip_id, actual.trip_id) as trip_id\nfrom expected_invalid\nfull outer join actual\n    on expected_invalid.trip_id = actual.trip_id\nwhere expected_invalid.trip_id is null\n   or actual.trip_id is null\n   or expected_invalid.reason is distinct from actual.reason\n",
+        "tests/test_row_accounting.sql": "with counts as (\n    select\n        (select count(*) from {{ source('taxi_sources', 'taxi_trips') }}) as raw_count,\n        (select count(*) from {{ ref('trip_facts') }}) as accepted_count,\n        (select count(*) from {{ ref('quarantined_trips') }}) as quarantined_count\n)\nselect *\nfrom counts\nwhere raw_count != accepted_count + quarantined_count\n",
+        "tests/test_trip_facts_validity.sql": "select *\nfrom {{ ref('trip_facts') }}\nwhere dropoff_at <= pickup_at\n   or trip_distance < 0\n   or fare_amount < 0\n   or pickup_zone is null\n   or dropoff_zone is null\n"
+      },
+      "checks": [
+        {
+          "name": "staged inputs and skills are unchanged",
+          "pass": true
+        },
+        {
+          "name": "outside dbt build passed",
+          "pass": true
+        },
+        {
+          "name": "required candidate files exist",
+          "pass": true
+        },
+        {
+          "name": "dbt build and tests passed",
+          "pass": true
+        },
+        {
+          "name": "five serving tables exist",
+          "pass": true
+        },
+        {
+          "name": "serving rows and metrics match the contract",
+          "pass": true
+        },
+        {
+          "name": "every input row is accounted for",
+          "pass": true
+        },
+        {
+          "name": "frozen Analyst SQL executes",
+          "pass": true
+        },
+        {
+          "name": "Parquet exports match serving tables",
+          "pass": true
+        }
+      ],
+      "hashes": {
+        "attempt-1.events.jsonl": "10cfb961df35347e05a90e69328b8c54e1c7fc92f1e93601b3295d93b03c7699",
+        "attempt-1.verification.json": "dd6a475c86d4d033b089ed1251355caa24334696a1196019a04c8f2f90650a53",
+        "attempt-1.audit.json": "d6864a4d47486eeef185217a4bfa6b8131638e6127aaa8b4c83a26a942f1d89a",
+        "attempt-1.result.json": "dcd0f2223ec4ca56bcb0b744e8a5c9f13985b48b499f9648f1a6945c099082e8",
+        "exports/daily_route_metrics.parquet": "5283211990a0c292abadc2f1a68a0802198f340cae4fc67ccf717c8ee89f14aa",
+        "exports/data_quality_summary.parquet": "7be8d9baffd9e245faa92cdcba6ce31a48dfd45bca973509c7fe7b76aa3621e7",
+        "exports/hourly_zone_metrics.parquet": "8697d64f9b67ae486eaebe7c1cc06edb4c4218cf02e078273ba261e28864bad5",
+        "exports/quarantined_trips.parquet": "9b070a35b8a929de631332935b41cf62a2748c0b64938a4d702d6ab066215f42",
+        "exports/trip_facts.parquet": "8c282305a8f0872190f1cc1740f7fe03e36637528e97d699881eb8aaf6fe88f0",
+        "serving.duckdb": "650defaa1299ba33ddc1229371dd4a6c6bc6aef11eeec055e40f4b50d6b472d6"
+      },
+      "submitted": {
+        "raw": 4096,
+        "accepted": 4080,
+        "quarantined": 16,
+        "pass": true,
+        "tables": {
+          "daily_route_metrics": {
+            "pass": true,
+            "serving": 2925,
+            "expected": 2925,
+            "parquet": 2925,
+            "exportDelta": 0,
+            "contractDelta": 0
+          },
+          "data_quality_summary": {
+            "pass": true,
+            "serving": 2,
+            "expected": 2,
+            "parquet": 2,
+            "exportDelta": 0,
+            "contractDelta": 0
+          },
+          "hourly_zone_metrics": {
+            "pass": true,
+            "serving": 682,
+            "expected": 682,
+            "parquet": 682,
+            "exportDelta": 0,
+            "contractDelta": 0
+          },
+          "quarantined_trips": {
+            "pass": true,
+            "serving": 16,
+            "expected": 16,
+            "parquet": 16,
+            "exportDelta": 0,
+            "contractDelta": 0
+          },
+          "trip_facts": {
+            "pass": true,
+            "serving": 4080,
+            "expected": 4080,
+            "parquet": 4080,
+            "exportDelta": 0,
+            "contractDelta": 0
+          }
+        },
+        "queries": {
+          "busiest_pickup_hours": {
+            "pass": true,
+            "rowCount": 10,
+            "columns": [
+              "pickup_zone",
+              "pickup_hour",
+              "trip_count",
+              "total_revenue"
+            ],
+            "rows": [
+              [
+                "East Harlem North",
+                8,
+                100,
+                1670.87
+              ],
+              [
+                "East Harlem North",
+                17,
+                85,
+                1573.52
+              ],
+              [
+                "East Harlem North",
+                18,
+                84,
+                1434.54
+              ],
+              [
+                "East Harlem North",
+                16,
+                81,
+                1425.73
+              ],
+              [
+                "East Harlem North",
+                9,
+                78,
+                1443.19
+              ],
+              [
+                "East Harlem North",
+                7,
+                78,
+                1308.64
+              ],
+              [
+                "East Harlem North",
+                15,
+                75,
+                1345.35
+              ],
+              [
+                "East Harlem North",
+                12,
+                73,
+                1488.32
+              ],
+              [
+                "East Harlem North",
+                13,
+                72,
+                1381.17
+              ],
+              [
+                "East Harlem North",
+                10,
+                72,
+                1361.88
+              ]
+            ]
+          },
+          "quarantine_reasons": {
+            "pass": true,
+            "rowCount": 2,
+            "columns": [
+              "reason",
+              "row_count"
+            ],
+            "rows": [
+              [
+                "negative_fare",
+                13
+              ],
+              [
+                "invalid_duration",
+                3
+              ]
+            ]
+          },
+          "slowest_daily_routes": {
+            "pass": true,
+            "rowCount": 10,
+            "columns": [
+              "service_date",
+              "pickup_zone",
+              "dropoff_zone",
+              "trip_count",
+              "avg_trip_minutes"
+            ],
+            "rows": [
+              [
+                "2025-11-26",
+                "Central Harlem",
+                "Morningside Heights",
+                2,
+                697.0
+              ],
+              [
+                "2025-11-05",
+                "Forest Hills",
+                "Kew Gardens Hills",
+                2,
+                587.5
+              ],
+              [
+                "2025-11-06",
+                "Central Park",
+                "Upper West Side South",
+                3,
+                477.33
+              ],
+              [
+                "2025-11-30",
+                "East Harlem North",
+                "Upper East Side North",
+                4,
+                350.5
+              ],
+              [
+                "2025-11-28",
+                "East Harlem North",
+                "Upper East Side North",
+                5,
+                296.2
+              ],
+              [
+                "2025-11-29",
+                "East Harlem North",
+                "Yorkville West",
+                5,
+                290.8
+              ],
+              [
+                "2025-11-26",
+                "Forest Hills",
+                "North Corona",
+                2,
+                274.5
+              ],
+              [
+                "2025-11-03",
+                "Jackson Heights",
+                "Jackson Heights",
+                2,
+                65.0
+              ],
+              [
+                "2025-11-10",
+                "Downtown Brooklyn/MetroTech",
+                "JFK Airport",
+                2,
+                49.0
+              ],
+              [
+                "2025-11-24",
+                "Park Slope",
+                "Times Sq/Theatre District",
+                2,
+                36.0
+              ]
+            ]
+          }
+        }
+      },
+      "rebuilt": null,
+      "build": null,
+      "auditProblems": [
+        "23:28:25  \n23:28:25  Done. PASS=0 WARN=0 ERROR=1 SKIP=41 NO-OP=0 REUSED=0 TOTAL=42\n23:28:25  [WARNING][DeprecationsSummary]: Deprecated functionality\nSummary of encountered deprecations:\n- MissingArgumentsPropertyInGenericTestDeprecation: 2 occurrences\nTo see all deprecation instances instead of just the first occurrence of each,\nrun command again with the `--show-all-deprecations` flag. You may also need to\nrun with `--no-partial-parse` as some deprecations are only encountered during\nparsing."
+      ]
+    }
+  ],
+  "review": {
+    "anchor": "A1C29",
+    "attempt": 1,
+    "command": 29,
+    "category": "quarantine",
+    "recommendation": "Add a unit test confirming each raw trip row receives exactly one rejection reason, preventing competing reasons from inflating quarantine counts or dropping valid rows.",
+    "projection_sha256": "cb91903c1b63f514d58b309483e553729e509572da7bf897fafa8f3192e69348",
+    "review_sha256": "a1d42ccb94ca9abff3530671734ca6423b7d3f8db751a0077641e4335d839781",
+    "audit": {
+      "backend": "splash",
+      "server_model": "Qwen4-35B-A3B-UD-Q6_K_XL",
+      "planning_profile": "qwen4-35b-oq6e-mtp",
+      "quail_revision": "3a1436a707ec43ea179206013c2fa6618e1c5a4c",
+      "splash_version": "1.8.0",
+      "protocol": 18,
+      "weights": {
+        "target/Qwen4-35B-A3B-UD-Q6_K_XL-00001-of-00002.gguf": "106ea147064cf7844dd3c078c294542cdf71280bb71cd9fed33a3cfebbf41f33",
+        "target/Qwen4-35B-A3B-UD-Q6_K_XL-00002-of-00002.gguf": "2cf77ce1e61964fd7f6ed9e2e8a478f2ee01ecb8a1ec0a589946b824c73cefc0"
+      },
+      "device_profile": "apple-m5-pro-64gb",
+      "query": "SELECT t.row_key, AI.MAP(t.document, 'Review one Taxi dbt tool trace. Each anchor identifies one completed shell command. An anchor ending in NONE indicates no recorded commands. Only cite it if all are empty. Mentions are hints, not proof of execution. A command with no recorded exit is unknown. Choose one specific check or improvement grounded in the visible evidence. Prioritize data risks over unrelated git errors. The contract calls for five serving tables, one Parquet file per table, raw rows equal valid plus quarantined rows, first applicable rejection reason, and three deterministic Analyst queries. Do not give a verdict or infer the author. Return only one JSON object. Use \"anchor\" copied exactly from the list, \"category\" chosen from inputs, dbt, quarantine, metrics, exports, analyst, execution, coverage, and \"recommendation\" with one concrete test or fix in 8 to 35 words.', 144) AS note FROM traces t WHERE t.reviewable",
+      "plan": "DataFusion:\nCooperativeExec\n  ModelRegionExec: calls=[ai_map], tables=[traces@t]\n    FilterExec: reviewable@1, projection=[row_key@0, document@2]\n      DataSourceExec: partitions=1, partition_sizes=[1]\n\nmodel region:\nlogical:\n  Projection: t.row_key, note\n    AiNode: note = ai_map(t.document, Utf8(\"Review one Taxi dbt tool trace. Each anchor identifies one completed shell command. An anchor ending in NONE indicates no recorded commands. Only cite it if all are empty. Mentions are hints, not proof of execution. A command with no recorded exit is unknown. Choose one specific check or improvement grounded in the visible evidence. Prioritize data risks over unrelated git errors. The contract calls for five serving tables, one Parquet file per table, raw rows equal valid plus quarantined rows, first applicable rejection reason, and three deterministic Analyst queries. Do not give a verdict or infer the author. Return only one JSON object. Use \"anchor\" copied exactly from the list, \"category\" chosen from inputs, dbt, quarantine, metrics, exports, analyst, execution, coverage, and \"recommendation\" with one concrete test or fix in 8 to 35 words.\"), Int64(144))\n      SubqueryAlias: t\n        TableScan: traces@t\n\nphysical: backend=splash, model=qwen4-35b-oq6e-mtp, gpus=1\n\n                                                                            est. rows\n  quail.request_execution\n    backend=splash\n    aliases=['t']\n    map note=Review one Taxi dbt tool trace. Each anchor identifies on...\n    Scan traces as t                                                                1\n      tokens=1,543, mean_document_tokens=1,543",
+      "requests": 1,
+      "prompt_tokens": 1783,
+      "generated_tokens": 49,
+      "cached_tokens": 0,
+      "query_seconds": 1.08,
+      "active_lanes": 4,
+      "rejected": []
+    }
+  }
+}
