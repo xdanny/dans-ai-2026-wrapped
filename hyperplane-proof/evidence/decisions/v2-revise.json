@@ -1,6 +1,0 @@
-{
-  "at": "2026-12-15T22:06:20.714Z",
-  "name": "v2",
-  "action": "revise",
-  "reason": "designer · Make the jet pulse more directional so the resulting course correction is easier to read. Keep a compact steering reminder alongside the jet count on later flights, especially when entering practice.\ngamer · Give actionable feedback after a miss based on the actual trajectory, such as aiming lower or delaying the steering jet. Keep it visible when retrying."
-}

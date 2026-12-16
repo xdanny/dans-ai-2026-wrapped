@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Query retail invoices and dbt tables in DuckDB. Check refunds, repeat deliveries and daily balances in the browser.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; connect-src 'self'; font-src 'self'; img-src 'self' data:; style-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>SQL workbench · DuckDB in your browser</title>
+  <link rel="icon" href="../../shared/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../shared/field.css">
+  <link rel="stylesheet" href="workbench.css">
+  <script type="module" src="../../shared/nav.js"></script>
+  <script type="module" src="playground.mjs"></script>
+</head>
+<body>
+<header data-nav="sql"></header>
+<main class="wrap" id="main">
+  <section class="intro" aria-labelledby="question">
+    <div>
+      <p class="eyebrow">DuckDB-WASM <span class="division">/</span> Browser SQL</p>
+      <h1 id="question">Retail SQL workbench</h1>
+      <p class="prompt">
+        <span id="lead">Query the raw invoices and dbt tables in your browser.</span>
+        <button id="mode" hidden>Inspect dbt models</button>
+      </p>
+    </div>
+    <div class="dataset">
+      <label for="dataset">Dataset</label>
+      <select id="dataset" disabled></select>
+    </div>
+  </section>
+  <noscript>Turn on JavaScript to run DuckDB in your browser.</noscript>
+  <div class="examples" role="group" aria-label="Analyst questions" id="examples"></div>
+  <p id="unavailable" role="status" hidden></p>
+  <section id="models" aria-label="dbt models and tests" hidden>
+    <div class="picker" id="project-picker" hidden>
+      <label for="project">dbt project</label>
+      <a id="build-record" hidden>Build record ↗</a>
+      <select id="project"></select>
+    </div>
+    <div class="picker">
+      <label for="model">dbt model or test</label>
+      <button id="original" aria-haspopup="dialog">Pipeline and source</button>
+      <select id="model"></select>
+    </div>
+    <div class="rule">
+      <p>Inputs <code id="inputs"></code></p>
+      <p id="rule"></p>
+    </div>
+  </section>
+  <div class="bench">
+    <section class="editor" aria-label="SQL editor" id="editor">
+      <div class="editor-top">
+        <h2><label for="sql">SQL</label></h2>
+        <button id="expand" aria-controls="sql" aria-expanded="false" hidden>Expand</button>
+        <button id="schema" disabled aria-haspopup="dialog">
+          <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="2" width="13" height="12" rx="1.5"/><path d="M2 6h12M6 6v8M2 10h12"/></svg>
+          <span>Tables</span>
+        </button>
+        <button id="copy" disabled>
+          <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="5.5" y="5.5" width="8.5" height="9" rx="1.5"/><path d="M3 11H2.5a1 1 0 0 1-1-1V2.5a1 1 0 0 1 1-1h7a1 1 0 0 1 1 1V3"/></svg>
+          Copy SQL
+        </button>
+      </div>
+      <div class="codebox">
+        <pre id="highlight" aria-hidden="true"></pre>
+        <textarea id="sql" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" maxlength="32768"
+          aria-describedby="hint" aria-keyshortcuts="Control+Enter Meta+Enter" disabled></textarea>
+      </div>
+      <div id="variation" hidden>
+        <button id="try">
+          <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 5h11m-3-3 3 3-3 3M14 11H3l3-3m-3 3 3 3"></path></svg>
+          <span></span>
+        </button>
+      </div>
+      <div class="editor-bottom">
+        <button id="reset" disabled>
+          <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2v5h5M2.5 6a5.8 5.8 0 1 1 .3 5.3"/></svg>
+          Reset
+        </button>
+        <kbd id="shortcut" aria-hidden="true">Ctrl + Enter</kbd>
+        <button id="check" title="Run and check the whole editor, including rows beyond the preview" hidden>Check result</button>
+        <button id="run" disabled>
+          <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" class="arrow"><path d="M3 1.8v12.4L14 8Z"/></svg>
+          <span>Run query</span>
+        </button>
+      </div>
+      <p class="sr" id="hint">Use Control or Command and Enter to run a query. To run one statement in a script, highlight it first. Escape stops a running query.</p>
+    </section>
+    <section class="answer" aria-labelledby="result-title" id="answer">
+      <div class="viewer-top">
+        <h2 id="result-title">Results</h2>
+        <span id="stale" hidden>Run to update</span>
+        <div class="switch" aria-label="View" role="group" hidden>
+          <button type="button" id="chart-tab" aria-pressed="false">
+            <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 14V8M8 14V2M13 14v-4" stroke-width="2.5"/></svg>
+            Chart
+          </button>
+          <button type="button" id="table-tab" aria-pressed="true">
+            <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="2" width="13" height="12" rx="1.5"/><path d="M2 6h12M6 6v8M2 10h12"/></svg>
+            Table
+          </button>
+        </div>
+      </div>
+      <p id="verdict" hidden></p>
+      <div id="notice">
+        <div class="loader" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        <h3 id="notice-title">Opening DuckDB…</h3>
+        <p id="notice-detail">The first query loads a 33 MB WebAssembly engine. Your SQL stays in this browser.</p>
+        <pre id="problem" role="region" aria-label="SQL error details" tabindex="0" hidden></pre>
+        <a id="retry" href="./" hidden>Reload the workbench</a>
+      </div>
+      <div id="chart" hidden>
+        <div class="axes">
+          <label>Plot <select id="metric"></select></label>
+          <label>by <select id="dimension"></select></label>
+        </div>
+        <div id="plot"></div>
+        <p id="chart-note"></p>
+      </div>
+      <div id="grid" hidden>
+        <div class="scroller" tabindex="0" role="region" aria-label="Scrollable query result"></div>
+        <div id="more-columns" hidden>
+          <button id="backward" aria-label="Scroll to earlier columns">←</button>
+          <span id="column-count"></span>
+          <button id="forward" aria-label="Scroll to later columns">→</button>
+        </div>
+        <div id="pages" hidden>
+          <button id="prev" aria-label="Previous result page">←</button>
+          <span id="range"></span>
+          <button id="next" aria-label="Next result page">→</button>
+        </div>
+      </div>
+      <div class="answer-bottom" hidden>
+        <span id="metrics"></span>
+        <button id="download" title="Save the result as CSV">
+          <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5V10M4.5 6.5 8 10l3.5-3.5M2 11v3h12v-3"/></svg>
+          Save CSV
+        </button>
+      </div>
+    </section>
+  </div>
+  <div id="model-help" hidden>
+    <p id="scope">DuckDB runs the SQL here against the original inputs and saved tables. Edits affect only the selected model or test. The full dbt build ran separately.</p>
+    <details>
+      <summary>How the check works</summary>
+      <p><strong>Run query</strong> runs the selected SQL or the whole editor. <strong>Check result</strong> runs the whole editor and checks a single model or test. Opening a model also runs the check.</p>
+      <p>DuckDB checks the column names, order and types. The retail task accepts different integer widths. <code>EXCEPT ALL</code> in both directions counts missing and extra rows, including duplicates. A changed value counts once on each side.</p>
+      <p>The check covers every row, even when the preview and CSV stop at 10,000. For a test, each returned row signals a failure. The check cannot tell whether an edited test still covers the original rule.</p>
+    </details>
+  </div>
+  <div class="takeaway" id="takeaway" hidden>
+    <p id="note"></p>
+  </div>
+  <footer>
+    <div>
+      <p><span id="source"></span> <a id="study" href="../">Explore the study</a></p>
+      <p id="credit" hidden>Adapted from Daqing Chen, <a href="https://doi.org/10.24432/C5BW33">Online Retail</a> (2015), UCI. <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. We split whole invoices into samples, grouped countries into two markets, converted prices to pence and removed customer details.</p>
+    </div>
+    <details>
+      <summary>How this workbench works</summary>
+      <p>DuckDB <span id="version"></span> runs in a separate browser worker using WebAssembly. It opens a fresh, read-only copy of the bundled tables. Queries can’t fetch other files.</p>
+      <p>Each question remembers your edits until you select Reset or reload this page. Switching questions runs the selected SQL. The page address links to the original question.</p>
+      <p>Run a single query with <kbd>Ctrl</kbd> or <kbd>⌘</kbd> plus <kbd>Enter</kbd>. Highlight a statement to run it on its own. Press <kbd>Esc</kbd> to stop. A query stops after 15 seconds.</p>
+      <p>Results and CSV exports include up to 10,000 rows, 128 columns, 200,000 cells or 4 million characters, whichever comes first. The chart follows the order of your SQL. To keep text from running as a spreadsheet formula, the CSV adds an apostrophe to those cells.</p>
+      <p><a href="../engine/notices.txt">DuckDB and library credits</a></p>
+    </details>
+  </footer>
+  <dialog id="tables" aria-labelledby="schema-title">
+    <div class="dialog-top">
+      <h2 id="schema-title">Tables and columns</h2>
+      <button id="close" aria-label="Close table browser" autofocus>×</button>
+    </div>
+    <p id="schema-dataset"></p>
+    <div class="tables-list"></div>
+  </dialog>
+  <dialog id="dbt" aria-labelledby="dbt-title">
+    <div class="dialog-top">
+      <h2 id="dbt-title">Original dbt file</h2>
+      <button id="close-dbt" aria-label="Close dbt source" autofocus>×</button>
+    </div>
+    <p id="file-path"></p>
+    <pre id="dbt-source" tabindex="0" role="region" aria-label="Original dbt source"></pre>
+    <h3 id="pipeline-title">Pipeline order</h3>
+    <p id="pipeline-note"></p>
+    <ol id="pipeline-steps"></ol>
+  </dialog>
+  <p class="sr" role="status" id="announce"></p>
+</main>
+</body></html>

@@ -1,6 +1,0 @@
-{
-  "at": "2026-12-15T20:07:37.415Z",
-  "name": "v2",
-  "action": "revise",
-  "reason": "designer · Synchronize the highlighted steering control with the aim prompt on every launch and retry. Verify that Falling Apples at 0° consistently highlights left when the prompt says left.\ngamer · Add a miniature bloom beside the offscreen distance marker. Make the steering bonus explicit when awarded so I know which maneuver earned it and can try to repeat it. Give the timing ring stronger contrast against the pollen glow."
-}

@@ -1,7 +1,0 @@
-Create a fresh pitch for The Gravity Orchard within the following production brief. Invent the hook, scoring, texture of the world, tricks, route design, feedback, and key decisions. You do not have an earlier pitch, game code or any reviews.
-
-The hero is Pippa Thrum, an original round pygmy hedgehog with dense short sapphire quills, copper ears, midnight dot eyes, a cream face, a chunky marigold pressure suit, a circular turquoise jetpack, bubble helmet and tiny dark boots. Make the pilot expressive at supersonic speed. No franchises, lookalikes or third-party assets.
-
-Design an exhilarating Three.js space slingshot game. Use real moving fruit moons as gravity wells, aiming the seedpod with arrows or touch, holding to charge and releasing to fly. Give the player limited in-flight steering. Explain readable feedback, misses, recovery, a meaningful risk for rare pollen, and the two-assist fuel-free Needle Weave. Design for at least 20 minutes of successful active flight with no waiting or padding. There are five gardens of six courses each and six hops per course. Describe the progression through Seedbeds, Twinfruit, Nectar Seas, Split Blooms and Starfall. Split Blooms requires both deliveries on each hop, in either order. The campaign totals 216 flights.
-
-Describe the first 15 seconds, what a master can do differently and why someone would return. Identify what the prototype must test. Write one Markdown pitch under 530 words. Use no tools or files. Do not write code.

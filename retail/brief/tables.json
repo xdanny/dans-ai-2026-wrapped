@@ -1,9 +1,0 @@
-{
-  "money": "Whole pence with no floating point. Use integer types for quantities, money, rank and IDs. DATE for sold_on, VARCHAR for labels. No nulls. Physical tables in main. Parquet names and logical values must match. Row order is irrelevant.",
-  "tables": {
-    "ledger": ["line_id", "invoice", "sku", "sold_on", "market", "kind", "units", "net_pence"],
-    "exceptions": ["line_id", "reason"],
-    "cashbook": ["sold_on", "sales_pence", "refunds_pence", "net_pence", "balance_pence"],
-    "product_leaders": ["market", "sku", "sales_pence", "refunds_pence", "net_pence", "net_rank"]
-  }
-}

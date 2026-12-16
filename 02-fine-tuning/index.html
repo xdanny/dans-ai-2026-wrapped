@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Post-training · Dan’s AI 2026 wrapped</title>
+  <meta name="description" content="Data pipelines and evaluation results for Qwen3.5-9B multi-turn SQL fine-tuning and Qwen4-35B-A3B RLVR training in Pi.">
+  <link rel="icon" href="../shared/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../shared/field.css">
+  <link rel="stylesheet" href="training.css">
+  <script type="module" src="../shared/nav.js"></script>
+  <script type="module" src="training.mjs"></script>
+</head>
+<body>
+<header data-nav="training"></header>
+<main class="wrap">
+  <nav class="experiments" aria-label="Training experiments">
+    <a href="#sql" id="sql">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-8l-6 4v-4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z"/><path d="M7 9h10M7 13h7"/></svg>
+      SQL fine-tuning
+    </a>
+    <a href="#coding" id="coding">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 6-5 6 5 6m10-12 5 6-5 6M14 4l-4 16"/></svg>
+      Coding with RLVR
+    </a>
+  </nav>
+
+  <p id="load-status" role="status" hidden></p>
+  <noscript><p>Turn on JavaScript to run the SQLite example and explore the recorded coding tasks. The two summaries are below.</p></noscript>
+
+  <article data-case="sql" aria-labelledby="sql-heading">
+    <section class="training-intro" aria-label="Three SQL data pipelines">
+      <div class="opening">
+        <p class="eyebrow"><span>01</span> Supervised fine-tuning · SFT</p>
+        <h1 id="sql-heading">Multi-turn SQL with <em>Qwen3.5-9B</em></h1>
+        <p class="aim">The CoSQL evaluation used follow-up questions from database conversations. When Qwen used its own previous queries, direct SQL fine-tuning increased matching answers from 33 to 61 of 680 turns.</p>
+        <dl class="terms">
+          <div><dt>SFT</dt><dd>Supervised fine-tuning. The model trains on example conversations that end with the answer it should write.</dd></div>
+          <div><dt>LoRA</dt><dd>Low-rank adaptation. I kept the original weights fixed. For each weight matrix I adapted, I trained two smaller matrices whose product supplies the update.</dd></div>
+        </dl>
+        <div class="recipes" role="group" aria-label="Choose a SQL data pipeline">
+          <button type="button" aria-pressed="false" aria-controls="direct-example" data-recipe="direct">
+            <span class="index">A</span>
+            <span><strong>Direct SQL</strong><small>The model replies with SQL only. Its 2,159 CoSQL training conversations lacked the table definitions.</small></span>
+          </button>
+          <button type="button" aria-pressed="true" aria-controls="brief-example" data-recipe="brief">
+            <span class="index">B</span>
+            <span><strong>Structured brief, then SQL</strong><small>The model writes a short plan, then the SQL. Its 7,343 training turns had the table definitions restored.</small></span>
+          </button>
+          <button type="button" aria-pressed="false" aria-controls="repair-example" data-recipe="repair">
+            <span class="index">C</span>
+            <span><strong>Short repair and control</strong><small>I gave two adapters five training steps on one failed query and its fix, one with a repair prompt and one with a plain SQL prompt.</small></span>
+          </button>
+        </div>
+        <nav class="jumps" aria-label="SQL chapter"><a href="#sql-results">Compare scores ↓</a><a href="#swimmers">Run the query ↓</a></nav>
+      </div>
+      <div class="workbook" id="sql-example" aria-live="polite" aria-atomic="true">
+        <div id="direct-example" hidden>
+          <p class="folio">A · Direct SQL <span>CoSQL training row</span></p>
+          <h2>Reusing the first filter</h2>
+          <p>The first query counted two swimmers without a record. The follow-up asked “What are <em>their</em> names?” The second query keeps the filter and returns names instead of a count.</p>
+          <div class="sequence">
+            <div><h3>First query</h3>
+              <pre><code>SELECT <b>count(*)</b> FROM swimmer
+WHERE id NOT IN
+  (SELECT swimmer_id FROM record)</code></pre>
+            </div>
+            <div><h3>Follow-up target</h3>
+              <pre><code>SELECT <b>name</b> FROM swimmer
+WHERE id NOT IN
+  (SELECT swimmer_id FROM record)</code></pre>
+            </div>
+          </div>
+          <p class="caption">Each training example held one complete conversation.</p>
+        </div>
+        <div id="brief-example">
+          <p class="folio">B · Structured brief <span>One CoSQL turn</span></p>
+          <h2>A plan for the follow-up query</h2>
+          <p>To answer “What are <em>their</em> names?” Qwen first had to name the tables, filter and output columns, then write the SQL.</p>
+          <div class="sequence">
+            <div><h3>1. Generate a plan</h3>
+              <dl class="plan">
+                <dt>Tables</dt><dd>swimmer and record</dd>
+                <dt>Filter</dt><dd>Exclude IDs in record</dd>
+                <dt>Output</dt><dd>One name per swimmer</dd>
+              </dl>
+            </div>
+            <div><h3>2. Write the SQL</h3>
+              <pre><code>SELECT name FROM swimmer
+WHERE id <b>NOT IN</b>
+  (SELECT swimmer_id FROM record)</code></pre>
+            </div>
+          </div>
+          <p class="caption">I generated each training plan from the reference SQL. The plan above is abbreviated. At test time Qwen wrote its own plan.</p>
+        </div>
+        <div id="repair-example" hidden>
+          <p class="folio">C · Short repair <span>Synthetic training row</span></p>
+          <h2>Correcting a country code</h2>
+          <p>Both adapters saw the failed query, its empty result and the mapping from France to <code>FR</code>. Only the instruction differed, and the target SQL stayed the same.</p>
+          <div class="sequence">
+            <div><h3>Five training steps per adapter</h3>
+              <dl class="plan">
+                <dt>Direct</dt><dd>“Return only SQL.”</dd>
+                <dt>Repair</dt><dd>“Return only the repaired SQL.”</dd>
+              </dl>
+            </div>
+            <div><h3>Shared target · Top customer in France</h3>
+              <pre><code>WHERE country_code = <b>'FR'</b>
+GROUP BY customers.name
+ORDER BY revenue DESC LIMIT 1</code></pre>
+            </div>
+          </div>
+          <p class="caption">Given the same repair request at test time, both adapters still filtered by <code>'France'</code> and grouped by a missing column, <code>customers.customer_id</code>.</p>
+        </div>
+      </div>
+    </section>
+
+    <details class="record">
+      <summary>SQL data pipeline, training loss and scoring</summary>
+      <div class="methods">
+        <section>
+          <h3>LoRA setup and training rows</h3>
+          <p>On an RTX 5090 I trained LoRA adapters on Qwen3.5-9B’s attention and feed-forward layers. The <a href="https://github.com/xdanny/multiturn-sql-finetuning/blob/c66e9708b7cdce6f5804b76ab37a008487d95621/configs/direct_sql_full_non_oracle.yaml#L7-L45">direct setup</a> used rank 32. The <a href="https://github.com/xdanny/multiturn-sql-finetuning/blob/2c57a8d71a3bb7d56b7a50d443d33f69585dd489/train/finetune.py#L125-L153">trainer</a> turned each chat into text and minimized next-token cross-entropy loss.</p>
+          <p><a href="https://github.com/xdanny/multiturn-sql-finetuning/blob/c66e9708b7cdce6f5804b76ab37a008487d95621/docs/training_runs/direct_sql_full_lora_20260531.json">Direct SQL</a> ran 1,620 steps, three passes through the conversations. The <a href="https://github.com/xdanny/multiturn-sql-finetuning/blob/c66e9708b7cdce6f5804b76ab37a008487d95621/docs/training_runs/structured_brief_full_20260602.json">structured brief run</a> kept the 1,620-step cap. Each of its 7,343 rows held the conversation up to one question and ended with <a href="https://github.com/xdanny/multiturn-sql-finetuning/blob/c66e9708b7cdce6f5804b76ab37a008487d95621/data/structured_brief_training_rows.py#L217-L267">one plan and its SQL</a>. The target format and sequence length differ, so the two loss values measure different prediction tasks.</p>
+        </section>
+        <section>
+          <h3>Data split and missing schemas</h3>
+          <p>I trained on 2,159 <a href="https://yale-lily.github.io/cosql">CoSQL</a> dialogues across 140 databases. The first 100 development chats tracked progress. The other 193 chats, with 680 questions across 20 databases, were held out for evaluation. For each follow-up the model saw either the reference SQL from earlier turns or its own earlier queries, never the current answer or later turns.</p>
+          <p>Rebuilding the <a href="https://github.com/xdanny/multiturn-sql-finetuning/blob/c66e9708b7cdce6f5804b76ab37a008487d95621/docs/training_runs/structured_brief_train_data_path_20260602.json">data pipeline</a> reproduced the original input hashes. The May loader found the conversations in the data directory but looked for table definitions in the code checkout, so the direct training and evaluation files lacked them. The <a href="https://github.com/xdanny/multiturn-sql-finetuning/blob/8eb84a6a24f61af4a76962a7a1ced81b5a0d5e56/docs/training_runs/planner_schema_context_repair_20260531.json">schema fix</a> used the data directory for both lookups. It restored the schemas for all 2,159 chats and left all 7,343 SQL targets unchanged. The original requests sent to the model during evaluation are unavailable.</p>
+        </section>
+        <section>
+          <h3>Execution scoring and saved runs</h3>
+          <p>The <a href="https://github.com/xdanny/multiturn-sql-finetuning/blob/c66e9708b7cdce6f5804b76ab37a008487d95621/eval/ragas_metrics.py#L100-L164">scorer</a> compared returned values and ignored column labels. If it couldn’t find the database, it compared normalized SQL text. The summaries don’t show which queries ran against SQLite. Two reference queries failed in a later check. The chart keeps all 680 turns.</p>
+          <p>With reference history, 679 direct answers and 545 brief answers passed the syntax check. The brief scored 392 matches when the scorer ignored column names and 368 when it included them. Without the predictions I can’t separate SQL errors from mistakes in extracting the query from the response.</p>
+          <p>The <a href="https://github.com/xdanny/multiturn-sql-finetuning/blob/c66e9708b7cdce6f5804b76ab37a008487d95621/docs/training_runs/direct_sql_full_eval_20260531.json">direct scores</a> and <a href="https://github.com/xdanny/multiturn-sql-finetuning/blob/c66e9708b7cdce6f5804b76ab37a008487d95621/docs/training_runs/structured_brief_clean_holdout_comparison_20260602.json">brief scores</a> come from saved summaries. I no longer have the trained 9B adapters or the full prediction files.</p>
+        </section>
+        <section>
+          <h3>Short repair and prompt-only tests</h3>
+          <p>On June 3 I evaluated the five-step <a href="https://github.com/xdanny/multiturn-sql-finetuning/blob/c66e9708b7cdce6f5804b76ab37a008487d95621/docs/data_artifacts/behavior_recovery_direct_sql_training_rows.jsonl">direct control</a> and <a href="https://github.com/xdanny/multiturn-sql-finetuning/blob/c66e9708b7cdce6f5804b76ab37a008487d95621/docs/data_artifacts/behavior_recovery_training_rows.jsonl">repair</a> adapters on <a href="https://github.com/xdanny/multiturn-sql-finetuning/blob/c66e9708b7cdce6f5804b76ab37a008487d95621/docs/training_runs/generated_history_recovery_clean_holdout_comparison_20260603.json">12 held-back chats</a> with 43 turns, 31 of them follow-ups. Both adapters had failed the <a href="https://github.com/xdanny/multiturn-sql-finetuning/blob/c66e9708b7cdce6f5804b76ab37a008487d95621/docs/training_runs/behavior_recovery_5steps.json">synthetic empty-result check</a>.</p>
+          <p>On June 4 I ran a prompt-only test on the same 43 turns without changing weights. Adding column descriptions and sample values to the prompt moved <a href="https://github.com/xdanny/multiturn-sql-finetuning/blob/c66e9708b7cdce6f5804b76ab37a008487d95621/docs/training_runs/semantic_context_transfer_raw_qwen_local_20260604.json">base Qwen3.5-9B</a> from 23 to 24 matches and the <a href="https://github.com/xdanny/multiturn-sql-finetuning/blob/c66e9708b7cdce6f5804b76ab37a008487d95621/docs/training_runs/semantic_context_transfer_structured_brief_local_20260604.json">full brief adapter</a> from 33 to 28. Both models used their own previous queries. These 12 chats cover only 43 of the 680 turns.</p>
+        </section>
+      </div>
+      <p class="citations"><a href="https://unpackingdata.com/post/local-multiturn-sql-finetuning">Read the SQL experiment</a><a href="https://github.com/xdanny/dans-ai-2026-wrapped/blob/7618d5be274d02a123a5ca53091857f72c8ef0c9/training/reproduction/README.md">RTX 5090 reconstruction plan</a></p>
+    </details>
+
+    <section class="demo" id="sql-results" aria-labelledby="history-heading">
+      <div class="story">
+        <p class="eyebrow">Results · Direct SQL and structured brief</p>
+        <h2 id="history-heading">Holdout scores by prior SQL</h2>
+        <p class="result" id="sql-result">Direct SQL training raised Qwen from <strong>33 to 61</strong> matching turns out of 680 when it used its own earlier queries as history. With CoSQL’s reference queries as history, direct SQL matched <strong>237</strong> turns and the structured brief matched <strong>392</strong>.</p>
+        <div class="pilot">
+          <h3>Short repair on 12 chats</h3>
+          <p>In the June 3 test, each model used its own previous queries on 43 of the 680 turns.</p>
+          <ul id="repair-bars" aria-label="Reported matches out of 43 turns"></ul>
+        </div>
+      </div>
+      <figure class="comparison" aria-labelledby="sql-label">
+        <div class="chart-toolbar">
+          <h2 id="sql-label">Matching turns</h2>
+          <div class="segment" role="group" aria-label="SQL scoring unit">
+            <button type="button" aria-pressed="true" data-score="turns">Turns</button>
+            <button type="button" aria-pressed="false" data-score="dialogs">Whole chats</button>
+          </div>
+        </div>
+        <div id="sql-bars" class="bars"></div>
+        <figcaption id="sql-scale" aria-live="polite">Out of 680 turns in 193 chats. The brief adapter has no full 680-turn run with generated prior SQL.</figcaption>
+        <p class="note">The brief run changed both the answer format and the table definitions available in training, so this chart can’t show how much of the gain came from asking for a plan. The scorer could fall back to SQL text when a database was missing.</p>
+      </figure>
+    </section>
+
+    <section class="demo" id="swimmers" aria-labelledby="pool-heading">
+      <div class="story">
+        <p class="eyebrow">Interactive SQLite replay</p>
+        <h2 id="pool-heading">Replaying a follow-up filter</h2>
+        <p class="dialogue"><span>1</span>How many swimmers have no record?</p>
+        <p class="dialogue"><span>2</span>What are <em>their</em> names?</p>
+        <p class="prompt">The second query uses the filter from the first turn. Selecting a filter reruns the query.</p>
+        <div class="chipset" role="group" aria-label="Swimmers selected by the first query">
+          <button type="button" aria-pressed="true" data-filter="without">No record</button>
+          <button type="button" aria-pressed="false" data-filter="with">Has a record</button>
+          <button type="button" aria-pressed="false" data-filter="all">Everyone</button>
+        </div>
+        <p class="explanation" id="pool-caption" aria-live="polite">This example comes from the CoSQL training set. The other two filters simulate errors carried from an earlier turn.</p>
+        <details class="code">
+          <summary>Inspect the SQLite query</summary>
+          <pre><code id="query"></code></pre>
+          <p>SQLite runs this query in your browser on eight sample rows from the CoSQL swimming database. No model runs on this page.</p>
+        </details>
+      </div>
+      <figure class="swimming" aria-labelledby="pool-count">
+        <div class="pool-top"><h3 id="pool-count">Swimmers</h3><span class="runtime" id="runtime">Opening SQLite…</span></div>
+        <div class="lane-label"><span>Name</span><span>Records</span></div>
+        <ol id="lanes" class="lanes"></ol>
+        <figcaption><span class="flag" aria-hidden="true">✓</span> A check marks a name returned by the query.</figcaption>
+      </figure>
+    </section>
+    <div class="continue">
+      <a href="#coding">Next experiment <strong>Qwen4 coding agent in Pi →</strong></a>
+    </div>
+  </article>
+
+  <article data-case="coding" aria-labelledby="coding-heading">
+    <section class="training-intro" aria-label="Three coding training stages">
+      <div class="opening">
+        <p class="eyebrow"><span>02</span> Reinforcement learning with verifiable rewards · RLVR</p>
+        <h1 id="coding-heading">Training a <em>Qwen4</em> coding agent in Pi</h1>
+        <p class="aim">The Qwen4-35B-A3B coding experiment used a loop bridge and a tool-use adapter in Pi. The original and adapted models each solved 6 of 16 SWE-rebench tasks and 3 of 107 DeepSWE tasks.</p>
+        <dl class="terms">
+          <div><dt>RLVR</dt><dd>Reinforcement learning with verifiable rewards. The trainer used each project’s tests to score a patch and reinforce the actions that led to a passing result.</dd></div>
+          <div><dt>Pi</dt><dd>The coding agent harness that gives Qwen a shell and file tools.</dd></div>
+          <div><dt>Loop bridge</dt><dd>Added weights that combine the output of one pass through the middle layers with the original input to the next pass.</dd></div>
+          <div><dt>Tool-use adapter</dt><dd>Small trainable weights that adapt Qwen’s attention layers for work in Pi using LoRA.</dd></div>
+        </dl>
+        <div class="recipes" role="group" aria-label="Explore the coding experiment by stage">
+          <button type="button" aria-pressed="false" aria-controls="warmup-example" data-phase="warmup">
+            <span class="index">1</span>
+            <span><strong>Supervised warm-up</strong><small>Next-token training on successful Pi sessions. I trained the bridge for 15 steps, then the adapter for 20. RLVR kept the bridge and started with a fresh adapter.</small></span>
+          </button>
+          <button type="button" aria-pressed="true" aria-controls="rlvr-example" data-phase="rlvr">
+            <span class="index">2</span>
+            <span><strong>RLVR on test results</strong><small>Test results from groups of four attempts on the same task updated the bridge and the adapter.</small></span>
+          </button>
+          <button type="button" aria-pressed="false" aria-controls="selection-example" data-phase="selection">
+            <span class="index">3</span>
+            <span><strong>Checkpoint and pass selection</strong><small>After eight rounds I chose a checkpoint, compared seven settings on 24 tasks and locked one for testing.</small></span>
+          </button>
+        </div>
+        <nav class="jumps" aria-label="Coding chapter"><a href="#coding-results">Compare scores ↓</a><a href="#loop">Inspect the loop ↓</a><a href="#fixes">DeepSWE results ↓</a></nav>
+      </div>
+      <div class="workbook" id="coding-example" aria-live="polite" aria-atomic="true">
+        <div id="warmup-example" hidden>
+          <p class="folio">Stage 1 · Supervised warm-up</p>
+          <h2>Predicting the next token in a coding session</h2>
+          <p>I trained on successful sessions and measured prediction loss on other sessions. Lower loss means Qwen gave a higher probability to the tokens the assistant wrote.</p>
+          <div class="sequence">
+            <div><h3>1A · Bridge only (15 steps)</h3><p>I trained the bridge on 94 excerpts and checked it on 3,560 tokens. Carrying information between passes reduced loss.</p></div>
+            <div><h3>1B · Adapter only (20 steps)</h3><p>With the bridge frozen, I trained the adapter on 39 excerpts and checked it on 2,701 other tokens. Three passes scored worse than the reset control.</p></div>
+          </div>
+          <table class="attempts losses" aria-label="Average prediction loss in nats per token on each run’s own validation sample">
+            <thead><tr><th scope="col">Run</th><th scope="col">Reset</th><th scope="col">2 passes</th><th scope="col">3 passes</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">1A</th><td>0.1461</td><td>0.1417</td><td>0.1422</td></tr>
+              <tr><th scope="row">1B</th><td>0.2914</td><td>0.2913</td><td>0.2925</td></tr>
+            </tbody>
+          </table>
+          <p class="caption">The reset control cleared the carried input before the second pass. Compare loss in nats per token within each row.</p>
+        </div>
+        <div id="rlvr-example">
+          <p class="folio">Stage 2 · RLVR <span>Round 1 · First task group</span></p>
+          <h2>Test results for four attempts</h2>
+          <p>Pi ran each attempt in a fresh copy of the project. A verifier applied the patch and ran the tests. A pass scored 1 and a failure scored 0.</p>
+          <div class="segment rewards" role="group" aria-label="Calculate relative advantage">
+            <button type="button" aria-pressed="false" data-reward="binary">Tests only</button>
+            <button type="button" aria-pressed="true" data-reward="trained">As trained</button>
+          </div>
+          <table class="attempts" aria-label="Recorded attempts and relative advantages">
+            <thead><tr><th scope="col">Try</th><th scope="col">Tokens</th><th scope="col">Tests</th><th scope="col">Advantage</th></tr></thead>
+            <tbody id="attempt-rows"></tbody>
+          </table>
+          <p id="reward-context" class="caption">The trainer added a small bonus for a test or build after an edit and a penalty for repeated commands. An attempt that scored above its group average got a positive advantage, and training made its actions more likely.</p>
+        </div>
+        <div id="selection-example" hidden>
+          <p class="folio">Stage 3 · Selection <span>24 development tasks</span></p>
+          <h2>Comparing seven inference settings</h2>
+          <p>Checkpoint one tied for the most fixes on eight tasks and used the fewest model calls of the tied checkpoints. I then compared seven settings on 24 tasks.</p>
+          <ul id="setting-bars" aria-label="Tasks solved out of 24 during model selection"></ul>
+          <p class="caption">The 24 tasks include the first eight. Training used three passes. I locked the bridge and adapter with four passes for the two held-out tests.</p>
+        </div>
+      </div>
+    </section>
+
+    <details class="record">
+      <summary>Coding data pipeline, rewards and selection</summary>
+      <div class="methods">
+        <section>
+          <h3>Adapter sizes and warm-up checks</h3>
+          <p>Base Qwen4-35B-A3B stayed frozen throughout training. A <a href="https://github.com/xdanny/qwen4-looped-pi/blob/320add0988d36d42b5d6d4289031f602258acd20/docs/LEARNING_LOG.md#L56-L64">12.81-million-parameter bridge</a> combined the previous pass with the original input. The rank-32 tool-use adapter added 3.44 million parameters across <a href="https://github.com/xdanny/qwen4-looped-pi/blob/320add0988d36d42b5d6d4289031f602258acd20/src/qwen4_looped_pi/model.py#L794-L801">five attention layers</a>. It acts at layers 15, 19, 23 and 27 on the last pass through the loop, then once at layer 31.</p>
+          <p>Each <a href="https://github.com/xdanny/qwen4-looped-pi/blob/320add0988d36d42b5d6d4289031f602258acd20/src/qwen4_looped_pi/training_sft.py#L488-L547">validation check</a> averaged the negative log probability of the recorded assistant tokens. The third pass raised loss by 0.00055 nats per token in the <a href="https://github.com/xdanny/qwen4-looped-pi/blob/320add0988d36d42b5d6d4289031f602258acd20/logs/colab/stage1_v42_spec.log">bridge check</a> and 0.00118 in the <a href="https://github.com/xdanny/qwen4-looped-pi/blob/320add0988d36d42b5d6d4289031f602258acd20/logs/colab/stage1_v42_1b.log">adapter check</a>. Both missed the target reduction of 0.001. I kept the bridge because it still improved on the reset control. The fresh adapter started with zero effect.</p>
+        </section>
+        <section>
+          <h3>Training pool, rewards and GSPO</h3>
+          <p>The <a href="https://github.com/xdanny/qwen4-looped-pi/blob/320add0988d36d42b5d6d4289031f602258acd20/configs/eval_protocol.json">training pool</a> held 992 eligible SWE-rebench tasks from 870 repository families. Over eight retained rounds Pi completed 41 groups, and the trainer used 29 groups of four, or 116 attempts. In <a href="https://github.com/xdanny/qwen4-looped-pi/blob/320add0988d36d42b5d6d4289031f602258acd20/logs/colab/rlvr_v42_rlvr_0001.log#L3-L20">round one</a>, 10 of 16 selected attempts passed the tests.</p>
+          <p>The trainer <a href="https://github.com/xdanny/qwen4-looped-pi/blob/320add0988d36d42b5d6d4289031f602258acd20/src/qwen4_looped_pi/training_rlvr.py#L285-L367">adjusted each reward</a> by −0.14 to +0.10. A test or build after an edit added 0.03, even if it failed. Repeated commands cost up to 0.08. A passing patch always scored higher than a failing one.</p>
+          <p><a href="https://github.com/xdanny/qwen4-looped-pi/blob/320add0988d36d42b5d6d4289031f602258acd20/src/qwen4_looped_pi/training_rlvr.py#L387-L416">Group Sequence Policy Optimization</a> (GSPO) compared the current model with the one that generated each attempt, using the average change in log probability per generated token. Clipping reduced the incentive to move further once the change reached a threshold.</p>
+          <p>For attempts with positive advantage, an <a href="https://github.com/xdanny/qwen4-looped-pi/blob/320add0988d36d42b5d6d4289031f602258acd20/src/qwen4_looped_pi/training_rlvr.py#L1042-L1069">extra loss term</a> asked pass three to improve on pass two by 0.004 nats per token. The largest average gain in any round was 0.00052.</p>
+        </section>
+        <section>
+          <h3>Checkpoint rollback and selection</h3>
+          <p>After two optimizer steps on 16 attempts, checkpoint one solved four of eight development tasks. The next checkpoint solved two, and estimated KL divergence, a measure of how far the model had moved from its reference, rose to 0.491. I restored checkpoint one and <a href="https://github.com/xdanny/qwen4-looped-pi/blob/320add0988d36d42b5d6d4289031f602258acd20/docs/LEARNING_LOG.md#L72-L79">re-ran the update</a> with lower learning rates and KL penalty, tighter gradient and log-ratio bounds, and a changed reference model.</p>
+          <p>The retry solved four of eight tasks with a KL estimate of 0.0088 against the new reference. Several settings and the reference changed together, so I can’t isolate the cause of the recovery. I kept <a href="https://github.com/xdanny/qwen4-looped-pi/blob/320add0988d36d42b5d6d4289031f602258acd20/docs/results/rlvr_v42_iterations_history.json">eight rounds of two optimizer steps each</a> and selected checkpoint one from the first two steps.</p>
+        </section>
+        <section>
+          <h3>Evaluation budget and dataset limits</h3>
+          <p>After comparing <a href="https://github.com/xdanny/qwen4-looped-pi/blob/320add0988d36d42b5d6d4289031f602258acd20/docs/LEARNING_LOG.md#L102-L117">seven inference settings</a> on 24 tasks, I <a href="https://github.com/xdanny/qwen4-looped-pi/blob/320add0988d36d42b5d6d4289031f602258acd20/docs/results/frozen_winner_manifest.json">locked the four-pass adapter</a>. Each model got one attempt per task with the same tools. DeepSWE ran with reasoning effort set to <code>off</code> for both models. Pi allowed up to 64 model calls, 64 tool operations and 24,576 output tokens in a 65,536-token context. The verifier tested the final patch even if the agent reached a limit.</p>
+          <p>The <a href="https://github.com/xdanny/qwen4-looped-pi/blob/320add0988d36d42b5d6d4289031f602258acd20/docs/results/phase4c_gate16_B0_t1.json">original model</a> and <a href="https://github.com/xdanny/qwen4-looped-pi/blob/320add0988d36d42b5d6d4289031f602258acd20/docs/results/phase4c_gate16_lp0001_t4.json">locked adapter</a> tied at 6 of 16 on new SWE-rebench tasks. Of 113 DeepSWE tasks, three started at the wrong revision and three hit verifier timeouts, leaving 107 valid pairs. Those 107 include 23 reused baseline runs, and all six wins came from the other 84 pairs.</p>
+        </section>
+      </div>
+      <p class="citations"><a href="https://github.com/xdanny/qwen4-looped-pi/blob/320add0988d36d42b5d6d4289031f602258acd20/docs/results/phase5_deepswe113_B_off.json">Original DeepSWE runs</a><a href="https://github.com/xdanny/qwen4-looped-pi/blob/320add0988d36d42b5d6d4289031f602258acd20/docs/results/phase5_deepswe113_LP_u01_t4.json">Adapter runs</a><a href="https://unpackingdata.com/post/qwen4-loop-adapters-rlvr">Read the coding experiment</a></p>
+    </details>
+
+    <section class="demo" id="coding-results" aria-labelledby="coding-results-heading">
+      <div class="story">
+        <p class="eyebrow">Results · One attempt per task</p>
+        <h2 id="coding-results-heading">Pass rates on selection and held-out sets</h2>
+        <p class="result">On the 24 tasks I used to choose a configuration, the four-pass adapter solved <strong>12</strong> and base Qwen4 solved 10. On new tasks both solved <strong>6 of 16</strong> in the SWE-rebench gate set and <strong>3 of 107</strong> on DeepSWE. The two sets of three DeepSWE fixes had no overlap.</p>
+        <p class="takeaway">The selection tasks helped choose the configuration, so only the two held-out sets measure performance on new tasks.</p>
+      </div>
+      <figure class="comparison" aria-labelledby="coding-label">
+        <div class="chart-toolbar">
+          <h2 id="coding-label">Tasks solved</h2>
+          <div class="segment" role="group" aria-label="Which fixes count">
+            <button type="button" aria-pressed="true" data-wins="all">All fixes</button>
+            <button type="button" aria-pressed="false" data-wins="unique">Unique fixes</button>
+          </div>
+        </div>
+        <div id="code-bars" class="bars"></div>
+        <figcaption id="coding-scale" aria-live="polite">A task counts as solved when its patch passes the verifier tests. Bar length shows the share solved in each set.</figcaption>
+        <p class="note">DeepSWE keeps 107 of 113 tasks. For 23 of them the original result came from an earlier run. All six DeepSWE tasks that only one model solved came from the other 84 pairs.</p>
+      </figure>
+    </section>
+
+    <section class="demo" id="loop" aria-labelledby="loop-heading">
+      <div class="story">
+        <p class="eyebrow">Loop bridge and decode cost</p>
+        <h2 id="loop-heading">Middle-layer loop and decode speed</h2>
+        <p>Qwen4 has 40 layers. The first and last 12 run once. Training ran layers 12 through 27 three times, and the selected model ran them four times.</p>
+        <p class="takeaway">Running four passes roughly halved decode throughput without lifting held-out pass rates, so I would keep the base model for these tasks.</p>
+      </div>
+      <figure class="loop" aria-labelledby="loop-label">
+        <div class="loop-top">
+          <h3 id="loop-label">One token’s path</h3>
+          <div class="chipset" role="group" aria-label="Model configuration">
+            <button type="button" aria-pressed="false" data-depth="1">Original</button>
+            <button type="button" aria-pressed="true" data-depth="4">Loop ×4</button>
+          </div>
+        </div>
+        <svg id="circuit" role="img" aria-labelledby="circuit-title" viewBox="0 0 480 156">
+          <title id="circuit-title">Qwen4 reads 12 input layers, visits 16 middle layers four times, then reads 12 output layers.</title>
+          <g id="circuit-path"></g>
+        </svg>
+        <p id="loop-legend">Orange marks the tool-use adapter on four layers of the last pass and one layer after the loop.</p>
+        <div class="loop-stat" aria-live="polite"><p><strong id="visits">88</strong> layer visits per token</p><p><strong id="speed">59.6</strong> tokens per second</p></div>
+        <figcaption>Measured on the same RTX PRO 6000 Blackwell 96 GB GPU at 120.9 tokens per second for one pass and 59.6 for four. End-to-end task time also includes tool execution.</figcaption>
+      </figure>
+    </section>
+
+    <section class="demo" id="fixes" aria-labelledby="pairs-heading">
+      <div class="story">
+        <p class="eyebrow">DeepSWE task explorer</p>
+        <h2 id="pairs-heading">Paired outcomes on 107 DeepSWE tasks</h2>
+        <p>Each square is one task both models attempted. Select a square to see its test results and tool use. All six passing patches came from attempts that reached a call or token limit.</p>
+        <div class="key">
+          <span><i class="original"></i>3 original only</span>
+          <span><i class="adapted"></i>3 adapter only</span>
+          <span><i></i>101 neither</span>
+        </div>
+        <button type="button" class="next-win" id="next-fix">Show another fix <span aria-hidden="true">→</span></button>
+      </div>
+      <div class="issues">
+        <div id="issue-grid" role="group" aria-label="107 DeepSWE coding tasks" aria-describedby="keys"></div>
+        <span class="screen" id="keys">Use the arrow keys to visit each task.</span>
+        <div class="issue-result" aria-live="polite">
+          <div class="task-title"><strong id="task-name"></strong><span id="task-number"></span></div>
+          <div id="task-id"></div>
+          <table id="task-usage" aria-label="Calls and generated tokens for the selected issue">
+            <thead><tr><th scope="col">Usage</th><th scope="col">Original</th><th scope="col">Adapter</th></tr></thead>
+            <tbody></tbody>
+          </table>
+          <p id="task-result"></p>
+        </div>
+      </div>
+    </section>
+    <div class="continue">
+      <a href="../03-hyperplane/">Next chapter <strong>Explore Hyperplane&nbsp;→</strong></a>
+    </div>
+  </article>
+
+  <footer class="training-footer">
+    <a href="../">← All experiments</a>
+    <a href="results.json">Chart data</a>
+    <a href="credits.txt">Sources &amp; licenses</a>
+  </footer>
+</main>
+</body>
+</html>

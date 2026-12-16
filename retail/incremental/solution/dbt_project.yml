@@ -1,9 +1,0 @@
-name: deliveries
-version: '1.0.0'
-profile: deliveries
-config-version: 2
-models:
-  deliveries:
-    +materialized: table
-    prep:
-      +materialized: ephemeral

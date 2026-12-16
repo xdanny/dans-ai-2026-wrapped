@@ -1,9 +1,0 @@
-{
-  "types": "No nulls. booked_on is DATE. kind, market and reason are VARCHAR. voided is BOOLEAN. All other input and output fields use integers up to 64 bits, including IDs, signed net and balances. Use BIGINT or a narrower type for totals. DuckDB exports HUGEINT sums to Parquet as DOUBLE, which fails the integer requirement. Row order is irrelevant. Parquet columns must have the same names, order and values as the initial database and meet these type rules.",
-  "tables": {
-    "events": ["event_id", "version_no", "kind", "sale_id", "booked_on", "market", "units", "unit_pence", "voided"],
-    "ledger": ["event_id", "sale_id", "booked_on", "market", "kind", "units", "net_pence"],
-    "exceptions": ["event_id", "reason"],
-    "cashbook": ["booked_on", "market", "sales_pence", "refunds_pence", "net_pence", "balance_pence"]
-  }
-}

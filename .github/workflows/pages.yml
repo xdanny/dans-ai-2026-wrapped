@@ -1,5 +1,6 @@
-name: Publish the reviewed site
+name: Check the demos and publish reviewed builds
 on:
+  pull_request:
   workflow_dispatch:
     inputs:
       publish:
@@ -9,12 +10,24 @@ on:
         required: true
 permissions: {}
 concurrency:
-  group: wrapped-pages
+  group: ${{ github.event_name == 'pull_request' && github.ref || 'pages' }}
   cancel-in-progress: false
 
 jobs:
+  verify:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+          submodules: false
+      - run: node .github/package.mjs --check
+
   package:
-    if: inputs.publish && github.event.repository.visibility == 'public' && github.ref_name == github.event.repository.default_branch && github.ref_type == 'branch'
+    if: github.event_name == 'workflow_dispatch' && inputs.publish && github.event.repository.visibility == 'public' && github.ref_name == github.event.repository.default_branch && github.ref_type == 'branch'
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -24,8 +37,7 @@ jobs:
         with:
           persist-credentials: false
           submodules: false
-      - run: python3 -B report/compose.py --check
-      - run: python3 -B pages/build.py
+      - run: node .github/package.mjs
       - uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5
       - uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4
         with:

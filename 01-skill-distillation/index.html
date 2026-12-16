@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Ten Taxi dbt builds supplied six checks for a DuckDB skill. Inspect the traces, compare the two skill files and query the retail reference data.">
+  <title>dbt skill transfer from Taxi to Retail · Dan’s AI 2026 wrapped</title>
+  <link rel="icon" href="../shared/mark.svg">
+  <link rel="stylesheet" href="../shared/field.css">
+  <link rel="stylesheet" href="study.css">
+  <link rel="stylesheet" href="project.css">
+  <script type="module" src="../shared/nav.js"></script>
+  <script type="module" src="study.mjs"></script>
+</head>
+<body>
+<header data-nav="transfer"></header>
+<main id="main" class="wrap">
+  <section class="intro split" aria-labelledby="headline">
+    <div>
+      <p class="label"><span>01</span> Skill distillation</p>
+      <h1 id="headline">dbt skill transfer <em>from Taxi to Retail</em></h1>
+    </div>
+    <div>
+      <p>Ten Sol agents built a dbt project for taxi trips. I used their <a href="#traces">command traces</a> to add six checks to a DuckDB skill. I’m testing those checks on two different dbt projects with new data and requirements. One processes <a href="#new-task">retail invoices</a>. The other applies <a href="#deliveries">incremental updates</a>.</p>
+    </div>
+  </section>
+  <p id="load-status" role="status">Loading the Taxi traces and retail examples…</p>
+  <noscript><p>Turn on JavaScript to inspect the traces and run SQL in your browser.</p></noscript>
+
+  <p id="retired" hidden role="status">This link used an earlier study. The December evaluation is pending.</p>
+  <div id="verified" hidden>
+  <section id="results" class="block split" aria-labelledby="evaluation-heading">
+    <div class="story">
+      <p class="label">Retail study · Grades pending</p>
+      <h2 id="evaluation-heading">32 builds with a 15-minute limit</h2>
+      <p>The main comparison measures what six additions to a <button class="inline-link" type="button" data-info="base">base skill</button> change for local Qwen4. The <button class="inline-link" type="button" data-info="augmented">augmented skill</button> keeps the full base and adds 249 tokens.</p>
+      <div class="actions"><button type="button" class="link" data-info="protocol">Study design ↗</button><button type="button" class="link" data-info="method">Grading rules ↗</button><a href="./plan.json" download>Frozen plan ↓</a></div>
+    </div>
+    <div class="story">
+      <p>Qwen4 runs at <code>xhigh</code> alone, with the base skill and with the augmented skill. Headless Sol runs at <code>high</code> without a project skill. Each condition gets two attempts on each of four invoice samples.</p>
+      <p>Grading starts after all 32 submissions are saved. The SQL editor uses the reference dbt projects. The effect of the skill on pass rates, time and cost is still unknown.</p>
+      <div class="actions"><a class="primary" href="./sql/?dataset=retail">Query invoice lines ↗</a><a href="./sql/?dataset=deliveries&amp;example=refund">Trace a refund ↗</a></div>
+    </div>
+  </section>
+  <section class="lesson split" id="traces" aria-labelledby="teacher-heading">
+    <div class="picker">
+      <p class="label">Teacher traces</p>
+      <h2 id="teacher-heading">Six checks from the Taxi project</h2>
+      <p>Ten Sol agents at <code>high</code> each built five tables from the same 1,000 trips. All ten projects passed an independent rebuild.</p>
+      <p>One agent wrote the base from the <button type="button" class="inline-link" data-info="extraction">two original Taxi skills</button> without seeing any traces. Another proposed nine additions from the commands. Three reviewers challenged each proposal. I added six checks and deferred three.</p>
+      <div class="lessons" role="group" aria-label="Six checks added to the skill"></div>
+      <div class="actions">
+        <button type="button" class="link" data-info="compare">Compare skill files ↗</button>
+        <button type="button" class="link" data-info="council">All nine decisions ↗</button>
+      </div>
+    </div>
+    <div class="lesson-surface">
+      <div class="console">
+        <div class="console-head">
+          <select id="citation" aria-label="Cited Taxi evidence"></select>
+          <button type="button" id="inspect" aria-haspopup="dialog">Full trace ↗</button>
+        </div>
+        <pre tabindex="0" aria-label="Excerpt from cited Taxi trace"><code id="fragment"></code></pre>
+        <p id="origin"></p>
+      </div>
+      <div class="explain" aria-live="polite">
+        <h3 id="lesson-title"></h3>
+        <p id="lesson-body"></p>
+        <div id="exercise"></div>
+        <details id="skill-step">
+          <summary>Added instruction and test</summary>
+          <p id="skill-rule"></p><p id="counterexample"></p>
+          <div class="actions">
+            <button type="button" class="link" id="challenge">Reviewer objections ↗</button>
+            <button type="button" class="link" id="quail" aria-haspopup="dialog">Quail annotation ↗</button>
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <details class="fold" id="extraction-plan">
+    <summary>Trace extraction method and skill downloads</summary>
+    <div class="split follow-up">
+      <div>
+        <h3>Preparing two versions of the skill</h3>
+        <p>One agent adapted the two Taxi skills for general dbt work without seeing the traces. I froze that version as the base.</p>
+        <p>I used <code>$trace-extraction</code> to document the extraction and review process. I set aside 43 commands that mentioned skill files or exposed instructions or tool code. Another agent saw the remaining 103 commands and proposed nine changes.</p>
+        <p>Three AI reviewers worked independently. One checked the sources, one looked for failures and one tested synthetic examples in DuckDB. I added six checks to the base and deferred three task-specific proposals.</p>
+        <figure class="proposal-size">
+          <figcaption>Qwen4 tokens in each runtime file</figcaption>
+          <div><span>Base</span><i aria-hidden="true"></i><b>344</b></div>
+          <div><span>With additions</span><i aria-hidden="true"></i><b>593</b></div>
+        </figure>
+        <div class="actions">
+          <button type="button" class="link" data-info="council">Review all nine decisions ↗</button>
+          <button type="button" class="link" data-info="compare">Compare the two files ↗</button>
+        </div>
+      </div>
+      <div>
+        <h3>Six additions to <code>$dbt-duckdb</code></h3>
+        <ul id="additions"></ul>
+      </div>
+    </div>
+    <div class="follow-test">
+      <h4>Using the extraction skill on another project</h4>
+      <p>Give <code>$trace-extraction</code> the starting instructions and teacher traces. It describes how to screen commands, have separate agents challenge changes and test the resulting file on new data. The included Node.js script verifies citations and reproduces the revised skill from the review decisions.</p>
+      <div class="actions">
+        <button type="button" class="primary" data-skill-download="extractor">Download trace-extraction ↓</button>
+        <button type="button" class="link" data-skill-download="example">dbt example and evidence ↓</button>
+      </div>
+      <p id="download-note" role="status">Use the extraction skill with your own traces and starting instructions. The dbt example includes the source files and verification commands.</p>
+    </div>
+  </details>
+
+  <details class="fold" id="skill-loading">
+    <summary>Runtime skill verification and control</summary>
+  <section class="block split" id="runtime" aria-labelledby="runtime-heading">
+    <div class="story">
+      <p class="label">Runtime loading</p>
+      <h2 id="runtime-heading">Loading <code>$dbt-duckdb</code> in Codex</h2>
+      <p>The launcher adds <code>Invoke $dbt-duckdb.</code> to the two skill conditions. Both files use the same name, description and path. Codex includes the selected file as a separate message on the first request.</p>
+      <p>The launcher checks the full message against the assigned file before sending it to Splash. The command records will show which checks Qwen4 ran.</p>
+      <p>I set both context windows to 500,000 tokens and froze the inputs, grading rules and run order before scoring.</p>
+      <div class="actions"><button type="button" class="link" data-info="protocol">Protocol and code ↗</button></div>
+    </div>
+    <figure class="bars launch">
+      <div class="heading">
+        <label for="condition">Condition</label>
+        <select id="condition">
+          <option value="alone">Qwen4 alone</option>
+          <option value="base">Qwen4 + base skill</option>
+          <option value="augmented" selected>Qwen4 + augmented skill</option>
+          <option value="sol">Headless Sol</option>
+        </select>
+      </div>
+      <div id="launch-record" aria-live="polite"></div>
+      <div class="actions"><button class="link" type="button" data-info="brief">Single-file prompt ↗</button><button class="link" type="button" data-info="incremental">Incremental prompt ↗</button></div>
+    </figure>
+  </section>
+  </details>
+
+  <section class="split block" id="new-task" aria-labelledby="shop-heading">
+    <div class="story">
+      <p class="label">Retail · Single file</p>
+      <h2 id="shop-heading">Invoice processing</h2>
+      <p>Each agent starts from the retail brief and one file of invoice lines. The two samples contain 5,626 and 6,601 lines from <a href="https://doi.org/10.24432/C5BW33">UCI Online Retail</a>. They cover 1–9 December 2011 and share no invoices.</p>
+      <p>In sample A the reference dbt project sends 5,605 lines to the ledger. It sets aside 21 with invalid prices. The cashbook carries balances through days without orders. Product rankings preserve ties within each market.</p>
+      <p>On 9 December, refunds exceeded sales. You can trace the difference from the raw lines to the daily balance.</p>
+      <nav class="questions" aria-label="Analyst questions in DuckDB">
+        <a href="./sql/?dataset=retail&amp;example=net">Daily net sales after refunds</a>
+        <a href="./sql/?dataset=retail&amp;example=leaders">Top products by market</a>
+        <a href="./sql/?dataset=retail&amp;example=reconcile">Raw invoice lines and the 9 December cashbook</a>
+      </nav>
+      <div class="actions"><button type="button" class="link" data-info="brief">Read the assignment ↗</button><a href="#contracts">Compare with Taxi ↓</a></div>
+    </div>
+    <div class="calendar">
+      <div id="reference-project"></div>
+      <details id="reference-calendar" class="fold"><summary>Daily balances for the sample</summary>
+        <figure>
+        <div class="heading"><h3>1–9 December 2011</h3><span>Reference cashbook</span></div>
+        <div class="legend"><span>Sales</span><span>Refunds</span></div>
+        <div id="days" role="group" aria-label="Choose a day to inspect sales and refunds"></div>
+        <div id="receipt" aria-live="polite"></div>
+        <figcaption>Select a day to see how refunds affect net sales and the running balance.</figcaption>
+        <div class="actions"><a class="primary" id="ask" href="./sql/?dataset=retail&amp;example=net">Query the cashbook ↗</a><a href="./sql/?dataset=retail&amp;model=cashbook">Edit the dbt model ↗</a></div>
+      </figure>
+      </details>
+    </div>
+  </section>
+
+  <section class="block split" id="deliveries" aria-labelledby="incremental-heading">
+    <div class="story">
+      <p class="label">Retail · Incremental</p>
+      <h2 id="incremental-heading">Updates to sales and refunds</h2>
+      <p>Each file replaces the previous one and contains only changes. The project must keep the latest version of each event and recalculate any earlier balances it affects.</p>
+      <p>Samples C and D start from 7,231 and 5,872 sales from the same nine days. I simulated late deliveries, duplicate events, refunds and corrections. The agent sees only the first file. The grader runs dbt four times on the same database.</p>
+      <div class="actions"><a class="primary" id="delivery-sql" href="./sql/?dataset=deliveries">Query sample C in DuckDB ↗</a><a href="./sql/?dataset=deliveries-d&amp;example=refund">Sample D ↗</a><button type="button" class="link" data-info="incremental">Read the assignment ↗</button></div>
+    </div>
+    <figure class="bars">
+      <h3>Sample C · A refund on sale 518070</h3>
+      <p class="example-detail">The shop sold six units at £3.75 each on 1 December. The simulation recorded a refund for three units on 2 December.</p>
+      <ol class="delivery-history">
+        <li><span>Initial build</span><strong>−£11.25</strong><small>Sale active. The refund enters the ledger.</small></li>
+        <li><span>Update</span><strong>Exception</strong><small>Version 3 voids the sale. The refund moves to exceptions.</small></li>
+        <li><span>Repeated update</span><strong>Exception</strong><small>The same update leaves one exception and no refund in the ledger.</small></li>
+        <li><span>Corrections</span><strong>−£11.25</strong><small>Version 4 restores the sale. The ledger includes the refund once.</small></li>
+      </ol>
+      <figcaption>Reference calculation for refund 105180701.</figcaption>
+    </figure>
+  </section>
+
+  <details class="fold" id="contracts">
+    <summary>Taxi and Retail dbt projects compared</summary>
+    <div class="inside">
+      <table>
+        <thead><tr><th>Task</th><th>Taxi · skill source</th><th>Retail · transfer test</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Inputs</th><td>Trips and zone lookup</td><td>Invoice lines and reporting dates</td></tr>
+          <tr><th scope="row">Invalid rows</th><td>Check duration, both zones, distance and fare in order.</td><td>Check adjustments, price and quantity sign in order.</td></tr>
+          <tr><th scope="row">Aggregates</th><td>Hourly zone revenue, daily routes and rejection counts</td><td>Daily balances including quiet days, plus tied product rankings by market</td></tr>
+          <tr><th scope="row">Outputs</th><td>Five tables, five Parquet files and three queries</td><td>Four tables, four Parquet files and three new queries</td></tr>
+        </tbody>
+      </table>
+      <div class="sources"><a href="./sql/?dataset=retail">Sample A · 5,626 lines ↗</a><a href="./sql/?dataset=retail-2011-12-b">Sample B · 6,601 lines ↗</a></div>
+    </div>
+  </details>
+
+  <details class="fold" id="taxi">
+    <summary>Original Taxi examples and queries</summary>
+    <div class="inside">
+        <p>These separate Taxi runs used different inputs and settings. The retail comparison includes only the 32 December retail builds.</p>
+        <p>On December 15, Qwen4 on Splash took <strong>73 seconds</strong> to process 1,000 trips, export five Parquet files and run 27 dbt tests. That run used just the dbt and DuckDB skills. Thinking was off for all 17 requests. Setup and verification brought the total to 77 seconds on a warm model.</p>
+        <div class="actions"><a class="primary" href="./sql/?dataset=taxi&amp;example=busy">Query the 73-second build ↗</a><a href="./sql/?dataset=taxi&amp;model=trip_facts">Edit Qwen4’s trip model ↗</a></div>
+    </div>
+    <div class="inside taxi-detail" id="august">
+        <div>
+          <h3>The original 300 trips</h3>
+          <p>I restored the original 300 rows and matched the August hashes for the prompt and all 19 input files. Qwen3.8-27B on LM Studio took 17 minutes 40 seconds on this task.</p>
+          <p>The <a href="https://github.com/xdanny/codex-taxi-distillation-demo/blob/0af5c11670349f7697a338d148dc0d00247abcb7/examples/qwen-skill/evidence/provenance.json">August run record</a> names the three staged skills. The historical client left no record of the skill messages it sent.</p>
+          <p>I ran the archived Qwen3.8 dbt code on that input. It accepted 295 trips and quarantined five. All three analyst queries matched an independent calculation.</p>
+          <a class="link" href="./sql/?dataset=taxi-august&amp;example=quarantine">Query the reconstructed August database ↗</a>
+        </div>
+        <div id="replay"></div>
+    </div>
+  </details>
+
+  </div>
+  <footer>
+    <div class="sources"><a href="../">← All experiments</a><button type="button" data-notes>Saved trace notes</button></div>
+    <a class="next" href="../02-fine-tuning/">Next <strong>Post-training →</strong></a>
+  </footer>
+</main>
+<dialog id="drawer" aria-labelledby="drawer-title">
+  <div class="drawer-head"><h2 id="drawer-title"></h2><button class="close" type="button" aria-label="Close" autofocus>×</button></div>
+  <div id="content"></div>
+</dialog>
+</body>
+</html>
