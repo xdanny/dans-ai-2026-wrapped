@@ -1,7 +1,9 @@
 // Check the evidence behind the three demos before preview or publication.
 import assert from "node:assert/strict";
 import {createHash} from "node:crypto";
-import {studyPlan} from "../01-skill-distillation/study.mjs";
+import {draftSchedule} from "../01-skill-distillation/plan.mjs";
+import {queries} from "../01-skill-distillation/sql/analyst.mjs";
+import {checkRebuild, indexResults, pairsFor, studyPlan} from "../01-skill-distillation/results.mjs";
 import {prepare,augment,check} from "../01-skill-distillation/skills/trace-extraction/scripts/evidence.mjs";
 import {projectFiles} from "../01-skill-distillation/project.mjs";
 import {supervise} from "../03-hyperplane/workflow.mjs";
@@ -20,7 +22,6 @@ export async function verify(files) {
   assert.equal(sha(bytes(path+"plan.json")),pin);
   assert.equal(studyPlan,pin);
   assert.equal(study.plan,pin);
-  assert.equal(study.state,"pending");
   assert.equal(study.budgetSeconds,900);
   assert.equal(plan.budgetSeconds,900);
   assert.equal(plan.context,500000);
@@ -37,14 +38,55 @@ export async function verify(files) {
   assert.equal(study.prefix,"Invoke $dbt-duckdb.\n\n");
   assert.equal(study.prefix,plan.prefix);
 
-  // The pending edition contains no model submissions, partial grades or live status.
+  // Bind the two reports, command excerpts and SQL to the same 32 launches.
+  // Never publish raw session files, private run state or an earlier time budget.
+  const evidence=["results","traces","incremental","incremental-traces"];
   assert.deepEqual([...files.keys()].filter(k=>k.startsWith(path)&&k.endsWith(".json")).sort(),
-    [path+"plan.json",path+"sql/catalog.json",path+"study.json"]);
-  assert.deepEqual(Object.keys(study).sort(),[
-    "budgetSeconds","cashbook","changes","models","mount","plan","prefix","proposal","quail",
-    "setupUsage","single","skills","state","taxi","teacherEffort","teacherPrompt","teacherSources","teachers"
-  ].sort());
-  for(const [task,data] of [["single",study.single],["incremental",study.changes]]) {
+    [...evidence,"plan","sql/catalog","study","follow-up","rebuild"].map(k=>path+k+".json").sort());
+  const {browserModels,replaySha256,evidenceSha256,...sources}=study;
+  assert.deepEqual(Object.keys(evidenceSha256).sort(),[...evidence].sort());
+  for(const name of evidence) assert.equal(sha(bytes(path+name+".json")),evidenceSha256[name]);
+  // The reviewed teacher packet and briefs were published before any new grades.
+  const digest = value=>sha(JSON.stringify(value));
+  assert.equal(digest(sources),"a30ec31fdaa848767456356164cab09d36d7622d47303f946d3117583a1ea89b");
+  const results=json(path+"results.json"), incremental=json(path+"incremental.json");
+  const sameKeys=(o,keys)=>assert.deepEqual(Object.keys(o).sort(),[...keys].sort());
+  const {compare}=(await WebAssembly.instantiate(bytes(path+"compare.wasm"))).instance.exports;
+  assert.equal(typeof compare,"function");
+  const panels=[["single",results,"traces","e61800ac780e9035365ba4402fc559c0876e7f3900205e94f0304916347cdb15"],
+    ["incremental",incremental,"incremental-traces","e9a2416d37604bfcb4bd0fe0f1e9d3296845dc8f73bfae8550de65c24f727142"]];
+  for(const [task,report,traceName,briefHash] of panels) {
+    const data=report.study, traces=json(path+traceName+".json");
+    const {interruptions,tracesSha256,...spec}=data;
+    assert.equal(digest(spec),briefHash);
+    assert.ok(Array.isArray(interruptions)&&interruptions.every(id=>data.order.includes(id)));
+    assert.equal(tracesSha256,evidenceSha256[traceName]);
+    sameKeys(report,["study","scores","setup","runs"]);
+    sameKeys(traces,data.order);
+    const arms=indexResults(data,report,plan);
+    for(const arm of ["base","alone","sol"]) pairsFor(arms.augmented,arms[arm],3,compare);
+    for (const run of report.runs) {
+      sameKeys(run,["sequence","task","panel","arm","rep","position","id","elapsed","exit","commands",
+        "projectSha256","eventsSha256","planSha256","promptSha256","activationSha256","receiptSha256",
+        "pass","verdict","effort","activation","usage","localRequests"]);
+      const rows=traces[run.id];
+      assert.ok(Array.isArray(rows)&&rows.length===run.commands);
+      let line=0;
+      for(const row of rows){
+        sameKeys(row,["line","command","output","exit",...(row.excerpt===true?["excerpt"]:[])]);
+        assert.ok(Number.isInteger(row.line)&&row.line>line);
+        assert.ok(typeof row.command==="string"&&typeof row.output==="string");
+        // Cropping can split a dbt clock in the middle, leaving only minutes or seconds.
+        const clock=/\d\d:\d\d:\d\d|(?:^|…)[ \t]*\d{0,2}:(?:\d{2}:)?\d{2}[ \t]{2}/m;
+        const hostPath=/<(?:client|temp|build-root)>|\/arg0\/|site-packages|dbt\/(?:adapters|include)\/|\/tmp\/|\.delivery_check\./i;
+        if(clock.test(row.output)||hostPath.test(row.output)){
+          // Keep the offending text out of build logs.
+          throw Error("Private trace metadata in "+run.id+" line "+row.line);
+        }
+        assert.ok(row.exit===null||Number.isInteger(row.exit));
+        line=row.line;
+      }
+    }
     assert.equal(data.task,task);
     assert.equal(data.plan,pin);
     assert.equal(data.budgetSeconds,900);
@@ -55,6 +97,7 @@ export async function verify(files) {
     assert.equal(sha(data.request),plan.files[brief+"request.txt"]);
     assert.equal(sha(data.assignment),plan.files[brief+"assignment.md"]);
     assert.equal(data.questions.length,3);
+    assert.deepEqual(queries[task].map(q=>q.sql), data.questions);
     assert.equal(sha(data.questions.join("\n\n")+"\n"),plan.files[brief+"questions.sql"]);
     for(const arm of plan.arms) {
       const prefix=Object.hasOwn(plan.skillSha256,arm)?study.prefix:"";
@@ -64,8 +107,8 @@ export async function verify(files) {
       }
     }
   }
-  assert.deepEqual(Object.values(study.single.panels).map(p=>p.rows),[5626,6601]);
-  assert.deepEqual(Object.values(study.changes.panels).map(p=>p.sales),[7231,5872]);
+  assert.deepEqual(Object.values(results.study.panels).map(p=>p.rows),[5626,6601]);
+  assert.deepEqual(Object.values(incremental.study.panels).map(p=>p.sales),[7231,5872]);
   assert.equal(study.cashbook.length,9);
   let balance=0;
   for (const [i,[date,sales,refunds,net,close]] of study.cashbook.entries()){
@@ -204,6 +247,12 @@ export async function verify(files) {
   }
 
   assert.ok(replay.accepted && replay.audit);
+  // Both entry pages must select the same edition as the release manifest.
+  for(const [entry,record] of [["","study"],["sql/","catalog"]]){
+    const signature=sha(bytes(path+entry+record+".json"));
+    assert.ok(bytes(path+entry+"index.html").toString().includes('data-'+record+'="'+signature+'"'));
+  }
+  assert.ok(bytes(path+"index.html").toString().includes('data-catalog="'+sha(bytes(path+"sql/catalog.json"))+'"'));
   const catalog=json(path+"sql/catalog.json");
   assert.deepEqual(catalog.map(d=>d.id),["retail","retail-2011-12-b","deliveries","deliveries-d","taxi","taxi-august"]);
   assert.deepEqual(catalog.slice(0,4).map(d=>d.sha256),[
@@ -212,16 +261,120 @@ export async function verify(files) {
     "44dedb952a4fa9efd93c48e4f3c377661e67af6b9853403559f24e58ab190b66",
     "77c616a262f5f746025c8de77abe67137b36c9640db16a1ef2812f1f0acfa5e5"
   ]);
-  assert.ok(catalog.every(d=>!d.pilot&&!d.submissions&&!d.projects));
+  assert.ok(catalog.slice(2).every(d=>!d.pilot));
+  assert.ok(catalog.every(d=>!d.submissions&&!d.projects));
+  sameKeys(browserModels,results.study.order);
+  sameKeys(replaySha256,results.study.order);
   const project=new Map(projectFiles.map(f=>[f.id,f]));
   const article=bytes(path+"index.html").toString();
-  assert.ok(article.includes("Grades pending"));
+  {
+    // Bind the headline counts, worked example and separate directory check to the reports.
+    for(const [report,counts] of [[results,[3,2,3,4]],[incremental,[3,1,3,4]]]){
+      assert.deepEqual(plan.arms.map(arm=>report.runs.filter(r=>r.arm===arm&&r.pass).length),counts);
+    }
+    const runs=[...results.runs,...incremental.runs];
+    const correct=runs.filter(r=>{
+      const answers=r.verdict.submitted?.answers;
+      return answers?.length===3&&answers.every(a=>a.pass);
+    });
+    assert.equal(correct.length,28);
+    assert.deepEqual(correct.filter(r=>!r.pass&&!r.verdict.exports.pass).map(r=>r.sequence),[14,21]);
+    assert.deepEqual(correct.filter(r=>!r.pass&&r.verdict.exports.pass).map(r=>r.sequence),[19,25,26]);
+    const timed=runs.filter(r=>r.exit===124);
+    assert.equal(timed.length,9);
+    assert.equal(timed.filter(r=>r.pass).length,3);
+    for(const r of timed.filter(r=>!r.pass)){
+      const tables=Object.values(r.verdict.exports.tables);
+      assert.equal(tables.length,4);
+      assert.ok(tables.every(t=>t.error==="missing_export"));
+    }
+    assert.ok(article.includes('data-rebuild="'+sha(bytes(path+"rebuild.json"))+'"'));
+    const audit=checkRebuild(json(path+"rebuild.json"),results.runs,sha(bytes(path+"results.json")));
+    const records=json(path+"traces.json");
+    const command=(id,line)=>records[id].find(r=>r.line===line);
+    for(const row of audit.filter(item=>item.marker)){
+      const line={19:184,25:124,26:127}[row.sequence];
+      assert.ok(command(row.id,line).command.includes(".gitkeep"));
+    }
+    assert.deepEqual(runs.filter(r=>!r.pass&&r.exit!==124).map(r=>r.sequence),[19,25,26]);
+    for(const [arm,line,seconds,calls,tokens,quote] of [
+      ["augmented",138,521,43,73615,"FAILURES: none"],["base",63,121,19,13706,"cashbook match"]
+    ]){
+      const run=results.runs.find(r=>r.id==="1-2011-12-a-"+arm);
+      assert.deepEqual([Math.round(run.elapsed),run.commands,run.usage.output,run.pass],[seconds,calls,tokens,true]);
+      assert.ok(command(run.id,line).output.includes(quote));
+      assert.ok(article.includes("?pair=1-2011-12-a-base&amp;side="+arm+"&amp;line="+line+"#pairs"));
+    }
+  }
+  assert.ok(article.includes('id="pairs"')&&!article.includes("Grades pending"));
+  {
+    // This is a separate, prospective design. A schedule is not evidence.
+    const proposal=json(path+"follow-up.json");
+    assert.ok(article.includes('data-proposal="'+sha(bytes(path+"follow-up.json"))+'"'));
+    assert.ok(article.includes('id="follow-up"')&&article.includes("Proposed study · No runs yet"));
+    assert.equal(proposal.status,"proposed");
+    assert.equal(proposal.runtime.baseSha256,plan.skillSha256.base);
+    assert.equal(proposal.runtime.prefix,plan.prefix);
+    assert.equal(proposal.runtime.buildSeconds,900);
+    assert.equal(proposal.runtime.baseTokens,344);
+    assert.deepEqual(proposal.evaluation.comparisons.primary,["paired","teacher"]);
+    const {source,validation,evaluation}=proposal;
+    const inputs=[...source.contracts,...validation.contracts].flatMap(c=>c.samples)
+      .concat(evaluation.contracts.map(c=>c.sample));
+    assert.equal(new Set(inputs).size,12);
+    for(const [choice,expected] of [["stop",8],["unchanged",52],["rejected",56],["accepted",64]]){
+      for(const includeAlone of [true,false]){
+        const schedule=draftSchedule(proposal,choice,includeAlone);
+        const omit=!includeAlone&&choice!=="stop";
+        assert.equal(schedule.length,expected-(omit?8:0));
+        assert.equal(schedule.filter(s=>s.phase==="source").length,8);
+        const tests=schedule.filter(s=>s.phase==="test");
+        if(choice==="stop"){assert.equal(tests.length,0);continue}
+        const arms=["base","teacher","paired","sol"];
+        if(includeAlone)arms.push("alone");
+        if(choice==="accepted")arms.push("revised");
+        assert.equal(tests.length,arms.length*8);
+        assert.ok(tests.every((t,i)=>!i||t.arm!==tests[i-1].arm));
+        const first=[];
+        for(const {sample} of evaluation.contracts){
+          const block=rep=>tests.filter(t=>t.sample===sample&&t.rep===rep).map(t=>t.arm);
+          assert.deepEqual(block(1).sort(),arms.slice().sort());
+          assert.deepEqual(block(2),block(1).reverse());
+          first.push(block(1).indexOf("paired")<block(1).indexOf("teacher"));
+        }
+        assert.deepEqual(first,[true,true,false,false]);
+        for(const arm of arms)for(let i=0;i<arms.length;i++)
+          assert.ok(tests.filter((t,j)=>j%arms.length===i&&t.arm===arm).length<=2);
+      }
+    }
+  }
   assert.equal(project.size,10);
   assert.equal(project.get("lines").href,"./sql/?dataset=retail&table=lines");
   for(const [i,d] of catalog.slice(0,2).entries()){
     assert.equal(d.period,plan.panels.single[i]);
     const counts=Object.fromEntries(d.pipeline.steps.map(s=>[s.model,s.rows]));
-    assert.equal(counts.classified,study.single.panels[d.period].rows);
+    assert.equal(counts.classified,results.study.panels[d.period].rows);
+    const group=results.runs.filter(r=>r.panel===d.period);
+    const pilot=d.pilot;
+    sameKeys(pilot,["budgetSeconds","planSha256","submissions","projectSha256"]);
+    assert.equal(pilot.planSha256,pin);
+    assert.equal(pilot.budgetSeconds,900);
+    sameKeys(pilot.submissions,group.map(r=>r.id));
+    sameKeys(pilot.projectSha256,group.map(r=>r.id));
+    for (const r of group) {
+      const models=pilot.submissions[r.id];
+      assert.equal(pilot.projectSha256[r.id],r.projectSha256);
+      assert.equal(digest([r.projectSha256,models]),replaySha256[r.id]);
+      assert.deepEqual(Object.keys(models),browserModels[r.id]);
+      for(const [table,m] of Object.entries(models)) {
+        assert.ok(["ledger","exceptions","cashbook","product_leaders"].includes(table));
+        sameKeys(m,["path","original","sql","rows"]);
+        assert.match(m.path,/^(?:[a-zA-Z0-9_-]+\/)*[a-zA-Z0-9_-]+\.sql$/);
+        assert.ok(m.sql.trim()&&m.original.trim()&&Number.isSafeInteger(m.rows)&&m.rows>=0);
+        const check=r.verdict.submitted?.tables?.[table];
+        if(check?.pass)assert.equal(m.rows,check.rowsRead);
+      }
+    }
     assert.equal(counts.classified,counts.ledger+counts.exceptions);
     assert.equal(counts.cashbook,9);
     assert.equal(counts.accounted,0);
@@ -296,5 +449,5 @@ export async function verify(files) {
       for (const flight of b[role].flights) bytes("03-hyperplane/media/frames/" + flight.shot);
     }
   }
-  console.log("Verified teacher citations, the pending retail plan, DuckDB inputs, training scores and workflow decisions.");
+  console.log("Verified teacher citations, 32 retail grades, paired results and submitted SQL, DuckDB inputs, training scores and workflow decisions.");
 }

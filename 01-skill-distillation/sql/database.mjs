@@ -19,6 +19,12 @@ async function verifiedFile(path, hash, signal, base = data) {
   return new Uint8Array(file);
 }
 
+// Bind submitted SQL to this edition even when an older catalog is cached.
+export async function readCatalog(hash, signal) {
+  const bytes = await verifiedFile("catalog.json", hash, signal, new URL("./", import.meta.url));
+  return JSON.parse(decoder.decode(bytes));
+}
+
 // DuckDB's lexer returns UTF-8 byte offsets. Only a final SQL delimiter can
 // be stripped. Semicolons in strings, dollar quotes and comments stay intact.
 async function statement(db, input, check) {

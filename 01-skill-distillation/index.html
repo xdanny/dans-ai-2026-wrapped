@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Ten Taxi dbt builds supplied six checks for a DuckDB skill. Inspect the traces, compare the two skill files and query the retail reference data.">
+  <meta name="description" content="Ten Taxi dbt builds supplied six checks for a DuckDB skill. Compare 32 retail builds by local Qwen4 and headless Sol, inspect the traces and query the data.">
   <title>dbt skill transfer from Taxi to Retail · Dan’s AI 2026 wrapped</title>
   <link rel="icon" href="../shared/mark.svg">
   <link rel="stylesheet" href="../shared/field.css">
   <link rel="stylesheet" href="study.css">
   <link rel="stylesheet" href="project.css">
   <script type="module" src="../shared/nav.js"></script>
-  <script type="module" src="study.mjs"></script>
+  <script type="module" src="study.mjs" data-rebuild="48577edf842b8980962acd6c03f273a98f8be043f4d78d61aebaae3bfddf893f" data-proposal="7797c2f856b8e842310f6539b3c630979f9296866529ef2994fa6dfc19d37c72" data-catalog="a1c88d13534391b3bd6c0b2d82f1b46c122cb4918b613788f39246a91927027c" data-study="5098f262cbe4487111137ca1e596cb5506565c545d858c0a4bec2fe6d04bea68"></script>
 </head>
 <body>
 <header data-nav="transfer"></header>
@@ -21,26 +21,114 @@
       <h1 id="headline">dbt skill transfer <em>from Taxi to Retail</em></h1>
     </div>
     <div>
-      <p>Ten Sol agents built a dbt project for taxi trips. I used their <a href="#traces">command traces</a> to add six checks to a DuckDB skill. I’m testing those checks on two different dbt projects with new data and requirements. One processes <a href="#new-task">retail invoices</a>. The other applies <a href="#deliveries">incremental updates</a>.</p>
+      <p>Ten Sol agents built the same dbt pipeline for taxi trips. I distilled six checks from their <a href="#traces">command traces</a> and added them to a dbt and DuckDB skill. I tested the skill on two different projects with new data and requirements, one for <a href="#new-task">retail invoices</a> and one for <a href="#deliveries">incremental updates</a>.</p>
+      <div class="actions"><a href="./sql/?dataset=retail">Query the invoices in DuckDB ↗</a><a href="#follow-up">Proposed study ↓</a></div>
     </div>
   </section>
-  <p id="load-status" role="status">Loading the Taxi traces and retail examples…</p>
-  <noscript><p>Turn on JavaScript to inspect the traces and run SQL in your browser.</p></noscript>
+  <p id="load-status" role="status">Checking the 15-minute build records…</p>
+  <noscript><p>Turn on JavaScript to inspect the traces and calculate the paired results in your browser.</p></noscript>
 
-  <p id="retired" hidden role="status">This link used an earlier study. The December evaluation is pending.</p>
+  <p id="retired" hidden role="status">This link does not match the December study. Choose a build from the two 15-minute comparisons below.</p>
   <div id="verified" hidden>
-  <section id="results" class="block split" aria-labelledby="evaluation-heading">
-    <div class="story">
-      <p class="label">Retail study · Grades pending</p>
-      <h2 id="evaluation-heading">32 builds with a 15-minute limit</h2>
-      <p>The main comparison measures what six additions to a <button class="inline-link" type="button" data-info="base">base skill</button> change for local Qwen4. The <button class="inline-link" type="button" data-info="augmented">augmented skill</button> keeps the full base and adds 249 tokens.</p>
-      <div class="actions"><button type="button" class="link" data-info="protocol">Study design ↗</button><button type="button" class="link" data-info="method">Grading rules ↗</button><a href="./plan.json" download>Frozen plan ↓</a></div>
+  <section id="results" class="block" aria-labelledby="comparison-heading">
+    <div class="split comparison">
+      <div class="story">
+        <p class="label">32 builds · 15 minutes per attempt</p>
+        <h2 id="comparison-heading">Local Qwen4 and headless Sol</h2>
+        <p id="skill-finding"></p>
+        <p id="repeat-finding"></p>
+        <p>Codex loaded either the <button type="button" class="inline-link" data-info="base">344-token base skill</button> or the <button type="button" class="inline-link" data-info="augmented">593-token augmented skill</button> at runtime. I also ran Qwen4 and Sol without a project skill.</p>
+        <div class="actions"><a class="primary" href="#pairs">Compare builds ↓</a><a href="#economics">Cost estimate ↓</a><button class="link" type="button" data-info="method">Grading rules ↗</button></div>
+      </div>
+      <figure id="chart" class="bars">
+        <h3 id="chart-label">Passing retail builds</h3>
+        <div id="totals" aria-live="polite"></div>
+        <figcaption>
+          <p id="takeaway"></p>
+          <p id="clean-note" hidden><button type="button" class="inline-link" id="all-timeouts" aria-haspopup="dialog">Nine builds reached 15 minutes</button>. Three passed and six lacked Parquet exports. Three other builds failed when the grader removed the <code>exports/</code> folder. <button type="button" class="inline-link" data-info="rebuild" aria-haspopup="dialog">Inspect the rebuilds ↗</button></p>
+        </figcaption>
+      </figure>
     </div>
-    <div class="story">
-      <p>Qwen4 runs at <code>xhigh</code> alone, with the base skill and with the augmented skill. Headless Sol runs at <code>high</code> without a project skill. Each condition gets two attempts on each of four invoice samples.</p>
-      <p>Grading starts after all 32 submissions are saved. The SQL editor uses the reference dbt projects. The effect of the skill on pass rates, time and cost is still unknown.</p>
-      <div class="actions"><a class="primary" href="./sql/?dataset=retail">Query invoice lines ↗</a><a href="./sql/?dataset=deliveries&amp;example=refund">Trace a refund ↗</a></div>
-    </div>
+
+    <section id="usage" aria-labelledby="usage-title" hidden>
+      <div class="heading">
+        <h3 id="usage-title">Elapsed time and token counts</h3>
+        <div class="usage-controls">
+          <label>Sample
+            <select id="sample">
+              <optgroup label="Single file">
+                <option value="all">Single file · median</option>
+                <option value="0">Sample A · Run 1</option>
+                <option value="1">Sample A · Run 2</option>
+                <option value="2">Sample B · Run 1</option>
+                <option value="3">Sample B · Run 2</option>
+              </optgroup>
+              <optgroup label="Incremental">
+                <option value="second">Incremental · median</option>
+                <option value="4">Sample C · Run 1</option>
+                <option value="5">Sample C · Run 2</option>
+                <option value="6">Sample D · Run 1</option>
+                <option value="7">Sample D · Run 2</option>
+              </optgroup>
+            </select>
+          </label>
+          <label>Show
+            <select id="against">
+              <option value="">Recorded values</option>
+              <option value="base">Difference from base skill</option>
+              <option value="augmented">Difference from augmented skill</option>
+              <option value="alone">Difference from Qwen4 alone</option>
+              <option value="sol">Difference from Sol</option>
+            </select>
+          </label>
+        </div>
+      </div>
+      <div id="costs" aria-live="polite"></div>
+      <p id="cost-note"></p>
+      <p id="cost-evidence"></p>
+      <details class="fold" id="economics">
+        <summary>Estimate cost per passing project <span id="cost-study"></span></summary>
+        <div class="economics">
+          <div>
+            <p id="setup-usage"></p>
+            <p>The estimate spreads preparation costs over the attempts you enter. It charges both skill versions for the base. Only the augmented version includes teacher runs and the extra review. It divides all four attempts’ costs by the number of passes, assuming these pass rates hold.</p>
+            <p>Use one currency throughout. For a flat subscription, enter zero for usage with no extra charge. Include electricity and hardware in the Mac rate if you pay for them.</p>
+          </div>
+          <form id="rates" autocomplete="off">
+            <fieldset>
+              <legend>Sol rates per million tokens</legend>
+              <label>Uncached input<input type="number" step="any" min="0" name="uncached" required inputmode="decimal"></label>
+              <label>Cached input<input type="number" step="any" min="0" name="cached" required inputmode="decimal"></label>
+              <label>Output<input type="number" step="any" min="0" name="output" required inputmode="decimal"></label>
+            </fieldset>
+            <fieldset>
+              <legend>Local runs</legend>
+              <label>Mac per hour<input type="number" step="any" min="0" name="hour" required inputmode="decimal"></label>
+              <label>Attempts per skill version<input type="number" step="1" min="1" name="uses" value="4" required inputmode="numeric"></label>
+            </fieldset>
+            <fieldset>
+              <legend>One-time preparation costs</legend>
+              <label>Base skill<input type="number" step="any" min="0" name="prep" value="0" required inputmode="decimal"></label>
+              <label>Extraction and review<input type="number" step="any" min="0" name="review" value="0" required inputmode="decimal"></label>
+            </fieldset>
+            <label class="reuse"><input type="checkbox" name="reuse"> I already have the ten teacher traces</label>
+            <output id="estimate" aria-live="polite"></output>
+            <button type="reset" class="link">Clear rates</button>
+          </form>
+        </div>
+      </details>
+      <details class="fold" id="token-method">
+        <summary>Cached input, reasoning tokens and command counts</summary>
+        <div class="inside">
+          <p>Each model request can include earlier messages and tool output. Total input adds those tokens again on each request. I subtracted the tokens the runtime reported as cached to calculate uncached input. These totals cover a whole build and can exceed the 500,000-token context window for a single request.</p>
+          <div id="token-counts" role="region" aria-label="Per-build usage records" tabindex="0"></div>
+          <p id="token-source"></p>
+          <p>On sample A’s first run, both skills passed. With the <a href="?pair=1-2011-12-a-base&amp;side=base&amp;line=63#pairs">base skill</a>, Qwen4 compared the rebuilt tables with its originals. It used 19 commands and 13,706 output tokens in 121 seconds. With the <a href="?pair=1-2011-12-a-base&amp;side=augmented&amp;line=138#pairs">augmented skill</a>, it also recomputed the tables from the invoices and checked the exports. That run used 43 commands and 73,615 output tokens in 521 seconds.</p>
+          <p>Output includes reported reasoning tokens. Commands count completed shell calls, including any that returned an error. Time includes tool calls and excludes grading. Qwen4 ran on the Mac and Sol ran on a hosted service. They use different tokenizers and hardware, so the counts and times describe these runs.</p>
+        </div>
+      </details>
+    </section>
+
   </section>
   <section class="lesson split" id="traces" aria-labelledby="teacher-heading">
     <div class="picker">
@@ -73,6 +161,7 @@
           <div class="actions">
             <button type="button" class="link" id="challenge">Reviewer objections ↗</button>
             <button type="button" class="link" id="quail" aria-haspopup="dialog">Quail annotation ↗</button>
+            <button type="button" class="link" id="find-retail" aria-haspopup="dialog" hidden>Search retail commands ↗</button>
           </div>
         </details>
       </div>
@@ -85,8 +174,8 @@
       <div>
         <h3>Preparing two versions of the skill</h3>
         <p>One agent adapted the two Taxi skills for general dbt work without seeing the traces. I froze that version as the base.</p>
-        <p>I used <code>$trace-extraction</code> to document the extraction and review process. I set aside 43 commands that mentioned skill files or exposed instructions or tool code. Another agent saw the remaining 103 commands and proposed nine changes.</p>
-        <p>Three AI reviewers worked independently. One checked the sources, one looked for failures and one tested synthetic examples in DuckDB. I added six checks to the base and deferred three task-specific proposals.</p>
+        <p>I removed 43 commands that mentioned skill files or exposed instructions or tool code. A second agent used the remaining 103 to propose nine changes. The download contains 101 commands. I removed two more filename searches and kept all 28 citations.</p>
+        <p>Three AI reviewers worked independently. One checked each claim against the trace, one looked for counterexamples and one tested the rules in DuckDB. I kept six revised checks and deferred three task-specific proposals.</p>
         <figure class="proposal-size">
           <figcaption>Qwen4 tokens in each runtime file</figcaption>
           <div><span>Base</span><i aria-hidden="true"></i><b>344</b></div>
@@ -119,10 +208,10 @@
     <div class="story">
       <p class="label">Runtime loading</p>
       <h2 id="runtime-heading">Loading <code>$dbt-duckdb</code> in Codex</h2>
-      <p>The launcher adds <code>Invoke $dbt-duckdb.</code> to the two skill conditions. Both files use the same name, description and path. Codex includes the selected file as a separate message on the first request.</p>
-      <p>The launcher checks the full message against the assigned file before sending it to Splash. The command records will show which checks Qwen4 ran.</p>
-      <p>I set both context windows to 500,000 tokens and froze the inputs, grading rules and run order before scoring.</p>
-      <div class="actions"><button type="button" class="link" data-info="protocol">Protocol and code ↗</button></div>
+      <p>Both versions used the same skill name, description and path. In both conditions the prompt began with <code>Invoke $dbt-duckdb.</code> Codex sent the file as a separate message on the first request.</p>
+      <p>The local relay compared the skill message byte for byte with the assigned file before sending it to Splash. The command traces show how Qwen4 used the instructions.</p>
+      <p>I set both clients to a 500,000-token context window. Splash confirmed <code>xhigh</code> on each Qwen4 request. Headless Codex requested <code>high</code> for Sol.</p>
+      <div class="actions"><button hidden class="link" id="delivery" type="button" aria-haspopup="dialog" data-info="delivery"></button><button type="button" class="link" data-info="protocol">Protocol and code ↗</button></div>
     </div>
     <figure class="bars launch">
       <div class="heading">
@@ -144,7 +233,7 @@
     <div class="story">
       <p class="label">Retail · Single file</p>
       <h2 id="shop-heading">Invoice processing</h2>
-      <p>Each agent starts from the retail brief and one file of invoice lines. The two samples contain 5,626 and 6,601 lines from <a href="https://doi.org/10.24432/C5BW33">UCI Online Retail</a>. They cover 1–9 December 2011 and share no invoices.</p>
+      <p>Each agent started from the retail brief and one file of invoice lines. The two samples contain 5,626 and 6,601 lines from <a href="https://doi.org/10.24432/C5BW33">UCI Online Retail</a>. They cover 1–9 December 2011 and share no invoices.</p>
       <p>In sample A the reference dbt project sends 5,605 lines to the ledger. It sets aside 21 with invalid prices. The cashbook carries balances through days without orders. Product rankings preserve ties within each market.</p>
       <p>On 9 December, refunds exceeded sales. You can trace the difference from the raw lines to the daily balance.</p>
       <nav class="questions" aria-label="Analyst questions in DuckDB">
@@ -173,8 +262,8 @@
     <div class="story">
       <p class="label">Retail · Incremental</p>
       <h2 id="incremental-heading">Updates to sales and refunds</h2>
-      <p>Each file replaces the previous one and contains only changes. The project must keep the latest version of each event and recalculate any earlier balances it affects.</p>
-      <p>Samples C and D start from 7,231 and 5,872 sales from the same nine days. I simulated late deliveries, duplicate events, refunds and corrections. The agent sees only the first file. The grader runs dbt four times on the same database.</p>
+      <p>Each file replaced the previous one and contained only changes. The project had to keep the latest version of each event and recalculate any earlier balances it affected.</p>
+      <p>Samples C and D start from 7,231 and 5,872 sales from the same nine days. I simulated late deliveries, duplicate events, refunds and corrections. The agent saw only the first file. The grader then ran dbt four times on the same database.</p>
       <div class="actions"><a class="primary" id="delivery-sql" href="./sql/?dataset=deliveries">Query sample C in DuckDB ↗</a><a href="./sql/?dataset=deliveries-d&amp;example=refund">Sample D ↗</a><button type="button" class="link" data-info="incremental">Read the assignment ↗</button></div>
     </div>
     <figure class="bars">
@@ -191,7 +280,7 @@
   </section>
 
   <details class="fold" id="contracts">
-    <summary>Taxi and Retail dbt projects compared</summary>
+    <summary>Taxi and single-file Retail dbt projects compared</summary>
     <div class="inside">
       <table>
         <thead><tr><th>Task</th><th>Taxi · skill source</th><th>Retail · transfer test</th></tr></thead>
@@ -203,6 +292,53 @@
         </tbody>
       </table>
       <div class="sources"><a href="./sql/?dataset=retail">Sample A · 5,626 lines ↗</a><a href="./sql/?dataset=retail-2011-12-b">Sample B · 6,601 lines ↗</a></div>
+    </div>
+  </details>
+
+  <details class="fold" id="records">
+    <summary>All 32 attempts, grades and command traces</summary>
+    <div id="pairs" hidden>
+      <div class="heading">
+        <h3>Matched attempts by assignment and input</h3>
+        <label>Augmented skill vs <select id="opponent">
+          <option value="base">Qwen4 + base skill</option>
+          <option value="alone">Qwen4 alone</option>
+          <option value="sol">Headless Sol</option>
+        </select></label>
+      </div>
+      <p id="pair-story" aria-live="polite"></p>
+      <div class="matrix">
+        <div class="plot">
+          <div id="key"></div>
+          <div id="grid" role="group" aria-label="Build grades by file, repetition and condition"></div>
+          <p>Select a grade to inspect the two builds. Use the arrow keys to move between cells.</p>
+          <p id="repeat-pattern"></p>
+        </div>
+        <div id="pair-view" aria-live="polite"></div>
+      </div>
+      <details class="fold"><summary>Checks at each delivery and study limits</summary>
+        <div class="inside">
+          <p>Each agent had 15 minutes for model responses and tool calls in a fresh workspace. I kept the inputs and grading rules fixed, reversed the order on the second run and scored the final files. I never told the agents the time limit.</p>
+          <p>All four samples cover the same nine days at one shop. A second attempt can reveal variation on those files, but four attempts per condition give little evidence about other projects.</p>
+          <h4>Incremental study</h4>
+          <p>Each column counts the same four attempts. The submission check covers the original inputs, database, queries and exports. Each later column shows how many passed that dbt step. A project has to pass every check.</p>
+          <div id="stages" role="region" aria-label="Passing incremental attempts by check" tabindex="0"></div>
+          <h4>Rebuilding with 18 new invoice lines</h4>
+          <p>The single-file inputs only required one rejection reason, <code>bad_price</code>. For each passing project, I also ran a separate 18-line file with adjustments, incorrect quantity signs, tied ranks and other edge cases.</p>
+          <div id="portability" role="region" aria-label="Second file outcomes for all four builds per group" tabindex="0"></div>
+          <p>These counts include all four builds per group. I skipped this check when the first build failed. The second file never changed the original grade.</p>
+          <h4>Time limits and tool use</h4>
+          <p>I graded the files on disk when time ran out, even if the agent was still working. Times include tool use and exclude grading. Sol ran on a hosted service. Qwen4 ran on the Mac.</p>
+          <p>“Passed twice” counts samples where both attempts passed. “Passed at timeout” counts unfinished runs whose files already passed every check. A dash means no run timed out.</p>
+          <h4>Single file</h4>
+          <div id="timing" role="region" aria-label="Single-file repeatability, time and tool calls" tabindex="0"></div>
+          <h4>Incremental</h4>
+          <div id="timing-changes" role="region" aria-label="Incremental repeatability, time and tool calls" tabindex="0"></div>
+        </div>
+      </details>
+      <div class="sources"><strong>Both projects</strong><a href="./plan.json" download>Frozen plan</a><a href="./study.json" download>Taxi evidence</a><button type="button" class="link" data-info="protocol">Study design ↗</button></div>
+      <div class="sources"><strong>Single file</strong><a id="download-grades" href="./results.json" download>16 grades</a><a id="download-traces" href="./traces.json" download>Command excerpts</a></div>
+      <div class="sources"><strong>Incremental</strong><a href="./incremental.json" download>16 grades</a><a href="./incremental-traces.json" download>Command excerpts</a></div>
     </div>
   </details>
 
@@ -226,6 +362,36 @@
   </details>
 
   </div>
+  <section class="block split proposal" id="follow-up" aria-labelledby="proposal-title">
+    <div class="story">
+      <p class="label">Proposed study · No runs yet</p>
+      <h2 id="proposal-title">Matched Sol and Qwen4 traces</h2>
+      <p>The six checks improved on the base skill in this sample. Qwen4 alone passed just as often. I’d now test whether including Qwen4’s own errors helps a skill writer choose more useful checks.</p>
+      <p>Both models would use the same base skill on Taxi. One writer would see Sol’s traces alone. A second would see both models’ traces on the same inputs. Each could add up to six rules within 249 tokens. The same review criteria would apply to both.</p>
+      <p>I’d compare the two skills on each input, with three reference scores from Qwen4 alone, Qwen4 with the base skill and headless Sol. Cost per pass would include preparation and failed attempts.</p>
+      <div class="actions"><a href="./follow-up.json" id="proposal-download" download="paired-dbt-proposal.json">Download the draft protocol ↓</a></div>
+    </div>
+    <div class="design">
+      <h3>Data split and build budget</h3>
+      <ol class="phases">
+        <li><div><h4>Taxi trips</h4>
+          <p>Run both models on two trip files and two sets of fare updates. Continue only if Qwen4 makes the same fixable error on two inputs where Sol passes.</p></div></li>
+        <li><div><h4>Municipal permits</h4>
+          <p>Test the paired skill on four inputs. Allow one revision and repeat all four checks. Add the revision to the final test only if it fixes a failed build without breaking a passing check.</p></div></li>
+        <li><div><h4>Inventory and subscriptions</h4>
+          <p>Freeze the skills. Run each condition twice per assignment. Each domain has one single-file project and one with updates. Count the two attempts as repeats on the same input.</p></div></li>
+      </ol>
+      <div id="scenario" hidden>
+        <label for="scenario-choice">Planned builds by review outcome</label>
+        <select id="scenario-choice"></select>
+        <label class="standalone"><input type="checkbox" id="include-alone" checked> Include Qwen4 without a skill in the final test</label>
+        <div id="work-bars" aria-hidden="true"></div>
+        <output for="scenario-choice include-alone" id="work-summary"></output>
+      </div>
+    </div>
+    <p class="research">On SpreadsheetBench Verified, <a href="https://arxiv.org/pdf/2610.28914#page=7">D-Skill, Table 2</a> reports 56.3% with teacher traces alone and 71.7% with paired traces for Qwen3.6-35B. Across five benchmarks with Qwen3.5-4B, <a href="https://arxiv.org/pdf/2607.28048v4#page=6">SKILL-KD, Table 2</a> reports 58.3% and 59.0% respectively. Its full method, which also tested and consolidated revisions, reached 66.8%. These results motivate separate tests of pairing and revision here.</p>
+  </section>
+
   <footer>
     <div class="sources"><a href="../">← All experiments</a><button type="button" data-notes>Saved trace notes</button></div>
     <a class="next" href="../02-fine-tuning/">Next <strong>Post-training →</strong></a>

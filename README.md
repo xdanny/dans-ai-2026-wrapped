@@ -6,11 +6,13 @@
 
 ## 1. [dbt skill distillation](https://xdanny.github.io/dans-ai-2026-wrapped/01-skill-distillation/)
 
-Ten headless Sol agents built a dbt project for taxi trips. An agent adapted their two starting skills into a base skill. After independent reviews of [their command traces](https://xdanny.github.io/dans-ai-2026-wrapped/01-skill-distillation/#traces), I added six checks, including tests for missed joins and lost precision in Parquet exports.
+Ten headless Sol agents built the same dbt project for taxi trips. I added six checks from their [command traces](https://xdanny.github.io/dans-ai-2026-wrapped/01-skill-distillation/#traces) to a base dbt and DuckDB skill. I tested both versions on new retail data with different requirements.
 
-The retail test is in progress. It uses two new dbt projects and four samples of previously unseen invoices. One project calculates daily balances and product rankings. The other processes updates, duplicates and corrections. Each build has 15 minutes. I’ll compare local Qwen4 alone, Qwen4 with each skill loaded at runtime and headless Sol after all 32 builds finish.
+Across [32 builds](https://xdanny.github.io/dans-ai-2026-wrapped/01-skill-distillation/#results) with a 15-minute limit, Qwen4 passed 3 of 8 with the base skill and 6 of 8 with the extra checks loaded at runtime. Qwen4 alone also passed 6 of 8. Headless Sol passed all 8. On both retail projects, Qwen4 alone used slightly less Mac time per pass than Qwen4 with the extra checks.
 
 [Trace extraction skill](01-skill-distillation/skills/trace-extraction/) · [Compare the skills](https://xdanny.github.io/dans-ai-2026-wrapped/01-skill-distillation/#traces) · [Query a refund across four deliveries](https://xdanny.github.io/dans-ai-2026-wrapped/01-skill-distillation/sql/?dataset=deliveries&example=refund)
+
+**Proposed follow-up.** I’d compare a skill written from Sol’s commands alone with one written from matched Sol and Qwen4 traces. The [experiment design](https://xdanny.github.io/dans-ai-2026-wrapped/01-skill-distillation/#follow-up) separates Taxi traces, permit data for testing revisions and unseen inventory and subscription projects for final scoring. [Draft protocol](01-skill-distillation/follow-up.json)
 
 ## 2. [Post-training Qwen for SQL and coding](https://xdanny.github.io/dans-ai-2026-wrapped/02-fine-tuning/)
 
