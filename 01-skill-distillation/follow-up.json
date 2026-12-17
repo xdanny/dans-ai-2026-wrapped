@@ -1,0 +1,271 @@
+{
+  "status": "proposed",
+  "question": "Does a dbt skill help Qwen4 more when the writer can compare Sol’s commands with Qwen4’s mistakes on the same input?",
+  "scope": "Use new inputs and collect fresh traces under the same base skill. Keep December retail runs and the ten original Taxi traces out of rule selection, validation and final scoring.",
+  "runtime": {
+    "toolchain": "Headless Codex with dbt and DuckDB. Pin the build of each tool, model and tokenizer before collecting traces.",
+    "models": {
+      "local": "Qwen4-35B-A3B Q6 on Splash",
+      "hosted": "GPT-6.2 Sol"
+    },
+    "reasoning": {
+      "local": "xhigh",
+      "hosted": "high"
+    },
+    "context": 500000,
+    "autoCompact": 425000,
+    "buildSeconds": 900,
+    "rebuildSeconds": 60,
+    "isolation": "Start each attempt in a new workspace and client home. Allow only the assigned skill. Disable external data access and keep validation and test files outside the workspace.",
+    "skill": ".agents/skills/dbt-duckdb/SKILL.md",
+    "prefix": "Invoke $dbt-duckdb.\n\n",
+    "receipt": "Hash the mounted file. Before collecting traces, verify that both clients can record the exact skill on the first request. Check each skill load against the expected bytes and flag any missing receipt.",
+    "baseTokens": 344,
+    "baseSha256": "ce4e9617da7ffd8982a27aa99754d53c93c5aaad65908b9bcf4235e2a72d3a22",
+    "baseSource": "study.json → proposal.base",
+    "activation": "For each skill condition, prepend the same invocation line to the assignment. For both no-skill conditions omit that line, keep the same assignment and verify the workspace contains no project skill."
+  },
+  "source": {
+    "project": "Taxi trips",
+    "purpose": "Trace collection only. Both agents get the same base skill, brief and input for each pair.",
+    "contracts": [
+      {
+        "task": "Daily trip totals",
+        "kind": "single",
+        "samples": [
+          "trip-weekday",
+          "trip-weekend"
+        ]
+      },
+      {
+        "task": "Late fares and cancelled trips",
+        "kind": "incremental",
+        "samples": [
+          "fare-update",
+          "fare-correction"
+        ]
+      }
+    ],
+    "conditions": [
+      "sol-base",
+      "qwen-base"
+    ],
+    "evidence": "Keep successes and failures. Require the same mistake on two distinct source inputs with a documented failing check that Sol passes and an observable action that addresses it. A timeout alone cannot establish which instruction would help.",
+    "stop": "Stop after eight builds if no single correctable error occurs on two distinct inputs where Sol passes. Stop too if the review produces no distinct, supported candidates."
+  },
+  "extraction": {
+    "constant": "Use separate writers with the same model, prompt template, budget and access to the base. Give each the same Sol commands and verifier outcomes. Only the paired writer sees matched Qwen4 commands and errors.",
+    "review": "Three independent reviewers per version check citations, look for counterexamples and assess transfer. Keep the two review groups separate and blind to future projects. Exclude echoed instructions, identifiers, answers and private data.",
+    "teacher": "Cite the Sol action and its checked result for every proposed instruction.",
+    "paired": "Cite the same kind of evidence plus Qwen4’s error on that input. Preserve the command line numbers and failed check.",
+    "size": "Preserve the 344-token base. Add up to six bullets and 249 Qwen4 tokens. Target a gap of at most 15 tokens between revisions. Avoid filler. Report actual lengths and any remaining differences."
+  },
+  "validation": {
+    "project": "Municipal permits",
+    "purpose": "Test the paired skill on two separate permit tasks. Neither feeds the final score.",
+    "contracts": [
+      {
+        "task": "Permit fee reconciliation",
+        "kind": "single",
+        "samples": [
+          "fees-a",
+          "fees-b"
+        ]
+      },
+      {
+        "task": "Backdated permit amendments",
+        "kind": "incremental",
+        "samples": [
+          "changes-a",
+          "changes-b"
+        ]
+      }
+    ],
+    "revision": "Run the paired file on four fresh permit inputs. If a failure has an identifiable cause, allow one edit using only these development traces and grader feedback. Preserve the original paired file.",
+    "admit": "Repeat all four attempts with the edit. Admit it only if it repairs a failed build, loses no passing build and introduces no new failed check. Discard edits identical to another condition. Never select by speed or revise twice.",
+    "checks": "Compare each original and revised attempt on the same input. A previously passing check that becomes unavailable counts as a regression."
+  },
+  "evaluation": {
+    "purpose": "Reserve separate data and business rules. Seal the briefs, raw inputs, hidden deliveries, independent answers, grading code and order before extraction. Keep the concrete test cases from writers and reviewers. Freeze skill hashes before scoring.",
+    "contracts": [
+      {
+        "project": "Warehouse",
+        "task": "Reconcile stock by bin and flag missing items",
+        "kind": "single",
+        "sample": "warehouse-stock"
+      },
+      {
+        "project": "Subscriptions",
+        "task": "Apply corrections to plan changes and credits",
+        "kind": "incremental",
+        "sample": "billing-changes"
+      },
+      {
+        "project": "Subscriptions",
+        "task": "Calculate billable days and prorated fees",
+        "kind": "single",
+        "sample": "billing-fees"
+      },
+      {
+        "project": "Warehouse",
+        "task": "Reconcile late receipts and reversals",
+        "kind": "incremental",
+        "sample": "warehouse-changes"
+      }
+    ],
+    "conditions": {
+      "alone": "Qwen4 without a project skill or an invocation line",
+      "base": "Qwen4 with the unchanged 344-token skill",
+      "teacher": "Qwen4 with additions from the new Sol traces alone",
+      "paired": "Qwen4 with additions from the same Sol traces and the matched Qwen4 traces",
+      "sol": "Headless Sol without a project skill, as a hosted reference",
+      "revised": "Qwen4 with one revision after testing on permits, only if admitted"
+    },
+    "repetitions": 2,
+    "order": "Use the rows in firstPass in contract order, or firstPassWithRevision if the edit qualifies. In the first round, the paired skill precedes the teacher-only skill on one assignment per domain and per task type. Run all four blocks, then repeat each in reverse order. Keep results sealed until every test attempt ends.",
+    "firstPass": [
+      [
+        "paired",
+        "sol",
+        "teacher",
+        "alone",
+        "base"
+      ],
+      [
+        "sol",
+        "base",
+        "paired",
+        "teacher",
+        "alone"
+      ],
+      [
+        "base",
+        "teacher",
+        "sol",
+        "alone",
+        "paired"
+      ],
+      [
+        "teacher",
+        "paired",
+        "alone",
+        "base",
+        "sol"
+      ]
+    ],
+    "grading": "At the cutoff, grade the files on disk. Check unchanged inputs, all required tables and Parquet exports, three ordered analyst answers and a clean offline dbt rebuild with at least two passing tests. Specify in every brief that the grader removes generated exports and preserves exports/.gitkeep if supplied. Include the specified edge cases on each test input.",
+    "incremental": "Also grade the initial delivery, update, identical update and correction on one database. The repeated update must leave every row unchanged.",
+    "failures": "Log every launch. Never retry a model attempt. Separate cutoffs that still pass from cutoffs with missing or incorrect work. Investigate missing receipts before reporting.",
+    "comparisons": {
+      "primary": [
+        "paired",
+        "teacher"
+      ],
+      "secondary": [
+        [
+          "paired",
+          "base"
+        ],
+        [
+          "teacher",
+          "base"
+        ],
+        [
+          "paired",
+          "sol"
+        ],
+        [
+          "base",
+          "alone"
+        ],
+        [
+          "teacher",
+          "alone"
+        ],
+        [
+          "paired",
+          "alone"
+        ]
+      ],
+      "conditional": [
+        "revised",
+        "paired"
+      ]
+    },
+    "reporting": "By contract, match the input and repetition. Count gains, losses, joint passes, joint failures and passes on both repetitions. Report single-file and incremental results separately. The two tries on one contract share the same data.",
+    "cost": "Include failed attempts, cancelled generations, wall time, commands and input, cached and output tokens. Charge each method for its own trace collection, extraction, review and development. Report cost per pass at stated prices and reuse counts. Leave it undefined for zero passes or missing usage.",
+    "limits": "Four assignments with two attempts each can expose concrete errors. This small pilot cannot establish general effectiveness or measure variation across independently written skills or the effect of any single rule.",
+    "firstPassWithRevision": [
+      [
+        "base",
+        "alone",
+        "revised",
+        "paired",
+        "teacher",
+        "sol"
+      ],
+      [
+        "paired",
+        "teacher",
+        "base",
+        "sol",
+        "revised",
+        "alone"
+      ],
+      [
+        "teacher",
+        "revised",
+        "sol",
+        "alone",
+        "paired",
+        "base"
+      ],
+      [
+        "revised",
+        "base",
+        "alone",
+        "teacher",
+        "sol",
+        "paired"
+      ]
+    ],
+    "runtimeAnalysis": "For every local attempt, show the longest model request as a share of the 900-second budget. Distinguish a cancelled response from a completed command. Keep both in the time and token totals. Hosted per-request timing may be unavailable.",
+    "costOption": "Include Qwen4 alone by default. To save eight attempts, remove alone from each row before freezing the order and drop its comparisons. This omits the direct test of whether any skill improves on Qwen4 alone. Make this choice before collecting traces."
+  },
+  "references": [
+    {
+      "title": "D-Skill",
+      "method": "Matched teacher and student traces",
+      "table": 2,
+      "url": "https://arxiv.org/pdf/2610.28914#page=7"
+    },
+    {
+      "title": "SKILL-KD",
+      "method": "One pass compared with iterative feedback and consolidation",
+      "table": 2,
+      "url": "https://arxiv.org/pdf/2607.28048v4#page=6"
+    }
+  ],
+  "outcomes": [
+    {
+      "id": "stop",
+      "description": "No repeated error",
+      "sourceOnly": true
+    },
+    {
+      "id": "unchanged",
+      "description": "No revision needed"
+    },
+    {
+      "id": "rejected",
+      "description": "Revision rejected",
+      "revisionTested": true
+    },
+    {
+      "id": "accepted",
+      "description": "Revision accepted",
+      "revisionTested": true,
+      "includeRevision": true
+    }
+  ]
+}

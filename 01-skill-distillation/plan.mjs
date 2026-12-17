@@ -1,3 +1,64 @@
+// The proposal has no grades. Keep its hypothetical budget separate from
+// plan.json and the retail records, even when a schedule has the same size.
+export function draftSchedule(spec,choice,includeAlone=true){
+  const scenario=spec.outcomes.find(o=>o.id===choice);
+  if(spec.status!=="proposed"||!scenario)throw Error("Unknown study proposal");
+  const slots=[];
+  const add=(phase,task,sample,arm,rep=1)=>slots.push({phase,kind:task.kind,sample,arm,rep});
+  for(const task of spec.source.contracts)for(const [i,sample] of task.samples.entries()){
+    const pair=spec.source.conditions.slice();
+    if(i%2)pair.reverse();
+    for(const arm of pair)add("source",task,sample,arm);
+  }
+  if(scenario.sourceOnly)return slots;
+  for(const arm of scenario.revisionTested?["paired","revised"]:["paired"]){
+    for(const task of spec.validation.contracts)
+      for(const sample of task.samples)add("validation",task,sample,arm);
+  }
+  const test=spec.evaluation;
+  const order=scenario.includeRevision?test.firstPassWithRevision:test.firstPass;
+  for(let rep=1;rep<=test.repetitions;rep++){
+    for(const [i,task] of test.contracts.entries()){
+      const block=order[i].filter(arm=>includeAlone||arm!=="alone");
+      if(rep%2===0)block.reverse();
+      for(const arm of block)add("test",task,task.sample,arm,rep);
+    }
+  }
+  return slots;
+}
+
+export function showProposal(spec,node){
+  const choice=document.querySelector("#scenario-choice");
+  const chart=document.querySelector("#work-bars"),caption=document.querySelector("#work-summary");
+  for(const option of spec.outcomes)choice.add(new Option(option.description,option.id));
+  const alone=document.querySelector("#include-alone");
+  const cap=Math.max(...spec.outcomes.map(o=>draftSchedule(spec,o.id).length));
+  function update(){
+    const slots=draftSchedule(spec,choice.value,alone.checked),minutes=slots.length*spec.runtime.buildSeconds/60;
+    alone.disabled=!slots.some(s=>s.phase==="test");
+    const amounts=[];
+    chart.replaceChildren();
+    for(const [stage,label] of [["source","Taxi"],["validation","Permits"],["test","Final test"]]){
+      const n=slots.filter(s=>s.phase===stage).length;
+      const segment=node("i");
+      segment.style.flexBasis=(100*n/cap)+"%";
+      chart.append(segment);
+      amounts.push(label+" "+n);
+    }
+    const hosted=slots.filter(s=>s.arm==="sol-base"||s.arm==="sol").length;
+    caption.replaceChildren(node("span",amounts.join("  ·  ")),
+      node("strong",slots.length+" planned builds · up to "+(minutes/60)+" hours"),
+      node("span",(slots.length-hosted)+" Qwen4 and "+hosted+" Sol attempts. The limit covers 15 minutes per build, excluding review and grading."));
+  }
+  // Download the same verified proposal used for the calculation.
+  const link=document.querySelector("#proposal-download");
+  link.href=URL.createObjectURL(new Blob([JSON.stringify(spec,null,2),"\n"],{type:"application/json"}));
+  choice.value="unchanged";
+  choice.onchange=alone.onchange=update;
+  update();
+  document.querySelector("#scenario").hidden=false;
+}
+
 // Build the two small downloads in the browser so their source files are the
 // same ones checked by the Pages package. Use stored (uncompressed) ZIP entries.
 const utf8=new TextEncoder();
